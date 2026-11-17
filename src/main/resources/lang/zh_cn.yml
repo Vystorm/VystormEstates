@@ -1,0 +1,591 @@
+resigned: "<green>你已退出 {name} 的成员列表，建造权限已移除。</green>"
+resign-not-member: "<red>你不是 {name} 的成员。</red>"
+resign-owner: "<red>你是此领地的所有者。请使用 /estates leave 或 /estates sell 放弃领地。</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [期限，如 7d] [最多预付，如 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [plot]"
+denied: "<red>你没有权限执行此操作。"
+failed: "<red>操作失败。请查看服务器日志。"
+player-only: "<red>请在游戏内执行此命令。"
+reloaded: "<green>Vystorm Estates 已重新加载（{count} 块地皮）。"
+protected: "<red>这块地皮属于其他人。"
+no-economy: "<red>未安装经济插件，因此无法为这块地皮付款。"
+too-poor: "<red>你需要 {price}。"
+limit: "<red>你已拥有最多 {max} 块地皮。"
+max-ahead: "<red>你不能再提前续租这块地皮了。"
+rented: "<green>你以 {price} 租下了 <yellow>{name}</yellow>，有效期至 {until}。再次点击告示牌即可续租。"
+bought: "<green>你以 {price} 买下了 <yellow>{name}</yellow>。"
+extended: "<green>{name} 已续租，花费 {price}，现有效期至 {until}。"
+expired: "<red>你对 {name} 的租期已结束，该地皮已重新空出。"
+expires-soon: "<gold>你对 {name} 的租期将于 {until} 结束。点击其告示牌或使用 /estates extend 以保留它。"
+info: "<gold>{name}</gold> <gray>（{mode}，{size}）– 价格 <white>{price}</white>/{period}，所有者 <yellow>{owner}</yellow>，有效期至 <white>{until}</white>，成员：<white>{members}"
+mode-rent: "出租"
+mode-buy: "出售"
+free: "空闲"
+list-header: "<gold>地皮（{count}）："
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>没有名为 {name} 的地皮。"
+not-in-plot: "<red>你没有站在地皮内，请加上地皮名称。"
+not-owner: "<red>这不是你的地皮。"
+not-rent: "<red>已购买的地皮无需续租。"
+unknown-player: "<red>未知玩家：{player} <gray>请检查拼写——该玩家必须曾进入过本服务器。"
+member-added: "<green>{player} 现在可以在 {name} 上建造了。"
+member-removed: "<gray>{player} 不能再在 {name} 上建造了。"
+left: "<gray>你放弃了 {name}，退还 {refund}。"
+corner-set: "<green>角点 {corner} 已设为 {x} {y} {z}。"
+select-first: "<red>请先设置两个角点：/estates pos1 和 /estates pos2（同一世界）。"
+bad-name: "<red>名称只能使用 a-z、0-9、_ 和 -（最多 32 个字符）。"
+exists: "<red>名为 {name} 的地皮已存在。"
+overlap: "<red>此区域与地皮 {name} 重叠。"
+created: "<green>地皮 <yellow>{name}</yellow>（{size}）已创建。现在放置一个写有 [estate] 和 {name} 的告示牌。"
+deleted: "<green>地皮 {name} 已删除。"
+price-set: "<green>{name} 的价格现为 {price}。"
+reset: "<green>{name} 已重新空出。"
+sign-linked: "<green>此告示牌现在用于出售 {name}。"
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>出租"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>出售"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>至 {until}"
+sign-sold-1: "<dark_red>已售出"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} 已自动续租，花费 {price}，现有效期至 {until}。"
+auto-renew-on: "<green>{name} 将自动续租（每期 {price}，只要你付得起）。"
+auto-renew-off: "<gray>{name} 不再自动续租。"
+transferred: "<green>{name} 现在属于 {player}。"
+received: "<green>{player} 把地皮 <yellow>{name}</yellow> 转让给了你。"
+limit-other: "<red>{player} 已拥有最多数量的地皮。"
+other-world: "<red>那块地皮在另一个世界。"
+showing: "<green>正在显示 {name} 的边界，持续 10 秒。"
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}：<white>{greeting}"
+greeting-set: "<green>进入 {name} 的玩家现在会看到：<white>{greeting}"
+greeting-cleared: "<gray>{name} 已不再显示欢迎语。"
+greeting-disabled: "<red>本服务器已关闭地块欢迎语。"
+enter-rent: "<gold>{name}</gold> <green>出租：{price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>出售：{price}"
+snapshot-saved: "<green>{name} 的快照已保存（{blocks} 个方块，{kinds} 种）。每当地皮空出时都会恢复原样。"
+snapshot-too-big: "<red>地皮太大，无法创建快照（最多 {max} 个方块，见 snapshots.max-blocks）。"
+no-snapshot: "<red>{name} 还没有快照：/estates snapshot {name}"
+restoring: "<green>正在恢复 {name} …"
+market-teleport: "<green>欢迎来到 {name}。点击告示牌即可租用或购买。"
+market-where: "<gray>{name} 位于 {world} 的 {where}。"
+menu-member-add: "<green>添加为 {name} 的成员"
+menu-member-add-lore:
+  - "<gray>{player} 之后可以在你所站的"
+  - "<gray>地皮上建造。"
+menu-member-remove: "<red>从 {name} 中移除"
+menu-member-remove-lore:
+  - "<gray>{player} 是成员，可以在这里建造。"
+  - "<gray>点击以撤销。"
+usage-resell: "<gray>/estates resell PRICE [plot] 将你的地皮出售给其他玩家，/estates resell off [plot] 撤回出售。"
+menu-disabled: "<red>本服务器已关闭地皮菜单。"
+confirm-yes: "<green>是"
+vmenu-plots: "我的地皮"
+vmenu-plots-desc: "你的地皮：续租、成员、边界、转售"
+plots-title: "我的地皮（{count}）"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>租期至 <white>{until}"
+  - "<gray>{price}/{period}，自动续租：<white>{renew}"
+  - "<gray>成员：<white>{members}</white> · 转售：<white>{resale}"
+  - "<gray>{size} 个方块 · {world} {where}"
+plots-lore-buy:
+  - "<gray>已购买，永久归你所有"
+  - "<gray>成员：<white>{members}</white> · 转售：<white>{resale}"
+  - "<gray>{size} 个方块 · {world} {where}"
+plots-lore-member:
+  - "<gray>你是成员，所有者：<white>{owner}"
+  - "<gray>{size} 个方块 · {world} {where}"
+plots-click:
+  - "<yellow>点击打开"
+plots-none: "<gray>你还没有地皮"
+plots-none-lore:
+  - "<gray>在地皮告示牌处租用或购买，"
+  - "<gray>或在下方的市场中寻找。"
+plots-market: "<green>在售地皮"
+plots-market-lore:
+  - "<gray>所有空闲地皮和转售地皮。"
+plots-yes: "开"
+plots-no: "无"
+plots-back: "<gray>返回"
+plot-title: "地皮 {name}"
+plot-extend: "<green>续租"
+plot-extend-lore:
+  - "<gray>支付 {price} 延长 {period}。"
+  - "<gray>当前至 <white>{until}"
+plot-renew-on: "<green>自动续租：开"
+plot-renew-off: "<gray>自动续租：关"
+plot-renew-lore:
+  - "<gray>租期结束时从你的余额中"
+  - "<gray>支付 {price}。点击切换。"
+plot-members: "<aqua>成员（{members}）"
+plot-members-lore:
+  - "<gray>添加或移除可以"
+  - "<gray>在这里建造的玩家。"
+plot-show: "<yellow>显示边界"
+plot-show-lore:
+  - "<gray>沿边缘显示粒子，持续 10 秒。"
+plot-teleport: "<light_purple>前往"
+plot-teleport-lore:
+  - "<gray>传送到地皮告示牌处。"
+plot-teleported: "<green>欢迎回到 {name}。"
+plot-resale: "<gold>出售给玩家"
+plot-resale-lore:
+  - "<gray>设定价格；其他玩家可以在告示牌"
+  - "<gray>或市场中购买这块地皮。"
+plot-resale-stop: "<gold>停止出售（{resale}）"
+plot-resale-stop-lore:
+  - "<gray>点击撤回出售。"
+plot-leave: "<red>放弃"
+plot-sell: "<red>卖回"
+plot-leave-lore:
+  - "<gray>地皮将重新空出。"
+  - "<gray>你将获得 {refund} 退款。"
+members-title: "{name} 的成员"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>可以在 {name} 上建造。"
+  - "<red>点击移除"
+member-add: "<green>添加成员"
+member-add-lore:
+  - "<gray>输入玩家名称。"
+  - "<gray>提示：在你的地皮上潜行 + 右键一名玩家。"
+member-prompt-title: "添加成员"
+member-prompt: "可以在你的地皮上建造的玩家名称："
+leave-confirm-title: "放弃 {name}？"
+leave-confirm: "地皮 {name} 将重新空出，你将获得 {refund} 退款。此操作无法撤销。"
+sign-resale-1: "<dark_green>转售"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} 以 <white>{price}</white> 出售 {name}。点击其告示牌即可购买。"
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>售价 {price}"
+resale-confirm-title: "购买 {name}？"
+resale-confirm-buy: "{owner} 以 {price} 将地皮 {name} 卖给你。之后它将永久归你所有；成员和自动续租会被重置。"
+resale-confirm-rent: "{owner} 以 {price} 将租用的地皮 {name} 转让给你。你将接手已付租期至 {until}；成员和自动续租会被重置。"
+resale-gone: "<red>{name} 已不再以此价格出售。"
+resale-bought: "<green>你以 {price} 从 {owner} 手中买下了 <yellow>{name}</yellow>。"
+resale-sold: "<green>{player} 买下了你的地皮 {name}；你获得了 {price}。"
+resale-disabled: "<red>本服务器不允许玩家之间相互出售地皮。"
+resale-not-offered: "<red>{name} 未在出售。"
+resale-withdrawn: "<gray>{name} 已不再出售。"
+resale-no-rented: "<red>这里只有已购买的地皮才能出售给其他玩家。"
+resale-too-expensive: "<red>允许的最高价格为 {max}。"
+resale-offered: "<green>{name} 现以 {price} 出售；你将获得 {share}。其他玩家可在其告示牌或 /estates market 中购买。"
+resale-prompt-title: "出售地皮"
+resale-prompt: "其他玩家为你的地皮支付的价格："
+vmenu-market: "租用/购买地皮"
+vmenu-market-desc: "所有出租、出售及玩家转售的地皮，可筛选"
+market-title: "在售地皮（{count}）– {page}/{pages}"
+market-detail-title: "地皮 {name}"
+market-name: "<gold>{name} <gray>（{type}）"
+market-type-rent: "出租"
+market-type-buy: "出售"
+market-type-resale: "玩家转售"
+market-line-rent:
+  - "<green>租金：<white>{price}</white>/{period}"
+market-line-ahead:
+  - "<gray>最多可预付 {ahead}，在告示牌处续租"
+market-line-buy:
+  - "<green>价格：<white>{price}</white>，永久归你所有"
+market-line-resale-buy:
+  - "<gold>{owner} 出售：<white>{price}</white>，永久归你所有"
+market-line-resale-rent:
+  - "<gold>{owner} 转让：<white>{price}"
+market-line-resale-until:
+  - "<gray>租金已付至 {until}，之后每 {period} {rent}"
+  - "<gray>（最多预付 {ahead}）"
+market-line-tax:
+  - "<gray>卖家获得 {share}，{tax}% 归服务器"
+market-line-size-full:
+  - "<gray>大小：<white>{width}×{length}</white>（{area} m²），从基岩到天空"
+market-line-size:
+  - "<gray>大小：<white>{width}×{length}</white>（{area} m²），高 {height}（Y {low} 至 {high}）"
+market-line-where:
+  - "<gray>位置：<white>{world}</white> 的 {x} {z}"
+market-line-distance:
+  - "<gray>在你{direction}方 {distance} 格"
+market-line-other-world:
+  - "<gray>在另一个世界"
+market-line-members-free:
+  - "<gray>成员：可添加任意玩家来建造"
+market-line-members-resale:
+  - "<gray>当前成员：{members}，购买后重置"
+market-line-snapshot:
+  - "<aqua>每当空出时都会恢复原貌"
+market-line-no-economy:
+  - "<red>不可用：未安装经济插件"
+market-line-own:
+  - "<gray>这是你自己的出售"
+market-line-click:
+  - "<yellow>点击查看详情"
+market-filter-lore:
+  - "<gray>左键：下一个 · 右键：上一个"
+market-filter-kind: "<aqua>类型：<white>{value}"
+market-filter-world: "<aqua>世界：<white>{value}"
+market-filter-price: "<aqua>价格：<white>{value}"
+market-filter-size: "<aqua>大小：<white>{value}"
+market-filter-size-lore:
+  - "<gray>小：最多 {small} m²，大：{large} m² 起"
+market-filter-sort: "<aqua>排序：<white>{value}"
+market-kind-all: "全部"
+market-kind-rent: "出租"
+market-kind-buy: "出售"
+market-kind-resale: "玩家转售"
+market-world-all: "所有世界"
+market-price-any: "不限"
+market-price-up: "最多 {max}"
+market-price-between: "{min} 至 {max}"
+market-price-above: "超过 {min}"
+market-size-any: "不限"
+market-size-small: "小"
+market-size-medium: "中"
+market-size-large: "大"
+market-sort-price: "价格从低到高"
+market-sort-size: "面积从大到小"
+market-sort-distance: "距离从近到远"
+market-sort-newest: "最新优先"
+market-sort-period: "租期从短到长"
+market-prev: "<gray>上一页（{page}/{pages}）"
+market-next: "<gray>下一页（{page}/{pages}）"
+market-reset: "<red>重置筛选"
+market-my-plots: "<green>我的地皮"
+market-empty: "<gray>没有符合条件的地皮"
+market-empty-lore:
+  - "<gray>请更改下方的筛选条件。"
+market-rent: "<green>以 {price} 租用"
+market-rent-lore:
+  - "<gray>现在支付首期 {period}；可在告示牌"
+  - "<gray>或 /estates menu 中续租，最多预付 {ahead}。"
+  - "<yellow>点击确认"
+market-buy: "<green>以 {price} 购买"
+market-buy-lore:
+  - "<gray>之后这块地皮将永久归你所有。"
+  - "<yellow>点击确认"
+market-buy-resale: "<gold>以 {price} 从 {owner} 处购买"
+market-buy-resale-lore:
+  - "<gray>款项将付给 {owner}。"
+  - "<yellow>点击确认"
+market-own: "<gray>你自己的出售"
+market-own-lore:
+  - "<gray>可在 /estates menu 中修改或撤回。"
+market-unavailable: "<red>不可用"
+market-unavailable-lore:
+  - "<gray>未安装经济插件，"
+  - "<gray>因此只能领取免费地皮。"
+market-no-permission: "<red>你不能租用或购买地皮"
+market-confirm-rent-title: "租用 {name}？"
+market-confirm-rent: "你将以每 {period} {price} 的价格租用 {name}（{size}，{world}）。首期现在支付，有效期至 {until}；最多可预付 {ahead}。"
+market-confirm-buy-title: "购买 {name}？"
+market-confirm-buy: "你将以 {price} 购买 {name}（{size}，{world}）。之后它将永久归你所有。"
+market-gone: "<red>{name} 已不再按此条件出售。"
+market-enter-chat: "<gray>{name} 正以 {price} 出售。"
+market-enter-button: "<green>[查看详情]"
+market-enter-hover: "<gray>在地皮市场中打开 {name}"
+direction-n: "北"
+direction-ne: "东北"
+direction-e: "东"
+direction-se: "东南"
+direction-s: "南"
+direction-sw: "西南"
+direction-w: "西"
+direction-nw: "西北"
+
+# 通过 Vystorm Core 提供的 /estates：每位玩家看到自己语言的说明、帮助和 Tab 补全。commands.estates 下的 "aliases" 是额外的
+# 主命令（全服生效，由管理员在 Core 配置 commands.localized-aliases 中选择语言）；子命令的 "name" 和 "aliases"
+# 在所有语言中都可使用，英文始终有效。
+commands:
+  estates:
+    description: "地产：租用、购买、出售和管理地块"
+    aliases: [地产]
+    sub:
+      menu:
+        name: 菜单
+        aliases: []
+        description: "打开包含你的地块的地块菜单"
+      info:
+        name: 信息
+        aliases: []
+        description: "你所在的地块或指定地块的详情"
+        args:
+          plot: 地块
+      list:
+        name: 列表
+        aliases: []
+        description: "所有地块、仅空闲地块或仅你的地块"
+        args:
+          filter: "全部|空闲|我的"
+      market:
+        name: 市场
+        aliases: []
+        description: "地块市场，或某个出售中地块的页面"
+        args:
+          plot: 地块
+      alerts:
+        name: alerts
+        aliases: []
+        description: "地块提醒：关注地块或设置价格上限"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "关注或取消关注地块（不填名称则为你所在的地块）"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "任何不超过此价格的地块都提醒我（off = 关闭）"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "地块拍卖：查看、出价、开始、取消"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "对拍卖中的地块出价"
+            args:
+              plot: 地块
+              amount: 金额
+          start:
+            name: start
+            aliases: []
+            description: "管理员：拍卖一块空闲地块"
+            args:
+              plot: 地块
+              hours: 小时
+              minimum: 起价
+          cancel:
+            name: cancel
+            aliases: []
+            description: "管理员：取消拍卖并退还出价"
+            args:
+              plot: PLOT
+      show:
+        name: 显示
+        aliases: []
+        description: "显示地块边界十秒钟"
+        args:
+          plot: 地块
+      add:
+        name: 添加
+        aliases: []
+        description: "允许一名玩家在你的地块上建造"
+        args:
+          player: 玩家
+          plot: 地块
+      remove:
+        name: 移除
+        aliases: []
+        description: "收回成员的建造权限"
+        args:
+          player: 玩家
+          plot: 地块
+      transfer:
+        name: 转让
+        aliases: []
+        description: "把你的地块交给另一名玩家"
+        args:
+          player: 玩家
+          plot: 地块
+      extend:
+        name: 续租
+        aliases: []
+        description: "再支付一个周期的租金"
+        args:
+          plot: 地块
+      autorenew:
+        name: 自动续租
+        aliases: []
+        description: "开启或关闭自动续租"
+        args:
+          plot: 地块
+      resell:
+        name: 转售
+        aliases: []
+        description: "以一定价格向其他玩家出售你的地块；关 可撤回出售"
+        args:
+          price: "价格|关"
+          plot: 地块
+      greeting:
+        name: 欢迎语
+        aliases: []
+        description: "为进入你所站地块的玩家设置欢迎语；关 将其移除"
+        args:
+          text: "文字|关"
+      leave:
+        name: 退租
+        aliases: []
+        description: "放弃租用的地块（退还未使用时间的租金）"
+        args:
+          plot: 地块
+      sell:
+        name: 出售
+        aliases: []
+        description: "把购买的地块卖回给服务器"
+        args:
+          plot: 地块
+      resign:
+        name: 退出成员
+        aliases: []
+        description: "退出你作为成员加入的领地"
+        args:
+          plot: 领地
+      guest:
+        name: 访客
+        aliases: []
+        description: "授予临时建造和容器权限；关闭可撤销权限"
+        args:
+          player: 玩家
+          duration: "时长|关闭"
+          plot: 地产
+      guests:
+        name: 访客列表
+        aliases: []
+        description: "列出有效访客及其权限到期时间"
+        args:
+          plot: 地产
+      pos1:
+        name: 点1
+        aliases: []
+        description: "新地块的第一个角：你看着的方块"
+      pos2:
+        name: 点2
+        aliases: []
+        description: "新地块的第二个角：你看着的方块"
+      create:
+        name: 创建
+        aliases: []
+        description: "用两个角创建地块"
+        args:
+          name: 名称
+          mode: "租赁|购买"
+          price: 价格
+          period: 周期
+          max-ahead: 最长预付
+          full-height: 全高
+      delete:
+        name: 删除
+        aliases: []
+        description: "删除地块并清空其告示牌"
+        args:
+          plot: 地块
+      setprice:
+        name: 定价
+        aliases: []
+        description: "修改地块的价格"
+        args:
+          plot: 地块
+          price: 价格
+      reset:
+        name: 重置
+        aliases: []
+        description: "释放地块：移除所有者和成员"
+        args:
+          plot: 地块
+      snapshot:
+        name: 快照
+        aliases: []
+        description: "保存地块的方块以便日后恢复"
+        args:
+          plot: 地块
+      restore:
+        name: 恢复
+        aliases: []
+        description: "放回地块保存的方块"
+        args:
+          plot: 地块
+      reload:
+        name: 重载
+        aliases: []
+        description: "重新加载配置、地块和语言文件"
+      role:
+        name: "权限"
+        aliases: []
+        description: "输入 玩家 visitor/container/build on/off。权限相互独立。已有成员保留完整权限。"
+      roles:
+        name: "权限列表"
+        aliases: []
+        description: "地块权限"
+    values:
+      free: 空闲
+      mine: 我的
+      rent: 租赁
+      buy: 购买
+      full: 全高
+
+guest-added: "<green>{player} 可以在 {name} 建造和使用容器，权限到 {until} 为止。"
+guest-removed: "<green>已移除 {player} 在 {name} 的访客权限。永久成员身份保持不变。"
+guest-duration: "<red>请输入正数时长，例如 1h 或 1d，最长 {max}。"
+guest-refused: "<red>所有者和永久成员不能成为访客。最多允许 {max} 位有效访客。"
+guests-header: "<gold>{name}：{count} 位有效访客"
+guests-entry: "<gray>{player}：权限到 {until} 为止"
+
+info-bounds: "<gray>世界：{world} · 边界（XYZ）：{min} 至 {max}"
+
+roles-title: "地块权限"
+roles-prompt: "输入 玩家 visitor/container/build on/off。权限相互独立。已有成员保留完整权限。"
+roles-usage: "/estates role 玩家 visitor/container/build on/off [地块]; /estates roles [地块]"
+roles-refused: "请选择没有成员资格或临时建造权的玩家；最多 50 人。"
+roles-storage: "保存失败，原有权限保持不变。"
+roles-saved: "已保存 {player} 在 {name} 的权限。"
+roles-header: "{name} 的独立权限："
+roles-entry: "{player}：{rights}"
+roles-visitor: "访客：门、按钮、压力板"
+roles-container: "容器访问"
+roles-build: "建造权限"
+auction:
+  disabled: "<gray>本服务器已关闭地块拍卖。"
+  none: "<gray>目前没有拍卖中的地块。"
+  row: "<gold>{name}</gold> <gray>· 最高出价 {bid}（{bidder}）· 下次至少 {next} · {bids} 次出价 · {time} 后结束"
+  row-empty: "<gold>{name}</gold> <gray>· 暂无出价，起价 {next} · {time} 后结束"
+  usage: "<gray>/estates auction [bid 地块 金额 | start 地块 小时 [起价] | cancel 地块]"
+  owned: "<red>{name} 已有主人，无法拍卖。"
+  already: "<red>{name} 已在拍卖中。"
+  started: "<green>{name} 的拍卖已开始：{hours} 小时，起价 {minimum}。"
+  announce: "<gold>🏠 拍卖：{world} 的地块 {name}，起价 {minimum}，{hours} 小时。<yellow>/estates auction"
+  unknown: "<red>{name} 不在拍卖中。"
+  own: "<red>你已经是最高出价者。"
+  low: "<red>出价至少 {next}。"
+  closed: "<red>该拍卖已结束。"
+  bid: "<green>🏠 你对 {name} 出价 {bid}。{time} 后结束。"
+  outbid: "<gold>🏠 你在 {name} 的出价被超过（{bid}）；你的 {refund} 已退还。"
+  outbid-inbox: "你在地块 {name} 的出价被超过（{bid}）；你的 {refund} 已退还。"
+  won: "<gold>🏠 拍卖成功：地块 {name} 以 {bid} 归你所有！"
+  won-inbox: "你赢得了地块 {name} 的拍卖（{bid}），现在归你所有。"
+  cancelled: "<gray>🏠 {name} 的拍卖已取消；你的 {refund} 已退还。"
+  cancelled-inbox: "地块 {name} 的拍卖已取消；你的 {refund} 已退还。"
+  cancel-done: "<green>{name} 的拍卖已取消。"
+  running: "<red>{name} 正在拍卖 —— 使用 /estates auction bid {name} 金额 出价。"
+  storage: "<red>无法保存拍卖；未做任何更改。"
+alert:
+  free: "<gold>🏠 {world} 的地块 {name} 已空出——{price}。<yellow>[在市场中查看]"
+  resale: "<gold>🏠 {world} 的地块 {name} 正在出售——{price}。<yellow>[在市场中查看]"
+  free-inbox: "{world} 的地块 {name} 已空出（{price}）。见 /estates market。"
+  resale-inbox: "{world} 的地块 {name} 已挂牌出售（{price}）。见 /estates market。"
+  none: "<gray>你没有地块提醒。/estates alerts watch [地块] 或 /estates alerts price 金额"
+  watching: "<gray>正在关注：<white>{plots}"
+  price-set: "<green>价格提醒：任何不超过 {price} 的地块。"
+  price-off: "<gray>已移除价格提醒。"
+  watch-on: "<green>{name} 可用时会通知你。"
+  watch-off: "<gray>你不再关注 {name}。"
+  watch-full: "<red>最多只能关注 {max} 个地块。"
+  usage: "<gray>/estates alerts [watch [地块] | price 金额|off]"
+  disabled: "<gray>本服务器已关闭地块提醒。"
+panel:
+  price: "价格"
+  members: "成员"
+  world: "世界"
+  size: "大小"
+  sort: "排序"
+  area: "面积（方块）"
+  no-members: "暂无成员"
+  remove-member: "移除成员"
+  remove-confirm: "将 {player} 从 {name} 中移除？"
+  extend-confirm: "支付 {price} 再续租 {period}？"
+  buy-confirm: "继续以 {price} 获取 {name}？"

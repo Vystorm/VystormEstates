@@ -1,0 +1,12 @@
+title: 'Grundstücke'
+pages:
+  - title: 'Grundstück mieten oder kaufen'
+    text: |
+      Grundstücke werden auf Schildern angeboten. Rechtsklick auf ein Schild mietet oder kauft es; /estates market zeigt alle Angebote.
+  - title: 'Deine Grundstücke'
+    text: |
+      /estates öffnet deine Grundstücke: Mitglieder zum Bauen hinzufügen, Miete automatisch verlängern und eine Begrüßung setzen.
+  - title: 'Verkaufen und Grenzen'
+    text: |
+      Biete dein Grundstück anderen zum Kauf an und lass dir bei Bedarf die Grenze zehn Sekunden lang zeigen.
+      Mit /estates help siehst du alle Befehle.

@@ -1,0 +1,27 @@
+name: VystormEstates
+version: '${version}'
+main: at.esoren.vystormestates.EstatesPlugin
+api-version: '1.20.6'
+author: Esoren
+depend: [vystorm_core]
+website: https://vystorm.net
+description: Rent and sell plots with signs - built-in protection, no WorldGuard needed.
+softdepend: [Vault, VaultUnlocked]
+permissions:
+  vystormestates.use:
+    description: Rent, buy, extend and manage own plots.
+    default: true
+  vystormestates.admin:
+    description: Create and delete plots, link signs, reset owners, reload.
+    default: op
+    children:
+      vystormestates.use: true
+  vystormestates.teleport:
+    description: Teleport to a plot from /estates market or /estates menu.
+    default: true
+  vystormestates.bypass:
+    description: Build in every plot and manage every owned plot.
+    default: op
+  vystormestates.resell:
+    description: Offer own plots to other players with /estates resell.
+    default: true

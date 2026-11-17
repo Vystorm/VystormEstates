@@ -1,0 +1,134 @@
+## 1.18.0 — 2026-11-17
+
+- Requires Vystorm Core 0.64.0 or newer. Update Core before you update this plugin.
+- The order in which Vystorm plugins react to the same event is now set in one place, Vystorm Core (`event-order` in Core's `config.yml`). Plot protection (building, use, containers, buckets, damage, vehicles, explosions, liquids and pistons) now denies before other plugins act.
+- Lighter on the server: the plot protection checks for signs and containers no longer copy the whole block state on Paper.
+- License: GPL-3.0 from this version. Earlier versions stay under the MIT License.
+
+## 1.17.0 — 2026-11-16
+
+- `/estates info <plot>` now also shows the running auction of that plot: current bid, next minimum bid and time left, the same line as in `/estates auction`. Nothing changes when the plot is not up for auction or auctions are switched off.
+
+## 1.16.0 — 2026-11-15
+
+- Rebuild the plot overview, plot details, members, market browser and offer details as Core Panels with selection, paging and market filters.
+- All five chest screens remain available as fallbacks on older Core or when panels cannot open. No item-transfer menus are present.
+
+## 1.15.1 — 2026-11-14
+
+- Fixed: `/estates info` from the console without a plot name now says to run it in game instead of answering nothing.
+
+## 1.15.0 — 2026-11-12
+
+- Plot auctions: admins put a free plot up for auction with `/estates auction start <plot> <hours> [minimum]`; players bid with `/estates auction bid <plot> <amount>` and see every auction with `/estates auction`. The highest bid is held back and returned when someone outbids you (chat or Core inbox). A bid in the last minutes extends the auction a little. At the deadline the highest bidder gets the plot automatically (rent plots: the first period); without bids it stays free. While an auction runs the plot cannot be taken from its sign or the market. Settings under `auctions`, also in the first-run setup.
+
+## 1.14.0 — 2026-11-11
+
+- Plot alerts: `/estates alerts watch [plot]` watches a plot, `/estates alerts price <amount>` sets a price limit. When a watched plot becomes free or goes up for resale – or any plot within your limit does – you get a clickable message that opens it in the market, and with Vystorm Core 0.55.0 an inbox note if you were offline. Stored in `alerts.yml`.
+
+## 1.13.0 — 2026-11-11
+
+- Short tutorial in the main menu (/vmenu → Tutorials) in all seven languages.
+- Unknown player messages now say what to do.
+
+## 1.12.0 — 2026-11-10
+
+- First-run setup: when the plugin is installed for the first time, admins answer a few questions or take the recommended settings, with a preview before anything is saved (needs Vystorm Core 0.54.0 or newer).
+- All settings, including extra configuration files, appear in Core's new `/vadmin config` menu.
+
+## 1.11.1 (2026-11-08)
+
+- Preserve rent durations to the second, prevent expiry overflow, and grant a full renewal period after server downtime.
+- Recheck purchase and teleport permissions, reject purchases in unloaded worlds, and keep ownership when a refund or seller payout fails.
+- Protect both halves of double chests and stop fluids and pistons from crossing plot borders in either direction.
+- Allow documented nested plots; keep their blocks safe during parent restores and prevent purchases while a plot is being restored.
+- Handle damaged snapshots, unloaded worlds, invalid prices and date settings safely; preserve duplicate plot records for repair.
+- Keep all plots and members reachable in menus, handle empty market price filters, and omit unloaded worlds from market completion.
+- Release player selections on disconnect, allow roles immediately after guest expiry, preserve plots with unknown activity history, and supply missing failure messages in all seven languages.
+
+## 1.11.0 (2026-11-07)
+
+Add independent plot roles through `/estates role <player> <visitor|container|build> <on|off> [plot]`, `/estates roles [plot]` and the plot menu's access-role editor. Only the current owner or a player with the existing bypass permission can manage roles; role holders never gain plot management rights.
+
+Visitor access permits doors, gates, buttons and pressure plates. Container access permits opening and using containers, including inventory holders on entities. Build access permits block and decoration changes; breaking a container also requires container access, so a builder cannot bypass the separate storage right by collecting its drops. Visitor interaction does not grant use of the held tool/item. Role changes immediately affect already-open container clicks and drags.
+
+Owners, existing permanent members and unexpired temporary builders retain their previous full access. Roles apply only to non-members without temporary builder status and are independent grants, not deny overrides. There are at most 50 role holders per plot. Existing public walking/entry behavior is unchanged. Role records are saved in the existing `estates.yml`; security changes wait for older queued snapshots and are written before confirmation, with rollback on write failure. Transfer, sale, expiry and owner removal clear the grants. No new economy or ownership system is introduced.
+
+## 1.10.0 - Spigot and CraftBukkit compatibility
+
+- Require Vystorm Core 0.51.0 or newer.
+- Use portable sign text, inventory metadata and shared platform messaging while retaining the existing plot data.
+- Validation: 68 automated checks (0 skipped), plus combined startup, listener registration and Core diagnostics/help on official Spigot26.3 and CraftBukkit26.3.
+
+## 1.9.0 (2026-11-06)
+
+- Add complete French (`fr`), Brazilian Portuguese (`pt_br`), Italian (`it`) and Russian (`ru`) language bundles. Minecraft client locales and the Core language selector choose them automatically.
+- Validate packaged language keys, placeholders, formatting and tutorial coverage in server-loader tests.
+
+## 1.8.0 (2026-11-05)
+
+- Plot information now includes its world and both inclusive XYZ boundary corners, in English, German and Simplified Chinese.
+- Preserve invalid plot records when saving other plots, and reserve their names against accidental replacement. A malformed `plots` root disables saving and keeps the file unchanged. Invalid records remain inactive and are logged for manual repair; this does not reconstruct their protection.
+
+## 1.7.0 (2026-11-03)
+
+- Runs on Paper 1.20.6 – 26.x. Java 21 bytecode and minimum API 1.20.6; use the Java runtime required by the server.
+- Requires Vystorm Core 0.48.0+: confirmations and member/resale prompts use its portable dialog interface. Servers without native Paper Dialogs use chat; newer servers retain native dialogs. No Estates feature is disabled. Snapshot restoration skips blocks/states unavailable on the running server.
+- Inventory protection and chest menus use portable inventory-event access, avoiding the InventoryView class/interface change between Paper versions.
+- Offline `compat1206` compilation and `test1206` runtime compatibility tests are part of `check`; tests cover Core feature detection, native/chat selection and menu drag protection.
+
+## 1.6.0 (2026-11-02)
+
+- New: temporary plot guests. Owners grant building and container access with `/estates guest PLAYER DURATION [plot]`, revoke it with `off`, and list active deadlines with `/estates guests [plot]`. Guests have no plot management rights and do not count towards owner inactivity. Access expires at the deadline, including time spent offline; deadlines are saved in `estates.yml` and cleared on transfer, resale or freeing a plot. Permanent membership is never shortened; adding a member removes their guest timer, removing a member also revokes guest access.
+- Config: `guests.max-duration` (7d) and `guests.max-per-plot` (10), added to existing configs automatically. Limits affect new grants; existing deadlines stay unchanged. Uses `vystormestates.use` and the existing owner/bypass checks. English, German and Simplified Chinese commands and messages.
+- Duration parsing now rejects numeric overflow, so oversized durations cannot wrap around and bypass the guest limit.
+
+## 1.5.0 (2026-11-02)
+
+- New: `/estates resign [plot]` lets members leave another player's plot without waiting for its owner. Building access is removed immediately and the membership change is saved; ownership, rent, other members and resale offers stay unchanged. Without a name it uses the plot you stand in; tab completion suggests your memberships. Uses `vystormestates.use`, with German `austreten` and Chinese `退出成员`. Owners are directed to `leave` or `sell` instead.
+
+## 1.4.0 (unreleased)
+
+- New: plot greetings. Owners set a welcome line for the plot they stand in with `/estates greeting TEXT` (German `begruessung`, Chinese `欢迎语`; `off` removes it). Players walking into the plot see it in the action bar next to the owner's name, e.g. "Bakery – Alex: Fresh bread daily!". Plain text, at most `greetings.max-length` characters (64); cleared when the plot changes hands (rent ended, sold, transferred, resold). Config `greetings.enabled` (default on).
+
+## 1.3.0 (unreleased)
+
+Needs Vystorm Core 0.45.0.
+
+- Simplified Chinese (zh_cn) translation
+- `/estates` now runs through Vystorm Core's command system: subcommands, keywords (`free`, `mine`, `rent`, `buy`, `off`, `full`), help, tab completion and error messages in the player's language (`/estates markt`, `/estates liste frei`, `/estates 市场` work next to the English names for everyone), a clickable `/estates help` (`hilfe`, `帮助`), a "did you mean" for typos and an entry in `/vhelp`. New localized root commands `/grundstuecke` and `/grundstücke` (German) and `/地产` (Chinese) from the language files (`commands.estates.*`); which languages are active is set server-wide in Core (`commands.localized-aliases`). `/estates`, `/estate`, every English subcommand, bare `/estates` (plot menu), the console admin commands and the menu buttons work as before. The command is no longer declared in plugin.yml.
+
+### Fixed
+
+- Large plot lists made every change lag the server: each rent, purchase, price change or admin command wrote the whole `estates.yml` (YAML conversion and disk sync) and rebuilt every plot region on the server thread, about 20 ms per change with 500 plots and 390 ms with 5,500. The file is now written on a background thread (saves that pile up are merged into one write of the newest state, `/estates reload` and server stop wait for it) and only changed plots rebuild their region; 5,500 plots now cost about 15 ms per change.
+
+## 1.2.0 (2026-10-30)
+
+- New: plot menu. `/estates menu` (also plain `/estates` in game and the Vystorm Core main menu, category Economy) lists your plots and the plots you are a member of. One click opens a plot page with buttons to extend, switch auto-renew, manage members (heads to remove, name prompt to add), show the border, teleport there (`vystormestates.teleport`), resell and give up/sell back with a confirmation that shows the refund. Every button runs the same checks as the command. `plot-menu: false` switches it off (bare `/estates` then shows the help again).
+- New: players sell plots to each other. `/estates resell PRICE [plot]` (or the menu button) offers your plot; the sign shows "Resale" with the price, the plot appears in `/estates market` and walking in shows the offer. A buyer clicks the sign and confirms in a dialog: the buyer pays, the plot changes hands (members and auto-renew reset, a rented plot keeps its paid time) and the seller gets the money, also while offline. `/estates resell off` takes the offer back. Config `resale.enabled`, `resale.rented-plots`, `resale.tax` (share the server keeps), `resale.max-price`; permission `vystormestates.resell` (everyone). Needs Vault. Existing `estates.yml` files load unchanged.
+- New: plot market overview. `/estates market` (also the button in `/estates`, the Vystorm Core main menu entry "Rent/buy plots" in Economy, and a [Show offer] chat button when walking into a free plot or a player offer) now has tabs (all / rent / buy / from players), world, price and size filters, five sort orders (price, size, distance, newest, rent period) and pages. Each plot shows type, price and terms, size with area and height, world, coordinates, distance and direction, members and whether a snapshot rebuilds it.
+- New: rent or buy from the market. A plot's detail page has a rent/buy button with a confirmation showing price and period, running the same purchase as the sign (limits, Vault payment, resale hand-over), plus border particles and teleport to the sign. `/estates market PLOT` opens a plot's page directly.
+- Config `market.sort`, `market.page-size`, `market.show-distance`, `market.price-steps`, `market.size-small`, `market.size-large`, `market.enter-button`.
+
+Fixed (before release):
+
+- Turning `resale.rented-plots` off later left rented plots that were already on offer for sale, and they could still be bought. Such offers are now withdrawn on start and on reload (console line, signs update), and a purchase dialog answered after the change is refused.
+- An unreadable `estates.yml` (for example after a hand edit with a YAML error) loaded as "no plots" and was overwritten by the next rent, purchase or change, so every plot, owner and member was lost. The file is now moved aside as `estates.yml.broken-<date-time>`, the console explains how to restore it, and plots are not saved until the next restart.
+
+## 1.1.0 (2026-10-29)
+
+- New: inactive owners lose their plots. `inactive-owners.free-after` (e.g. `60d`, default `"0"` = off) frees a rented or bought plot without refund when neither the owner nor any member was online for that long; the sign updates, a saved snapshot is restored and the console logs it. Players the server has never seen are never treated as inactive.
+- Fixed: owners with several rented plots were only warned about the first one that was about to run out; the warning now comes once per plot. Tab completion now also offers plot names for `show`, `autorenew`, `snapshot` and `restore`.
+- Player menu: standing on your own plot, add the clicked player as member or remove them again, same as `/estates add|remove` (needs Vystorm Core 0.43.0, sneak + right-click a player with an empty hand).
+
+## 1.0.1 (2026-10-28)
+
+- Registers itself for the Vystorm Core update check (Core 0.40.2+); older Cores are unaffected.
+
+# Changelog
+
+## 1.0.0 (2026-10-28)
+
+- First release: cuboid plots without WorldGuard, rent per period or buy, Vault payments, live signs, extend by click, members, leave and sell with refunds, automatic expiry with warning, plot limit per permission, built-in protection (blocks, containers, buckets, entities, explosions, fluids, pistons), English and German messages.
+- Built on Vystorm Core: Core language system (`lang/en.yml`, `lang/de.yml`), in-game config editor (`/vadmin config`), Core task groups and atomic file writes. Plots are published in Core's shared region register (kind `estate`).
+- Market menu with teleport to the sign, automatic renewal from the balance, plot snapshots restored when a plot becomes free, `/estates show` border (Core particle paths), `/estates transfer`, enter messages through Core region events.

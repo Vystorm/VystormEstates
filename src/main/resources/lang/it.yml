@@ -1,0 +1,593 @@
+# Italiano — UTF-8. Keep keys, placeholders and formatting tokens unchanged.
+resigned: <green>Hai lasciato i membri del {name}. L'accesso all'edificio è stato rimosso.</green>
+resign-not-member: <red>Non sei un membro di {name}.</red>
+resign-owner: <red>Possiedi questa trama. Uso /estates leave o /estates sell per abbandonarlo.</red>
+usage-create: <gray>/estates create NAME rent|buy PRICE [period like 7d] [max ahead like 30d] [full-height true|false]
+usage-setprice: <gray>/estates setprice PLOT PRICE
+usage-members: <gray>/estates add|remove PLAYER [plot]
+denied: <red>Ti manca il permesso.
+failed: "<red>L'azione non è riuscita. Controlla il registro del server."
+player-only: <red>Mettilo in gioco.
+reloaded: <green>Vystorm Immobili ricaricati ({count} appezzamenti).
+protected: <red>Questa trama appartiene a qualcun altro.
+no-economy: <red>Nessun plugin di economia è installato, quindi questa trama non può essere pagato.
+too-poor: <red>Hai bisogno di {price}.
+limit: <red>Hai già il massimo di {max} trame.
+max-ahead: <red>Non si può affittare questa trama più avanti.
+rented: <green>Hai affittato <yellow>{name}</yellow> per {price} fino al {until}. Fare clic sul segno di nuovo per estendere.
+bought: <green>Hai comprato <yellow>{name}</yellow> per {price}.
+extended: <green>{name} ampliato per {price}, ora fino a {until}.
+expired: <red>Il vostro affitto di {name} è terminato; la trama è libera di nuovo.
+expires-soon: <gold>Il tuo affitto {name} finisce a {until}. Fare clic sul suo segno o utilizzare /estates extend per tenerlo.
+info: '<gold>{name}</gold> <gray>({mode}, {size}) – prezzo <white>{price}</white> per {period}, proprietario <yellow>{owner}</yellow>fino
+  a quando <white>{until}</white>, membri: <white>{members}'
+mode-rent: in affitto
+mode-buy: in vendita
+free: gratis
+list-header: '<gold>Trama ({count}):'
+list-entry: <gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}
+unknown-plot: <red>Nessuna trama chiamata {name}.
+not-in-plot: <red>Non sei in piedi in una trama; aggiungi il suo nome.
+not-owner: <red>Questo non e' il tuo piano.
+not-rent: <red>I lotti acquistati non hanno bisogno di estendere.
+unknown-player: '<red>Giocatore sconosciuto: {player} <gray>Controlla l’ortografia: il giocatore deve essere già entrato nel server.'
+member-added: <green>{player} può ora costruire su {name}.
+member-removed: <gray>{player} non può più costruire su {name}.
+left: <gray>Hai rinunciato a {name} e hai riavuto {refund}.
+corner-set: <green>Angolo {corner} impostato a {x} {y} {z}.
+select-first: '<red>Impostare prima entrambi gli angoli: /estates pos1 e /estates pos2 (same world).'
+bad-name: <red>I nomi possono usare a-z, 0-9, _ e - (max. 32).
+exists: <red>Una trama chiamata {name} esiste già.
+overlap: <red>Questa zona si sovrappone trama {name}.
+created: <green>Lotto <yellow>{name}</yellow> ({size}) creato. Ora posizionare un segno con [estate] e {name}.
+deleted: <green>Trama {name} cancellato.
+price-set: <green>Il prezzo di {name} è ora {price}.
+reset: <green>{name} è di nuovo libero.
+sign-linked: <green>Firma ora vende {name}.
+sign-title: <dark_blue><b>[Estate]
+sign-name: <black>{name}
+sign-for-rent-1: <dark_green>In affitto
+sign-for-rent-2: <black>{price}/{period}
+sign-for-sale-1: <dark_green>In vendita
+sign-for-sale-2: <black>{price}
+sign-rented-1: <dark_red>{owner}
+sign-rented-2: <black>fino a {until}
+sign-sold-1: <dark_red>Venduto
+sign-sold-2: <black>{owner}
+auto-renewed: <green>{name} è stato rinnovato automaticamente per {price}, ora fino a {until}.
+auto-renew-on: <green>{name} si rinnova automaticamente ({price} per periodo, purché si possa pagare).
+auto-renew-off: <gray>{name} non rinnova più automaticamente.
+transferred: <green>{name} appartiene ora al {player}.
+received: <green>{player} ti ha dato la trama <yellow>{name}</yellow>.
+limit-other: <red>{player} possiede già il numero massimo di trame.
+other-world: <red>Quella trama è in un altro mondo.
+showing: <green>Mostrando il confine di {name} per 10 secondi.
+enter-owned: <gold>{name}</gold> <gray>– {owner}
+enter-greeting: '<gold>{name}</gold> <gray>– {owner}: <white>{greeting}'
+greeting-set: '<green>I giocatori che camminano nel {name} ora vedono: <white>{greeting}'
+greeting-cleared: <gray>{name} non ha più alcun saluto.
+greeting-disabled: <red>I saluti di trama sono spenti su questo server.
+enter-rent: '<gold>{name}</gold> <green>in affitto: {price}/{period}'
+enter-buy: '<gold>{name}</gold> <green>in vendita: {price}'
+snapshot-saved: <green>Istantanee {name} salvate ({blocks} blocchi, {kinds} tipi). Viene ripristinato ogni volta che la trama
+  diventa libera.
+snapshot-too-big: <red>Trama troppo grande per una snapshot (max. {max} blocchi, vedi snapshots.max-blocks).
+no-snapshot: '<red>{name} non ha ancora istantanee: /estates snapshot {name}'
+restoring: <green>Restauro {name}...
+market-teleport: <green>Benvenuto a {name}. Fare clic sul segno per noleggiare o acquistare.
+market-where: <gray>{name} è nel {world} a {where}.
+menu-member-add: <green>Aggiungi come membro del {name}
+menu-member-add-lore:
+- <gray>{player} può quindi costruire sulla trama
+- <gray>Sei in piedi.
+menu-member-remove: <red>Rimuovi da {name}
+menu-member-remove-lore:
+- <gray>{player} è un membro e può costruire qui.
+- <gray>Fare clic per riprenderlo.
+usage-resell: <gray>/estates resell PRICE [plot] offre la tua trama ad altri giocatori, /estates resell off [plot] riprende
+  l'offerta.
+menu-disabled: <red>Il menu della trama è spento su questo server.
+confirm-yes: <green>Sì
+vmenu-plots: I miei complotti
+vmenu-plots-desc: 'I vostri appezzamenti: estendere, membri, confine, rivendita'
+plots-title: Le mie trame ({count})
+plots-name: <gold>{name}
+plots-lore-rent:
+- <gray>Affitto fino a <white>{until}
+- '<gray>{price} per {period}, auto-rinnovato: <white>{renew}'
+- '<gray>Membri: <white>{members}</white> · rivendita: <white>{resale}'
+- <gray>{size} blocchi · {world} {where}
+plots-lore-buy:
+- <gray>Comprato, il tuo per bene
+- '<gray>Membri: <white>{members}</white> · rivendita: <white>{resale}'
+- <gray>{size} blocchi · {world} {where}
+plots-lore-member:
+- '<gray>Sei un membro, proprietario: <white>{owner}'
+- <gray>{size} blocchi · {world} {where}
+plots-click:
+- <yellow>Clicca per aprire
+plots-none: <gray>Non hai ancora complotti
+plots-none-lore:
+- <gray>Noleggiare o acquistare uno a un cartello
+- <gray>o trovarne uno nel mercato qui sotto.
+plots-market: <green>Trama in offerta
+plots-market-lore:
+- <gray>Tutti appezzamenti e appezzamenti gratuiti per la rivendita.
+plots-yes: attivato
+plots-no: 'no'
+plots-back: <gray>Indietro
+plot-title: Trama {name}
+plot-extend: <green>Esame
+plot-extend-lore:
+- <gray>Pagare {price} per {period} di più.
+- <gray>Fino ad ora <white>{until}
+plot-renew-on: '<green>Auto-rinnovamento: su'
+plot-renew-off: '<gray>Auto-renew: off'
+plot-renew-lore:
+- <gray>Paga {price} dal tuo saldo
+- <gray>quando l'affitto si esaurisce. Fare clic per passare.
+plot-members: <aqua>Membri ({members})
+plot-members-lore:
+- <gray>Aggiungere o rimuovere i giocatori
+- <gray>che possono costruire qui.
+plot-show: <yellow>Mostra il confine
+plot-show-lore:
+- <gray>Particelle lungo il bordo, 10 secondi.
+plot-teleport: <light_purple>Vai
+plot-teleport-lore:
+- <gray>Teletrasporto al cartello della trama.
+plot-teleported: <green>Bentornato a {name}.
+plot-resale: <gold>Vendi a un giocatore
+plot-resale-lore:
+- <gray>Nome un prezzo; altri giocatori possono acquistare
+- <gray>la trama al suo segno o sul mercato.
+plot-resale-stop: <gold>Smettere di vendere ({resale})
+plot-resale-stop-lore:
+- <gray>Fare clic per riprendere l'offerta.
+plot-leave: <red>Arrenditi
+plot-sell: <red>Torna indietro
+plot-leave-lore:
+- <gray>La trama diventa libera di nuovo.
+- <gray>Ridammi {refund}.
+members-title: Membri di {name}
+member-name: <aqua>{player}
+member-lore:
+- <gray>Può costruire su {name}.
+- <red>Clicca per rimuovere
+member-add: <green>Aggiungi un membro
+member-add-lore:
+- <gray>Digitare un nome del giocatore.
+- '<gray>Suggerimento: sneak + fare clic con il pulsante destro del mouse su un giocatore sulla tua trama.'
+member-prompt-title: Aggiungi un membro
+member-prompt: 'Nome del giocatore che può costruire sulla vostra trama:'
+leave-confirm-title: Rinuncia a {name}?
+leave-confirm: La trama {name} diventa libera di nuovo e si ottiene {refund} indietro. Questo non può essere annullato.
+sign-resale-1: <dark_green>Rivendita
+sign-resale-2: <black>{price}
+info-resale: <gold>{owner} vende {name} per <white>{price}</white>. Fare clic sul suo segno per acquistarlo.
+enter-resale: <gold>{name}</gold> <gray>– {owner}</gray> <green>vende per {price}
+resale-confirm-title: Compra {name}?
+resale-confirm-buy: '{owner} vi vende la trama {name} per {price}. È allora il vostro per il bene; i membri e il rinnovo automatico
+  sono resettati.'
+resale-confirm-rent: '{owner} passa il terreno noleggiato {name} su di voi per {price}. Si prende il controllo del tempo pagato
+  fino a {until}; i membri e il rinnovo automatico sono resettati.'
+resale-gone: <red>{name} non è più offerto a questo prezzo.
+resale-bought: <green>Hai comprato <yellow>{name}</yellow> da {owner} per {price}.
+resale-sold: <green>{player} ha comprato la tua trama {name}; hai {price}.
+resale-disabled: <red>I giocatori non possono vendere trame a vicenda su questo server.
+resale-not-offered: <red>{name} non è disponibile in vendita.
+resale-withdrawn: <gray>{name} non è più in vendita.
+resale-no-rented: <red>Solo i lotti acquistati possono essere venduti ad altri giocatori qui.
+resale-too-expensive: <red>Il prezzo più alto consentito è {max}.
+resale-offered: <green>{name} è ora offerto per {price}; Tu sei {share}. Altri giocatori lo comprano al suo segno o al /estates
+  market.
+resale-prompt-title: Sell trama
+resale-prompt: 'Prezzo altri giocatori pagano per la tua trama:'
+vmenu-market: Affitto/buy appezzamenti
+vmenu-market-desc: Tutti i lotti in affitto, in vendita e da giocatori, con filtri
+market-title: Piazzole in offerta ({count}) – {page}/{pages}
+market-detail-title: Trama {name}
+market-name: <gold>{name} <gray>({type})
+market-type-rent: in affitto
+market-type-buy: in vendita
+market-type-resale: offerta giocatore
+market-line-rent:
+- '<green>Affitto: <white>{price}</white> {period}'
+market-line-ahead:
+- <gray>Pagare fino a {ahead} avanti, estendere al cartello
+market-line-buy:
+- '<green>Prezzo: <white>{price}</white>, il tuo per il bene'
+market-line-resale-buy:
+- '<gold>Offerto da {owner}: <white>{price}</white>, il tuo per il bene'
+market-line-resale-rent:
+- '<gold>Passato il {owner}: <white>{price}'
+market-line-resale-until:
+- <gray>Affitto pagato fino a {until}, poi {rent} per {period}
+- <gray>(fino a {ahead} avanti)
+market-line-tax:
+- <gray>Il venditore ottiene {share}, {tax} % va al server
+market-line-size-full:
+- '<gray>Dimensioni: <white>{width}×{length}</white> ({area} m2), roccia al cielo'
+market-line-size:
+- '<gray>Dimensioni: <white>{width}×{length}</white> ({area} m2), {height} alto (Y {low} a {high})'
+market-line-where:
+- '<gray>Dove: <white>{world}</white> a {x} {z}'
+market-line-distance:
+- <gray>{distance} blocchi {direction} di voi
+market-line-other-world:
+- <gray>In un altro mondo
+market-line-members-free:
+- '<gray>Membri: aggiungere tutti i giocatori che possono costruire'
+market-line-members-resale:
+- '<gray>Utenti ora: {members}, reset quando si acquista'
+market-line-snapshot:
+- <aqua>Ricostruito al suo look originale ogni volta che diventa libero
+market-line-no-economy:
+- '<red>Non disponibile: nessun plugin economico installato'
+market-line-own:
+- <gray>Questa è la tua offerta
+market-line-click:
+- <yellow>Clicca per i dettagli
+market-filter-lore:
+- '<gray>Clicca a sinistra: successivo · tasto destro del mouse: indietro'
+market-filter-kind: '<aqua>Tipo: <white>{value}'
+market-filter-world: '<aqua>Mondo: <white>{value}'
+market-filter-price: '<aqua>Prezzo: <white>{value}'
+market-filter-size: '<aqua>Dimensioni: <white>{value}'
+market-filter-size-lore:
+- <gray>Piccolo fino a {small} m2, grande da {large} m2
+market-filter-sort: '<aqua>Tipo: <white>{value}'
+market-kind-all: tutte le offerte
+market-kind-rent: in affitto
+market-kind-buy: in vendita
+market-kind-resale: dai giocatori
+market-world-all: tutti i mondi
+market-price-any: qualsiasi
+market-price-up: fino a {max}
+market-price-between: '{min} a {max}'
+market-price-above: più di {min}
+market-size-any: qualsiasi
+market-size-small: piccolo
+market-size-medium: media
+market-size-large: grande
+market-sort-price: prima
+market-sort-size: primo più grande
+market-sort-distance: prima
+market-sort-newest: primo nuovo
+market-sort-period: periodo di affitto più breve prima
+market-prev: <gray>Pagina precedente ({page}/{pages})
+market-next: <gray>Prossima pagina ({page}/{pages})
+market-reset: <red>Rimuovere i filtri
+market-my-plots: <green>I miei complotti
+market-empty: <gray>Nessun risultato
+market-empty-lore:
+- <gray>Modifica i filtri qui sotto.
+market-rent: <green>Affitto per {price}
+market-rent-lore:
+- <gray>Prima {period} ora; estendere al segno
+- <gray>o /estates menu, fino a {ahead} avanti.
+- <yellow>Clicca per confermare
+market-buy: <green>Acquista per {price}
+market-buy-lore:
+- <gray>La trama è allora tua per sempre.
+- <yellow>Clicca per confermare
+market-buy-resale: <gold>Acquista da {owner} per {price}
+market-buy-resale-lore:
+- <gray>I soldi vanno a {owner}.
+- <yellow>Clicca per confermare
+market-own: <gray>La tua offerta
+market-own-lore:
+- <gray>Cambiare o ritirarlo /estates menu.
+market-unavailable: <red>Non disponibile
+market-unavailable-lore:
+- <gray>Nessun plugin economia è installato,
+- <gray>così si possono prendere solo appezzamenti liberi.
+market-no-permission: <red>Non si può affittare o acquistare terreni
+market-confirm-rent-title: Affitto {name}?
+market-confirm-rent: È possibile noleggiare {name} ({size}, {world}) per {price} per {period}. Il primo periodo viene pagato
+  e viene eseguito fino a {until}; si può pagare fino a {ahead} in anticipo.
+market-confirm-buy-title: Compra {name}?
+market-confirm-buy: Compra {name} ({size}, {world}) per {price}. Allora è tuo per sempre.
+market-gone: <red>{name} non è più in offerta così.
+market-enter-chat: <gray>{name} è in offerta per {price}.
+market-enter-button: <green>[Show offer]
+market-enter-hover: <gray>Aperto {name} nel mercato della trama
+direction-n: nord
+direction-ne: nord-est
+direction-e: est
+direction-se: Sud-est
+direction-s: sud-est
+direction-sw: Sud-ovest
+direction-w: ovest
+direction-nw: nord-ovest
+commands:
+  estates:
+    description: 'Trama: affitto, comprare, vendere e gestire trame'
+    aliases: []
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: Aprire il menu della trama con i tuoi piani
+      info:
+        name: info
+        aliases: []
+        description: Dettagli della trama che si sta in o di una trama chiamata
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: Tutte le trame, solo quelle libere o solo il tuo
+        args:
+          filter: Tutti
+      market:
+        name: market
+        aliases: []
+        description: Il mercato della trama, o la pagina di un appezzamento in offerta
+        args:
+          plot: PLOT
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Avvisi lotti: osserva lotti o imposta un prezzo"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Osserva o smetti di osservare un lotto (senza nome: quello in cui sei)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Avvisami per ogni lotto fino a questo prezzo (off = nessuno)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Aste di lotti: elenco, offerta, avvio, annullo"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Fai un’offerta su un lotto all’asta"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Admin: metti all’asta un lotto libero"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Admin: annulla un’asta e restituisci l’offerta"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: Mostra il confine di una trama per dieci secondi
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: Lascia un giocatore costruire sul tuo terreno
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: Porta via i diritti di costruzione di un membro
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: Dare la trama a un altro giocatore
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: Paga l'affitto per un altro periodo
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: Attiva o disattiva il rinnovo automatico dell'affitto
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: Offri la tua trama ad altri giocatori per un prezzo; off prende l'offerta indietro
+        args:
+          price: PRICE
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: Linea di benvenuto per i giocatori che camminano nella trama in cui si sta in piedi;
+        args:
+          text: TEXT
+      leave:
+        name: leave
+        aliases: []
+        description: Arrendere un appezzamento in affitto (rimborso per il tempo inutilizzato)
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: Vendere un grafico acquistato al server
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: Lascia una trama sei un membro
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: Dare accesso temporaneo di costruzione e container; off lo revoca
+        args:
+          player: PLAYER
+          duration: DURATION
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: Elenca gli ospiti attivi e le loro scadenze di accesso
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: 'Primo angolo di una nuova trama: il blocco si guarda'
+      pos2:
+        name: pos2
+        aliases: []
+        description: 'Secondo angolo di una nuova trama: il blocco si guarda'
+      create:
+        name: create
+        aliases: []
+        description: Creare una trama dai due angoli
+        args:
+          name: NAME
+          mode: affitto
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: Eliminare una trama e cancellare i suoi segni
+        args:
+          plot: PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: Cambiare il prezzo di una trama
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: 'Gratis un appezzamento: proprietario e membri sono rimossi'
+        args:
+          plot: PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: Salvare i blocchi di una trama per un ripristino successivo
+        args:
+          plot: PLOT
+      restore:
+        name: restore
+        aliases: []
+        description: Rimetti i blocchi salvati di una trama
+        args:
+          plot: PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: Ricarica file di configurazione, grafici e lingua
+      role:
+        name: role
+        aliases: []
+        description: "Inserisci GIOCATORE visitor/container/build on/off. Diritti indipendenti. I membri mantengono accesso completo."
+      roles:
+        name: roles
+        aliases: []
+        description: "Permessi del terreno"
+    values:
+      free: gratis
+      mine: miniera
+      rent: affitto
+      buy: compra
+      full: pieno
+guest-added: <green>{player} può costruire e utilizzare contenitori su {name} fino a {until}.
+guest-removed: <green>Accesso per {player} su {name} rimosso. L'appartenenza permanente è invariata.
+guest-duration: <red>Utilizzare una durata positiva come 1h o 1d, al massimo {max}.
+guest-refused: <red>I proprietari e i membri permanenti non possono essere ospiti. Al massimo {max} ospiti attivi sono ammessi.
+guests-header: '<gold>{name}: {count} ospiti attivi'
+guests-entry: '<gray>{player}: accesso fino al {until}'
+info-bounds: '<gray>Mondo: {world} · Bounds (XYZ): {min} a {max}'
+
+roles-title: "Permessi del terreno"
+roles-prompt: "Inserisci GIOCATORE visitor/container/build on/off. Diritti indipendenti. I membri mantengono accesso completo."
+roles-usage: "/estates role GIOCATORE visitor/container/build on/off [TERRENO]; /estates roles [TERRENO]"
+roles-refused: "Scegli un non membro senza accesso temporaneo alla costruzione; massimo 50 persone."
+roles-storage: "Salvataggio fallito; restano i diritti precedenti."
+roles-saved: "Diritti di {player} salvati su {name}."
+roles-header: "Diritti indipendenti su {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Visitatore: porte, pulsanti, pedane"
+roles-container: "Accesso ai contenitori"
+roles-build: "Costruzione"
+auction:
+  disabled: "<gray>Le aste dei lotti sono disattivate su questo server."
+  none: "<gray>Nessun lotto è all’asta ora."
+  row: "<gold>{name}</gold> <gray>· offerta più alta {bid} di {bidder} · prossima da {next} · {bids} offerta/e · termina tra {time}"
+  row-empty: "<gold>{name}</gold> <gray>· nessuna offerta, da {next} · termina tra {time}"
+  usage: "<gray>/estates auction [bid LOTTO IMPORTO | start LOTTO ORE [MINIMO] | cancel LOTTO]"
+  owned: "<red>{name} ha un proprietario e non può essere messo all’asta."
+  already: "<red>{name} è già all’asta."
+  started: "<green>Asta di {name} avviata: {hours} h, minimo {minimum}."
+  announce: "<gold>🏠 Asta: lotto {name} in {world}, da {minimum}, {hours} h. <yellow>/estates auction"
+  unknown: "<red>{name} non è all’asta."
+  own: "<red>Hai già l’offerta più alta."
+  low: "<red>Offri almeno {next}."
+  closed: "<red>Questa asta è terminata."
+  bid: "<green>🏠 Offri {bid} per {name}. Termina tra {time}."
+  outbid: "<gold>🏠 La tua offerta su {name} è stata superata ({bid}); i tuoi {refund} sono tornati."
+  outbid-inbox: "La tua offerta sul lotto {name} è stata superata ({bid}); i tuoi {refund} sono stati restituiti."
+  won: "<gold>🏠 Asta vinta: il lotto {name} è tuo per {bid}!"
+  won-inbox: "Hai vinto l’asta del lotto {name} ({bid}). Ora è tuo."
+  cancelled: "<gray>🏠 L’asta di {name} è stata annullata; i tuoi {refund} sono tornati."
+  cancelled-inbox: "L’asta del lotto {name} è stata annullata; i tuoi {refund} sono stati restituiti."
+  cancel-done: "<green>Asta di {name} annullata."
+  running: "<red>{name} è all’asta – offri con /estates auction bid {name} IMPORTO."
+  storage: "<red>Impossibile salvare le aste; nulla è cambiato."
+alert:
+  free: "<gold>🏠 Il lotto {name} in {world} è libero – {price}. <yellow>[Mostra nel mercato]"
+  resale: "<gold>🏠 Il lotto {name} in {world} è in vendita – {price}. <yellow>[Mostra nel mercato]"
+  free-inbox: "Il lotto {name} in {world} si è liberato ({price}). Vedi /estates market."
+  resale-inbox: "Il lotto {name} in {world} è in vendita ({price}). Vedi /estates market."
+  none: "<gray>Nessun avviso. /estates alerts watch [lotto] o /estates alerts price IMPORTO"
+  watching: "<gray>Osservati: <white>{plots}"
+  price-set: "<green>Avviso prezzo: ogni lotto fino a {price}."
+  price-off: "<gray>Avviso prezzo rimosso."
+  watch-on: "<green>Sarai avvisato quando {name} sarà disponibile."
+  watch-off: "<gray>Non osservi più {name}."
+  watch-full: "<red>Puoi osservare al massimo {max} lotti."
+  usage: "<gray>/estates alerts [watch [lotto] | price IMPORTO|off]"
+  disabled: "<gray>Gli avvisi lotti sono disattivati su questo server."
+panel:
+  price: "Prezzo"
+  members: "Membri"
+  world: "Mondo"
+  size: "Dimensioni"
+  sort: "Ordine"
+  area: "Superficie (blocchi)"
+  no-members: "Ancora nessun membro"
+  remove-member: "Rimuovi membro"
+  remove-confirm: "Rimuovere {player} da {name}?"
+  extend-confirm: "Pagare {price} per altri {period}?"
+  buy-confirm: "Continuare con {name} per {price}?"

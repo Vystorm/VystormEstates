@@ -1,0 +1,591 @@
+resigned: "<green>You left the members of {name}. Your building access has been removed.</green>"
+resign-not-member: "<red>You are not a member of {name}.</red>"
+resign-owner: "<red>You own this plot. Use /estates leave or /estates sell to give it up.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [period like 7d] [max ahead like 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [plot]"
+denied: "<red>You lack permission for this."
+failed: "<red>The action failed. Please check the server log."
+player-only: "<red>Run this in game."
+reloaded: "<green>Vystorm Estates reloaded ({count} plots)."
+protected: "<red>This plot belongs to someone else."
+no-economy: "<red>No economy plugin is installed, so this plot cannot be paid for."
+too-poor: "<red>You need {price}."
+limit: "<red>You already own the maximum of {max} plots."
+max-ahead: "<red>You cannot rent this plot further ahead."
+rented: "<green>You rented <yellow>{name}</yellow> for {price} until {until}. Click the sign again to extend."
+bought: "<green>You bought <yellow>{name}</yellow> for {price}."
+extended: "<green>{name} extended for {price}, now until {until}."
+expired: "<red>Your rent of {name} has ended; the plot is free again."
+expires-soon: "<gold>Your rent of {name} ends at {until}. Click its sign or use /estates extend to keep it."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – price <white>{price}</white> per {period}, owner <yellow>{owner}</yellow>, until <white>{until}</white>, members: <white>{members}"
+mode-rent: "for rent"
+mode-buy: "for sale"
+free: "free"
+list-header: "<gold>Plots ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>No plot called {name}."
+not-in-plot: "<red>You are not standing in a plot; add its name."
+not-owner: "<red>This is not your plot."
+not-rent: "<red>Bought plots do not need extending."
+unknown-player: "<red>Unknown player: {player} <gray>Check the spelling – the player must have joined this server before."
+member-added: "<green>{player} may now build on {name}."
+member-removed: "<gray>{player} may no longer build on {name}."
+left: "<gray>You gave up {name} and got {refund} back."
+corner-set: "<green>Corner {corner} set to {x} {y} {z}."
+select-first: "<red>Set both corners first: /estates pos1 and /estates pos2 (same world)."
+bad-name: "<red>Names may use a-z, 0-9, _ and - (max. 32)."
+exists: "<red>A plot called {name} already exists."
+overlap: "<red>This area overlaps plot {name}."
+created: "<green>Plot <yellow>{name}</yellow> ({size}) created. Now place a sign with [estate] and {name}."
+deleted: "<green>Plot {name} deleted."
+price-set: "<green>Price of {name} is now {price}."
+reset: "<green>{name} is free again."
+sign-linked: "<green>Sign now sells {name}."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>For rent"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>For sale"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>until {until}"
+sign-sold-1: "<dark_red>Sold"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} was renewed automatically for {price}, now until {until}."
+auto-renew-on: "<green>{name} renews itself automatically ({price} per period, as long as you can pay)."
+auto-renew-off: "<gray>{name} no longer renews automatically."
+transferred: "<green>{name} now belongs to {player}."
+received: "<green>{player} gave you the plot <yellow>{name}</yellow>."
+limit-other: "<red>{player} already owns the maximum number of plots."
+other-world: "<red>That plot is in another world."
+showing: "<green>Showing the border of {name} for 10 seconds."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Players walking into {name} now see: <white>{greeting}"
+greeting-cleared: "<gray>{name} has no greeting any more."
+greeting-disabled: "<red>Plot greetings are switched off on this server."
+enter-rent: "<gold>{name}</gold> <green>for rent: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>for sale: {price}"
+snapshot-saved: "<green>Snapshot of {name} saved ({blocks} blocks, {kinds} kinds). It is restored whenever the plot becomes free."
+snapshot-too-big: "<red>Plot too big for a snapshot (max. {max} blocks, see snapshots.max-blocks)."
+no-snapshot: "<red>{name} has no snapshot yet: /estates snapshot {name}"
+restoring: "<green>Restoring {name} …"
+market-teleport: "<green>Welcome to {name}. Click the sign to rent or buy."
+market-where: "<gray>{name} is in {world} at {where}."
+menu-member-add: "<green>Add as member of {name}"
+menu-member-add-lore:
+  - "<gray>{player} may then build on the plot"
+  - "<gray>you are standing on."
+menu-member-remove: "<red>Remove from {name}"
+menu-member-remove-lore:
+  - "<gray>{player} is a member and may build here."
+  - "<gray>Click to take that back."
+usage-resell: "<gray>/estates resell PRICE [plot] offers your plot to other players, /estates resell off [plot] takes the offer back."
+menu-disabled: "<red>The plot menu is switched off on this server."
+confirm-yes: "<green>Yes"
+vmenu-plots: "My plots"
+vmenu-plots-desc: "Your plots: extend, members, border, resale"
+plots-title: "My plots ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Rented until <white>{until}"
+  - "<gray>{price} per {period}, auto-renew: <white>{renew}"
+  - "<gray>Members: <white>{members}</white> · resale: <white>{resale}"
+  - "<gray>{size} blocks · {world} {where}"
+plots-lore-buy:
+  - "<gray>Bought, yours for good"
+  - "<gray>Members: <white>{members}</white> · resale: <white>{resale}"
+  - "<gray>{size} blocks · {world} {where}"
+plots-lore-member:
+  - "<gray>You are a member, owner: <white>{owner}"
+  - "<gray>{size} blocks · {world} {where}"
+plots-click:
+  - "<yellow>Click to open"
+plots-none: "<gray>You have no plots yet"
+plots-none-lore:
+  - "<gray>Rent or buy one at a plot sign"
+  - "<gray>or find one in the market below."
+plots-market: "<green>Plots on offer"
+plots-market-lore:
+  - "<gray>All free plots and plots for resale."
+plots-yes: "on"
+plots-no: "no"
+plots-back: "<gray>Back"
+plot-title: "Plot {name}"
+plot-extend: "<green>Extend"
+plot-extend-lore:
+  - "<gray>Pay {price} for {period} more."
+  - "<gray>Now until <white>{until}"
+plot-renew-on: "<green>Auto-renew: on"
+plot-renew-off: "<gray>Auto-renew: off"
+plot-renew-lore:
+  - "<gray>Pays {price} from your balance"
+  - "<gray>when the rent runs out. Click to switch."
+plot-members: "<aqua>Members ({members})"
+plot-members-lore:
+  - "<gray>Add or remove players"
+  - "<gray>who may build here."
+plot-show: "<yellow>Show border"
+plot-show-lore:
+  - "<gray>Particles along the edge, 10 seconds."
+plot-teleport: "<light_purple>Go there"
+plot-teleport-lore:
+  - "<gray>Teleport to the plot sign."
+plot-teleported: "<green>Welcome back at {name}."
+plot-resale: "<gold>Sell to a player"
+plot-resale-lore:
+  - "<gray>Name a price; other players can buy"
+  - "<gray>the plot at its sign or in the market."
+plot-resale-stop: "<gold>Stop selling ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Click to take the offer back."
+plot-leave: "<red>Give up"
+plot-sell: "<red>Sell back"
+plot-leave-lore:
+  - "<gray>The plot becomes free again."
+  - "<gray>You get {refund} back."
+members-title: "Members of {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>May build on {name}."
+  - "<red>Click to remove"
+member-add: "<green>Add member"
+member-add-lore:
+  - "<gray>Type a player name."
+  - "<gray>Tip: sneak + right-click a player on your plot."
+member-prompt-title: "Add member"
+member-prompt: "Name of the player who may build on your plot:"
+leave-confirm-title: "Give up {name}?"
+leave-confirm: "The plot {name} becomes free again and you get {refund} back. This cannot be undone."
+sign-resale-1: "<dark_green>Resale"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} sells {name} for <white>{price}</white>. Click its sign to buy it."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>sells for {price}"
+resale-confirm-title: "Buy {name}?"
+resale-confirm-buy: "{owner} sells you the plot {name} for {price}. It is then yours for good; members and auto-renew are reset."
+resale-confirm-rent: "{owner} passes the rented plot {name} on to you for {price}. You take over the paid time until {until}; members and auto-renew are reset."
+resale-gone: "<red>{name} is no longer offered at this price."
+resale-bought: "<green>You bought <yellow>{name}</yellow> from {owner} for {price}."
+resale-sold: "<green>{player} bought your plot {name}; you got {price}."
+resale-disabled: "<red>Players cannot sell plots to each other on this server."
+resale-not-offered: "<red>{name} is not offered for sale."
+resale-withdrawn: "<gray>{name} is no longer for sale."
+resale-no-rented: "<red>Only bought plots can be sold to other players here."
+resale-too-expensive: "<red>The highest price allowed is {max}."
+resale-offered: "<green>{name} is now offered for {price}; you get {share}. Other players buy it at its sign or in /estates market."
+resale-prompt-title: "Sell plot"
+resale-prompt: "Price other players pay for your plot:"
+vmenu-market: "Rent/buy plots"
+vmenu-market-desc: "All plots for rent, for sale and from players, with filters"
+market-title: "Plots on offer ({count}) – {page}/{pages}"
+market-detail-title: "Plot {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "for rent"
+market-type-buy: "for sale"
+market-type-resale: "player offer"
+market-line-rent:
+  - "<green>Rent: <white>{price}</white> per {period}"
+market-line-ahead:
+  - "<gray>Pay up to {ahead} ahead, extend at the sign"
+market-line-buy:
+  - "<green>Price: <white>{price}</white>, yours for good"
+market-line-resale-buy:
+  - "<gold>Offered by {owner}: <white>{price}</white>, yours for good"
+market-line-resale-rent:
+  - "<gold>Passed on by {owner}: <white>{price}"
+market-line-resale-until:
+  - "<gray>Rent paid until {until}, then {rent} per {period}"
+  - "<gray>(up to {ahead} ahead)"
+market-line-tax:
+  - "<gray>Seller gets {share}, {tax} % goes to the server"
+market-line-size-full:
+  - "<gray>Size: <white>{width}×{length}</white> ({area} m²), bedrock to sky"
+market-line-size:
+  - "<gray>Size: <white>{width}×{length}</white> ({area} m²), {height} high (Y {low} to {high})"
+market-line-where:
+  - "<gray>Where: <white>{world}</white> at {x} {z}"
+market-line-distance:
+  - "<gray>{distance} blocks {direction} of you"
+market-line-other-world:
+  - "<gray>In another world"
+market-line-members-free:
+  - "<gray>Members: add any players who may build"
+market-line-members-resale:
+  - "<gray>Members now: {members}, reset when you buy"
+market-line-snapshot:
+  - "<aqua>Rebuilt to its original look whenever it becomes free"
+market-line-no-economy:
+  - "<red>Not available: no economy plugin installed"
+market-line-own:
+  - "<gray>This is your own offer"
+market-line-click:
+  - "<yellow>Click for details"
+market-filter-lore:
+  - "<gray>Left-click: next · right-click: back"
+market-filter-kind: "<aqua>Type: <white>{value}"
+market-filter-world: "<aqua>World: <white>{value}"
+market-filter-price: "<aqua>Price: <white>{value}"
+market-filter-size: "<aqua>Size: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Small up to {small} m², large from {large} m²"
+market-filter-sort: "<aqua>Sort: <white>{value}"
+market-kind-all: "all offers"
+market-kind-rent: "for rent"
+market-kind-buy: "for sale"
+market-kind-resale: "from players"
+market-world-all: "all worlds"
+market-price-any: "any"
+market-price-up: "up to {max}"
+market-price-between: "{min} to {max}"
+market-price-above: "over {min}"
+market-size-any: "any"
+market-size-small: "small"
+market-size-medium: "medium"
+market-size-large: "large"
+market-sort-price: "cheapest first"
+market-sort-size: "largest first"
+market-sort-distance: "nearest first"
+market-sort-newest: "newest first"
+market-sort-period: "shortest rent period first"
+market-prev: "<gray>Previous page ({page}/{pages})"
+market-next: "<gray>Next page ({page}/{pages})"
+market-reset: "<red>Reset filters"
+market-my-plots: "<green>My plots"
+market-empty: "<gray>No plot matches"
+market-empty-lore:
+  - "<gray>Change the filters below."
+market-rent: "<green>Rent for {price}"
+market-rent-lore:
+  - "<gray>First {period} now; extend at the sign"
+  - "<gray>or in /estates menu, up to {ahead} ahead."
+  - "<yellow>Click to confirm"
+market-buy: "<green>Buy for {price}"
+market-buy-lore:
+  - "<gray>The plot is then yours for good."
+  - "<yellow>Click to confirm"
+market-buy-resale: "<gold>Buy from {owner} for {price}"
+market-buy-resale-lore:
+  - "<gray>The money goes to {owner}."
+  - "<yellow>Click to confirm"
+market-own: "<gray>Your own offer"
+market-own-lore:
+  - "<gray>Change or withdraw it in /estates menu."
+market-unavailable: "<red>Not available"
+market-unavailable-lore:
+  - "<gray>No economy plugin is installed,"
+  - "<gray>so only free plots can be taken."
+market-no-permission: "<red>You may not rent or buy plots"
+market-confirm-rent-title: "Rent {name}?"
+market-confirm-rent: "You rent {name} ({size}, {world}) for {price} per {period}. The first period is paid now and runs until {until}; you can pay up to {ahead} ahead."
+market-confirm-buy-title: "Buy {name}?"
+market-confirm-buy: "You buy {name} ({size}, {world}) for {price}. It is then yours for good."
+market-gone: "<red>{name} is no longer on offer like that."
+market-enter-chat: "<gray>{name} is on offer for {price}."
+market-enter-button: "<green>[Show offer]"
+market-enter-hover: "<gray>Open {name} in the plot market"
+direction-n: "north"
+direction-ne: "north-east"
+direction-e: "east"
+direction-se: "south-east"
+direction-s: "south"
+direction-sw: "south-west"
+direction-w: "west"
+direction-nw: "north-west"
+
+# /estates through Vystorm Core: description, help and tab completion per player. "aliases" under commands.estates are
+# extra root commands (server-wide, the admin chooses which languages: Core config commands.localized-aliases); "name" and
+# "aliases" of a subcommand are accepted in every language, English always works.
+commands:
+  estates:
+    description: "Plots: rent, buy, sell and manage plots"
+    aliases: []
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: "Open the plot menu with your plots"
+      info:
+        name: info
+        aliases: []
+        description: "Details of the plot you stand in or of a named plot"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "All plots, only free ones or only yours"
+        args:
+          filter: "all|free|mine"
+      market:
+        name: market
+        aliases: []
+        description: "The plot market, or the page of one plot on offer"
+        args:
+          plot: PLOT
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Plot alerts: watch plots or set a price limit"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Watch or unwatch a plot (the one you stand in without a name)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Tell me about any plot up to this price (off = none)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Plot auctions: list, bid, start and cancel"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Bid on a plot in auction"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Admin: put a free plot up for auction"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Admin: cancel an auction and return the bid"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "Show the border of a plot for ten seconds"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "Let a player build on your plot"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "Take a member's building rights away"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Give your plot to another player"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "Pay the rent for one more period"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Switch automatic rent renewal on or off"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "Offer your plot to other players for a price; off takes the offer back"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Welcome line for players walking into the plot you stand in; off removes it"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Give up a rented plot (refund for the unused time)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "Sell a bought plot back to the server"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "Leave a plot you are a member of"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "Give temporary building and container access; off revokes it"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "List active guests and their access deadlines"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "First corner of a new plot: the block you look at"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Second corner of a new plot: the block you look at"
+      create:
+        name: create
+        aliases: []
+        description: "Create a plot from the two corners"
+        args:
+          name: NAME
+          mode: "rent|buy"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "Delete a plot and clear its signs"
+        args:
+          plot: PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Change the price of a plot"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "Free a plot: owner and members are removed"
+        args:
+          plot: PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Save the blocks of a plot for a later restore"
+        args:
+          plot: PLOT
+      restore:
+        name: restore
+        aliases: []
+        description: "Put the saved blocks of a plot back"
+        args:
+          plot: PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "Reload config, plots and language files"
+      role:
+        name: "role"
+        aliases: []
+        description: "Enter PLAYER visitor/container/build on/off. Rights are independent. Existing members keep full access."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Plot access roles"
+    values:
+      free: free
+      mine: mine
+      rent: rent
+      buy: buy
+      full: full
+
+guest-added: "<green>{player} may build and use containers on {name} until {until}."
+guest-removed: "<green>Guest access for {player} on {name} removed. Permanent membership is unchanged."
+guest-duration: "<red>Use a positive duration such as 1h or 1d, at most {max}."
+guest-refused: "<red>Owners and permanent members cannot be guests. At most {max} active guests are allowed."
+guests-header: "<gold>{name}: {count} active guests"
+guests-entry: "<gray>{player}: access until {until}"
+
+info-bounds: "<gray>World: {world} · Bounds (XYZ): {min} to {max}"
+
+roles-title: "Plot access roles"
+roles-prompt: "Enter PLAYER visitor/container/build on/off. Rights are independent. Existing members keep full access."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "Use a non-member without temporary builder access; maximum 50 role holders."
+roles-storage: "Roles could not be saved; previous rights remain."
+roles-saved: "Roles saved for {player} on {name}."
+roles-header: "Independent roles on {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Visitor: doors, buttons, pressure plates"
+roles-container: "Container access"
+roles-build: "Build access"
+auction:
+  disabled: "<gray>Plot auctions are switched off on this server."
+  none: "<gray>No plot is up for auction right now."
+  row: "<gold>{name}</gold> <gray>· highest bid {bid} by {bidder} · next from {next} · {bids} bid(s) · ends in {time}"
+  row-empty: "<gold>{name}</gold> <gray>· no bids yet, from {next} · ends in {time}"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name} has an owner and cannot be auctioned."
+  already: "<red>{name} is already up for auction."
+  started: "<green>Auction of {name} started: {hours} h, minimum {minimum}."
+  announce: "<gold>🏠 Auction: plot {name} in {world}, from {minimum}, {hours} h. <yellow>/estates auction"
+  unknown: "<red>{name} is not up for auction."
+  own: "<red>You already hold the highest bid."
+  low: "<red>Bid at least {next}."
+  closed: "<red>This auction has ended."
+  bid: "<green>🏠 You bid {bid} on {name}. Ends in {time}."
+  outbid: "<gold>🏠 You were outbid on {name} ({bid}); your {refund} are back."
+  outbid-inbox: "You were outbid on plot {name} ({bid}); your {refund} were returned."
+  won: "<gold>🏠 You won the auction: plot {name} is yours for {bid}!"
+  won-inbox: "You won the auction for plot {name} ({bid}). It is yours now."
+  cancelled: "<gray>🏠 The auction of {name} was cancelled; your {refund} are back."
+  cancelled-inbox: "The auction of plot {name} was cancelled; your {refund} were returned."
+  cancel-done: "<green>Auction of {name} cancelled."
+  running: "<red>{name} is up for auction – bid with /estates auction bid {name} AMOUNT."
+  storage: "<red>Auctions could not be saved; nothing was changed."
+alert:
+  free: "<gold>🏠 Plot {name} in {world} is free – {price}. <yellow>[Show in market]"
+  resale: "<gold>🏠 Plot {name} in {world} is for sale – {price}. <yellow>[Show in market]"
+  free-inbox: "Plot {name} in {world} became free ({price}). See /estates market."
+  resale-inbox: "Plot {name} in {world} went up for sale ({price}). See /estates market."
+  none: "<gray>You have no plot alerts. /estates alerts watch [plot] or /estates alerts price AMOUNT"
+  watching: "<gray>Watching: <white>{plots}"
+  price-set: "<green>Price alert: any plot up to {price}."
+  price-off: "<gray>Price alert removed."
+  watch-on: "<green>You will be told when {name} becomes available."
+  watch-off: "<gray>You no longer watch {name}."
+  watch-full: "<red>You can watch at most {max} plots."
+  usage: "<gray>/estates alerts [watch [plot] | price AMOUNT|off]"
+  disabled: "<gray>Plot alerts are switched off on this server."
+panel:
+  price: "Price"
+  members: "Members"
+  world: "World"
+  size: "Size"
+  sort: "Sort"
+  area: "Area (blocks)"
+  no-members: "No members yet"
+  remove-member: "Remove member"
+  remove-confirm: "Remove {player} from {name}?"
+  extend-confirm: "Pay {price} for {period} more?"
+  buy-confirm: "Continue with {name} for {price}?"

@@ -1,0 +1,12 @@
+title: '地产'
+pages:
+  - title: '租用或购买地块'
+    text: |
+      地块通过告示牌出售。右键告示牌即可租用或购买；/estates market 列出所有出售中的地块。
+  - title: '你的地块'
+    text: |
+      /estates 打开你的地块：添加可建造的成员、自动续租并设置欢迎语。
+  - title: '出售与边界'
+    text: |
+      你可以出售地块，也可以让边界显示十秒。
+      输入 /estates help 查看全部命令。

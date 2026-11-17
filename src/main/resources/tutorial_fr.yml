@@ -1,0 +1,12 @@
+title: 'Terrains'
+pages:
+  - title: 'Louer ou acheter un terrain'
+    text: |
+      Les terrains sont proposés sur des panneaux. Clic droit pour louer ou acheter ; /estates market liste les offres.
+  - title: 'Vos terrains'
+    text: |
+      /estates ouvre vos terrains : ajoutez des membres, renouvelez le loyer et définissez un message d’accueil.
+  - title: 'Vendre et limites'
+    text: |
+      Proposez votre terrain à la vente et affichez ses limites pendant dix secondes.
+      Tapez /estates help pour voir toutes les commandes.

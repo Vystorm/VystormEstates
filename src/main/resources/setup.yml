@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "intro": {
+    "en": "A few quick choices for Vystorm Estates. Everything else stays on its defaults.",
+    "de": "Ein paar schnelle Entscheidungen für Vystorm Estates. Alles andere bleibt auf Standard.",
+    "fr": "Quelques choix rapides pour Vystorm Estates. Le reste garde ses valeurs par défaut.",
+    "it": "Alcune scelte rapide per Vystorm Estates. Il resto resta predefinito.",
+    "pt_br": "Algumas escolhas rápidas para Vystorm Estates. O resto fica no padrão.",
+    "ru": "Несколько быстрых решений для Vystorm Estates. Остальное останется по умолчанию.",
+    "zh_cn": "Vystorm Estates 的几个快速选项，其余保持默认。"
+  },
+  "questions": [
+    {
+      "id": "plots",
+      "text": {
+        "en": "How many plots may each player own?",
+        "de": "Wie viele Grundstücke darf jeder Spieler besitzen?",
+        "fr": "Combien de terrains par joueur ?",
+        "it": "Quanti terreni per giocatore?",
+        "pt_br": "Quantos terrenos por jogador?",
+        "ru": "Сколько участков у игрока?",
+        "zh_cn": "每位玩家可拥有多少地块？"
+      },
+      "type": "number",
+      "target": "config.yml:plots-per-player",
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "id": "explosions",
+      "text": {
+        "en": "Protect plots from explosions?",
+        "de": "Grundstücke vor Explosionen schützen?",
+        "fr": "Protéger les terrains des explosions ?",
+        "it": "Proteggere i terreni dalle esplosioni?",
+        "pt_br": "Proteger terrenos de explosões?",
+        "ru": "Защищать участки от взрывов?",
+        "zh_cn": "保护地块免受爆炸？"
+      },
+      "type": "choice",
+      "recommended": "on",
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "de": "An",
+            "fr": "Activé",
+            "it": "Attivo",
+            "pt_br": "Ligado",
+            "ru": "Вкл.",
+            "zh_cn": "开启"
+          },
+          "set": {
+            "config.yml:protection.explosions": true
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "de": "Aus",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "pt_br": "Desligado",
+            "ru": "Выкл.",
+            "zh_cn": "关闭"
+          },
+          "set": {
+            "config.yml:protection.explosions": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "resale",
+      "text": {
+        "en": "May players resell their plots?",
+        "de": "Dürfen Spieler Grundstücke weiterverkaufen?",
+        "fr": "Les joueurs peuvent-ils revendre leurs terrains ?",
+        "it": "I giocatori possono rivendere i terreni?",
+        "pt_br": "Jogadores podem revender terrenos?",
+        "ru": "Можно ли перепродавать участки?",
+        "zh_cn": "玩家可以转售地块吗？"
+      },
+      "type": "choice",
+      "recommended": "on",
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "de": "An",
+            "fr": "Activé",
+            "it": "Attivo",
+            "pt_br": "Ligado",
+            "ru": "Вкл.",
+            "zh_cn": "开启"
+          },
+          "set": {
+            "config.yml:resale.enabled": true
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "de": "Aus",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "pt_br": "Desligado",
+            "ru": "Выкл.",
+            "zh_cn": "关闭"
+          },
+          "set": {
+            "config.yml:resale.enabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "greetings",
+      "text": {
+        "en": "Allow greeting messages on plots?",
+        "de": "Begrüßungstexte auf Grundstücken erlauben?",
+        "fr": "Autoriser les messages d’accueil ?",
+        "it": "Consentire messaggi di benvenuto?",
+        "pt_br": "Permitir mensagens de boas-vindas?",
+        "ru": "Разрешить приветствия на участках?",
+        "zh_cn": "允许地块欢迎语？"
+      },
+      "type": "choice",
+      "recommended": "on",
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "de": "An",
+            "fr": "Activé",
+            "it": "Attivo",
+            "pt_br": "Ligado",
+            "ru": "Вкл.",
+            "zh_cn": "开启"
+          },
+          "set": {
+            "config.yml:greetings.enabled": true
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "de": "Aus",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "pt_br": "Desligado",
+            "ru": "Выкл.",
+            "zh_cn": "关闭"
+          },
+          "set": {
+            "config.yml:greetings.enabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "alerts",
+      "text": {
+        "en": "Let players get alerts when plots become free or go on sale?",
+        "de": "Spieler benachrichtigen, wenn Grundstücke frei werden oder zum Verkauf stehen?",
+        "fr": "Prévenir les joueurs quand des terrains se libèrent ou sont mis en vente ?",
+        "it": "Avvisare i giocatori quando i lotti si liberano o vanno in vendita?",
+        "pt_br": "Avisar os jogadores quando terrenos ficarem livres ou à venda?",
+        "ru": "Сообщать игрокам, когда участки освобождаются или продаются?",
+        "zh_cn": "地块空出或挂牌出售时通知玩家？"
+      },
+      "type": "choice",
+      "recommended": "on",
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "de": "An",
+            "fr": "Activé",
+            "it": "Attivo",
+            "pt_br": "Ligado",
+            "ru": "Вкл.",
+            "zh_cn": "开启"
+          },
+          "set": {
+            "config.yml:alerts.enabled": true
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "de": "Aus",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "pt_br": "Desligado",
+            "ru": "Выкл.",
+            "zh_cn": "关闭"
+          },
+          "set": {
+            "config.yml:alerts.enabled": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "auctions",
+      "text": {
+        "en": "Allow plot auctions (admins auction free plots, players bid)?",
+        "de": "Grundstücksauktionen erlauben (Admins versteigern freie Grundstücke, Spieler bieten)?",
+        "fr": "Autoriser les enchères de terrains ?",
+        "it": "Consentire le aste dei lotti?",
+        "pt_br": "Permitir leilões de lotes?",
+        "ru": "Разрешить аукционы участков?",
+        "zh_cn": "允许地块拍卖？"
+      },
+      "type": "choice",
+      "recommended": "on",
+      "options": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "de": "An",
+            "fr": "Activé",
+            "it": "Attivo",
+            "pt_br": "Ligado",
+            "ru": "Вкл.",
+            "zh_cn": "开启"
+          },
+          "set": {
+            "config.yml:auctions.enabled": true
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "de": "Aus",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "pt_br": "Desligado",
+            "ru": "Выкл.",
+            "zh_cn": "关闭"
+          },
+          "set": {
+            "config.yml:auctions.enabled": false
+          }
+        }
+      ]
+    }
+  ]
+}

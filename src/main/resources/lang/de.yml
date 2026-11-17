@@ -1,0 +1,591 @@
+resigned: "<green>Du bist aus {name} ausgetreten. Deine Baurechte wurden entfernt.</green>"
+resign-not-member: "<red>Du bist kein Mitglied von {name}.</red>"
+resign-owner: "<red>Dir gehört dieses Grundstück. Nutze /estates leave oder /estates sell, um es aufzugeben.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PREIS [Zeitraum wie 7d] [max. voraus wie 30d] [volle Höhe true|false]"
+usage-setprice: "<gray>/estates setprice GRUNDSTÜCK PREIS"
+usage-members: "<gray>/estates add|remove SPIELER [Grundstück]"
+denied: "<red>Dafür fehlt dir die Berechtigung."
+failed: "<red>Die Aktion ist fehlgeschlagen. Bitte prüfe das Serverprotokoll."
+player-only: "<red>Diesen Befehl im Spiel ausführen."
+reloaded: "<green>Vystorm Estates neu geladen ({count} Grundstücke)."
+protected: "<red>Dieses Grundstück gehört jemand anderem."
+no-economy: "<red>Es ist kein Wirtschafts-Plugin installiert, dieses Grundstück kann nicht bezahlt werden."
+too-poor: "<red>Du brauchst {price}."
+limit: "<red>Du besitzt schon die maximale Anzahl von {max} Grundstücken."
+max-ahead: "<red>Weiter im Voraus kannst du dieses Grundstück nicht mieten."
+rented: "<green>Du hast <yellow>{name}</yellow> für {price} bis {until} gemietet. Nochmal aufs Schild klicken verlängert."
+bought: "<green>Du hast <yellow>{name}</yellow> für {price} gekauft."
+extended: "<green>{name} für {price} verlängert, jetzt bis {until}."
+expired: "<red>Deine Miete für {name} ist abgelaufen; das Grundstück ist wieder frei."
+expires-soon: "<gold>Deine Miete für {name} endet am {until}. Klick auf das Schild oder /estates extend, um es zu behalten."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – Preis <white>{price}</white> je {period}, Besitzer <yellow>{owner}</yellow>, bis <white>{until}</white>, Mitglieder: <white>{members}"
+mode-rent: "zu vermieten"
+mode-buy: "zu verkaufen"
+free: "frei"
+list-header: "<gold>Grundstücke ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>Kein Grundstück namens {name}."
+not-in-plot: "<red>Du stehst auf keinem Grundstück; gib seinen Namen an."
+not-owner: "<red>Das ist nicht dein Grundstück."
+not-rent: "<red>Gekaufte Grundstücke muss man nicht verlängern."
+unknown-player: "<red>Unbekannter Spieler: {player} <gray>Prüfe die Schreibweise – der Spieler muss schon einmal hier gewesen sein."
+member-added: "<green>{player} darf jetzt auf {name} bauen."
+member-removed: "<gray>{player} darf nicht mehr auf {name} bauen."
+left: "<gray>Du hast {name} aufgegeben und {refund} zurückbekommen."
+corner-set: "<green>Ecke {corner} auf {x} {y} {z} gesetzt."
+select-first: "<red>Zuerst beide Ecken setzen: /estates pos1 und /estates pos2 (gleiche Welt)."
+bad-name: "<red>Namen dürfen a-z, 0-9, _ und - enthalten (max. 32)."
+exists: "<red>Ein Grundstück namens {name} gibt es schon."
+overlap: "<red>Dieser Bereich überschneidet sich mit {name}."
+created: "<green>Grundstück <yellow>{name}</yellow> ({size}) angelegt. Jetzt ein Schild mit [estate] und {name} setzen."
+deleted: "<green>Grundstück {name} gelöscht."
+price-set: "<green>Preis von {name} ist jetzt {price}."
+reset: "<green>{name} ist wieder frei."
+sign-linked: "<green>Das Schild verkauft jetzt {name}."
+sign-title: "<dark_blue><b>[Grundstück]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Zu vermieten"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Zu verkaufen"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>bis {until}"
+sign-sold-1: "<dark_red>Verkauft"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} wurde automatisch für {price} verlängert, jetzt bis {until}."
+auto-renew-on: "<green>{name} verlängert sich automatisch ({price} je Zeitraum, solange du zahlen kannst)."
+auto-renew-off: "<gray>{name} verlängert sich nicht mehr automatisch."
+transferred: "<green>{name} gehört jetzt {player}."
+received: "<green>{player} hat dir das Grundstück <yellow>{name}</yellow> übergeben."
+limit-other: "<red>{player} besitzt schon die maximale Anzahl Grundstücke."
+other-world: "<red>Dieses Grundstück liegt in einer anderen Welt."
+showing: "<green>Grenze von {name} wird 10 Sekunden angezeigt."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Wer {name} betritt, sieht jetzt: <white>{greeting}"
+greeting-cleared: "<gray>{name} hat keine Begrüßung mehr."
+greeting-disabled: "<red>Grundstücks-Begrüßungen sind auf diesem Server ausgeschaltet."
+enter-rent: "<gold>{name}</gold> <green>zu vermieten: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>zu verkaufen: {price}"
+snapshot-saved: "<green>Schnappschuss von {name} gespeichert ({blocks} Blöcke, {kinds} Arten). Er wird wiederhergestellt, sobald das Grundstück frei wird."
+snapshot-too-big: "<red>Grundstück zu groß für einen Schnappschuss (max. {max} Blöcke, siehe snapshots.max-blocks)."
+no-snapshot: "<red>{name} hat noch keinen Schnappschuss: /estates snapshot {name}"
+restoring: "<green>{name} wird zurückgesetzt …"
+market-teleport: "<green>Willkommen bei {name}. Klick aufs Schild zum Mieten oder Kaufen."
+market-where: "<gray>{name} liegt in {world} bei {where}."
+menu-member-add: "<green>Als Mitglied zu {name} hinzufügen"
+menu-member-add-lore:
+  - "<gray>{player} darf dann auf dem Grundstück"
+  - "<gray>bauen, auf dem du stehst."
+menu-member-remove: "<red>Aus {name} entfernen"
+menu-member-remove-lore:
+  - "<gray>{player} ist Mitglied und darf hier bauen."
+  - "<gray>Klicken, um das zurückzunehmen."
+usage-resell: "<gray>/estates resell PREIS [Grundstück] bietet dein Grundstück anderen Spielern an, /estates resell off [Grundstück] nimmt das Angebot zurück."
+menu-disabled: "<red>Das Grundstücksmenü ist auf diesem Server ausgeschaltet."
+confirm-yes: "<green>Ja"
+vmenu-plots: "Meine Grundstücke"
+vmenu-plots-desc: "Deine Grundstücke: verlängern, Mitglieder, Grenze, Weiterverkauf"
+plots-title: "Meine Grundstücke ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Gemietet bis <white>{until}"
+  - "<gray>{price} je {period}, automatisch verlängern: <white>{renew}"
+  - "<gray>Mitglieder: <white>{members}</white> · Weiterverkauf: <white>{resale}"
+  - "<gray>{size} Blöcke · {world} {where}"
+plots-lore-buy:
+  - "<gray>Gekauft, gehört dir dauerhaft"
+  - "<gray>Mitglieder: <white>{members}</white> · Weiterverkauf: <white>{resale}"
+  - "<gray>{size} Blöcke · {world} {where}"
+plots-lore-member:
+  - "<gray>Du bist Mitglied, Besitzer: <white>{owner}"
+  - "<gray>{size} Blöcke · {world} {where}"
+plots-click:
+  - "<yellow>Klicken zum Öffnen"
+plots-none: "<gray>Du hast noch keine Grundstücke"
+plots-none-lore:
+  - "<gray>Miete oder kaufe eines an einem Schild"
+  - "<gray>oder such dir eines im Markt unten aus."
+plots-market: "<green>Grundstücke im Angebot"
+plots-market-lore:
+  - "<gray>Alle freien und weiterverkauften Grundstücke."
+plots-yes: "an"
+plots-no: "nein"
+plots-back: "<gray>Zurück"
+plot-title: "Grundstück {name}"
+plot-extend: "<green>Verlängern"
+plot-extend-lore:
+  - "<gray>{price} für weitere {period} zahlen."
+  - "<gray>Jetzt bis <white>{until}"
+plot-renew-on: "<green>Automatisch verlängern: an"
+plot-renew-off: "<gray>Automatisch verlängern: aus"
+plot-renew-lore:
+  - "<gray>Zahlt {price} von deinem Konto,"
+  - "<gray>wenn die Miete abläuft. Klicken zum Umschalten."
+plot-members: "<aqua>Mitglieder ({members})"
+plot-members-lore:
+  - "<gray>Spieler hinzufügen oder entfernen,"
+  - "<gray>die hier bauen dürfen."
+plot-show: "<yellow>Grenze anzeigen"
+plot-show-lore:
+  - "<gray>Partikel entlang des Rands, 10 Sekunden."
+plot-teleport: "<light_purple>Hingehen"
+plot-teleport-lore:
+  - "<gray>Zum Schild des Grundstücks teleportieren."
+plot-teleported: "<green>Willkommen zurück auf {name}."
+plot-resale: "<gold>An einen Spieler verkaufen"
+plot-resale-lore:
+  - "<gray>Nenne einen Preis; andere Spieler kaufen"
+  - "<gray>das Grundstück am Schild oder im Markt."
+plot-resale-stop: "<gold>Verkauf beenden ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Klicken, um das Angebot zurückzunehmen."
+plot-leave: "<red>Aufgeben"
+plot-sell: "<red>Zurückverkaufen"
+plot-leave-lore:
+  - "<gray>Das Grundstück wird wieder frei."
+  - "<gray>Du bekommst {refund} zurück."
+members-title: "Mitglieder von {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>Darf auf {name} bauen."
+  - "<red>Klicken zum Entfernen"
+member-add: "<green>Mitglied hinzufügen"
+member-add-lore:
+  - "<gray>Spielernamen eingeben."
+  - "<gray>Tipp: auf deinem Grundstück schleichen und Spieler rechtsklicken."
+member-prompt-title: "Mitglied hinzufügen"
+member-prompt: "Name des Spielers, der auf deinem Grundstück bauen darf:"
+leave-confirm-title: "{name} aufgeben?"
+leave-confirm: "Das Grundstück {name} wird wieder frei und du bekommst {refund} zurück. Das lässt sich nicht rückgängig machen."
+sign-resale-1: "<dark_green>Weiterverkauf"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} verkauft {name} für <white>{price}</white>. Klick auf das Schild, um es zu kaufen."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>verkauft für {price}"
+resale-confirm-title: "{name} kaufen?"
+resale-confirm-buy: "{owner} verkauft dir das Grundstück {name} für {price}. Danach gehört es dir dauerhaft; Mitglieder und automatisches Verlängern werden zurückgesetzt."
+resale-confirm-rent: "{owner} gibt dir das gemietete Grundstück {name} für {price} weiter. Du übernimmst die bezahlte Zeit bis {until}; Mitglieder und automatisches Verlängern werden zurückgesetzt."
+resale-gone: "<red>{name} wird nicht mehr zu diesem Preis angeboten."
+resale-bought: "<green>Du hast <yellow>{name}</yellow> von {owner} für {price} gekauft."
+resale-sold: "<green>{player} hat dein Grundstück {name} gekauft; du hast {price} bekommen."
+resale-disabled: "<red>Auf diesem Server können Spieler einander keine Grundstücke verkaufen."
+resale-not-offered: "<red>{name} steht nicht zum Verkauf."
+resale-withdrawn: "<gray>{name} steht nicht mehr zum Verkauf."
+resale-no-rented: "<red>Hier können nur gekaufte Grundstücke an andere Spieler verkauft werden."
+resale-too-expensive: "<red>Der höchste erlaubte Preis ist {max}."
+resale-offered: "<green>{name} wird jetzt für {price} angeboten; du bekommst {share}. Andere Spieler kaufen es am Schild oder unter /estates market."
+resale-prompt-title: "Grundstück verkaufen"
+resale-prompt: "Preis, den andere Spieler für dein Grundstück zahlen:"
+vmenu-market: "Grundstücke mieten/kaufen"
+vmenu-market-desc: "Alle Grundstücke zur Miete, zum Kauf und von Spielern, mit Filtern"
+market-title: "Grundstücke im Angebot ({count}) – {page}/{pages}"
+market-detail-title: "Grundstück {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "zu vermieten"
+market-type-buy: "zu verkaufen"
+market-type-resale: "Spielerangebot"
+market-line-rent:
+  - "<green>Miete: <white>{price}</white> je {period}"
+market-line-ahead:
+  - "<gray>Bis zu {ahead} im Voraus, verlängern am Schild"
+market-line-buy:
+  - "<green>Preis: <white>{price}</white>, gehört dir dauerhaft"
+market-line-resale-buy:
+  - "<gold>Angeboten von {owner}: <white>{price}</white>, gehört dir dauerhaft"
+market-line-resale-rent:
+  - "<gold>Weitergegeben von {owner}: <white>{price}"
+market-line-resale-until:
+  - "<gray>Miete bezahlt bis {until}, danach {rent} je {period}"
+  - "<gray>(bis zu {ahead} im Voraus)"
+market-line-tax:
+  - "<gray>Verkäufer bekommt {share}, {tax} % gehen an den Server"
+market-line-size-full:
+  - "<gray>Größe: <white>{width}×{length}</white> ({area} m²), vom Grund bis zum Himmel"
+market-line-size:
+  - "<gray>Größe: <white>{width}×{length}</white> ({area} m²), {height} hoch (Y {low} bis {high})"
+market-line-where:
+  - "<gray>Ort: <white>{world}</white> bei {x} {z}"
+market-line-distance:
+  - "<gray>{distance} Blöcke {direction} von dir"
+market-line-other-world:
+  - "<gray>In einer anderen Welt"
+market-line-members-free:
+  - "<gray>Mitglieder: beliebig viele Spieler zum Mitbauen"
+market-line-members-resale:
+  - "<gray>Mitglieder jetzt: {members}, beim Kauf zurückgesetzt"
+market-line-snapshot:
+  - "<aqua>Wird beim Freiwerden in den Originalzustand zurückgebaut"
+market-line-no-economy:
+  - "<red>Nicht verfügbar: kein Wirtschafts-Plugin installiert"
+market-line-own:
+  - "<gray>Das ist dein eigenes Angebot"
+market-line-click:
+  - "<yellow>Klicken für Details"
+market-filter-lore:
+  - "<gray>Linksklick: weiter · Rechtsklick: zurück"
+market-filter-kind: "<aqua>Art: <white>{value}"
+market-filter-world: "<aqua>Welt: <white>{value}"
+market-filter-price: "<aqua>Preis: <white>{value}"
+market-filter-size: "<aqua>Größe: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Klein bis {small} m², groß ab {large} m²"
+market-filter-sort: "<aqua>Sortierung: <white>{value}"
+market-kind-all: "alle Angebote"
+market-kind-rent: "zu vermieten"
+market-kind-buy: "zu verkaufen"
+market-kind-resale: "von Spielern"
+market-world-all: "alle Welten"
+market-price-any: "egal"
+market-price-up: "bis {max}"
+market-price-between: "{min} bis {max}"
+market-price-above: "über {min}"
+market-size-any: "egal"
+market-size-small: "klein"
+market-size-medium: "mittel"
+market-size-large: "groß"
+market-sort-price: "günstigste zuerst"
+market-sort-size: "größte zuerst"
+market-sort-distance: "nächste zuerst"
+market-sort-newest: "neueste zuerst"
+market-sort-period: "kürzeste Mietdauer zuerst"
+market-prev: "<gray>Vorherige Seite ({page}/{pages})"
+market-next: "<gray>Nächste Seite ({page}/{pages})"
+market-reset: "<red>Filter zurücksetzen"
+market-my-plots: "<green>Meine Grundstücke"
+market-empty: "<gray>Kein Grundstück passt"
+market-empty-lore:
+  - "<gray>Ändere die Filter unten."
+market-rent: "<green>Für {price} mieten"
+market-rent-lore:
+  - "<gray>Erste {period} jetzt; verlängern am Schild"
+  - "<gray>oder in /estates menu, bis {ahead} im Voraus."
+  - "<yellow>Klicken zum Bestätigen"
+market-buy: "<green>Für {price} kaufen"
+market-buy-lore:
+  - "<gray>Danach gehört es dir dauerhaft."
+  - "<yellow>Klicken zum Bestätigen"
+market-buy-resale: "<gold>Von {owner} für {price} kaufen"
+market-buy-resale-lore:
+  - "<gray>Das Geld geht an {owner}."
+  - "<yellow>Klicken zum Bestätigen"
+market-own: "<gray>Dein eigenes Angebot"
+market-own-lore:
+  - "<gray>Ändern oder zurückziehen in /estates menu."
+market-unavailable: "<red>Nicht verfügbar"
+market-unavailable-lore:
+  - "<gray>Es ist kein Wirtschafts-Plugin installiert,"
+  - "<gray>daher gehen nur kostenlose Grundstücke."
+market-no-permission: "<red>Du darfst keine Grundstücke mieten oder kaufen"
+market-confirm-rent-title: "{name} mieten?"
+market-confirm-rent: "Du mietest {name} ({size}, {world}) für {price} je {period}. Die erste Periode wird jetzt bezahlt und läuft bis {until}; du kannst bis zu {ahead} im Voraus zahlen."
+market-confirm-buy-title: "{name} kaufen?"
+market-confirm-buy: "Du kaufst {name} ({size}, {world}) für {price}. Danach gehört es dir dauerhaft."
+market-gone: "<red>{name} wird so nicht mehr angeboten."
+market-enter-chat: "<gray>{name} ist für {price} im Angebot."
+market-enter-button: "<green>[Angebot ansehen]"
+market-enter-hover: "<gray>{name} im Grundstücksmarkt öffnen"
+direction-n: "nördlich"
+direction-ne: "nordöstlich"
+direction-e: "östlich"
+direction-se: "südöstlich"
+direction-s: "südlich"
+direction-sw: "südwestlich"
+direction-w: "westlich"
+direction-nw: "nordwestlich"
+
+# /estates über Vystorm Core: Beschreibung, Hilfe und Tab-Vervollständigung je Spieler. "aliases" unter commands.estates
+# sind zusätzliche Hauptbefehle (serverweit, der Admin wählt die Sprachen: Core-Konfig commands.localized-aliases); "name"
+# und "aliases" eines Unterbefehls werden in jeder Sprache verstanden, Englisch geht immer.
+commands:
+  estates:
+    description: "Grundstücke: mieten, kaufen, verkaufen und verwalten"
+    aliases: [grundstuecke, grundstücke]
+    sub:
+      menu:
+        name: menü
+        aliases: [menue]
+        description: "Grundstücksmenü mit deinen Grundstücken öffnen"
+      info:
+        name: info
+        aliases: []
+        description: "Details des Grundstücks, in dem du stehst, oder eines benannten"
+        args:
+          plot: GRUNDSTÜCK
+      list:
+        name: liste
+        aliases: []
+        description: "Alle Grundstücke, nur freie oder nur deine"
+        args:
+          filter: "alle|frei|meine"
+      market:
+        name: markt
+        aliases: []
+        description: "Der Grundstücksmarkt oder die Seite eines angebotenen Grundstücks"
+        args:
+          plot: GRUNDSTÜCK
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Grundstücks-Alarm: Grundstücke beobachten oder Preisgrenze setzen"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Grundstück beobachten oder nicht mehr (ohne Namen: das, in dem du stehst)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Bei jedem Grundstück bis zu diesem Preis Bescheid geben (off = keiner)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Grundstücksauktionen: anzeigen, bieten, starten, abbrechen"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Auf ein Grundstück in der Auktion bieten"
+            args:
+              plot: GRUNDSTÜCK
+              amount: BETRAG
+          start:
+            name: start
+            aliases: []
+            description: "Admin: ein freies Grundstück versteigern"
+            args:
+              plot: GRUNDSTÜCK
+              hours: STUNDEN
+              minimum: MINDESTGEBOT
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Admin: eine Auktion abbrechen und das Gebot zurückgeben"
+            args:
+              plot: PLOT
+      show:
+        name: zeigen
+        aliases: [grenze]
+        description: "Grenze eines Grundstücks zehn Sekunden lang anzeigen"
+        args:
+          plot: GRUNDSTÜCK
+      add:
+        name: hinzufügen
+        aliases: [hinzufuegen]
+        description: "Einen Spieler auf deinem Grundstück bauen lassen"
+        args:
+          player: SPIELER
+          plot: GRUNDSTÜCK
+      remove:
+        name: entfernen
+        aliases: []
+        description: "Einem Mitglied das Baurecht entziehen"
+        args:
+          player: SPIELER
+          plot: GRUNDSTÜCK
+      transfer:
+        name: übertragen
+        aliases: [uebertragen]
+        description: "Dein Grundstück einem anderen Spieler geben"
+        args:
+          player: SPIELER
+          plot: GRUNDSTÜCK
+      extend:
+        name: verlängern
+        aliases: [verlaengern]
+        description: "Miete für einen weiteren Zeitraum zahlen"
+        args:
+          plot: GRUNDSTÜCK
+      autorenew:
+        name: autoverlängern
+        aliases: [autoverlaengern]
+        description: "Automatische Mietverlängerung ein- oder ausschalten"
+        args:
+          plot: GRUNDSTÜCK
+      resell:
+        name: weiterverkaufen
+        aliases: []
+        description: "Dein Grundstück anderen Spielern zu einem Preis anbieten; aus nimmt das Angebot zurück"
+        args:
+          price: "PREIS|aus"
+          plot: GRUNDSTÜCK
+      greeting:
+        name: begruessung
+        aliases: [begrüßung]
+        description: "Begrüßung für Spieler, die dein Grundstück betreten (das, auf dem du stehst); aus entfernt sie"
+        args:
+          text: "TEXT|aus"
+      leave:
+        name: aufgeben
+        aliases: []
+        description: "Ein gemietetes Grundstück aufgeben (Erstattung für die ungenutzte Zeit)"
+        args:
+          plot: GRUNDSTÜCK
+      sell:
+        name: verkaufen
+        aliases: []
+        description: "Ein gekauftes Grundstück an den Server zurückverkaufen"
+        args:
+          plot: GRUNDSTÜCK
+      resign:
+        name: austreten
+        aliases: []
+        description: "Ein Grundstück verlassen, auf dem du Mitglied bist"
+        args:
+          plot: GRUNDSTÜCK
+      guest:
+        name: gast
+        aliases: []
+        description: "Bau- und Containerzugang auf Zeit geben; aus entzieht ihn"
+        args:
+          player: SPIELER
+          duration: "DAUER|aus"
+          plot: GRUNDSTÜCK
+      guests:
+        name: gaeste
+        aliases: [gäste]
+        description: "Aktive Gäste und das Ende ihrer Zugangsrechte anzeigen"
+        args:
+          plot: GRUNDSTÜCK
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Erste Ecke eines neuen Grundstücks: der Block, den du ansiehst"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Zweite Ecke eines neuen Grundstücks: der Block, den du ansiehst"
+      create:
+        name: erstellen
+        aliases: []
+        description: "Ein Grundstück aus den beiden Ecken erstellen"
+        args:
+          name: NAME
+          mode: "miete|kauf"
+          price: PREIS
+          period: ZEITRAUM
+          max-ahead: MAX-VORAUS
+          full-height: VOLLE-HÖHE
+      delete:
+        name: löschen
+        aliases: [loeschen]
+        description: "Ein Grundstück löschen und seine Schilder leeren"
+        args:
+          plot: GRUNDSTÜCK
+      setprice:
+        name: preis
+        aliases: []
+        description: "Den Preis eines Grundstücks ändern"
+        args:
+          plot: GRUNDSTÜCK
+          price: PREIS
+      reset:
+        name: zurücksetzen
+        aliases: [zuruecksetzen]
+        description: "Ein Grundstück freigeben: Besitzer und Mitglieder werden entfernt"
+        args:
+          plot: GRUNDSTÜCK
+      snapshot:
+        name: schnappschuss
+        aliases: []
+        description: "Die Blöcke eines Grundstücks für eine spätere Wiederherstellung speichern"
+        args:
+          plot: GRUNDSTÜCK
+      restore:
+        name: wiederherstellen
+        aliases: []
+        description: "Die gespeicherten Blöcke eines Grundstücks zurücksetzen"
+        args:
+          plot: GRUNDSTÜCK
+      reload:
+        name: neuladen
+        aliases: []
+        description: "Konfiguration, Grundstücke und Sprachdateien neu laden"
+      role:
+        name: "rolle"
+        aliases: []
+        description: "Eingabe: SPIELER visitor/container/build on/off. Rechte sind unabhängig. Bisherige Mitglieder behalten Vollzugriff."
+      roles:
+        name: "rechte"
+        aliases: []
+        description: "Grundstücksrechte"
+    values:
+      free: frei
+      mine: meine
+      rent: [miete, mieten]
+      buy: [kauf, kaufen]
+      full: voll
+
+guest-added: "<green>{player} darf auf {name} bis {until} bauen und Container nutzen."
+guest-removed: "<green>Gastzugang für {player} auf {name} entfernt. Eine dauerhafte Mitgliedschaft bleibt bestehen."
+guest-duration: "<red>Nutze eine positive Dauer wie 1h oder 1d, höchstens {max}."
+guest-refused: "<red>Eigentümer und dauerhafte Mitglieder können keine Gäste sein. Höchstens {max} aktive Gäste sind erlaubt."
+guests-header: "<gold>{name}: {count} aktive Gäste"
+guests-entry: "<gray>{player}: Zugang bis {until}"
+
+info-bounds: "<gray>Welt: {world} · Grenzen (XYZ): {min} bis {max}"
+
+roles-title: "Grundstücksrechte"
+roles-prompt: "Eingabe: SPIELER visitor/container/build on/off. Rechte sind unabhängig. Bisherige Mitglieder behalten Vollzugriff."
+roles-usage: "/estates role SPIELER visitor/container/build on/off [GRUNDSTÜCK]; /estates roles [GRUNDSTÜCK]"
+roles-refused: "Wähle jemanden ohne Mitgliedschaft oder temporäres Baurecht; höchstens 50 Rolleninhaber."
+roles-storage: "Speichern fehlgeschlagen; bisherige Rechte bleiben bestehen."
+roles-saved: "Rechte für {player} auf {name} gespeichert."
+roles-header: "Unabhängige Rechte auf {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Besucher: Türen, Knöpfe, Druckplatten"
+roles-container: "Containerzugriff"
+roles-build: "Baurecht"
+auction:
+  disabled: "<gray>Grundstücksauktionen sind auf diesem Server ausgeschaltet."
+  none: "<gray>Gerade wird kein Grundstück versteigert."
+  row: "<gold>{name}</gold> <gray>· Höchstgebot {bid} von {bidder} · nächstes ab {next} · {bids} Gebot(e) · endet in {time}"
+  row-empty: "<gold>{name}</gold> <gray>· noch keine Gebote, ab {next} · endet in {time}"
+  usage: "<gray>/estates auction [bid GRUNDSTÜCK BETRAG | start GRUNDSTÜCK STUNDEN [MINDESTGEBOT] | cancel GRUNDSTÜCK]"
+  owned: "<red>{name} hat einen Besitzer und kann nicht versteigert werden."
+  already: "<red>{name} wird schon versteigert."
+  started: "<green>Auktion von {name} gestartet: {hours} Std, Mindestgebot {minimum}."
+  announce: "<gold>🏠 Auktion: Grundstück {name} in {world}, ab {minimum}, {hours} Std. <yellow>/estates auction"
+  unknown: "<red>{name} wird nicht versteigert."
+  own: "<red>Du hast schon das Höchstgebot."
+  low: "<red>Biete mindestens {next}."
+  closed: "<red>Diese Auktion ist vorbei."
+  bid: "<green>🏠 Du bietest {bid} auf {name}. Endet in {time}."
+  outbid: "<gold>🏠 Du wurdest bei {name} überboten ({bid}); deine {refund} sind zurück."
+  outbid-inbox: "Du wurdest bei Grundstück {name} überboten ({bid}); deine {refund} wurden zurückgezahlt."
+  won: "<gold>🏠 Auktion gewonnen: Grundstück {name} gehört dir für {bid}!"
+  won-inbox: "Du hast die Auktion um Grundstück {name} gewonnen ({bid}). Es gehört jetzt dir."
+  cancelled: "<gray>🏠 Die Auktion von {name} wurde abgebrochen; deine {refund} sind zurück."
+  cancelled-inbox: "Die Auktion von Grundstück {name} wurde abgebrochen; deine {refund} wurden zurückgezahlt."
+  cancel-done: "<green>Auktion von {name} abgebrochen."
+  running: "<red>{name} wird versteigert – biete mit /estates auction bid {name} BETRAG."
+  storage: "<red>Auktionen konnten nicht gespeichert werden; nichts wurde geändert."
+alert:
+  free: "<gold>🏠 Grundstück {name} in {world} ist frei – {price}. <yellow>[Im Markt zeigen]"
+  resale: "<gold>🏠 Grundstück {name} in {world} steht zum Verkauf – {price}. <yellow>[Im Markt zeigen]"
+  free-inbox: "Grundstück {name} in {world} ist frei geworden ({price}). Siehe /estates market."
+  resale-inbox: "Grundstück {name} in {world} steht jetzt zum Verkauf ({price}). Siehe /estates market."
+  none: "<gray>Du hast keinen Grundstücks-Alarm. /estates alerts watch [grundstück] oder /estates alerts price BETRAG"
+  watching: "<gray>Beobachtet: <white>{plots}"
+  price-set: "<green>Preisalarm: jedes Grundstück bis {price}."
+  price-off: "<gray>Preisalarm entfernt."
+  watch-on: "<green>Du bekommst Bescheid, sobald {name} verfügbar ist."
+  watch-off: "<gray>Du beobachtest {name} nicht mehr."
+  watch-full: "<red>Du kannst höchstens {max} Grundstücke beobachten."
+  usage: "<gray>/estates alerts [watch [grundstück] | price BETRAG|off]"
+  disabled: "<gray>Grundstücks-Alarme sind auf diesem Server ausgeschaltet."
+panel:
+  price: "Preis"
+  members: "Mitglieder"
+  world: "Welt"
+  size: "Größe"
+  sort: "Sortierung"
+  area: "Fläche (Blöcke)"
+  no-members: "Noch keine Mitglieder"
+  remove-member: "Mitglied entfernen"
+  remove-confirm: "{player} von {name} entfernen?"
+  extend-confirm: "{price} für weitere {period} zahlen?"
+  buy-confirm: "Mit {name} für {price} fortfahren?"

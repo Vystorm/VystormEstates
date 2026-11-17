@@ -1,0 +1,12 @@
+title: 'Terreni'
+pages:
+  - title: 'Affittare o comprare un terreno'
+    text: |
+      I terreni sono offerti su cartelli. Clic destro per affittare o comprare; /estates market elenca le offerte.
+  - title: 'I tuoi terreni'
+    text: |
+      /estates apre i tuoi terreni: aggiungi membri, rinnova l’affitto e imposta un saluto.
+  - title: 'Vendere e confini'
+    text: |
+      Metti in vendita il terreno e mostra i confini per dieci secondi.
+      Scrivi /estates help per vedere tutti i comandi.

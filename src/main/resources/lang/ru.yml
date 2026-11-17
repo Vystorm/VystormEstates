@@ -1,0 +1,593 @@
+# Русский — UTF-8. Keep keys, placeholders and formatting tokens unchanged.
+resigned: <green>Вы оставили членов {name}. Ваш доступ к зданию был удален.</green>
+resign-not-member: <red>Вы не являетесь членом {name}.</red>
+resign-owner: <red>Вы владеете этим сюжетом. Использовать /estates leave или /estates sell Отказаться от него.</red>
+usage-create: <gray>/estates create NAME rent|buy PRICE [period like 7d] [max ahead like 30d] [full-height true|false]
+usage-setprice: <gray>/estates setprice PLOT PRICE
+usage-members: <gray>/estates add|remove PLAYER [plot]
+denied: <red>У вас нет на это разрешения.
+failed: "<red>Не удалось выполнить действие. Проверьте журнал сервера."
+player-only: <red>Запустите это в игре.
+reloaded: <green>Перезагружено Vystorm усадеб ({count} участок).
+protected: <red>Этот сюжет принадлежит кому-то другому.
+no-economy: <red>Ни один экономический плагин не установлен, поэтому этот участок не может быть оплачен.
+too-poor: <red>Вам нужно {price}.
+limit: <red>У вас уже есть максимум {max} участков.
+max-ahead: <red>Вы не можете арендовать этот участок дальше.
+rented: <green>Ты арендовал <yellow>{name}</yellow> {price} до {until}. Нажмите на знак снова, чтобы продлить.
+bought: <green>Ты купил <yellow>{name}</yellow> {price}.
+extended: <green>{name} продлен на {price}, теперь до {until}.
+expired: <red>Ваша арендная плата {name} закончилась, участок снова бесплатный.
+expires-soon: <gold>Ваша арендная плата {name} заканчивается на {until}. Нажмите на его знак или используйте /estates extend
+  хранить.
+info: '<gold>{name}</gold> <gray>({mode}, {size}) - цена <white>{price}</white> {period}, владелец <yellow>{owner}</yellow>Пока
+  <white>{until}</white>Члены: <white>{members}'
+mode-rent: арендовать
+mode-buy: для продажи
+free: свободный
+list-header: '<gold>Участки ({count}):'
+list-entry: <gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}
+unknown-plot: <red>Никакого участка под названием {name}.
+not-in-plot: <red>Вы не стоите в сюжете, добавьте его название.
+not-owner: <red>Это не твой сюжет.
+not-rent: <red>Купленные участки не нуждаются в расширении.
+unknown-player: '<red>Неизвестный игрок: {player} <gray>Проверьте написание – игрок должен хотя бы раз заходить на сервер.'
+member-added: <green>{player} теперь может строиться на {name}.
+member-removed: <gray>{player} больше не может строиться на {name}.
+left: <gray>Вы отказались от {name} и получили {refund}.
+corner-set: <green>Угол {corner} установлен на {x} {y} {z}.
+select-first: '<red>Установите оба угла первыми: /estates pos1 и /estates pos2 (same world).'
+bad-name: <red>Имена могут использовать a-z, 0-9, _ и - (max). 32).
+exists: <red>Участок под названием {name} уже существует.
+overlap: <red>Эта область перекрывает участок {name}.
+created: <green>Участок <yellow>{name}</yellow> ({size}) создан. Теперь поместите знак с номерами [estate] и {name}.
+deleted: <green>Участок {name} удален.
+price-set: <green>Цена {name} сейчас составляет {price}.
+reset: <green>{name} снова бесплатно.
+sign-linked: <green>Сейчас продается {name}.
+sign-title: <dark_blue><b>[Estate]
+sign-name: <black>{name}
+sign-for-rent-1: <dark_green>В аренду
+sign-for-rent-2: <black>{price}/{period}
+sign-for-sale-1: <dark_green>Продается
+sign-for-sale-2: <black>{price}
+sign-rented-1: <dark_red>{owner}
+sign-rented-2: <black>до {until}
+sign-sold-1: <dark_red>проданный
+sign-sold-2: <black>{owner}
+auto-renewed: <green>{name} был автоматически продлен на {price}, теперь до {until}.
+auto-renew-on: <green>{name} обновляется автоматически ({price} за период, если вы можете заплатить).
+auto-renew-off: <gray>{name} больше не обновляется автоматически.
+transferred: <green>{name} сейчас принадлежит {player}.
+received: <green>{player} дал вам сюжет <yellow>{name}</yellow>.
+limit-other: <red>{player} уже владеет максимальным количеством участков.
+other-world: <red>Этот сюжет находится в другом мире.
+showing: <green>Показ границы {name} за 10 секунду.
+enter-owned: <gold>{name}</gold> <gray>– {owner}
+enter-greeting: '<gold>{name}</gold> <gray>– {owner}: <white>{greeting}'
+greeting-set: '<green>Игроки, идущие в {name} теперь см.: <white>{greeting}'
+greeting-cleared: <gray>{name} больше не приветствуется.
+greeting-disabled: <red>На этом сервере выключены приветствия.
+enter-rent: '<gold>{name}</gold> <green>для аренды: {price}/{period}'
+enter-buy: '<gold>{name}</gold> <green>Продается: {price}'
+snapshot-saved: <green>Снимок {name} сохраненных ({blocks} блоков, {kinds} видов). Он восстанавливается всякий раз, когда
+  участок становится свободным.
+snapshot-too-big: <red>Участок слишком большой для снимка (максимум {max} блоков, см. snapshots.max-blocks).
+no-snapshot: '<red>{name} Пока нет фотоаппарата: /estates snapshot {name}'
+restoring: <green>Восстановление {name}...
+market-teleport: <green>Добро пожаловать в {name}. Нажмите на знак, чтобы арендовать или купить.
+market-where: <gray>{name} в {world} на {where}.
+menu-member-add: <green>Добавить в качестве члена {name}
+menu-member-add-lore:
+- <gray>{player} может строиться на участке
+- <gray>Вы стоите на месте.
+menu-member-remove: <red>Удалить из {name}
+menu-member-remove-lore:
+- <gray>{player} является членом и может строиться здесь.
+- <gray>Нажмите, чтобы вернуть это.
+usage-resell: <gray>/estates resell PRICE [plot] Предлагает свой сюжет другим игрокам, /estates resell off [plot] Возвращает
+  предложение.
+menu-disabled: <red>Меню сюжета выключено на этом сервере.
+confirm-yes: <green>Да
+vmenu-plots: Мои сюжеты
+vmenu-plots-desc: 'Ваши участки: расширение, члены, граница, перепродажа'
+plots-title: Мои сюжеты ({count})
+plots-name: <gold>{name}
+plots-lore-rent:
+- <gray>Арендовать до <white>{until}
+- '<gray>{price} на {period}, автообновление: <white>{renew}'
+- '<gray>Члены: <white>{members}</white> · Перепродажа: <white>{resale}'
+- <gray>{size} блоков · {world} {where}
+plots-lore-buy:
+- <gray>Купленный, твой навсегда
+- '<gray>Члены: <white>{members}</white> · Перепродажа: <white>{resale}'
+- <gray>{size} блоков · {world} {where}
+plots-lore-member:
+- '<gray>Вы являетесь участником, владельцем: <white>{owner}'
+- <gray>{size} блоков · {world} {where}
+plots-click:
+- <yellow>Нажмите, чтобы открыть
+plots-none: <gray>У вас пока нет сюжетов
+plots-none-lore:
+- <gray>Аренда или покупка одного на знаке участка
+- <gray>Или найти его на рынке ниже.
+plots-market: <green>Заговоры на предложение
+plots-market-lore:
+- <gray>Все бесплатные участки и участки для перепродажи.
+plots-yes: включено
+plots-no: нет
+plots-back: <gray>Назад
+plot-title: Участок {name}
+plot-extend: <green>расширять
+plot-extend-lore:
+- <gray>Платите {price} за {period} больше.
+- <gray>Теперь до <white>{until}
+plot-renew-on: '<green>Автообновление: on'
+plot-renew-off: '<gray>Автообновление: выключено'
+plot-renew-lore:
+- <gray>Выплатить {price} с вашего баланса
+- <gray>Когда рента заканчивается. Нажмите, чтобы переключиться.
+plot-members: <aqua>Члены ({members})
+plot-members-lore:
+- <gray>Добавить или удалить игроков
+- <gray>Кто может здесь строить.
+plot-show: <yellow>Показать границу
+plot-show-lore:
+- <gray>Частицы вдоль края, 10 секунд.
+plot-teleport: <light_purple>Иди туда
+plot-teleport-lore:
+- <gray>Телепортируйтесь к знаку сюжета.
+plot-teleported: <green>Добро пожаловать на {name}.
+plot-resale: <gold>Продать игроку
+plot-resale-lore:
+- <gray>Назовите цену, другие игроки могут купить
+- <gray>на своем знаке или на рынке.
+plot-resale-stop: <gold>Прекратить продажу ({resale})
+plot-resale-stop-lore:
+- <gray>Нажмите, чтобы вернуть предложение.
+plot-leave: <red>Сдаваться
+plot-sell: <red>Продать обратно
+plot-leave-lore:
+- <gray>Сюжет снова становится свободным.
+- <gray>Вы получите {refund} обратно.
+members-title: Члены {name}
+member-name: <aqua>{player}
+member-lore:
+- <gray>Может строиться на {name}.
+- <red>Нажмите, чтобы удалить
+member-add: <green>Добавить член
+member-add-lore:
+- <gray>Введите имя игрока.
+- '<gray>Совет: проприсесть + щелкнуть правой кнопкой мыши игрока на вашем участке.'
+member-prompt-title: Добавить член
+member-prompt: 'Имя игрока, который может построить на вашем участке:'
+leave-confirm-title: Отказаться от {name}?
+leave-confirm: Сюжет {name} снова становится бесплатным, и вы получаете {refund} обратно. Это нельзя отменить.
+sign-resale-1: <dark_green>Перепродажа
+sign-resale-2: <black>{price}
+info-resale: <gold>{owner} продано {name} <white>{price}</white>. Нажмите на знак, чтобы купить его.
+enter-resale: <gold>{name}</gold> <gray>– {owner}</gray> <green>Продается за {price}
+resale-confirm-title: Купить {name}?
+resale-confirm-buy: '{owner} продает вам участок {name} за {price}. Тогда он ваш навсегда; члены и автообновление сбрасываются.'
+resale-confirm-rent: '{owner} передает арендованный участок {name} вам за {price}. Вы берете на себя оплачиваемое время до
+  {until}; члены и автообновление сбрасываются.'
+resale-gone: <red>{name} больше не предлагается по этой цене.
+resale-bought: <green>Ты купил <yellow>{name}</yellow> от {owner} за {price}.
+resale-sold: <green>{player} купили участок {name}, вы получили {price}.
+resale-disabled: <red>Игроки не могут продавать участки друг другу на этом сервере.
+resale-not-offered: <red>{name} не продается.
+resale-withdrawn: <gray>{name} больше не продается.
+resale-no-rented: <red>Только купленные участки могут быть проданы другим игрокам.
+resale-too-expensive: <red>Самая высокая разрешенная цена - {max}.
+resale-offered: <green>{name} Теперь предлагается для {price}; Ты получишь {share}. Другие игроки покупают его на знаке или
+  в /estates market.
+resale-prompt-title: Продать участок
+resale-prompt: 'Цена, которую другие игроки платят за ваш сюжет:'
+vmenu-market: Аренда/покупка участков
+vmenu-market-desc: Все участки в аренду, на продажу и от игроков, с фильтрами
+market-title: Предлагаемые участки ({count}) - {page}/{pages}
+market-detail-title: Участок {name}
+market-name: <gold>{name} <gray>({type})
+market-type-rent: арендовать
+market-type-buy: для продажи
+market-type-resale: Игрок предлагает
+market-line-rent:
+- '<green>Аренда: <white>{price}</white> за {period}'
+market-line-ahead:
+- <gray>Оплатить до {ahead} вперед, продлить на вывеске
+market-line-buy:
+- '<green>Цена: <white>{price}</white>Твой для добра'
+market-line-resale-buy:
+- '<gold>Предлагается {owner}: <white>{price}</white>Твой для добра'
+market-line-resale-rent:
+- '<gold>Пройдено {owner}: <white>{price}'
+market-line-resale-until:
+- <gray>Арендная плата до {until}, затем {rent} за {period}
+- <gray>(до {ahead})
+market-line-tax:
+- <gray>Продавец получает {share}, {tax} % идет на сервер
+market-line-size-full:
+- '<gray>Размер: <white>{width}×{length}</white> ({area} м2), основа неба'
+market-line-size:
+- '<gray>Размер: <white>{width}×{length}</white> ({area} м2), высота {height} (Y {low} - {high})'
+market-line-where:
+- '<gray>Где: <white>{world}</white> {x} {z}'
+market-line-distance:
+- <gray>{distance} блоков {direction}
+market-line-other-world:
+- <gray>В другом мире
+market-line-members-free:
+- <gray>Игроки, которые могут создавать
+market-line-members-resale:
+- '<gray>Участники: {members}, сброс при покупке'
+market-line-snapshot:
+- <aqua>Восстанавливается в своем первоначальном виде, когда он становится свободным
+market-line-no-economy:
+- '<red>Недоступно: не установлен плагин экономичности'
+market-line-own:
+- <gray>Это ваше собственное предложение
+market-line-click:
+- <yellow>Нажмите для деталей
+market-filter-lore:
+- '<gray>Left-click: next · right-click: back'
+market-filter-kind: '<aqua>Тип: <white>{value}'
+market-filter-world: '<aqua>Мир: <white>{value}'
+market-filter-price: '<aqua>Цена: <white>{value}'
+market-filter-size: '<aqua>Размер: <white>{value}'
+market-filter-size-lore:
+- <gray>Небольшие до {small} м2, большие от {large} м2
+market-filter-sort: '<aqua>Сортировать: <white>{value}'
+market-kind-all: Все предложения
+market-kind-rent: арендовать
+market-kind-buy: для продажи
+market-kind-resale: от игроков
+market-world-all: Все миры
+market-price-any: любой
+market-price-up: до {max}
+market-price-between: '{min} - {max}'
+market-price-above: более {min}
+market-size-any: любой
+market-size-small: маленький
+market-size-medium: средний
+market-size-large: большой
+market-sort-price: Самый дешевый первый
+market-sort-size: Первый по величине
+market-sort-distance: Ближайший к первой
+market-sort-newest: Первый новый
+market-sort-period: Самый короткий срок аренды первый
+market-prev: <gray>Предыдущая страница ({page}/{pages})
+market-next: <gray>Следующая страница ({page}/{pages})
+market-reset: <red>Сброс фильтров
+market-my-plots: <green>Мои сюжеты
+market-empty: <gray>Никаких сюжетных матчей
+market-empty-lore:
+- <gray>Измените фильтры ниже.
+market-rent: <green>Аренда за {price}
+market-rent-lore:
+- <gray>Первый {period} сейчас; продлевать на знаке
+- <gray>или в /estates menu, вплоть до {ahead} впереди.
+- <yellow>Нажмите, чтобы подтвердить
+market-buy: <green>Купить {price}
+market-buy-lore:
+- <gray>Тогда сюжет будет твоим навсегда.
+- <yellow>Нажмите, чтобы подтвердить
+market-buy-resale: <gold>Купить у {owner} за {price}
+market-buy-resale-lore:
+- <gray>Деньги поступают в {owner}.
+- <yellow>Нажмите, чтобы подтвердить
+market-own: <gray>Ваше собственное предложение
+market-own-lore:
+- <gray>Изменить или снять его в /estates menu.
+market-unavailable: <red>Недоступно
+market-unavailable-lore:
+- <gray>Плагин эконом не устанавливается,
+- <gray>Таким образом, можно брать только бесплатные участки.
+market-no-permission: <red>Вы не можете арендовать или купить участки
+market-confirm-rent-title: Аренда {name}?
+market-confirm-rent: Вы арендуете {name} ({size}, {world}) за {price} за {period}. Первый период оплачивается сейчас и длится
+  до {until}; вы можете заплатить до {ahead} вперед.
+market-confirm-buy-title: Купить {name}?
+market-confirm-buy: Вы покупаете {name} ({size}, {world}) за {price}. Тогда он твой навсегда.
+market-gone: <red>{name} больше не предлагается.
+market-enter-chat: <gray>{name} предлагается за {price}.
+market-enter-button: <green>[Show offer]
+market-enter-hover: <gray>Открыто {name} на рынке участков
+direction-n: север
+direction-ne: северо-восточный
+direction-e: восток
+direction-se: юго-восточный
+direction-s: юг
+direction-sw: юго-западный
+direction-w: запад
+direction-nw: северо-западный
+commands:
+  estates:
+    description: 'Участки: арендовать, покупать, продавать и управлять участками'
+    aliases: []
+    sub:
+      menu:
+        name: menu
+        aliases: []
+        description: Откройте меню сюжета со своими сюжетами
+      info:
+        name: info
+        aliases: []
+        description: Подробности сюжета, в котором вы стоите, или названного сюжета
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: Все сюжеты, только бесплатные или только ваши
+        args:
+          filter: All | Free | Мой
+      market:
+        name: market
+        aliases: []
+        description: Рынок сюжета, или страница одного сюжета на предложение
+        args:
+          plot: PLOT
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Оповещения об участках: следить за участками или задать цену"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Следить за участком или перестать (без имени — тот, где вы стоите)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Сообщать о любом участке до этой цены (off = нет)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Аукционы участков: список, ставка, запуск, отмена"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Сделать ставку на участок на аукционе"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Админ: выставить свободный участок на аукцион"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Админ: отменить аукцион и вернуть ставку"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: Показать границу участка на десять секунд
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: Пусть игрок строит свой сюжет
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: Уберите права члена на строительство
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: Отдайте свой сюжет другому игроку
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: Оплатить аренду еще на один срок
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: Переключение автоматического продления аренды на или вне
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: Предложите свой сюжет другим игрокам по цене; вылет возвращает предложение
+        args:
+          price: PRICE |off
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: Приветственная линия для игроков, идущих в сюжет, в котором вы стоите; off удаляет его
+        args:
+          text: TEXT |off
+      leave:
+        name: leave
+        aliases: []
+        description: Откажитесь от арендованного участка (возврат за неиспользованное время)
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: Продать купленный участок обратно на сервер
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: Оставьте сюжет, членом которого вы являетесь
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: Дайте временный доступ к зданию и контейнеру; отмените его
+        args:
+          player: PLAYER
+          duration: DURATION |off
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: Список активных гостей и сроки их доступа
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: 'Первый угол нового сюжета: блок, на который вы смотрите'
+      pos2:
+        name: pos2
+        aliases: []
+        description: 'Второй угол нового сюжета: блок, на который вы смотрите'
+      create:
+        name: create
+        aliases: []
+        description: Создайте из двух углов
+        args:
+          name: NAME
+          mode: Аренда | Купить
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: Удалить сюжет и очистить его признаки
+        args:
+          plot: PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: Изменить цену участка
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: 'Бесплатный участок: владелец и члены удалены'
+        args:
+          plot: PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: Сохранить блоки участка для последующего восстановления
+        args:
+          plot: PLOT
+      restore:
+        name: restore
+        aliases: []
+        description: Положите сохраненные блоки сюжета обратно
+        args:
+          plot: PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: Перезагрузка конфигураций, сюжетов и языковых файлов
+      role:
+        name: role
+        aliases: []
+        description: "Введите ИГРОК visitor/container/build on/off. Права независимы. Участники сохраняют полный доступ."
+      roles:
+        name: roles
+        aliases: []
+        description: "Права участка"
+    values:
+      free: свободный
+      mine: шахта
+      rent: арендовать
+      buy: купить
+      full: полный
+guest-added: <green>{player} может строить и использовать контейнеры на {name} до {until}.
+guest-removed: <green>Доступ для гостей {player} на {name} удален. Постоянное членство остается неизменным.
+guest-duration: <red>Используйте положительную продолжительность, такую как 1h или 1d, максимум {max}.
+guest-refused: <red>Владельцы и постоянные члены не могут быть гостями. Допускается не более {max} активных гостей.
+guests-header: '<gold>{name}: {count} активных гостей'
+guests-entry: '<gray>{player}: доступ до {until}'
+info-bounds: '<gray>Мир: {world} · Границы (XYZ): {min} - {max}'
+
+roles-title: "Права участка"
+roles-prompt: "Введите ИГРОК visitor/container/build on/off. Права независимы. Участники сохраняют полный доступ."
+roles-usage: "/estates role ИГРОК visitor/container/build on/off [УЧАСТОК]; /estates roles [УЧАСТОК]"
+roles-refused: "Выберите не участника без временного права строительства; не более 50 человек."
+roles-storage: "Сохранить не удалось; прежние права остаются."
+roles-saved: "Права {player} на {name} сохранены."
+roles-header: "Независимые права на {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Посетитель: двери, кнопки, плиты"
+roles-container: "Доступ к контейнерам"
+roles-build: "Строительство"
+auction:
+  disabled: "<gray>Аукционы участков на этом сервере отключены."
+  none: "<gray>Сейчас ни один участок не выставлен на аукцион."
+  row: "<gold>{name}</gold> <gray>· лучшая ставка {bid} от {bidder} · следующая от {next} · ставок: {bids} · конец через {time}"
+  row-empty: "<gold>{name}</gold> <gray>· ставок нет, от {next} · конец через {time}"
+  usage: "<gray>/estates auction [bid УЧАСТОК СУММА | start УЧАСТОК ЧАСЫ [МИНИМУМ] | cancel УЧАСТОК]"
+  owned: "<red>У {name} есть владелец, его нельзя выставить на аукцион."
+  already: "<red>{name} уже на аукционе."
+  started: "<green>Аукцион {name} начат: {hours} ч, минимум {minimum}."
+  announce: "<gold>🏠 Аукцион: участок {name} в {world}, от {minimum}, {hours} ч. <yellow>/estates auction"
+  unknown: "<red>{name} не на аукционе."
+  own: "<red>У вас уже лучшая ставка."
+  low: "<red>Ставка не меньше {next}."
+  closed: "<red>Этот аукцион закончился."
+  bid: "<green>🏠 Ваша ставка {bid} на {name}. Конец через {time}."
+  outbid: "<gold>🏠 Вашу ставку на {name} перебили ({bid}); ваши {refund} возвращены."
+  outbid-inbox: "Вашу ставку на участок {name} перебили ({bid}); ваши {refund} возвращены."
+  won: "<gold>🏠 Аукцион выигран: участок {name} ваш за {bid}!"
+  won-inbox: "Вы выиграли аукцион за участок {name} ({bid}). Теперь он ваш."
+  cancelled: "<gray>🏠 Аукцион {name} отменён; ваши {refund} возвращены."
+  cancelled-inbox: "Аукцион участка {name} отменён; ваши {refund} возвращены."
+  cancel-done: "<green>Аукцион {name} отменён."
+  running: "<red>{name} на аукционе – ставьте командой /estates auction bid {name} СУММА."
+  storage: "<red>Не удалось сохранить аукционы; ничего не изменено."
+alert:
+  free: "<gold>🏠 Участок {name} в {world} свободен – {price}. <yellow>[Показать на рынке]"
+  resale: "<gold>🏠 Участок {name} в {world} продаётся – {price}. <yellow>[Показать на рынке]"
+  free-inbox: "Участок {name} в {world} освободился ({price}). См. /estates market."
+  resale-inbox: "Участок {name} в {world} выставлен на продажу ({price}). См. /estates market."
+  none: "<gray>У вас нет оповещений. /estates alerts watch [участок] или /estates alerts price СУММА"
+  watching: "<gray>Отслеживаются: <white>{plots}"
+  price-set: "<green>Ценовое оповещение: любой участок до {price}."
+  price-off: "<gray>Ценовое оповещение снято."
+  watch-on: "<green>Вы узнаете, когда {name} станет доступен."
+  watch-off: "<gray>Вы больше не следите за {name}."
+  watch-full: "<red>Можно следить максимум за {max} участками."
+  usage: "<gray>/estates alerts [watch [участок] | price СУММА|off]"
+  disabled: "<gray>Оповещения об участках на этом сервере отключены."
+panel:
+  price: "Цена"
+  members: "Участники"
+  world: "Мир"
+  size: "Размер"
+  sort: "Сортировка"
+  area: "Площадь (блоки)"
+  no-members: "Участников пока нет"
+  remove-member: "Удалить участника"
+  remove-confirm: "Удалить {player} из {name}?"
+  extend-confirm: "Заплатить {price} ещё за {period}?"
+  buy-confirm: "Продолжить с участком {name} за {price}?"

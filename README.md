@@ -1,0 +1,99 @@
+# Vystorm Estates
+
+**Rent and sell plots with signs. No WorldGuard needed.** Mark an area, create a plot, put up a sign: players rent or buy with one click, extend by clicking again, invite friends and get a refund when they leave. Rents run out on their own and the plot goes back on the market.
+
+- Plots are cuboids, by default from bedrock to sky (only the ground area matters). Overlaps are refused; nested plots work (the smaller one wins).
+- Rent per period (`7d`, `12h`, `2w` …) with a maximum time ahead, or buy once. Prices through Vault, so any economy plugin works (also XPVaultEconomy). Free plots work without Vault.
+- Sign shows the state live: for rent/sale with price, or tenant and end date. Right-click rents/buys or extends, sneak + right-click shows info.
+- Built-in protection: only owner and members build, use doors, chests, buttons, buckets, frames and armour stands. Unowned plots stay locked, explosions spare plots, water, lava and pistons cannot cross plot borders (each can be switched off).
+- Owners: `/estates add|remove <player>`, `extend`, `leave` (refund of unused time), `sell` (refund share of the price), `info`, `list free|mine`.
+- **Leave a membership:** `/estates resign [plot]` removes your own membership and building access from someone else's plot, even while the owner is offline. Omit the name for the plot you stand in; tab completion lists your memberships. Owners must still use `leave` or `sell` to give up a plot. German: `austreten`; Chinese: `退出成员`. No new config keys.
+- **Temporary guests:** `/estates guest PLAYER DURATION [plot]` gives a helper building and container access (e.g. `2h` or `1d`); `/estates guest PLAYER off [plot]` revokes it and `/estates guests [plot]` lists active guests with deadlines. Omit the plot to use your current location. Rights expire even while offline and survive restarts; guests cannot manage the plot and do not prevent inactivity reclamation. Renewing a guest replaces the deadline from now. Adding them as a permanent member removes the timer; `remove` revokes both kinds of access. All guest rights are cleared on ownership changes. German: `gast`, `gaeste`; Chinese: `访客`, `访客列表`.
+- Greetings: `/estates greeting Fresh bread daily!` sets a welcome line that players see in the action bar when they walk into your plot (`off` removes it).
+- **Plot menu:** `/estates` (or `/estates menu`, or the Vystorm Core main menu → Economy → My plots) shows all your plots and the plots you are a member of. Click one for buttons: extend, auto-renew on/off, members (click a head to remove, type a name to add), show border, go there, sell to a player and give up — with a confirmation that shows your refund. No commands to remember.
+- **Sell plots to other players:** `/estates resell 500` (or the menu button) puts your plot up for sale. The sign switches to "Resale 500", the plot shows up in `/estates market`, and players walking in see the offer. A buyer clicks the sign and confirms; the money goes straight to the seller, even while offline. Rented plots can be passed on with their remaining paid time (switchable), the server can keep a tax share, and a maximum price can be set. `/estates resell off` takes the offer back.
+- Player menu (Vystorm Core): stand on your plot, sneak + right-click a player with an empty hand and add or remove them as member with one click.
+- Every plot is published in Vystorm Core's shared region register (kind `estate`, owner, rent/buy), so other Vystorm plugins know who owns a spot.
+- **Plot market:** `/estates market` shows every plot for rent, for sale and from players in one menu, with filters, sorting and pages. Rent or buy right there; see below.
+- **Auctions:** an admin puts a free plot up with `/estates auction start <plot> <hours> [minimum]` and cancels it with `/estates auction cancel <plot>`. Players see all running auctions with `/estates auction` and bid with `/estates auction bid <plot> <amount>`. The highest bid is held back from the bidder and returned when someone outbids them; a bid shortly before the end extends the auction a little, and at the deadline the highest bidder gets the plot (a rent plot starts with its first period). Settings are in the `auctions:` section of `config.yml`.
+- Auto-renew: `/estates autorenew` pays the next period from the owner's balance when the rent runs out, even while offline.
+- Snapshots: `/estates snapshot PLOT` saves how a plot looks; whenever it becomes free again it is rebuilt exactly like that, spread over ticks.
+- `/estates show` draws the border with particles, `/estates transfer PLAYER` hands a plot over, walking into a plot shows owner or price.
+- Plot limit per player through `vystormestates.limit.<n>`; owners are warned before their rent ends.
+- Inactive owners: with `inactive-owners.free-after: 60d` a plot goes back on the market when neither owner nor members were online for 60 days (off by default).
+- Admins: `/estates pos1`, `pos2`, `create <name> <rent|buy> <price> [period] [max-ahead] [full-height]`, `delete`, `setprice`, `reset`, `reload`.
+- Texts in seven languages (`lang/en.yml`, `de`, `fr`, `it`, `pt_br`, `ru` and `zh_cn`) through the Vystorm Core language system (player language, `/vadmin language audit`); `config.yml` is editable in game with `/vadmin config`.
+- Paper/Purpur 1.20.6 through 26.x, Java 21 bytecode (use the Java version required by your server). Needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.64.0+ (free); Vault optional.
+
+On servers without Paper Dialogs, confirmations and member/resale text prompts use Core's chat fallback. Plot and market chest menus, protection and transactions remain available. Snapshot restoration skips block types or states that the running server does not recognize. On dialog-capable servers, native dialogs remain unchanged; Core selects the implementation by available API classes.
+
+## Plot alerts (1.14.0)
+
+`/estates alerts watch [plot]` and `/estates alerts price <amount>`: get told (or find it in your inbox) when a watched plot or any plot within your price becomes free or goes up for sale.
+
+## Plot market
+
+One menu for everything on offer. Open it with `/estates market`, the button in `/estates`, the Vystorm Core main menu (Economy → Rent/buy plots) or the **[Show offer]** button in chat when you walk into a free plot.
+
+- **Tabs and filters:** all offers / for rent / for sale / from players, world, price range (presets set in the config), size (small, medium, large by ground area). Left-click a filter for the next option, right-click to go back.
+- **Sorting:** cheapest, largest, nearest, newest or shortest rent period first. Pages when there are more plots than fit.
+- **Every plot at a glance:** name and type, price (rent with period and how far ahead you can pay; player offers with seller, paid rent time and the server tax), size (width × length, area, full height or not), world and coordinates with distance and direction from you, members, and whether the plot is rebuilt to its original look when it becomes free.
+- **Detail page:** rent or buy straight from the menu with a confirmation that shows price and period. It is the same purchase as at the sign: same limits (`vystormestates.limit.<n>`), same Vault payment, same resale hand-over. Also: show the border with particles (only you see them) and teleport in front of the sign (`vystormestates.teleport`).
+- Respects everything else: without an economy plugin only free plots can be taken, plots in unloaded worlds are hidden, your own offers cannot be bought by yourself, and players without `vystormestates.use` can look but not buy.
+
+## Permissions
+
+| | |
+|---|---|
+| `vystormestates.use` | rent, buy, manage own plots, leave memberships (`resign`), manage temporary guests, plot menu (everyone) |
+| `vystormestates.resell` | offer own plots to other players (everyone) |
+| `vystormestates.teleport` | teleport from `/estates market` and the plot menu (everyone) |
+| `vystormestates.limit.<n>` | plots per player |
+| `vystormestates.admin` | create plots, link signs (op) |
+| `vystormestates.bypass` | build everywhere, manage all plots (op) |
+
+## Config
+
+| Key | Default | |
+|---|---|---|
+| `guests.max-duration` | `7d` | longest temporary grant; existing deadlines stay unchanged on reload |
+| `guests.max-per-plot` | `10` | active guests per plot; 0 prevents new guests, existing guests can still be renewed |
+| `plot-menu` | `true` | `/estates menu`, plain `/estates` and the Core main menu entry |
+| `resale.enabled` | `true` | players may sell plots to each other (needs Vault) |
+| `resale.rented-plots` | `true` | rented plots can be passed on with their remaining paid time; switching it off withdraws open offers of rented plots on the next start or reload |
+| `resale.tax` | `0.0` | share of the price the server keeps (0.1 = 10 %) |
+| `resale.max-price` | `0` | highest price a player may ask, 0 = no limit |
+| `market.sort` | `price` | sort order when the market opens: `price`, `size`, `distance`, `newest`, `period` |
+| `market.page-size` | `45` | plots per page (9 to 45) |
+| `market.show-distance` | `true` | distance and direction line on every plot |
+| `market.price-steps` | `[100, 1000, 10000]` | limits of the price filter presets |
+| `market.size-small` / `market.size-large` | `256` / `1024` | ground area (m²) up to which a plot is small / from which it is large |
+| `market.enter-button` | `true` | chat button to the offer when walking into a free plot or a player offer |
+
+## Building
+
+`./gradlew build` → `build/libs/VystormEstates-<version>.jar`
+
+Build with JDK 25; all Java sources target release 21. Supply Core 0.64.0+ with `-PvystormCoreJar=<path-to-core.jar>` (default: `libs/Vystorm_Core.jar`). `check` includes `compat1206`, compiling all main sources against local Paper 1.20.6 jars, and `test1206`, running compatibility tests against those libraries. Set `-Ppaper1206Libraries=<libraries-directory>` if they are not at `<home>/source/tools/smoke-1206/libraries`. These checks work offline with cached Gradle dependencies. Modern Paper adapters are supplied by Core's compatibility module; Estates needs no separate adapter source set.
+
+## Plot bounds and damaged data
+
+`/estates info [plot]` also shows the world and both inclusive XYZ corners. The existing information permissions apply.
+
+Invalid plot records are logged, remain inactive, and are preserved during saves of other plots; their names cannot be reused until repaired while the server is stopped. If the entire `plots` value is malformed, saving is disabled until restart and the file is left unchanged. This preserves repairable data; it does not restore protection for an invalid plot.
+
+
+## Free feature update 1.11.0
+
+Add independent plot roles through `/estates role <player> <visitor|container|build> <on|off> [plot]`, `/estates roles [plot]` and the plot menu's access-role editor. Only the current owner or a player with the existing bypass permission can manage roles; role holders never gain plot management rights.
+
+Visitor access permits doors, gates, buttons and pressure plates. Container access permits opening and using containers, including inventory holders on entities. Build access permits block and decoration changes; breaking a container also requires container access, so a builder cannot bypass the separate storage right by collecting its drops. Visitor interaction does not grant use of the held tool/item. Role changes immediately affect already-open container clicks and drags.
+
+Owners, existing permanent members and unexpired temporary builders retain their previous full access. Roles apply only to non-members without temporary builder status and are independent grants, not deny overrides. There are at most 50 role holders per plot. Existing public walking/entry behavior is unchanged. Role records are saved in the existing `estates.yml`; security changes wait for older queued snapshots and are written before confirmation, with rollback on write failure. Transfer, sale, expiry and owner removal clear the grants. No new economy or ownership system is introduced.
+
+## License
+
+Copyright (c) 2026 Esoren / Vystorm
+
+Versions after 1.17.0 are licensed under the GNU General Public License v3.0 (GPL-3.0), see [LICENSE](LICENSE).
+Version 1.17.0 and earlier were released under the MIT License ([LICENSE-MIT-until-1.17.0.txt](LICENSE-MIT-until-1.17.0.txt)) and stay available under those terms.

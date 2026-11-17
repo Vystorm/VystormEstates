@@ -1,0 +1,12 @@
+title: 'Estates'
+pages:
+  - title: 'Rent or buy a plot'
+    text: |
+      Plots are offered on signs. Right-click a sign to rent or buy the plot; /estates market lists everything on offer.
+  - title: 'Your plots'
+    text: |
+      /estates opens your plots: add members who may build, renew rent automatically and set a welcome message.
+  - title: 'Sell and borders'
+    text: |
+      Offer your plot to others for a price, and show a plot’s border for ten seconds when you need it.
+      Type /estates help to see every command.

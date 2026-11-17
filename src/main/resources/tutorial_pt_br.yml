@@ -1,0 +1,12 @@
+title: 'Terrenos'
+pages:
+  - title: 'Alugar ou comprar um terreno'
+    text: |
+      Terrenos são oferecidos em placas. Clique com o botão direito para alugar ou comprar; /estates market lista as ofertas.
+  - title: 'Seus terrenos'
+    text: |
+      /estates abre seus terrenos: adicione membros, renove o aluguel e defina uma saudação.
+  - title: 'Vender e limites'
+    text: |
+      Ofereça seu terreno à venda e mostre os limites por dez segundos.
+      Digite /estates help para ver todos os comandos.
