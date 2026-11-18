@@ -22,8 +22,16 @@ final class PlotPanel {
     record Row(String key, String name, Material icon, String owner) {}
     record Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew,
                   boolean resale, boolean offered, boolean teleport, int members, String price, String refund,
-                  String resalePrice, String period) {}
-    record Overview(List<Row> rows, String selected, Detail detail, int count, int page, int pages) {}
+                  String resalePrice, String period, boolean renewOn, boolean membersOn, boolean rolesOn, boolean leaveOn, boolean borderOn) {
+        /** Every button of a switched-on feature. */
+        Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew, boolean resale, boolean offered, boolean teleport,
+               int members, String price, String refund, String resalePrice, String period) {
+            this(name, lines, manages, rent, renew, resale, offered, teleport, members, price, refund, resalePrice, period, true, true, true, true, true);
+        }
+    }
+    record Overview(List<Row> rows, String selected, Detail detail, int count, int page, int pages, boolean market) {
+        Overview(List<Row> rows, String selected, Detail detail, int count, int page, int pages) { this(rows, selected, detail, count, page, pages, true); }
+    }
     record Member(String key, String name, boolean removable) {}
     record Members(String plot, List<Member> rows, String selected, int page, int pages) {}
 
@@ -57,13 +65,13 @@ final class PlotPanel {
     private boolean manages(Player p, Plot plot) { return PlotMenu.manages(plot, p.getUniqueId(), p.hasPermission("vystormestates.bypass")); }
     private boolean visible(Player p, Plot plot) {
         return plot != null && plugin.plotNamed(plot.name) == plot && plot.owned()
-                && (manages(p, plot) || plot.members.contains(p.getUniqueId()));
+                && (manages(p, plot) || EstatesPlugin.enabled(plugin, Feature.MEMBERS) && plot.members.contains(p.getUniqueId()));
     }
 
     Panel renderOverview(PanelContext ctx) {
         Player p = ctx.player();
         if (!access(p)) return unavailable(ctx);
-        List<Plot> all = PlotMenu.plotsOf(plugin.plotList(), p.getUniqueId());
+        List<Plot> all = PlotMenu.plotsOf(plugin.plotList(), p.getUniqueId(), EstatesPlugin.enabled(plugin, Feature.MEMBERS));
         int count = Market.pages(all.size(), PAGE_SIZE);
         int page = Math.clamp(pages.getOrDefault(p.getUniqueId(), 0), 0, count - 1);
         List<Plot> slice = Market.page(all, page, PAGE_SIZE);
@@ -71,7 +79,8 @@ final class PlotPanel {
         List<Row> rows = slice.stream().map(it -> new Row(key(it.name), it.name,
                 p.getUniqueId().equals(it.owner) ? it.mode == Plot.Mode.RENT ? Material.OAK_SIGN : Material.EMERALD : Material.OAK_DOOR,
                 it.ownerName == null ? "-" : it.ownerName)).toList();
-        Overview data = new Overview(rows, chosen == null ? null : key(chosen.name), chosen == null ? null : detail(p, chosen), all.size(), page, count);
+        Overview data = new Overview(rows, chosen == null ? null : key(chosen.name), chosen == null ? null : detail(p, chosen), all.size(), page, count,
+                EstatesPlugin.enabled(plugin, Feature.MARKET));
         Actions bound = actions(chosen);
         return overview(ctx, data, (viewer, action, value) -> {
             if (!access(viewer)) return denied(viewer);
@@ -131,8 +140,10 @@ final class PlotPanel {
         String lore = !manages(p, plot) ? "plots-lore-member" : plot.mode == Plot.Mode.RENT ? "plots-lore-rent" : "plots-lore-buy";
         return new Detail(plot.name, plugin.lang().lines(p, lore, PlotMenu.placeholders(plugin, p, plot)), manages(p, plot),
                 plot.mode == Plot.Mode.RENT, plot.autoRenew, plugin.resaleAllowed(p, plot), plot.forResale(),
-                p.hasPermission("vystormestates.teleport"), plot.members.size(), plugin.money(plot.price),
-                plugin.money(plugin.leaveRefund(plot)), plugin.money(plot.resalePrice), Durations.format(plot.period));
+                p.hasPermission("vystormestates.teleport") && EstatesPlugin.enabled(plugin, Feature.TELEPORT), plot.members.size(), plugin.money(plot.price),
+                plugin.money(plugin.leaveRefund(plot)), plugin.money(plot.resalePrice), Durations.format(plot.period),
+                EstatesPlugin.enabled(plugin, Feature.AUTO_RENEW), EstatesPlugin.enabled(plugin, Feature.MEMBERS), EstatesPlugin.enabled(plugin, Feature.ROLES),
+                EstatesPlugin.enabled(plugin, Feature.LEAVE), EstatesPlugin.enabled(plugin, Feature.BORDER));
     }
 
     /** Re-check identity, permissions and current ownership even after closeAndThen's deferred callback. */
@@ -149,12 +160,12 @@ final class PlotPanel {
 
     Result act(Player p, Plot plot, String op, Object value) {
         if (!access(p) || !p.isOnline()) return denied(p);
-        if (op.equals("market")) { MarketMenu.open(plugin, p); return Result.ok(); }
+        if (op.equals("market")) { if (!EstatesPlugin.enabled(plugin, Feature.MARKET)) return denied(p); MarketMenu.open(plugin, p); return Result.ok(); }
         if (op.equals("back")) { PlotMenu.overview(plugin, p); return Result.ok(); }
         if (!visible(p, plot)) return denied(p);
-        if (op.equals("show")) { plugin.showBorder(p, plot); return Result.ok(); }
+        if (op.equals("show")) { if (!EstatesPlugin.enabled(plugin, Feature.BORDER)) return denied(p); plugin.showBorder(p, plot); return Result.ok(); }
         if (op.equals("teleport")) {
-            if (!p.hasPermission("vystormestates.teleport")) return denied(p);
+            if (!p.hasPermission("vystormestates.teleport") || !EstatesPlugin.enabled(plugin, Feature.TELEPORT)) return denied(p);
             MarketMenu.teleport(plugin, p, plot); return Result.ok();
         }
         if (!manages(p, plot)) return denied(p);
@@ -168,7 +179,7 @@ final class PlotPanel {
                 plugin.ownerAction(p, "extend", plot.name);
             }
             case "renew" -> {
-                if (plot.mode != Plot.Mode.RENT || !(value instanceof Boolean on)) return denied(p);
+                if (plot.mode != Plot.Mode.RENT || !(value instanceof Boolean on) || !EstatesPlugin.enabled(plugin, Feature.AUTO_RENEW)) return denied(p);
                 if (plot.autoRenew != on) plugin.ownerAction(p, "autorenew", plot.name);
             }
             case "resale" -> {
@@ -221,11 +232,12 @@ final class PlotPanel {
         list.grow(2);
         Ui.Box right = data.detail() == null ? Ui.col().child(Ui.text(ctx.text("plots-none"))) : detail(ctx, data.detail(), actions);
         right.grow(3);
-        return Panel.page(ctx.text("plots-title", "count", data.count())).subtitle(ctx.text("vmenu-plots-desc"))
+        Panel panel = Panel.page(ctx.text("plots-title", "count", data.count())).subtitle(ctx.text("vmenu-plots-desc"))
                 .icon(Ui.item(Material.OAK_DOOR)).size(Panel.Size.LARGE).child(Ui.row().gap(8).children(list, right))
                 .footer(page(ctx, "plots-prev", data.page() - 1, data.pages(), "page", actions),
-                        button(ctx, "market", "plots-market", Material.MAP, actions, true).primary(),
                         page(ctx, "plots-next", data.page() + 1, data.pages(), "page", actions));
+        if (data.market()) panel.footer(button(ctx, "market", "plots-market", Material.MAP, actions, true).primary());
+        return panel;
     }
 
     static Ui.Box detail(PanelContext ctx, Detail d, Actions actions) {
@@ -237,20 +249,20 @@ final class PlotPanel {
             if (d.rent()) {
                 buttons.child(button(ctx, "extend", "plot-extend", Material.CLOCK, actions, false).primary()
                         .confirm(ctx.text("plot-extend"), ctx.text("panel.extend-confirm", "price", d.price(), "period", d.period())));
-                box.child(Ui.toggle("renew", ctx.text(d.renew() ? "plot-renew-on" : "plot-renew-off")).value(d.renew())
+                if (d.renewOn()) box.child(Ui.toggle("renew", ctx.text(d.renew() ? "plot-renew-on" : "plot-renew-off")).value(d.renew())
                         .onChange((a, on) -> change(a, actions, "renew", on)));
             }
-            buttons.child(button(ctx, "members", "member-prompt-title", Material.PLAYER_HEAD, actions, true)
+            if (d.membersOn()) buttons.child(button(ctx, "members", "member-prompt-title", Material.PLAYER_HEAD, actions, true)
                     .label(ctx.text("plot-members", "members", d.members())));
-            buttons.child(button(ctx, "roles", "roles-title", Material.IRON_DOOR, actions, true));
+            if (d.rolesOn()) buttons.child(button(ctx, "roles", "roles-title", Material.IRON_DOOR, actions, true));
             if (d.resale()) buttons.child(d.offered()
                     ? button(ctx, "withdraw", "plot-resale", Material.GOLD_INGOT, actions, false)
                         .label(ctx.text("plot-resale-stop", "resale", d.resalePrice()))
                     : button(ctx, "resale", "plot-resale", Material.GOLD_NUGGET, actions, true));
-            buttons.child(button(ctx, "leave", d.rent() ? "plot-leave" : "plot-sell", Material.BARRIER, actions, true).danger()
+            if (d.leaveOn()) buttons.child(button(ctx, "leave", d.rent() ? "plot-leave" : "plot-sell", Material.BARRIER, actions, true).danger()
                     .confirm(ctx.text("leave-confirm-title", "name", d.name()), ctx.text("leave-confirm", "name", d.name(), "refund", d.refund())));
         }
-        buttons.child(button(ctx, "show", "plot-show", Material.GLOWSTONE_DUST, actions, true));
+        if (d.borderOn()) buttons.child(button(ctx, "show", "plot-show", Material.GLOWSTONE_DUST, actions, true));
         if (d.teleport()) buttons.child(button(ctx, "teleport", "plot-teleport", Material.ENDER_PEARL, actions, true));
         return box.child(buttons);
     }

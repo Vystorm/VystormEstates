@@ -4,6 +4,22 @@
 # 3. Place a sign: first line [estate], second line the plot name (empty = the plot below the sign)
 # Players right-click the sign to rent or buy, click again to extend, sneak + right-click for info.
 # Payments go through Vault (any economy plugin). Without Vault only free plots (price 0) work.
+#
+# Every feature has an on/off switch (all on by default). They are listed in Vystorm Core's /vadmin features and
+# apply at once without a restart, except tutorial.enabled. A switched-off feature does nothing, its commands answer
+# "This feature is switched off on this server." and its placeholders are empty. Plots, members, guests, roles, offers,
+# auctions, alerts and snapshots stay saved and are used again when the switch is turned back on.
+
+# The whole plugin. Off: plots protect nothing, signs and menus do not react, rents do not run out, auctions do not
+# end, plots are withdrawn from Core's region register, and every /estates command except reload is switched off.
+# Time keeps running: a rent that ended while this was off ends at the next check after it is turned back on.
+plots:
+  enabled: true
+
+# Rent and buy signs. Off: plot signs do not react to clicks and new [estate] signs are not linked; the market still
+# rents and sells.
+signs:
+  enabled: true
 
 defaults:
   period: 7d
@@ -13,6 +29,9 @@ defaults:
 
 # How many plots one player may own. Per player or group: permission vystormestates.limit.<n> (largest wins).
 plots-per-player: 3
+# The plot limit above. Off: players may own any number of plots.
+plot-limit:
+  enabled: true
 
 refund:
   # /estates leave on a rented plot: this share of the unused paid time comes back
@@ -20,21 +39,70 @@ refund:
   # /estates sell on a bought plot: this share of the price comes back
   sell-bought: 0.5
 
+# Giving up a plot with /estates leave (rented) and /estates sell (bought), with the refund above. Off: the commands
+# and the menu button are switched off.
+leave:
+  enabled: true
+
 # Owners online are warned once per plot when their rent ends within this time.
 warn-before: 1d
+# The rent warning above. Off: no warning.
+rent-warnings:
+  enabled: true
+
+# /estates autorenew: the next period is paid from the owner's balance, also while offline. Off: the command and the
+# menu toggle are switched off and rents end as usual; the stored choice is kept.
+auto-renew:
+  enabled: true
 
 inactive-owners:
+  # Frees plots of owners who stayed away (free-after below). Off: nothing is freed, whatever free-after says.
+  enabled: true
   # A plot (rented or bought) becomes free again, without refund, when neither its owner nor a member was online
   # for this long, e.g. 60d. "0" = never. Players the server has never seen do not count as inactive.
   free-after: "0"
 
 protection:
+  # Plot protection: only owner, members, guests and players with a role build, open containers, use doors, buckets,
+  # item frames and armour stands. Off: plots protect nothing (unowned-plots needs this switch too).
+  enabled: true
   # Plots nobody owns can only be changed by admins (vystormestates.bypass).
   unowned-plots: true
   # Explosions do not destroy blocks inside plots.
   explosions: true
   # Water, lava and pistons cannot cross plot borders.
   fluids-and-pistons: true
+
+# Permanent members: /estates add|remove PLAYER, /estates resign, the members button and the Core player menu entry.
+# Off: members have no access and the commands and buttons are switched off; the member lists are kept.
+members:
+  enabled: true
+
+# Access roles for non-members: /estates role|roles. Off: roles grant nothing and the commands and the button are
+# switched off; the roles are kept.
+roles:
+  enabled: true
+
+# /estates transfer PLAYER hands a plot to another player. Off: the command is switched off.
+transfer:
+  enabled: true
+
+# /estates show and the border buttons draw the plot border with particles. Off: commands and buttons are switched off.
+border:
+  enabled: true
+
+# /estates info, /estates list and sneak + right-click on a sign. Off: they are switched off.
+info:
+  enabled: true
+
+# Teleport buttons in the market and the plot menu (still need the permission vystormestates.teleport). Off: no button.
+teleport:
+  enabled: true
+
+# Plots in Vystorm Core's shared region register, so other Vystorm plugins know who owns a spot. Off: the plots are
+# withdrawn from the register; enter messages, greetings and the market chat button need this switch.
+regions:
+  enabled: true
 
 date-format: "dd.MM. HH:mm"
 
@@ -48,6 +116,9 @@ greetings:
   max-length: 64
 
 snapshots:
+  # /estates snapshot and /estates restore (admin). Off: the commands are switched off, nothing is restored and a
+  # running restore pauses; saved snapshots are kept.
+  enabled: true
   # /estates snapshot <plot> saves how a plot looks; when it becomes free again (rent ended, left, sold, reset)
   # it is put back exactly like that, a few thousand blocks per tick.
   restore-when-freed: true
@@ -72,6 +143,8 @@ resale:
 market:
   # /estates market (also the plot menu button, the Vystorm Core main menu "Rent/buy plots" and the chat button when
   # walking into a plot on offer): all free plots and player offers with filters, sort orders and pages.
+  # Off: the command, the menu entries and the chat button are switched off; signs still rent and sell.
+  enabled: true
   # Sort order when the market opens: price, size, distance, newest, period
   sort: price
   # Plots per page (9 to 45); one row of filter buttons comes below.
@@ -89,6 +162,8 @@ market:
 # Temporary building and container access: /estates guest PLAYER DURATION|off [plot].
 # Existing deadlines are preserved when limits change; 0 guests prevents new entries.
 guests:
+  # Off: guests have no access and /estates guest|guests are switched off; the guest deadlines are kept.
+  enabled: true
   max-duration: 7d
   max-per-plot: 10
 
@@ -97,7 +172,7 @@ auctions:
   # with /estates auction bid <plot> <amount> and see all auctions with /estates auction. The highest bid is held back
   # from the bidder and returned when someone outbids them (chat or Core inbox). A bid in the last minutes extends the
   # auction a little. At the deadline the highest bidder gets the plot (rent plots: the first period). No bids = the
-  # plot stays free. /estates auction cancel <plot> returns the bid.
+  # plot stays free. /estates auction cancel <plot> returns the bid. Off: running auctions wait with their held bids.
   enabled: true
   # Smallest raise over the current bid.
   min-increment: 10
@@ -110,4 +185,8 @@ alerts:
   # Plot alerts: players watch plots (/estates alerts watch [plot]) or set a price limit (/estates alerts price 500).
   # When a watched plot becomes free or goes up for resale, or any plot within their limit does, they get a clickable
   # message – also later in the Vystorm Core inbox if they were offline. Stored in alerts.yml.
+  enabled: true
+
+# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Needs a server restart to apply.
+tutorial:
   enabled: true

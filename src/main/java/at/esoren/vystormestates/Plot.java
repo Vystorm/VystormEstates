@@ -81,8 +81,13 @@ public final class Plot {
     }
 
     public boolean may(UUID player, Role role, long now) {
-        return owned() && (player.equals(owner) || members.contains(player) || guests.getOrDefault(player, 0L) > now
-                || roles.getOrDefault(player, Set.of()).contains(role));
+        return may(player, role, now, true, true, true);
+    }
+
+    /** Like {@link #may(UUID, Role, long)}; members, guests or roles that are switched off grant nothing (they stay stored). */
+    public boolean may(UUID player, Role role, long now, boolean membersOn, boolean guestsOn, boolean rolesOn) {
+        return owned() && (player.equals(owner) || membersOn && members.contains(player) || guestsOn && guests.getOrDefault(player, 0L) > now
+                || rolesOn && roles.getOrDefault(player, Set.of()).contains(role));
     }
 
     boolean grantRole(UUID player, Role role, boolean enabled) {

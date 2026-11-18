@@ -1,0 +1,96 @@
+package at.esoren.vystormestates;
+
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import org.bukkit.configuration.ConfigurationSection;
+
+/**
+ * Every feature of the plugin with its on/off key in config.yml. All are on by default, so a config written before a
+ * key existed behaves as before. The description shown in {@code /vadmin features} is the language key
+ * {@code switches.<id>} (see {@link #description()}). Keys that existed before 1.19.0 keep their names.
+ */
+enum Feature {
+    /** Master switch: plots, signs, protection, menus, commands (except reload) and the timed checks. */
+    PLOTS("plots.enabled"),
+    SIGNS("signs.enabled"),
+    PROTECTION("protection.enabled"),
+    /** Older key that keeps its name; declared as a feature. */
+    UNOWNED("protection.unowned-plots"),
+    /** Older key that keeps its name; declared as a feature. */
+    EXPLOSIONS("protection.explosions"),
+    /** Older key that keeps its name; declared as a feature. */
+    FLUIDS("protection.fluids-and-pistons"),
+    MEMBERS("members.enabled"),
+    GUESTS("guests.enabled"),
+    ROLES("roles.enabled"),
+    LEAVE("leave.enabled"),
+    AUTO_RENEW("auto-renew.enabled"),
+    RENT_WARNINGS("rent-warnings.enabled"),
+    LIMIT("plot-limit.enabled"),
+    TRANSFER("transfer.enabled"),
+    BORDER("border.enabled"),
+    INFO("info.enabled"),
+    /** Older key that keeps its name; declared as a feature. */
+    ENTER_MESSAGES("enter-messages"),
+    GREETINGS("greetings.enabled"),
+    /** Older key that keeps its name; declared as a feature. */
+    PLOT_MENU("plot-menu"),
+    RESALE("resale.enabled"),
+    /** Older key that keeps its name; declared as a feature. */
+    RESALE_RENTED("resale.rented-plots"),
+    MARKET("market.enabled"),
+    /** Older key that keeps its name; declared as a feature. */
+    MARKET_DISTANCE("market.show-distance"),
+    /** Older key that keeps its name; declared as a feature. */
+    ENTER_BUTTON("market.enter-button"),
+    TELEPORT("teleport.enabled"),
+    AUCTIONS("auctions.enabled"),
+    /** Older key that keeps its name; declared as a feature. */
+    AUCTION_ANNOUNCE("auctions.announce"),
+    ALERTS("alerts.enabled"),
+    SNAPSHOTS("snapshots.enabled"),
+    /** Older key that keeps its name; declared as a feature. */
+    RESTORE_WHEN_FREED("snapshots.restore-when-freed"),
+    INACTIVE("inactive-owners.enabled"),
+    REGIONS("regions.enabled"),
+    /** Read once when the plugin starts. */
+    TUTORIAL("tutorial.enabled");
+
+    final String path;
+
+    Feature(String path) { this.path = path; }
+
+    /** Language key of the one-line description. */
+    String description() { return "switches." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
+
+    /** Applies only after a server restart. */
+    boolean needsRestart() { return this == TUTORIAL; }
+
+    /** The switches as read from a config; a missing key counts as on. */
+    static final class Switches {
+        private final Set<Feature> off = EnumSet.noneOf(Feature.class);
+
+        static Switches read(ConfigurationSection config) {
+            Switches switches = new Switches();
+            if (config != null) for (Feature feature : values()) if (!config.getBoolean(feature.path, true)) switches.off.add(feature);
+            return switches;
+        }
+
+        /** Everything on, except the given features. */
+        static Switches without(Feature... off) {
+            Switches switches = new Switches();
+            switches.off.addAll(List.of(off));
+            return switches;
+        }
+
+        boolean on(Feature feature) { return !off.contains(feature); }
+
+        Set<Feature> off() { return off.isEmpty() ? EnumSet.noneOf(Feature.class) : EnumSet.copyOf(off); }
+
+        @Override public boolean equals(Object other) { return other instanceof Switches s && s.off.equals(off); }
+
+        @Override public int hashCode() { return off.hashCode(); }
+    }
+}

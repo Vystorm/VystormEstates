@@ -46,17 +46,18 @@ final class EstatesPanels {
                 .fallback(p -> market.fallback(p, true)).build());
     }
 
-    private boolean access(Player p) { return plugin.isEnabled() && p.hasPermission("vystormestates.use"); }
-    private boolean plotAccess(Player p) { return access(p) && plugin.plotMenuEnabled(); }
+    private boolean access(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.MARKET) && p.hasPermission("vystormestates.use"); }
+    private boolean plotsOn(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.PLOTS) && p.hasPermission("vystormestates.use"); }
+    private boolean plotAccess(Player p) { return plotsOn(p) && plugin.plotMenuEnabled(); }
 
     boolean openPlots(Player player, Plot plot, boolean members) {
-        if (!plotAccess(player)) { plugin.lang().send(player, plugin.plotMenuEnabled() ? "denied" : "menu-disabled"); return true; }
+        if (!plotAccess(player)) { plugin.lang().send(player, plugin.plotMenuEnabled() ? "denied" : "feature-off"); return true; }
         if (plot != null) plots.target(player, plot);
         return opened(panels.open(player, plot == null ? "plots" : members ? "members" : "plot"));
     }
 
     boolean openMarket(Player player, Plot plot, Market.State state) {
-        if (!access(player)) { plugin.lang().send(player, "denied"); return true; }
+        if (!access(player)) { plugin.lang().send(player, EstatesPlugin.enabled(plugin, Feature.MARKET) ? "denied" : "feature-off"); return true; }
         market.target(player, plot, state);
         return opened(panels.open(player, plot == null ? "market" : "market-detail"));
     }

@@ -62,11 +62,13 @@ final class MarketMenu implements InventoryHolder {
     static void open(EstatesPlugin plugin, Player player) { overview(plugin, player, new Market.State(plugin.marketDefaultSort())); }
 
     static void overview(EstatesPlugin plugin, Player player, Market.State state) {
+        if (!EstatesPlugin.enabled(plugin, Feature.MARKET)) { plugin.lang().send(player, "feature-off"); return; }
         if (plugin.openMarketPanel(player, null, state)) return;
         overviewChest(plugin, player, state);
     }
 
     static void overviewChest(EstatesPlugin plugin, Player player, Market.State state) {
+        if (!EstatesPlugin.enabled(plugin, Feature.MARKET)) { plugin.lang().send(player, "feature-off"); return; }
         var platform = plugin.core().compat().platform();
         Lang lang = plugin.lang();
         Market.Settings settings = plugin.marketSettings();
@@ -188,11 +190,13 @@ final class MarketMenu implements InventoryHolder {
 
     /** One plot: info, rent/buy button, border, teleport, back to the list it came from. */
     static void detail(EstatesPlugin plugin, Player player, Plot plot, Market.State back) {
+        if (!EstatesPlugin.enabled(plugin, Feature.MARKET)) { plugin.lang().send(player, "feature-off"); return; }
         if (plugin.openMarketPanel(player, plot, back)) return;
         detailChest(plugin, player, plot, back);
     }
 
     static void detailChest(EstatesPlugin plugin, Player player, Plot plot, Market.State back) {
+        if (!EstatesPlugin.enabled(plugin, Feature.MARKET)) { plugin.lang().send(player, "feature-off"); return; }
         var platform = plugin.core().compat().platform();
         if (plugin.plotNamed(plot.name) != plot || !Market.onOffer(plot, plugin.resaleEnabled()) || !worldLoaded(plot.world)) {
             plugin.lang().send(player, "market-gone", "name", plot.name);
@@ -223,9 +227,9 @@ final class MarketMenu implements InventoryHolder {
                         Market.purchase(plugin.purchases(), viewer, viewer.getUniqueId(), plot, plugin.resaleEnabled());
                     });
         }
-        menu.put(22, item(platform, Material.GLOWSTONE_DUST, lang.component(player, "plot-show"), lang.lines(player, "plot-show-lore")),
+        if (EstatesPlugin.enabled(plugin, Feature.BORDER)) menu.put(22, item(platform, Material.GLOWSTONE_DUST, lang.component(player, "plot-show"), lang.lines(player, "plot-show-lore")),
                 (viewer, click) -> { viewer.closeInventory(); plugin.showBorder(viewer, plot); });
-        if (player.hasPermission("vystormestates.teleport"))
+        if (player.hasPermission("vystormestates.teleport") && EstatesPlugin.enabled(plugin, Feature.TELEPORT))
             menu.put(24, item(platform, Material.ENDER_PEARL, lang.component(player, "plot-teleport"), lang.lines(player, "plot-teleport-lore")),
                     (viewer, click) -> { viewer.closeInventory(); teleport(plugin, viewer, plot); });
         menu.put(31, item(platform, Material.ARROW, lang.component(player, "plots-back"), null), (viewer, click) -> overview(plugin, viewer, back));
@@ -233,6 +237,7 @@ final class MarketMenu implements InventoryHolder {
     }
 
     static void teleport(EstatesPlugin plugin, Player player, Plot plot) {
+        if (!EstatesPlugin.enabled(plugin, Feature.TELEPORT)) { plugin.lang().send(player, "feature-off"); return; }
         Location target = destination(plot);
         if (target != null && player.hasPermission("vystormestates.teleport")) {
             plugin.core().compat().platform().teleportAsync(player, target);

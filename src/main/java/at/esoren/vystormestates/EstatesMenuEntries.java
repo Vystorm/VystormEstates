@@ -33,7 +33,7 @@ final class EstatesMenuEntries {
         var platform = core.compat().platform();
         core.gui().playerMenu().register(plugin, PlayerMenuEntry.builder("plot-member")
                 .priority(120)
-                .visibleWhen((viewer, target) -> viewer.hasPermission("vystormestates.use")
+                .visibleWhen((viewer, target) -> EstatesPlugin.enabled(plugin, Feature.MEMBERS) && viewer.hasPermission("vystormestates.use")
                         && canToggleMember(here.apply(viewer), viewer.getUniqueId(), viewer.hasPermission("vystormestates.bypass"), target.getUniqueId()))
                 .icon((viewer, target) -> {
                     Plot plot = here.apply(viewer);

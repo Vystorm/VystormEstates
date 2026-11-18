@@ -38,9 +38,12 @@ final class PlotMenu implements InventoryHolder {
     public Inventory getInventory() { return inventory; }
 
     /** Plots the player owns (first) or is a member of, each group sorted by name. */
-    static List<Plot> plotsOf(Collection<Plot> plots, UUID player) {
+    static List<Plot> plotsOf(Collection<Plot> plots, UUID player) { return plotsOf(plots, player, true); }
+
+    /** {@code withMemberships = false} (members.enabled off): only the plots the player owns. */
+    static List<Plot> plotsOf(Collection<Plot> plots, UUID player, boolean withMemberships) {
         List<Plot> mine = new ArrayList<>();
-        for (Plot plot : plots) if (player.equals(plot.owner) || plot.owned() && plot.members.contains(player)) mine.add(plot);
+        for (Plot plot : plots) if (player.equals(plot.owner) || withMemberships && plot.owned() && plot.members.contains(player)) mine.add(plot);
         mine.sort(Comparator.comparing((Plot plot) -> !player.equals(plot.owner)).thenComparing(plot -> plot.name));
         return mine;
     }
@@ -86,7 +89,7 @@ final class PlotMenu implements InventoryHolder {
     private static void overview(EstatesPlugin plugin, Player player, int requestedPage) {
         var platform = plugin.core().compat().platform();
         Lang lang = plugin.lang();
-        List<Plot> mine = plotsOf(plugin.plotList(), player.getUniqueId());
+        List<Plot> mine = plotsOf(plugin.plotList(), player.getUniqueId(), EstatesPlugin.enabled(plugin, Feature.MEMBERS));
         int pages = Market.pages(mine.size(), 45), page = Math.clamp(requestedPage, 0, pages - 1);
         int size = Math.clamp((Math.min(45, mine.size()) + 8) / 9 * 9 + 9, 18, 54);
         PlotMenu menu = open(plugin, player, size, "plots-title", "count", Integer.toString(mine.size()));
@@ -104,7 +107,8 @@ final class PlotMenu implements InventoryHolder {
             menu.put(slot++, item, viewer -> detail(plugin, viewer, plot));
         }
         if (mine.isEmpty()) menu.put(4, item(platform, lang, player, Material.PAPER, "plots-none", "plots-none-lore"), null);
-        menu.put(size - 5, item(platform, lang, player, Material.MAP, "plots-market", "plots-market-lore"), viewer -> viewer.performCommand("estates market"));
+        if (EstatesPlugin.enabled(plugin, Feature.MARKET))
+            menu.put(size - 5, item(platform, lang, player, Material.MAP, "plots-market", "plots-market-lore"), viewer -> viewer.performCommand("estates market"));
         if (page > 0) menu.put(size - 9, item(platform, lang, player, Material.ARROW, "market-prev", null,
                 "page", Integer.toString(page), "pages", Integer.toString(pages)), viewer -> overview(plugin, viewer, page - 1));
         if (page + 1 < pages) menu.put(size - 1, item(platform, lang, player, Material.ARROW, "market-next", null,
@@ -121,7 +125,7 @@ final class PlotMenu implements InventoryHolder {
     static void detailChest(EstatesPlugin plugin, Player player, Plot plot) {
         var platform = plugin.core().compat().platform();
         boolean manages = manages(plot, player.getUniqueId(), player.hasPermission("vystormestates.bypass"));
-        if (plugin.plotNamed(plot.name) != plot || !manages && !plot.members.contains(player.getUniqueId())) { overview(plugin, player); return; }
+        if (plugin.plotNamed(plot.name) != plot || !manages && !(EstatesPlugin.enabled(plugin, Feature.MEMBERS) && plot.members.contains(player.getUniqueId()))) { overview(plugin, player); return; }
         Lang lang = plugin.lang();
         Object[] values = placeholders(plugin, player, plot);
         PlotMenu menu = open(plugin, player, 27, "plot-title", "name", plot.name);
@@ -131,14 +135,17 @@ final class PlotMenu implements InventoryHolder {
         if (manages && plot.mode == Plot.Mode.RENT) {
             menu.put(10, item(platform, lang, player, Material.CLOCK, "plot-extend", "plot-extend-lore", values),
                     viewer -> { plugin.ownerAction(viewer, "extend", name); detail(plugin, viewer, plot); });
-            menu.put(11, item(platform, lang, player, plot.autoRenew ? Material.LIME_DYE : Material.GRAY_DYE, plot.autoRenew ? "plot-renew-on" : "plot-renew-off", "plot-renew-lore", values),
-                    viewer -> { plugin.ownerAction(viewer, "autorenew", name); detail(plugin, viewer, plot); });
+            if (EstatesPlugin.enabled(plugin, Feature.AUTO_RENEW))
+                menu.put(11, item(platform, lang, player, plot.autoRenew ? Material.LIME_DYE : Material.GRAY_DYE, plot.autoRenew ? "plot-renew-on" : "plot-renew-off", "plot-renew-lore", values),
+                        viewer -> { plugin.ownerAction(viewer, "autorenew", name); detail(plugin, viewer, plot); });
         }
-        if (manages) menu.put(12, item(platform, lang, player, Material.PLAYER_HEAD, "plot-members", "plot-members-lore", values), viewer -> members(plugin, viewer, plot));
-        if (manages) menu.put(21, item(platform, lang, player, Material.IRON_DOOR, "roles-title", "roles-prompt"),
+        if (manages && EstatesPlugin.enabled(plugin, Feature.MEMBERS))
+            menu.put(12, item(platform, lang, player, Material.PLAYER_HEAD, "plot-members", "plot-members-lore", values), viewer -> members(plugin, viewer, plot));
+        if (manages && EstatesPlugin.enabled(plugin, Feature.ROLES)) menu.put(21, item(platform, lang, player, Material.IRON_DOOR, "roles-title", "roles-prompt"),
                 viewer -> { viewer.closeInventory(); plugin.roleMenu(viewer, plot); });
-        menu.put(13, item(platform, lang, player, Material.GLOWSTONE_DUST, "plot-show", "plot-show-lore", values), viewer -> { viewer.closeInventory(); plugin.showBorder(viewer, plot); });
-        if (player.hasPermission("vystormestates.teleport"))
+        if (EstatesPlugin.enabled(plugin, Feature.BORDER))
+            menu.put(13, item(platform, lang, player, Material.GLOWSTONE_DUST, "plot-show", "plot-show-lore", values), viewer -> { viewer.closeInventory(); plugin.showBorder(viewer, plot); });
+        if (player.hasPermission("vystormestates.teleport") && EstatesPlugin.enabled(plugin, Feature.TELEPORT))
             menu.put(14, item(platform, lang, player, Material.ENDER_PEARL, "plot-teleport", "plot-teleport-lore", values), viewer -> {
                 viewer.closeInventory();
                 if (!viewer.hasPermission("vystormestates.teleport")) { lang.send(viewer, "denied"); return; }
@@ -153,7 +160,7 @@ final class PlotMenu implements InventoryHolder {
                 menu.put(15, item(platform, lang, player, Material.GOLD_NUGGET, "plot-resale", "plot-resale-lore", values),
                         viewer -> { viewer.closeInventory(); plugin.promptResale(viewer, plot); });
         }
-        if (manages)
+        if (manages && EstatesPlugin.enabled(plugin, Feature.LEAVE))
             menu.put(16, item(platform, lang, player, Material.BARRIER, plot.mode == Plot.Mode.RENT ? "plot-leave" : "plot-sell", "plot-leave-lore", values),
                     viewer -> { viewer.closeInventory(); plugin.confirmLeave(viewer, plot); });
         menu.put(22, item(platform, lang, player, Material.ARROW, "plots-back", null), viewer -> overview(plugin, viewer));
@@ -162,6 +169,7 @@ final class PlotMenu implements InventoryHolder {
 
     /** Members of a plot as heads; click removes, the book adds one by name. */
     static void members(EstatesPlugin plugin, Player player, Plot plot) {
+        if (!EstatesPlugin.enabled(plugin, Feature.MEMBERS)) { plugin.lang().send(player, "feature-off"); return; }
         if (plugin.openPlotPanel(player, plot, true)) return;
         membersChest(plugin, player, plot);
     }
@@ -171,6 +179,7 @@ final class PlotMenu implements InventoryHolder {
     }
 
     private static void members(EstatesPlugin plugin, Player player, Plot plot, int requestedPage) {
+        if (!EstatesPlugin.enabled(plugin, Feature.MEMBERS)) { plugin.lang().send(player, "feature-off"); return; }
         var platform = plugin.core().compat().platform();
         if (plugin.plotNamed(plot.name) != plot || !manages(plot, player.getUniqueId(), player.hasPermission("vystormestates.bypass"))) { overview(plugin, player); return; }
         Lang lang = plugin.lang();

@@ -19,7 +19,13 @@ final class MarketPanel {
     record Option(String key, String label) {}
     record Row(String key, String name, Material icon, String price, String type) {}
     record Offer(String name, List<Component> lines, String price, String area, String owner, String buyKey,
-                 boolean canBuy, boolean teleport, String unavailable) {}
+                 boolean canBuy, boolean teleport, String unavailable, boolean border) {
+        /** With the border button (border.enabled on). */
+        Offer(String name, List<Component> lines, String price, String area, String owner, String buyKey,
+              boolean canBuy, boolean teleport, String unavailable) {
+            this(name, lines, price, area, owner, buyKey, canBuy, teleport, unavailable, true);
+        }
+    }
     record Overview(List<Row> rows, String selected, Offer offer, int count, int page, int pages,
                     String kind, String world, String price, String size, String sort,
                     List<Option> worlds, List<Option> prices, boolean myPlots) {}
@@ -42,7 +48,7 @@ final class MarketPanel {
         if (detail && plot != null) MarketMenu.detailChest(plugin, p, plot, state(p).copy());
         else MarketMenu.overviewChest(plugin, p, state(p).copy());
     }
-    private boolean access(Player p) { return plugin.isEnabled() && p.hasPermission("vystormestates.use"); }
+    private boolean access(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.MARKET) && p.hasPermission("vystormestates.use"); }
     private boolean offered(Plot plot) {
         return plot != null && plugin.plotNamed(plot.name) == plot && Bukkit.getWorld(plot.world) != null
                 && Market.onOffer(plot, plugin.resaleEnabled());
@@ -139,8 +145,9 @@ final class MarketPanel {
         boolean economy = Market.askedPrice(plot) <= 0 || plugin.economyReady();
         String buyKey = route == Market.Route.RESALE ? "market-buy-resale" : plot.mode == Plot.Mode.RENT ? "market-rent" : "market-buy";
         return new Offer(plot.name, MarketMenu.describe(plugin, p, plot), plugin.money(Market.askedPrice(plot)), Long.toString(Market.area(plot)),
-                plot.ownerName == null ? "-" : plot.ownerName, buyKey, route != Market.Route.NONE && economy, p.hasPermission("vystormestates.teleport"),
-                economy ? "market-own" : "market-unavailable");
+                plot.ownerName == null ? "-" : plot.ownerName, buyKey, route != Market.Route.NONE && economy,
+                p.hasPermission("vystormestates.teleport") && EstatesPlugin.enabled(plugin, Feature.TELEPORT),
+                economy ? "market-own" : "market-unavailable", EstatesPlugin.enabled(plugin, Feature.BORDER));
     }
 
     Result act(Player p, Plot plot, double price, UUID owner, String op) {
@@ -158,9 +165,9 @@ final class MarketPanel {
                     return Result.error(plugin.lang().plain(p, "market-gone", "name", plot.name));
                 Market.purchase(plugin.purchases(), p, p.getUniqueId(), plot, plugin.resaleEnabled());
             }
-            case "show" -> plugin.showBorder(p, plot);
+            case "show" -> { if (!EstatesPlugin.enabled(plugin, Feature.BORDER)) return denied(p); plugin.showBorder(p, plot); }
             case "teleport" -> {
-                if (!p.hasPermission("vystormestates.teleport")) return denied(p);
+                if (!p.hasPermission("vystormestates.teleport") || !EstatesPlugin.enabled(plugin, Feature.TELEPORT)) return denied(p);
                 MarketMenu.teleport(plugin, p, plot);
             }
             default -> { return denied(p); }
@@ -211,7 +218,8 @@ final class MarketPanel {
                 .label(ctx.text(d.buyKey(), "price", d.price(), "owner", d.owner()))
                 .confirm(ctx.text("market-detail-title", "name", d.name()), ctx.text("panel.buy-confirm", "name", d.name(), "price", d.price())));
         else box.child(Ui.badge(ctx.text(d.unavailable())).id("unavailable"));
-        Ui.Box buttons = Ui.row().gap(6).wrap().child(PlotPanel.button(ctx, "show", "plot-show", Material.GLOWSTONE_DUST, actions, true));
+        Ui.Box buttons = Ui.row().gap(6).wrap();
+        if (d.border()) buttons.child(PlotPanel.button(ctx, "show", "plot-show", Material.GLOWSTONE_DUST, actions, true));
         if (d.teleport()) buttons.child(PlotPanel.button(ctx, "teleport", "plot-teleport", Material.ENDER_PEARL, actions, true));
         return box.child(buttons);
     }

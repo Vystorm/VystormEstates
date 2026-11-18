@@ -1,3 +1,19 @@
+## 1.19.0 — 2026-11-18
+
+- Requires Vystorm Core 0.65.0 or newer. Update Core before you update this plugin.
+- Every feature can now be switched on and off in `config.yml`. All switches are on by default, so a server that updates keeps working as before; the new keys are added to your existing `config.yml` with their comments. Each switch is listed in Core's `/vadmin features` with a one-line description in seven languages and applies at once, without a restart (only `tutorial.enabled` needs one).
+  - The whole plugin: `plots.enabled`. Off: plots protect nothing, signs and menus do not react, rents do not run out and auctions do not end, the plots leave Core's region register, and every `/estates` command except `reload` is switched off. Plots and all their data stay saved.
+  - Renting and owning: `signs.enabled`, `plot-limit.enabled` (off: no limit), `leave.enabled` (leave and sell with refund), `auto-renew.enabled`, `rent-warnings.enabled`, `transfer.enabled`, `inactive-owners.enabled`.
+  - Protection and access: `protection.enabled` (the plot protection itself), `members.enabled`, `guests.enabled`, `roles.enabled`. While members, guests or roles are off they have no access; the lists stay saved.
+  - Market and offers: `market.enabled` (the plot market, its menu entries and the chat button), `teleport.enabled`.
+  - Information: `info.enabled` (`/estates info`, `/estates list`, sneak-click on a sign), `border.enabled`.
+  - Other: `snapshots.enabled` (`/estates snapshot` and `/estates restore`), `regions.enabled` (Core's shared region register; enter messages, greetings and the market chat button need it), `tutorial.enabled` (needs a restart).
+  - Keys that already existed keep their names and are now listed as switches too: `protection.unowned-plots`, `protection.explosions`, `protection.fluids-and-pistons`, `enter-messages`, `plot-menu`, `resale.rented-plots`, `market.show-distance`, `market.enter-button`, `auctions.announce`, `snapshots.restore-when-freed`.
+- A switched-off feature answers one shared message, "This feature is switched off on this server.", its subcommands are hidden from help and tab completion, and its buttons disappear from the plot menu, the market and the Core player menu.
+- Tab completion and help follow a switch at once, without registering the command again.
+- Placeholders: the plugin registers its values with Vystorm Core under the namespace `estates`: plots owned and the plot limit of a player, and the name, owner, mode, price, rent end, time left, members and owner check of the plot the player stands in, plus all and free plots. Examples: `%vystorm_estates_plot_owner%` (owner of the plot the player stands in) and `{estates:plots_owned}`. They work wherever Core or PlaceholderAPI resolves placeholders; `/vadmin placeholders estates` lists them. While `plots.enabled` is off they are empty.
+- The off messages of auctions, alerts, resale, greetings and the plot menu are now the shared message.
+
 ## 1.18.0 — 2026-11-17
 
 - Requires Vystorm Core 0.64.0 or newer. Update Core before you update this plugin.

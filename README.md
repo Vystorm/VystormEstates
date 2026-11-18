@@ -23,7 +23,7 @@
 - Inactive owners: with `inactive-owners.free-after: 60d` a plot goes back on the market when neither owner nor members were online for 60 days (off by default).
 - Admins: `/estates pos1`, `pos2`, `create <name> <rent|buy> <price> [period] [max-ahead] [full-height]`, `delete`, `setprice`, `reset`, `reload`.
 - Texts in seven languages (`lang/en.yml`, `de`, `fr`, `it`, `pt_br`, `ru` and `zh_cn`) through the Vystorm Core language system (player language, `/vadmin language audit`); `config.yml` is editable in game with `/vadmin config`.
-- Paper/Purpur 1.20.6 through 26.x, Java 21 bytecode (use the Java version required by your server). Needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.64.0+ (free); Vault optional.
+- Needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.65.0 or newer (free); Vault optional. What the build checks: Java 21 bytecode (`--release 21`), compiled against the Paper API 1.21.11 and, in `compat1206` and `test1206`, against Paper 1.20.6. Use the Java version your server needs.
 
 On servers without Paper Dialogs, confirmations and member/resale text prompts use Core's chat fallback. Plot and market chest menus, protection and transactions remain available. Snapshot restoration skips block types or states that the running server does not recognize. On dialog-capable servers, native dialogs remain unchanged; Core selects the implementation by available API classes.
 
@@ -52,6 +52,14 @@ One menu for everything on offer. Open it with `/estates market`, the button in 
 | `vystormestates.admin` | create plots, link signs (op) |
 | `vystormestates.bypass` | build everywhere, manage all plots (op) |
 
+## Switches
+
+Every feature has an on/off switch in `config.yml` (all on by default, listed in Vystorm Core's `/vadmin features`, applied without a restart except `tutorial.enabled`): `plots.enabled` (the whole plugin), `signs.enabled`, `protection.enabled`, `protection.unowned-plots`, `protection.explosions`, `protection.fluids-and-pistons`, `members.enabled`, `guests.enabled`, `roles.enabled`, `leave.enabled`, `auto-renew.enabled`, `rent-warnings.enabled`, `plot-limit.enabled`, `transfer.enabled`, `border.enabled`, `info.enabled`, `enter-messages`, `greetings.enabled`, `plot-menu`, `resale.enabled`, `resale.rented-plots`, `market.enabled`, `market.show-distance`, `market.enter-button`, `teleport.enabled`, `auctions.enabled`, `auctions.announce`, `alerts.enabled`, `snapshots.enabled`, `snapshots.restore-when-freed`, `inactive-owners.enabled`, `regions.enabled`, `tutorial.enabled`. A switched-off feature answers "This feature is switched off on this server."; plots, members, guests, roles, offers, auctions and snapshots stay saved. Payments have no switch of their own: plots with price 0 need no economy.
+
+## Placeholders
+
+With Vystorm Core 0.65.0 the plugin registers the namespace `estates` (server thread; empty while `plots.enabled` is off): `plots_owned`, `plots_limit`, `plot`, `plot_owner`, `plot_mode`, `plot_price`, `plot_until`, `plot_remaining`, `plot_members`, `plot_is_owner`, `plots_total`, `plots_free`. Examples: `%vystorm_estates_plot_owner%` (owner of the plot the player stands in) and `{estates:plots_owned}`. `/vadmin placeholders estates` lists them.
+
 ## Config
 
 | Key | Default | |
@@ -74,7 +82,7 @@ One menu for everything on offer. Open it with `/estates market`, the button in 
 
 `./gradlew build` → `build/libs/VystormEstates-<version>.jar`
 
-Build with JDK 25; all Java sources target release 21. Supply Core 0.64.0+ with `-PvystormCoreJar=<path-to-core.jar>` (default: `libs/Vystorm_Core.jar`). `check` includes `compat1206`, compiling all main sources against local Paper 1.20.6 jars, and `test1206`, running compatibility tests against those libraries. Set `-Ppaper1206Libraries=<libraries-directory>` if they are not at `<home>/source/tools/smoke-1206/libraries`. These checks work offline with cached Gradle dependencies. Modern Paper adapters are supplied by Core's compatibility module; Estates needs no separate adapter source set.
+Build with JDK 25; all Java sources target release 21. Supply Core 0.65.0+ with `-PvystormCoreJar=<path-to-core.jar>` (default: `libs/Vystorm_Core.jar`). `check` includes `compat1206`, compiling all main sources against local Paper 1.20.6 jars, and `test1206`, running compatibility tests against those libraries. Set `-Ppaper1206Libraries=<libraries-directory>` if they are not at `<home>/source/tools/smoke-1206/libraries`. These checks work offline with cached Gradle dependencies. Modern Paper adapters are supplied by Core's compatibility module; Estates needs no separate adapter source set.
 
 ## Plot bounds and damaged data
 

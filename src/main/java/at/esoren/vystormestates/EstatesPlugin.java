@@ -112,10 +112,31 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         if (plots != null) plots.close(); // the last queued save reaches the disk before the server stops
     }
 
+    /** Minimum Vystorm Core: placeholders through api.placeholders(). */
+    static final String MIN_CORE = "0.65.0";
+    /** Every feature switch as read in load(); null (= all on) until the first load and in tests that build the plugin by hand. */
+    private Feature.Switches switches;
+
+    /** Whether a feature is switched on; static so that menus and mocked plugins in tests read the real field. */
+    static boolean enabled(EstatesPlugin plugin, Feature feature) {
+        Feature.Switches current = plugin == null ? null : plugin.switches;
+        return current == null || current.on(feature) && (feature == Feature.PLOTS || current.on(Feature.PLOTS));
+    }
+
+    /** True (and the shared off message sent) when one of the features is switched off. */
+    private boolean off(CommandSender sender, Feature... features) {
+        for (Feature feature : features) {
+            if (enabled(this, feature)) continue;
+            lang.send(sender, "feature-off");
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public void onEnable() {
-        if (!CoreApi.atLeast("0.64.0")) {
-            getLogger().severe("Vystorm Core 0.64.0 or newer is required; please update Core first.");
+        if (!CoreApi.atLeast(MIN_CORE)) {
+            getLogger().severe("Vystorm Core " + MIN_CORE + " or newer is required; please update Core first.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -123,7 +144,8 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
         core.admin().updates().spigot(this, 140053);
         saveDefaultConfig();
-        lang = core.lang().register(this); try { core.registerTutorial(this); } catch (RuntimeException noTutorial) { getLogger().fine("Tutorial not registered: " + noTutorial); }
+        lang = core.lang().register(this);
+        registerTutorial();
         plots = new Plots(new File(getDataFolder(), "estates.yml"), getLogger(), core.data().files());
         auctions = new Auctions(getDataFolder().toPath().resolve("auctions.yml"), core.data().files());
         plots.backgroundWrites();
@@ -138,24 +160,62 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(new PlotMenu.Clicks(this), this);
         if (!registerPanels()) try {
             core.gui().registerMenu(this, "plots", lang.ref("vmenu-plots"), org.bukkit.Material.OAK_DOOR,
-                    player -> plotMenu && player.hasPermission("vystormestates.use"), player -> PlotMenu.overview(this, player),
+                    player -> plotMenuEnabled() && player.hasPermission("vystormestates.use"), player -> PlotMenu.overview(this, player),
                     Vystorm.vystorm_core._uiMethods.menu.MenuCategory.ECONOMY.group(), lang.ref("vmenu-plots-desc"));
             core.gui().registerMenu(this, "market", lang.ref("vmenu-market"), org.bukkit.Material.MAP,
-                    player -> player.hasPermission("vystormestates.use"), player -> MarketMenu.open(this, player),
+                    player -> enabled(this, Feature.MARKET) && player.hasPermission("vystormestates.use"), player -> MarketMenu.open(this, player),
                     Vystorm.vystorm_core._uiMethods.menu.MenuCategory.ECONOMY.group(), lang.ref("vmenu-market-desc"));
         } catch (RuntimeException failure) {
             getLogger().log(Level.FINE, "No Core main menu entry", failure);
         }
         core.settings().config().register(this, "config.yml", this::load);
-        core.command().register(this, lang, commandSpec(this));
+        declareSwitches();
+        try { registerPlaceholders(core.placeholders()); }
+        catch (RuntimeException failure) { getLogger().log(Level.WARNING, "Placeholders not registered", failure); }
+        registerCommands();
         tasks = core.tasks().of(this, "estates");
         tasks.timer(20L * 30, 20L * 60, this::tick);
         tasks.timer(1L, 1L, this::restoreStep);
         EstatesMenuEntries.register(this, core, lang, this::here, (viewer, sub, name) -> ownerCommand(viewer, sub, new String[] {sub, name}));
     }
 
+    /** The tutorial in /vmenu unless tutorial.enabled is false; read once, because Core lists tutorials when a plugin starts. */
+    void registerTutorial() {
+        if (!getConfig().getBoolean(Feature.TUTORIAL.path, true)) return;
+        try { core.registerTutorial(this); } catch (RuntimeException noTutorial) { getLogger().fine("Tutorial not registered: " + noTutorial); }
+    }
+
+    /** Every switch in /vadmin features with its one-line description in the admin's language. */
+    private void declareSwitches() {
+        var config = core.settings().config();
+        for (Feature feature : Feature.values()) {
+            config.feature(this, feature.path, null, lang.ref(feature.description()));
+            if (feature.needsRestart()) config.activation(this, feature.path, Vystorm.vystorm_core._uiMethods.settings.SettingPolicy.Activation.RESTART);
+        }
+    }
+
+    /** Registers /estates once; the subcommands of switched-off features stay out of help and tab completion (asked live). */
+    private void registerCommands() {
+        core.command().register(this, lang, commandSpec(this));
+    }
+
+    /** The namespace {@code estates} (server thread; empty while plots are switched off). */
+    void registerPlaceholders(Vystorm.vystorm_core._advancedMethods.placeholderHandler.PlaceholderInterface registry) {
+        EstatesPlaceholders.register(registry, this, new EstatesPlaceholders.Source() {
+            @Override public boolean on(Feature feature) { return enabled(EstatesPlugin.this, feature); }
+            @Override public java.util.Collection<Plot> plots() { return plots == null ? List.of() : plots.all(); }
+            @Override public Plot at(Player player) { return plots == null ? null : here(player); }
+            @Override public long owned(UUID player) { return plots == null ? 0 : plots.ownedBy(player); }
+            @Override public int limit(Player player) { return EstatesPlugin.this.limit(player); }
+            @Override public String money(double amount) { return EstatesPlugin.this.money(amount); }
+            @Override public String date(long millis) { return EstatesPlugin.this.date(millis); }
+        }, key -> lang == null ? key : lang.ref(key));
+    }
+
     private void load() {
         reloadConfig();
+        Feature.Switches before = switches;
+        switches = Feature.Switches.read(getConfig());
         boolean newDefaults = false;
         for (String key : List.of("guests.max-duration", "guests.max-per-plot")) {
             if (!getConfig().contains(key, true)) {
@@ -168,22 +228,22 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         catch (IllegalArgumentException wrong) { guestMaxDuration = 604_800_000L; }
         guestLimit = Math.max(0, getConfig().getInt("guests.max-per-plot", 10));
         if (lang != null) lang.reload();
-        protectUnowned = getConfig().getBoolean("protection.unowned-plots", true);
-        protectExplosions = getConfig().getBoolean("protection.explosions", true);
-        protectFluids = getConfig().getBoolean("protection.fluids-and-pistons", true);
+        protectUnowned = enabled(this, Feature.UNOWNED);
+        protectExplosions = enabled(this, Feature.EXPLOSIONS);
+        protectFluids = enabled(this, Feature.FLUIDS);
         refundFraction = Math.clamp(finiteConfig("refund.leave-rent", 0.5), 0, 1);
         sellFraction = Math.clamp(finiteConfig("refund.sell-bought", 0.5), 0, 1);
         defaultLimit = Math.max(0, getConfig().getInt("plots-per-player", 3));
         try { warnBefore = Durations.parse(getConfig().getString("warn-before", "1d")); } catch (IllegalArgumentException wrong) { warnBefore = 86_400_000L; }
         dateFormat = getConfig().getString("date-format", "dd.MM. HH:mm");
-        restoreOnFree = getConfig().getBoolean("snapshots.restore-when-freed", true);
+        restoreOnFree = enabled(this, Feature.SNAPSHOTS) && enabled(this, Feature.RESTORE_WHEN_FREED);
         maxSnapshotBlocks = Math.max(1000, getConfig().getLong("snapshots.max-blocks", 500_000));
         restoreBlocksPerTick = Math.clamp(getConfig().getInt("snapshots.blocks-per-tick", 8_000), 100, 200_000);
-        enterMessages = getConfig().getBoolean("enter-messages", true);
-        greetingsOn = getConfig().getBoolean("greetings.enabled", true);
+        enterMessages = enabled(this, Feature.ENTER_MESSAGES);
+        greetingsOn = enabled(this, Feature.GREETINGS);
         greetingMax = Math.clamp(getConfig().getInt("greetings.max-length", 64), 8, 200);
-        plotMenu = getConfig().getBoolean("plot-menu", true);
-        resaleEnabled = getConfig().getBoolean("resale.enabled", true);
+        plotMenu = enabled(this, Feature.PLOT_MENU);
+        resaleEnabled = enabled(this, Feature.RESALE);
         resaleRented = getConfig().getBoolean("resale.rented-plots", true);
         resaleTax = Math.clamp(finiteConfig("resale.tax", 0), 0, 1);
         resaleMaxPrice = Math.max(0, finiteConfig("resale.max-price", 0));
@@ -191,8 +251,8 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         marketSettings = new Market.Settings(resaleEnabled, steps, getConfig().getLong("market.size-small", 256),
                 getConfig().getLong("market.size-large", 1024), getConfig().getInt("market.page-size", 45));
         marketSort = Market.parseSort(getConfig().getString("market.sort", "price"));
-        marketDistance = getConfig().getBoolean("market.show-distance", true);
-        marketEnterButton = getConfig().getBoolean("market.enter-button", true);
+        marketDistance = enabled(this, Feature.MARKET_DISTANCE);
+        marketEnterButton = enabled(this, Feature.MARKET) && enabled(this, Feature.ENTER_BUTTON);
         String inactive = getConfig().getString("inactive-owners.free-after", "0");
         try { freeInactiveAfter = inactive == null || inactive.trim().matches("0+[a-zA-Z]?") ? 0 : Durations.parse(inactive); }
         catch (IllegalArgumentException wrong) { freeInactiveAfter = 0; getLogger().warning("inactive-owners.free-after: '" + inactive + "' is not a duration like 60d, so it is off."); }
@@ -206,6 +266,11 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         syncRegions();
         economy = Money.find(this);
         if (economy == null) getLogger().info("No Vault economy found yet: only free plots (price 0) can be rented or bought until one is installed.");
+        // help and tab completion ask the switches live; only send online players their command list again
+        if (before != null && !before.equals(switches)) {
+            try { core.command().refresh(); }
+            catch (RuntimeException failure) { getLogger().log(Level.WARNING, "Command list not sent again", failure); }
+        }
     }
 
     // ---- plot alerts ----
@@ -213,7 +278,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     private final PlotAlerts alerts = new PlotAlerts();
     private File alertsFile;
 
-    boolean alertsEnabled() { return getConfig().getBoolean("alerts.enabled", true); }
+    boolean alertsEnabled() { return enabled(this, Feature.PLOTS) && getConfig().getBoolean(Feature.ALERTS.path, true); }
 
     private void saveAlerts() {
         if (alertsFile == null || !alerts.dirty()) return;
@@ -235,7 +300,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** {@code /estates alerts [watch [plot] | price <amount|off>]}. */
     void alertsCommand(Player player, String action, String value) {
-        if (!alertsEnabled()) { lang.send(player, "alert.disabled"); return; }
+        if (!alertsEnabled()) { lang.send(player, "feature-off"); return; }
         if (action == null) {
             PlotAlerts.Alerts mine = alerts.of(player.getUniqueId());
             if (mine.empty()) { lang.send(player, "alert.none"); return; }
@@ -263,7 +328,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     // ------------------------------------------------------------------ auctions
 
-    boolean auctionsEnabled() { return getConfig().getBoolean("auctions.enabled", true); }
+    boolean auctionsEnabled() { return enabled(this, Feature.PLOTS) && getConfig().getBoolean(Feature.AUCTIONS.path, true); }
     List<String> auctionNames() { return auctions == null ? List.of() : auctions.all().stream().map(Auctions.Auction::plot).toList(); }
     private String left(long millis) { return Durations.format(Math.max(60_000L, millis)); }
 
@@ -286,7 +351,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void auctionList(CommandSender sender) {
-        if (!auctionsEnabled()) { lang.send(sender, "auction.disabled"); return; }
+        if (!auctionsEnabled()) { lang.send(sender, "feature-off"); return; }
         List<Auctions.Auction> all = auctions.all();
         if (all.isEmpty()) { lang.send(sender, "auction.none"); return; }
         long now = System.currentTimeMillis();
@@ -296,7 +361,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void auctionStart(CommandSender sender, String name, String hoursText, String minimumText) {
-        if (!auctionsEnabled()) { lang.send(sender, "auction.disabled"); return; }
+        if (!auctionsEnabled()) { lang.send(sender, "feature-off"); return; }
         Plot plot = name == null ? null : plots.named(name);
         if (plot == null) { lang.send(sender, "unknown-plot", "name", name == null ? "?" : name); return; }
         if (plot.owned()) { lang.send(sender, "auction.owned", "name", plot.name); return; }
@@ -310,13 +375,13 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         try { auctions.start(plot.name, System.currentTimeMillis() + hours * 3_600_000L, minimum); }
         catch (IOException failure) { getLogger().log(Level.WARNING, "Could not save auctions.yml", failure); lang.send(sender, "auction.storage"); return; }
         lang.send(sender, "auction.started", "name", plot.name, "hours", hours, "minimum", money(minimum));
-        if (getConfig().getBoolean("auctions.announce", true))
+        if (enabled(this, Feature.AUCTION_ANNOUNCE))
             for (Player online : Bukkit.getOnlinePlayers()) if (online.hasPermission("vystormestates.use") && !online.equals(sender))
                 lang.send(online, "auction.announce", "name", plot.name, "world", plot.world, "minimum", money(minimum), "hours", hours);
     }
 
     void auctionBid(Player player, String name, String amountText) {
-        if (!auctionsEnabled()) { lang.send(player, "auction.disabled"); return; }
+        if (!auctionsEnabled()) { lang.send(player, "feature-off"); return; }
         Plot plot = name == null ? null : plots.named(name);
         if (plot == null || !auctions.running(plot.name)) { lang.send(player, "auction.unknown", "name", name == null ? "?" : name); return; }
         if (plots.ownedBy(player.getUniqueId()) >= limit(player)) { lang.send(player, "limit", "max", Integer.toString(limit(player))); return; }
@@ -342,6 +407,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void auctionCancel(CommandSender sender, String name) {
+        if (!auctionsEnabled()) { lang.send(sender, "feature-off"); return; }
         Auctions.Auction a;
         try { a = name == null ? null : auctions.remove(name); }
         catch (IOException failure) { lang.send(sender, "auction.storage"); return; }
@@ -400,6 +466,13 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     private final Map<String, CachedRegion> regionCache = new HashMap<>();
 
     private void syncRegions() {
+        if (!enabled(this, Feature.REGIONS)) {
+            // regions.enabled (or plots.enabled) off: withdraw the plots from Core's shared region register
+            regionCache.clear();
+            try { core.area().regions().sync(this, "estate", List.of()); }
+            catch (RuntimeException failure) { getLogger().log(Level.FINE, "Core region register not available", failure); }
+            return;
+        }
         List<Vystorm.vystorm_core.region.Region> regions = new ArrayList<>();
         Map<String, CachedRegion> still = new HashMap<>();
         for (Plot plot : plots.all()) {
@@ -477,6 +550,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     private int limit(Player player) {
+        if (!enabled(this, Feature.LIMIT)) return Integer.MAX_VALUE; // plot-limit.enabled off: no limit
         int best = -1;
         for (PermissionAttachmentInfo info : player.getEffectivePermissions()) {
             if (!info.getValue() || !info.getPermission().startsWith("vystormestates.limit.")) continue;
@@ -502,11 +576,13 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     private boolean allowed(Player player, Block block, Plot.Role role) {
+        if (!enabled(this, Feature.PROTECTION)) return true; // protection.enabled (or plots.enabled) off: plots protect nothing
         Plot plot = plots.at(block.getWorld().getName(), block.getX(), block.getY(), block.getZ());
         if (plot == null) return true;
         if (player != null && player.hasPermission("vystormestates.bypass")) return true;
         if (!plot.owned()) return !protectUnowned;
-        return player != null && plot.may(player.getUniqueId(), role, System.currentTimeMillis());
+        return player != null && plot.may(player.getUniqueId(), role, System.currentTimeMillis(),
+                enabled(this, Feature.MEMBERS), enabled(this, Feature.GUESTS), enabled(this, Feature.ROLES));
     }
 
     void deny(Player player) { core.compat().platform().sendActionBar(player, lang.component(player, "protected")); }
@@ -538,6 +614,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onSignWrite(SignChangeEvent event) {
+        if (!enabled(this, Feature.SIGNS)) return; // signs.enabled off: [estate] signs stay plain signs
         Component first = SignText.line(event, 0);
         String header = first == null ? "" : net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(first).trim();
         if (!header.equalsIgnoreCase("[estate]") && !header.equalsIgnoreCase("[plot]")) return;
@@ -559,19 +636,20 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
      */
     public void onSignClick(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND || event.getClickedBlock() == null) return;
+        if (!enabled(this, Feature.SIGNS)) return; // signs.enabled off: plot signs do not react
         if (!isSign(core.compat().platform(), event.getClickedBlock())) return;
         Plot plot = plots.bySign(signAt(event.getClickedBlock()));
         if (plot == null) return;
         event.setCancelled(true);
         Player player = event.getPlayer();
         updateSigns(plot);
-        if (player.isSneaking()) { info(player, plot); return; }
+        if (player.isSneaking()) { if (!off(player, Feature.INFO)) info(player, plot); return; }
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         // same decision as the purchase button in /estates market
         switch (Market.route(plot, player.getUniqueId(), resaleEnabled)) {
             case TAKE -> take(player, plot);
             case RESALE -> offerResale(player, plot);
-            case NONE -> { if (player.getUniqueId().equals(plot.owner) && plot.mode == Plot.Mode.RENT) extend(player, plot); else info(player, plot); }
+            case NONE -> { if (player.getUniqueId().equals(plot.owner) && plot.mode == Plot.Mode.RENT) extend(player, plot); else if (!off(player, Feature.INFO)) info(player, plot); }
         }
     }
 
@@ -630,6 +708,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** {@code /estates market [plot]}: the overview, or straight the detail page of one plot on offer. */
     void market(Player player, String[] args) {
+        if (off(player, Feature.MARKET)) return;
         if (args.length < 2) { MarketMenu.open(this, player); return; }
         Plot plot = plots.named(args[1]);
         if (plot == null) { lang.send(player, "unknown-plot", "name", args[1]); return; }
@@ -704,7 +783,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** {@code /estates resell PRICE|off [plot]} after the owner check. */
     private void resell(Player player, Plot plot, String value) {
-        if (!resaleEnabled) { lang.send(player, "resale-disabled"); return; }
+        if (!resaleEnabled) { lang.send(player, "feature-off"); return; }
         if (!player.hasPermission("vystormestates.resell")) { lang.send(player, "denied"); return; }
         if (value.equalsIgnoreCase("off")) {
             if (!plot.forResale()) { lang.send(player, "resale-not-offered", "name", plot.name); return; }
@@ -730,6 +809,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** Price prompt (Core dialog) for the resale button in the plot menu. */
     void promptResale(Player player, Plot plot) {
+        if (off(player, Feature.RESALE)) return;
         dialogs().prompt(this, player, lang.ref("resale-prompt-title"), lang.ref("resale-prompt"), "",
                 text -> ownerAction(player, "resell", text.trim(), plot.name), () -> { }, Player::isOnline);
     }
@@ -789,11 +869,13 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void confirmLeave(Player player, Plot plot) {
+        if (off(player, Feature.LEAVE)) return;
         confirm(player, "leave-confirm-title", "leave-confirm", () -> ownerAction(player, plot.mode == Plot.Mode.RENT ? "leave" : "sell", plot.name),
                 "name", plot.name, "refund", money(leaveRefund(plot)));
     }
 
     void promptMember(Player player, Plot plot) {
+        if (off(player, Feature.MEMBERS)) return;
         dialogs().prompt(this, player, lang.ref("member-prompt-title"), lang.ref("member-prompt"), "",
                 text -> { if (!text.isBlank()) ownerAction(player, "add", text.trim(), plot.name); }, () -> { }, Player::isOnline);
     }
@@ -864,14 +946,15 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     // ------------------------------------------------------------------ expiry
 
     private void tick() {
+        if (!enabled(this, Feature.PLOTS)) return; // plots.enabled off: rents, auctions and inactive owners wait
         long now = System.currentTimeMillis();
-        settleAuctions(now);
+        if (auctionsEnabled()) settleAuctions(now);
         boolean changed = false;
         for (Plot plot : plots.all()) {
             if (plot.expireGuests(now)) changed = true;
             if (plot.expired(now)) {
                 Player owner = Bukkit.getPlayer(plot.owner);
-                if (plot.autoRenew && autoRenew(plot)) {
+                if (plot.autoRenew && enabled(this, Feature.AUTO_RENEW) && autoRenew(plot)) {
                     if (owner != null) lang.send(owner, "auto-renewed", "name", plot.name, "price", money(plot.price), "until", date(plot.until));
                     updateSigns(plot);
                     changed = true;
@@ -881,12 +964,12 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
                 getLogger().info("Rent of plot " + plot.name + " by " + plot.ownerName + " ended.");
                 free(plot);
                 changed = true;
-            } else if (plot.owned() && plot.abandoned(lastSeen(plot), now, freeInactiveAfter)) {
+            } else if (plot.owned() && enabled(this, Feature.INACTIVE) && plot.abandoned(lastSeen(plot), now, freeInactiveAfter)) {
                 getLogger().info("Plot " + plot.name + " of " + plot.ownerName + " is free again: nobody of owner and members was online for "
                         + Durations.format(freeInactiveAfter) + ".");
                 free(plot);
                 changed = true;
-            } else if (plot.endsSoon(now, warnBefore)) {
+            } else if (enabled(this, Feature.RENT_WARNINGS) && plot.endsSoon(now, warnBefore)) {
                 Player owner = Bukkit.getPlayer(plot.owner);
                 String key = plot.name.toLowerCase(Locale.ROOT);
                 if (owner != null && !owner.getUniqueId().equals(warned.get(key))) {
@@ -959,7 +1042,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     private void restoreStep() {
-        if (restores.isEmpty()) return;
+        if (restores.isEmpty() || !enabled(this, Feature.SNAPSHOTS)) return; // a running restore pauses while snapshots are off
         if (restores.getFirst().step(restoreBlocksPerTick)) {
             PlotSnapshot.Restore done = restores.removeFirst();
             restoring.values().removeIf(job -> job == done);
@@ -968,11 +1051,13 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** Border of the plot as particles at the player's height for ten seconds. */
     void show(Player player, String[] args) {
+        if (off(player, Feature.BORDER)) return;
         Plot plot = target(player, args, 1);
         if (plot != null) showBorder(player, plot);
     }
 
     void showBorder(Player player, Plot plot) {
+        if (off(player, Feature.BORDER)) return;
         if (!plot.world.equals(player.getWorld().getName())) { lang.send(player, "other-world"); return; }
         double y = player.getLocation().getY() + 0.2;
         double x0 = plot.minX, x1 = plot.maxX + 1, z0 = plot.minZ, z1 = plot.maxZ + 1;
@@ -1060,6 +1145,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** Stage PROTECT, registered in {@link #handleBlockEvents}. */
     public void onBreak(BlockBreakEvent event) {
+        if (!enabled(this, Feature.PROTECTION)) return;
         Block block = event.getBlock();
         if (isSign(core.compat().platform(), block) && plots.bySign(signAt(block)) != null) {
             // only an admin removes a plot sign; onSignBroken then takes the link away
@@ -1263,63 +1349,64 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         return CommandSpec.command("estates")
                 .aliases("estate")
                 .executes(ctx -> {
-                    if (ctx.sender() instanceof Player player && p.menuOnBareCommand()) p.menu(player);
+                    if (!enabled(p, Feature.PLOTS)) p.lang().send(ctx.sender(), "feature-off");
+                    else if (ctx.sender() instanceof Player player && p.menuOnBareCommand()) p.menu(player);
                     else ctx.registration().help(ctx.sender(), ctx.label(), 1);
                 })
-                .sub("menu", s -> s.permission(use).playerOnly().executes(ctx -> p.menu(ctx.player())))
-                .sub("info", s -> s.arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.plotNames()))
+                .sub("menu", s -> gate(s, p, Feature.PLOT_MENU).permission(use).playerOnly().executes(ctx -> p.menu(ctx.player())))
+                .sub("info", s -> gate(s, p, Feature.INFO).arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.plotNames()))
                         .executes(ctx -> p.infoCommand(ctx.sender(), legacy(ctx, "info"))))
-                .sub("list", s -> s.arg(Arg.word("filter").optional().suggests((ctx, prefix) -> List.of(ctx.valueName("all"), ctx.valueName("free"), ctx.valueName("mine"))))
+                .sub("list", s -> gate(s, p, Feature.INFO).arg(Arg.word("filter").optional().suggests((ctx, prefix) -> List.of(ctx.valueName("all"), ctx.valueName("free"), ctx.valueName("mine"))))
                         .executes(ctx -> p.list(ctx.sender(), keyword(ctx, legacy(ctx, "list"), 1, "all", "free", "mine"))))
-                .sub("market", s -> s.playerOnly().arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.marketNames()))
+                .sub("market", s -> gate(s, p, Feature.MARKET).playerOnly().arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.marketNames()))
                         .executes(ctx -> p.market(ctx.player(), legacy(ctx, "market"))))
-                .sub("alerts", s -> s.permission(use).playerOnly().executes(ctx -> p.alertsCommand(ctx.player(), null, null))
+                .sub("alerts", s -> gate(s, p, Feature.ALERTS).permission(use).playerOnly().executes(ctx -> p.alertsCommand(ctx.player(), null, null))
                         .sub("watch", w -> w.arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.plotNames()))
                                 .executes(ctx -> p.alertsCommand(ctx.player(), "watch", ctx.get("plot"))))
                         .sub("price", w -> w.arg(Arg.word("amount").suggests((ctx, prefix) -> List.of(ctx.valueName("off"))))
                                 .executes(ctx -> p.alertsCommand(ctx.player(), "price", ctx.get("amount")))))
-                .sub("auction", s -> s.permission(use).executes(ctx -> p.auctionList(ctx.sender()))
+                .sub("auction", s -> gate(s, p, Feature.AUCTIONS).permission(use).executes(ctx -> p.auctionList(ctx.sender()))
                         .sub("bid", w -> w.playerOnly().arg(Arg.word("plot").suggests((ctx, prefix) -> p.auctionNames())).arg(Arg.word("amount"))
                                 .executes(ctx -> p.auctionBid(ctx.player(), ctx.get("plot"), ctx.get("amount"))))
                         .sub("start", w -> w.permission(admin).arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())).arg(Arg.word("hours").suggests(List.of("6", "24", "72")))
                                 .arg(Arg.word("minimum").optional()).executes(ctx -> p.auctionStart(ctx.sender(), ctx.get("plot"), ctx.get("hours"), ctx.get("minimum"))))
                         .sub("cancel", w -> w.permission(admin).arg(Arg.word("plot").suggests((ctx, prefix) -> p.auctionNames()))
                                 .executes(ctx -> p.auctionCancel(ctx.sender(), ctx.get("plot")))))
-                .sub("show", s -> s.playerOnly().arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.plotNames()))
+                .sub("show", s -> gate(s, p, Feature.BORDER).playerOnly().arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.plotNames()))
                         .executes(ctx -> p.show(ctx.player(), legacy(ctx, "show"))))
-                .sub("add", s -> owner(s, p, "add").arg(Arg.playerName("player")).arg(plotArg(p)))
-                .sub("remove", s -> owner(s, p, "remove").arg(Arg.playerName("player")).arg(plotArg(p)))
-                .sub("transfer", s -> owner(s, p, "transfer").arg(Arg.playerName("player")).arg(plotArg(p)))
-                .sub("extend", s -> owner(s, p, "extend").arg(plotArg(p)))
-                .sub("autorenew", s -> owner(s, p, "autorenew").arg(plotArg(p)))
-                .sub("resell", s -> s.permission(use).playerOnly()
+                .sub("add", s -> owner(gate(s, p, Feature.MEMBERS), p, "add").arg(Arg.playerName("player")).arg(plotArg(p)))
+                .sub("remove", s -> owner(gate(s, p, Feature.MEMBERS), p, "remove").arg(Arg.playerName("player")).arg(plotArg(p)))
+                .sub("transfer", s -> owner(gate(s, p, Feature.TRANSFER), p, "transfer").arg(Arg.playerName("player")).arg(plotArg(p)))
+                .sub("extend", s -> owner(gate(s, p, Feature.PLOTS), p, "extend").arg(plotArg(p)))
+                .sub("autorenew", s -> owner(gate(s, p, Feature.AUTO_RENEW), p, "autorenew").arg(plotArg(p)))
+                .sub("resell", s -> gate(s, p, Feature.RESALE).permission(use).playerOnly()
                         .arg(Arg.word("price").suggests((ctx, prefix) -> List.of(ctx.valueName("off"))))
                         .arg(plotArg(p))
                         .executes(ctx -> p.ownerCommand(ctx.player(), "resell", keyword(ctx, legacy(ctx, "resell"), 1, "off"))))
-                .sub("greeting", s -> s.permission(use).playerOnly()
+                .sub("greeting", s -> gate(s, p, Feature.GREETINGS).permission(use).playerOnly()
                         .arg(Arg.greedy("text").suggests((ctx, prefix) -> List.of(ctx.valueName("off"))))
                         .executes(ctx -> p.greeting(ctx.player(), ctx.get("text"), ctx.keyword(ctx.get("text"), "off") != null)))
-                .sub("leave", s -> owner(s, p, "leave").arg(plotArg(p)))
-                .sub("sell", s -> owner(s, p, "sell").arg(plotArg(p)))
-                .sub("resign", s -> s.permission(use).playerOnly()
+                .sub("leave", s -> owner(gate(s, p, Feature.LEAVE), p, "leave").arg(plotArg(p)))
+                .sub("sell", s -> owner(gate(s, p, Feature.LEAVE), p, "sell").arg(plotArg(p)))
+                .sub("resign", s -> gate(s, p, Feature.MEMBERS).permission(use).playerOnly()
                         .arg(Arg.word("plot").optional().suggests((ctx, prefix) -> p.membershipNames(ctx.player())))
                         .executes(ctx -> p.resign(ctx.player(), legacy(ctx, "resign"))))
-                .sub("guest", s -> s.permission(use).playerOnly()
+                .sub("guest", s -> gate(s, p, Feature.GUESTS).permission(use).playerOnly()
                         .arg(Arg.playerName("player"))
                         .arg(Arg.word("duration").suggests((ctx, prefix) -> List.of("1h", "1d", ctx.valueName("off"))))
                         .arg(plotArg(p))
                         .executes(ctx -> p.guest(ctx.player(), keyword(ctx, legacy(ctx, "guest"), 2, "off"))))
-                .sub("guests", s -> s.permission(use).playerOnly().arg(plotArg(p))
+                .sub("guests", s -> gate(s, p, Feature.GUESTS).permission(use).playerOnly().arg(plotArg(p))
                         .executes(ctx -> p.guestList(ctx.player(), legacy(ctx, "guests"))))
-                .sub("role", s -> s.permission(use).playerOnly().arg(Arg.playerName("player"))
+                .sub("role", s -> gate(s, p, Feature.ROLES).permission(use).playerOnly().arg(Arg.playerName("player"))
                         .arg(Arg.word("right").suggests(List.of("visitor", "container", "build")))
                         .arg(Arg.word("state").suggests(List.of("on", "off"))).arg(plotArg(p))
                         .executes(ctx -> p.role(ctx.player(), legacy(ctx, "role"))))
-                .sub("roles", s -> s.permission(use).playerOnly().arg(plotArg(p))
+                .sub("roles", s -> gate(s, p, Feature.ROLES).permission(use).playerOnly().arg(plotArg(p))
                         .executes(ctx -> p.roles(ctx.player(), legacy(ctx, "roles"))))
-                .sub("pos1", s -> s.permission(admin).playerOnly().executes(ctx -> p.adminCommand(ctx.sender(), "pos1", legacy(ctx, "pos1"))))
-                .sub("pos2", s -> s.permission(admin).playerOnly().executes(ctx -> p.adminCommand(ctx.sender(), "pos2", legacy(ctx, "pos2"))))
-                .sub("create", s -> s.permission(admin).playerOnly()
+                .sub("pos1", s -> gate(s, p, Feature.PLOTS).permission(admin).playerOnly().executes(ctx -> p.adminCommand(ctx.sender(), "pos1", legacy(ctx, "pos1"))))
+                .sub("pos2", s -> gate(s, p, Feature.PLOTS).permission(admin).playerOnly().executes(ctx -> p.adminCommand(ctx.sender(), "pos2", legacy(ctx, "pos2"))))
+                .sub("create", s -> gate(s, p, Feature.PLOTS).permission(admin).playerOnly()
                         .arg(Arg.word("name"))
                         .arg(Arg.word("mode").suggests((ctx, prefix) -> List.of(ctx.valueName("rent"), ctx.valueName("buy"))))
                         .arg(Arg.word("price"))
@@ -1328,13 +1415,21 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
                         .arg(Arg.word("full-height").optional().suggests((ctx, prefix) -> List.of(ctx.valueName("true"), ctx.valueName("false"))))
                         .executes(ctx -> p.adminCommand(ctx.sender(), "create",
                                 keyword(ctx, keyword(ctx, legacy(ctx, "create"), 2, "rent", "buy"), 6, "true", "false", "full"))))
-                .sub("delete", s -> admin(s, p, "delete").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
-                .sub("setprice", s -> admin(s, p, "setprice").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())).arg(Arg.word("price")))
-                .sub("reset", s -> admin(s, p, "reset").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
-                .sub("snapshot", s -> admin(s, p, "snapshot").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
-                .sub("restore", s -> admin(s, p, "restore").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
+                .sub("delete", s -> admin(gate(s, p, Feature.PLOTS), p, "delete").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
+                .sub("setprice", s -> admin(gate(s, p, Feature.PLOTS), p, "setprice").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())).arg(Arg.word("price")))
+                .sub("reset", s -> admin(gate(s, p, Feature.PLOTS), p, "reset").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
+                .sub("snapshot", s -> admin(gate(s, p, Feature.SNAPSHOTS), p, "snapshot").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
+                .sub("restore", s -> admin(gate(s, p, Feature.SNAPSHOTS), p, "restore").arg(Arg.word("plot").suggests((ctx, prefix) -> p.plotNames())))
                 .sub("reload", s -> s.permission(admin).executes(ctx -> p.reload(ctx.sender())))
                 .build();
+    }
+
+    /**
+     * Keeps a subcommand out of help and tab completion while its switch (or plots.enabled) is off, asked at every
+     * completion so a switch applies at once; it still answers the off message.
+     */
+    static CommandSpec.Builder gate(CommandSpec.Builder sub, EstatesPlugin p, Feature feature) {
+        return p == null ? sub : sub.visibleWhen(() -> enabled(p, feature));
     }
 
     private static Arg<String> plotArg(EstatesPlugin p) { return Arg.word("plot").optional().suggests((ctx, prefix) -> p.plotNames()); }
@@ -1374,7 +1469,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     boolean menuOnBareCommand() { return plotMenu; }
 
     void menu(Player player) {
-        if (!plotMenu) lang.send(player, "menu-disabled");
+        if (!plotMenuEnabled()) lang.send(player, "feature-off");
         else if (!player.hasPermission("vystormestates.use")) lang.send(player, "denied");
         else PlotMenu.overview(this, player);
     }
@@ -1385,6 +1480,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void infoCommand(CommandSender sender, String[] args) {
+        if (off(sender, Feature.INFO)) return;
         if (args.length > 1) { Plot plot = plots.named(args[1]); if (plot == null) lang.send(sender, "unknown-plot", "name", args[1]); else info(sender, plot); }
         else if (sender instanceof Player player) { Plot plot = target(player, args, 1); if (plot != null) info(player, plot); }
         else lang.send(sender, "player-only");
@@ -1392,6 +1488,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** Leave someone else's plot without changing its owner, rent or other members. */
     void resign(Player player, String[] args) {
+        if (off(player, Feature.MEMBERS)) return;
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         Plot plot = target(player, args, 1);
         if (plot == null) return;
@@ -1404,6 +1501,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     /** Temporary builders use member protection checks, but never gain management rights. */
     void guest(Player player, String[] args) {
+        if (off(player, Feature.GUESTS)) return;
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         Plot plot = target(player, args, 3);
         if (plot == null) return;
@@ -1430,6 +1528,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void guestList(Player player, String[] args) {
+        if (off(player, Feature.GUESTS)) return;
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         Plot plot = target(player, args, 1);
         if (plot == null) return;
@@ -1452,6 +1551,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void role(Player player, String[] args) {
+        if (off(player, Feature.ROLES)) return;
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         if (args.length < 4) { lang.send(player, "roles-usage"); return; }
         Plot plot = target(player, args, 4);
@@ -1474,6 +1574,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void roles(Player player, String[] args) {
+        if (off(player, Feature.ROLES)) return;
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         Plot plot = target(player, args, 1);
         if (plot == null) return;
@@ -1487,6 +1588,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void roleMenu(Player player, Plot plot) {
+        if (off(player, Feature.ROLES)) return;
         if (plotNamed(plot.name) != plot || !PlotMenu.manages(plot, player.getUniqueId(), player.hasPermission("vystormestates.bypass"))) { lang.send(player, "not-owner"); return; }
         roles(player, new String[] {"roles", plot.name});
         dialogs().prompt(this, player, lang.ref("roles-title"), lang.ref("roles-prompt"), "",
@@ -1509,6 +1611,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
             && Bukkit.getWorld(plot.world) != null).map(plot -> plot.name).toList(); }
 
     void list(CommandSender sender, String[] args) {
+        if (off(sender, Feature.INFO)) return;
         String filter = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "all";
         List<Plot> shown = new ArrayList<>();
         for (Plot plot : plots.all()) {
@@ -1523,6 +1626,8 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void adminCommand(CommandSender sender, String sub, String[] args) {
+        if (off(sender, Feature.PLOTS)) return;
+        if ((sub.equals("snapshot") || sub.equals("restore")) && off(sender, Feature.SNAPSHOTS)) return;
         switch (sub) {
             case "pos1", "pos2" -> {
                 if (!(sender instanceof Player player)) { lang.send(sender, "player-only"); return; }
@@ -1630,7 +1735,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     /** {@code /estates greeting TEXT|off}: the welcome line of the plot the owner stands in. */
     void greeting(Player player, String text, boolean off) {
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
-        if (!greetingsOn) { lang.send(player, "greeting-disabled"); return; }
+        if (!greetingsOn) { lang.send(player, "feature-off"); return; }
         Plot plot = target(player, new String[] {"greeting"}, 1);
         if (plot == null) return;
         boolean owner = player.getUniqueId().equals(plot.owner) || player.hasPermission("vystormestates.bypass") && plot.owned();
@@ -1643,6 +1748,15 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     void ownerCommand(Player player, String sub, String[] args) {
+        Feature needed = switch (sub) {
+            case "add", "remove" -> Feature.MEMBERS;
+            case "autorenew" -> Feature.AUTO_RENEW;
+            case "transfer" -> Feature.TRANSFER;
+            case "leave", "sell" -> Feature.LEAVE;
+            case "resell" -> Feature.RESALE;
+            default -> Feature.PLOTS;
+        };
+        if (off(player, needed)) return;
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         boolean memberCommand = sub.equals("add") || sub.equals("remove") || sub.equals("transfer") || sub.equals("resell");
         if (memberCommand && args.length < 2) { lang.send(player, sub.equals("resell") ? "usage-resell" : "usage-members"); return; }

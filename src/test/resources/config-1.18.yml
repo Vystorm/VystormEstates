@@ -1,0 +1,113 @@
+# Vystorm Estates
+# 1. /estates pos1 and /estates pos2 on two opposite corners (the block you look at, else where you stand)
+# 2. /estates create <name> <rent|buy> <price> [period, e.g. 7d] [max rent ahead, e.g. 30d] [full-height true/false]
+# 3. Place a sign: first line [estate], second line the plot name (empty = the plot below the sign)
+# Players right-click the sign to rent or buy, click again to extend, sneak + right-click for info.
+# Payments go through Vault (any economy plugin). Without Vault only free plots (price 0) work.
+
+defaults:
+  period: 7d
+  max-ahead: 30d
+  # true: plots reach from the bottom to the top of the world, so the corners only define the ground area
+  full-height: true
+
+# How many plots one player may own. Per player or group: permission vystormestates.limit.<n> (largest wins).
+plots-per-player: 3
+
+refund:
+  # /estates leave on a rented plot: this share of the unused paid time comes back
+  leave-rent: 0.5
+  # /estates sell on a bought plot: this share of the price comes back
+  sell-bought: 0.5
+
+# Owners online are warned once per plot when their rent ends within this time.
+warn-before: 1d
+
+inactive-owners:
+  # A plot (rented or bought) becomes free again, without refund, when neither its owner nor a member was online
+  # for this long, e.g. 60d. "0" = never. Players the server has never seen do not count as inactive.
+  free-after: "0"
+
+protection:
+  # Plots nobody owns can only be changed by admins (vystormestates.bypass).
+  unowned-plots: true
+  # Explosions do not destroy blocks inside plots.
+  explosions: true
+  # Water, lava and pistons cannot cross plot borders.
+  fluids-and-pistons: true
+
+date-format: "dd.MM. HH:mm"
+
+# Action bar with owner or price when a player walks into a plot.
+enter-messages: true
+
+# Plot greetings: owners set a welcome line with /estates greeting TEXT (off removes it); players walking into the plot
+# see it in the action bar next to the owner's name. Cleared when the plot changes hands.
+greetings:
+  enabled: true
+  max-length: 64
+
+snapshots:
+  # /estates snapshot <plot> saves how a plot looks; when it becomes free again (rent ended, left, sold, reset)
+  # it is put back exactly like that, a few thousand blocks per tick.
+  restore-when-freed: true
+  max-blocks: 500000
+  blocks-per-tick: 8000
+
+# /estates menu (also plain /estates and the Vystorm Core main menu, category Economy): your plots with buttons to
+# extend, switch auto-renew, manage members, show the border, go there, resell and give up. false = commands only.
+plot-menu: true
+
+resale:
+  # Owners sell their plot to other players: /estates resell PRICE or the button in /estates menu. Buyers click the
+  # sign (or find it in /estates market) and confirm; the money goes to the seller, also while offline. Needs Vault.
+  enabled: true
+  # Rented plots can be passed on too; the buyer takes over the rest of the paid time. false = only bought plots.
+  rented-plots: true
+  # Share of the price the server keeps, e.g. 0.1 = 10 %. The seller gets the rest.
+  tax: 0.0
+  # Highest price a player may ask, 0 = no limit.
+  max-price: 0
+
+market:
+  # /estates market (also the plot menu button, the Vystorm Core main menu "Rent/buy plots" and the chat button when
+  # walking into a plot on offer): all free plots and player offers with filters, sort orders and pages.
+  # Sort order when the market opens: price, size, distance, newest, period
+  sort: price
+  # Plots per page (9 to 45); one row of filter buttons comes below.
+  page-size: 45
+  # Show how far away each plot is and in which direction.
+  show-distance: true
+  # Price filter presets: "up to 100", "100 to 1000", "1000 to 10000", "over 10000".
+  price-steps: [100, 1000, 10000]
+  # Size filter by ground area (width × length): small up to size-small, large from size-large, medium in between.
+  size-small: 256
+  size-large: 1024
+  # Chat line with a [Show offer] button when a player walks into a free plot or a player offer.
+  enter-button: true
+
+# Temporary building and container access: /estates guest PLAYER DURATION|off [plot].
+# Existing deadlines are preserved when limits change; 0 guests prevents new entries.
+guests:
+  max-duration: 7d
+  max-per-plot: 10
+
+auctions:
+  # Plot auctions: /estates auction start <plot> <hours> [minimum] (admin) puts a free plot up for auction; players bid
+  # with /estates auction bid <plot> <amount> and see all auctions with /estates auction. The highest bid is held back
+  # from the bidder and returned when someone outbids them (chat or Core inbox). A bid in the last minutes extends the
+  # auction a little. At the deadline the highest bidder gets the plot (rent plots: the first period). No bids = the
+  # plot stays free. /estates auction cancel <plot> returns the bid.
+  enabled: true
+  # Smallest raise over the current bid.
+  min-increment: 10
+  # A bid this close to the end (minutes) moves the end this far after the bid (0 = never).
+  extend-minutes: 2
+  # Tell online players when an auction starts.
+  announce: true
+
+alerts:
+  # Plot alerts: players watch plots (/estates alerts watch [plot]) or set a price limit (/estates alerts price 500).
+  # When a watched plot becomes free or goes up for resale, or any plot within their limit does, they get a clickable
+  # message – also later in the Vystorm Core inbox if they were offline. Stored in alerts.yml.
+  enabled: true
