@@ -147,11 +147,10 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         lang = core.lang().register(this);
         registerTutorial();
         plots = new Plots(new File(getDataFolder(), "estates.yml"), getLogger(), core.data().files());
-        auctions = new Auctions(getDataFolder().toPath().resolve("auctions.yml"), core.data().files());
+        auctions = new Auctions(getDataFolder().toPath().resolve("auctions.yml"), core.data().files(), getLogger());
         plots.backgroundWrites();
         snapshots = new PlotSnapshot(getDataFolder().toPath().resolve("snapshots"), core.data().files());
-        alertsFile = new File(getDataFolder(), "alerts.yml");
-        if (alertsFile.exists()) alerts.load(org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(alertsFile));
+        loadAlerts(new File(getDataFolder(), "alerts.yml"));
         load();
         getServer().getPluginManager().registerEvents(this, this);
         handleBlockEvents(core.priority().stages());
@@ -169,7 +168,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
             getLogger().log(Level.FINE, "No Core main menu entry", failure);
         }
         core.settings().config().register(this, "config.yml", this::load);
-        declareSwitches();
+        declareSwitches(core.settings().config(), this, lang);
         try { registerPlaceholders(core.placeholders()); }
         catch (RuntimeException failure) { getLogger().log(Level.WARNING, "Placeholders not registered", failure); }
         registerCommands();
@@ -186,11 +185,11 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     }
 
     /** Every switch in /vadmin features with its one-line description in the admin's language. */
-    private void declareSwitches() {
-        var config = core.settings().config();
+    static void declareSwitches(Vystorm.vystorm_core._uiMethods.settings.ConfigEditorInterface config, org.bukkit.plugin.Plugin plugin, Lang lang) {
         for (Feature feature : Feature.values()) {
-            config.feature(this, feature.path, null, lang.ref(feature.description()));
-            if (feature.needsRestart()) config.activation(this, feature.path, Vystorm.vystorm_core._uiMethods.settings.SettingPolicy.Activation.RESTART);
+            // a null label would leave the key path in /vadmin features (and drop any earlier label): pass the name (1.19.1)
+            config.feature(plugin, feature.path, lang.ref(feature.label()), lang.ref(feature.description()));
+            if (feature.needsRestart()) config.activation(plugin, feature.path, Vystorm.vystorm_core._uiMethods.settings.SettingPolicy.Activation.RESTART);
         }
     }
 
@@ -212,10 +211,23 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         }, key -> lang == null ? key : lang.ref(key));
     }
 
-    private void load() {
+    /** The YAML error of config.yml found by the last load ("line L, column C: ..."), null when it parsed. */
+    private String configProblem;
+    private boolean configLoaded;
+
+    /**
+     * Reads config.yml for start and reload. A file with a YAML error is never saved over (Bukkit would hand back an
+     * empty config, and a save would write only the added keys): it stays byte-identical, the error is logged once and
+     * false is returned. At start getConfig() then holds the jar defaults; on a reload the last good settings stay.
+     */
+    boolean readConfig() {
+        configProblem = YamlCheck.problem(new File(getDataFolder(), "config.yml"));
+        if (configProblem != null) {
+            getLogger().severe("config.yml has a YAML error at " + configProblem + ". The file was left unchanged; "
+                    + (configLoaded ? "the last working settings stay in use." : "the default settings are used.") + " Fix it and run /estates reload.");
+            return false;
+        }
         reloadConfig();
-        Feature.Switches before = switches;
-        switches = Feature.Switches.read(getConfig());
         boolean newDefaults = false;
         for (String key : List.of("guests.max-duration", "guests.max-per-plot")) {
             if (!getConfig().contains(key, true)) {
@@ -224,6 +236,14 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
             }
         }
         if (newDefaults) saveConfig();
+        return true;
+    }
+
+    private void load() {
+        if (!readConfig() && configLoaded) return;
+        configLoaded = true;
+        Feature.Switches before = switches;
+        switches = Feature.Switches.read(getConfig());
         try { guestMaxDuration = Durations.parse(getConfig().getString("guests.max-duration", "7d")); }
         catch (IllegalArgumentException wrong) { guestMaxDuration = 604_800_000L; }
         guestLimit = Math.max(0, getConfig().getInt("guests.max-per-plot", 10));
@@ -280,10 +300,27 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     boolean alertsEnabled() { return enabled(this, Feature.PLOTS) && getConfig().getBoolean(Feature.ALERTS.path, true); }
 
-    private void saveAlerts() {
+    /** The YAML error alerts.yml had when it was read; it is copied aside before the first write. */
+    private String alertsProblem;
+
+    /** Reads alerts.yml once at start; a file with a YAML error is left as it is (and copied aside before a later write). */
+    void loadAlerts(File file) {
+        alertsFile = file;
+        alertsProblem = YamlCheck.problem(file);
+        if (alertsProblem != null) {
+            getLogger().severe("alerts.yml has a YAML error at " + alertsProblem + "; plot alerts are not loaded. The file stays as it is until an alert changes, then it is copied aside first.");
+            return;
+        }
+        if (file.exists()) alerts.load(org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(file));
+    }
+
+    void saveAlerts() {
         if (alertsFile == null || !alerts.dirty()) return;
-        try { core.data().files().write(alertsFile.toPath(), alerts.save()); }
-        catch (IOException failure) { getLogger().warning("Could not save alerts.yml: " + failure); }
+        try {
+            if (alertsProblem != null && alertsFile.exists()) YamlCheck.backup(alertsFile, getLogger());
+            alertsProblem = null;
+            core.data().files().write(alertsFile.toPath(), alerts.save());
+        } catch (IOException failure) { getLogger().warning("Could not save alerts.yml: " + failure); }
     }
 
     /** Tells watchers and matching price alerts that a plot is available now (chat when online, else the Core inbox). */
@@ -1476,6 +1513,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
 
     void reload(CommandSender sender) {
         load();
+        if (configProblem != null) { lang.send(sender, "config-broken", "file", "config.yml", "problem", configProblem); return; }
         lang.send(sender, "reloaded", "count", Integer.toString(plots.all().size()));
     }
 
@@ -1736,6 +1774,9 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     void greeting(Player player, String text, boolean off) {
         if (!player.hasPermission("vystormestates.use")) { lang.send(player, "denied"); return; }
         if (!greetingsOn) { lang.send(player, "feature-off"); return; }
+        // a greeting is shown with the enter message, which needs Core's region register
+        for (Feature needed : List.of(Feature.ENTER_MESSAGES, Feature.REGIONS))
+            if (!enabled(this, needed)) { lang.send(player, "feature-needs", "switch", needed.path, "name", lang.plain(player, needed.label())); return; }
         Plot plot = target(player, new String[] {"greeting"}, 1);
         if (plot == null) return;
         boolean owner = player.getUniqueId().equals(plot.owner) || player.hasPermission("vystormestates.bypass") && plot.owned();

@@ -110,7 +110,8 @@ date-format: "dd.MM. HH:mm"
 enter-messages: true
 
 # Plot greetings: owners set a welcome line with /estates greeting TEXT (off removes it); players walking into the plot
-# see it in the action bar next to the owner's name. Cleared when the plot changes hands.
+# see it in the action bar next to the owner's name. Cleared when the plot changes hands. Needs enter-messages
+# and regions.enabled (the greeting is part of the enter message).
 greetings:
   enabled: true
   max-length: 64

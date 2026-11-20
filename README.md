@@ -17,13 +17,14 @@
 - **Plot market:** `/estates market` shows every plot for rent, for sale and from players in one menu, with filters, sorting and pages. Rent or buy right there; see below.
 - **Auctions:** an admin puts a free plot up with `/estates auction start <plot> <hours> [minimum]` and cancels it with `/estates auction cancel <plot>`. Players see all running auctions with `/estates auction` and bid with `/estates auction bid <plot> <amount>`. The highest bid is held back from the bidder and returned when someone outbids them; a bid shortly before the end extends the auction a little, and at the deadline the highest bidder gets the plot (a rent plot starts with its first period). Settings are in the `auctions:` section of `config.yml`.
 - Auto-renew: `/estates autorenew` pays the next period from the owner's balance when the rent runs out, even while offline.
-- Snapshots: `/estates snapshot PLOT` saves how a plot looks; whenever it becomes free again it is rebuilt exactly like that, spread over ticks.
+- Snapshots: `/estates snapshot PLOT` saves how a plot looks; whenever it becomes free again it is rebuilt exactly like that, spread over ticks. `/estates restore PLOT` (admin) puts the saved blocks back without freeing the plot.
 - `/estates show` draws the border with particles, `/estates transfer PLAYER` hands a plot over, walking into a plot shows owner or price.
 - Plot limit per player through `vystormestates.limit.<n>`; owners are warned before their rent ends.
 - Inactive owners: with `inactive-owners.free-after: 60d` a plot goes back on the market when neither owner nor members were online for 60 days (off by default).
 - Admins: `/estates pos1`, `pos2`, `create <name> <rent|buy> <price> [period] [max-ahead] [full-height]`, `delete`, `setprice`, `reset`, `reload`.
 - Texts in seven languages (`lang/en.yml`, `de`, `fr`, `it`, `pt_br`, `ru` and `zh_cn`) through the Vystorm Core language system (player language, `/vadmin language audit`); `config.yml` is editable in game with `/vadmin config`.
 - Needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.65.0 or newer (free); Vault optional. What the build checks: Java 21 bytecode (`--release 21`), compiled against the Paper API 1.21.11 and, in `compat1206` and `test1206`, against Paper 1.20.6. Use the Java version your server needs.
+- Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.
 
 On servers without Paper Dialogs, confirmations and member/resale text prompts use Core's chat fallback. Plot and market chest menus, protection and transactions remain available. Snapshot restoration skips block types or states that the running server does not recognize. On dialog-capable servers, native dialogs remain unchanged; Core selects the implementation by available API classes.
 

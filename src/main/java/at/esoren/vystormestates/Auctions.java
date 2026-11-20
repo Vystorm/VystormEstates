@@ -29,10 +29,23 @@ final class Auctions {
     private final AtomicFilesInterface files;
     private final Map<String, Auction> auctions = new TreeMap<>();
 
-    Auctions(Path file, AtomicFilesInterface files) {
+    private final java.util.logging.Logger logger;
+    /** The YAML error the file had when it was read; the file is copied aside before the first write (1.19.1). */
+    private String problem;
+
+    Auctions(Path file, AtomicFilesInterface files) { this(file, files, null); }
+
+    Auctions(Path file, AtomicFilesInterface files, java.util.logging.Logger logger) {
         this.file = file;
         this.files = files;
+        this.logger = logger;
         if (!Files.exists(file)) return;
+        problem = YamlCheck.problem(file.toFile());
+        if (problem != null) {
+            if (logger != null) logger.severe(file.getFileName() + " has a YAML error at " + problem
+                    + "; its auctions are not loaded. The file stays as it is until an auction changes, then it is copied aside first.");
+            return;
+        }
         ConfigurationSection all = YamlConfiguration.loadConfiguration(file.toFile()).getConfigurationSection("auctions");
         if (all != null) for (String key : all.getKeys(false)) try {
             ConfigurationSection s = all.getConfigurationSection(key);
@@ -86,6 +99,8 @@ final class Auctions {
             y.set(p + "bid", a.bid()); y.set(p + "bids", a.bids());
         });
         Files.createDirectories(file.getParent());
+        if (problem != null && Files.exists(file)) YamlCheck.backup(file.toFile(), logger);
+        problem = null;
         files.write(file, y.saveToString().getBytes(StandardCharsets.UTF_8));
     }
 }

@@ -91,6 +91,27 @@ class SwitchesTest {
         assertTrue(Files.readString(data.resolve("config.yml")).contains("The whole plugin"), "comments come along");
     }
 
+    @Test void givenEnterMessagesOrRegionsOff_whenAnOwnerSetsAGreeting_thenTheAnswerNamesTheSwitchAndNothingIsSaved() throws Exception {
+        for (Feature needed : List.of(Feature.ENTER_MESSAGES, Feature.REGIONS)) {
+            UUID owner = UUID.randomUUID();
+            Plot plot = plot();
+            plot.owner = owner;
+            plot.ownerName = "Alex";
+            EstatesPlugin plugin = plugin(store(plot), needed);
+            field(plugin, "greetingsOn", true);
+            Player player = player(owner);
+            when(lang(plugin).plain(player, needed.label())).thenReturn("Name of " + needed.path);
+            plugin.greeting(player, "Fresh bread daily", false);
+            verify(lang(plugin)).send(player, "feature-needs", "switch", needed.path, "name", "Name of " + needed.path);
+            assertNull(plot.greeting, needed.path);
+        }
+    }
+
+    @Test void givenEveryLanguage_whenRead_thenTheNeedsMessageNamesTheSwitch() {
+        for (String code : LANGUAGES)
+            assertTrue(YamlConfiguration.loadConfiguration(new File("src/main/resources/lang/" + code + ".yml")).getString("feature-needs", "").matches(".*\\{name}.*\\{switch}.*"), code);
+    }
+
     // ------------------------------------------------------------------ helpers
 
     private static void field(Object target, String name, Object value) throws Exception {

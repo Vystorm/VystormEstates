@@ -1,3 +1,11 @@
+## 1.19.1 — 2026-11-20
+
+- A `config.yml` with a YAML syntax error is no longer overwritten when the plugin starts or on `/estates reload`. The file stays exactly as it is, the console names the line and column of the error, and `/estates reload` answers with the same position and keeps the last working settings until the file is fixed.
+- A broken `alerts.yml` or `auctions.yml` is no longer replaced by an empty file: the plugin leaves it as it is and, before it next has to write that file, copies the old one to `alerts.yml.broken-<date>` or `auctions.yml.broken-<date>` (named in the console), so running bids and alerts can be recovered.
+- `/vadmin features` shows every switch of the plugin with a readable name in the admin's language, for example "Liquid and piston borders" and "Offer button on entering", instead of a name built from the config key. The names exist in all seven languages.
+- `/estates greeting` says which switch it needs when greetings cannot be shown: a greeting appears with the enter message, so with `enter-messages` or `regions.enabled` off the command answers "This needs “Enter messages” (enter-messages), which is switched off on this server." and saves nothing. Before, it saved a greeting nobody would see.
+- README: names `/estates restore PLOT` and the platforms the plugin was tested on (Paper and Purpur 26.2, Paper 1.20.6, Spigot 26.2).
+
 ## 1.19.0 — 2026-11-18
 
 - Requires Vystorm Core 0.65.0 or newer. Update Core before you update this plugin.
