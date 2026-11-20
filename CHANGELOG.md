@@ -1,3 +1,8 @@
+## 1.19.2 — 2026-11-20
+
+- `/estates snapshot` no longer stops the server for a moment on large plots. The plot's chunks are copied a few per tick, and reading the blocks, packing and writing the file happen in the background; the reply "snapshot saved" comes when the file is written.
+- Snapshot files keep their format, so 1.19.1 reads them as before. A snapshot that is still being taken when the server stops is not saved; the plot keeps its previous snapshot.
+
 ## 1.19.1 — 2026-11-20
 
 - A `config.yml` with a YAML syntax error is no longer overwritten when the plugin starts or on `/estates reload`. The file stays exactly as it is, the console names the line and column of the error, and `/estates reload` answers with the same position and keeps the last working settings until the file is fixed.

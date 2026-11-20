@@ -110,6 +110,11 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     public void onDisable() {
         if (panelMenus != null) panelMenus.clear();
         if (plots != null) plots.close(); // the last queued save reaches the disk before the server stops
+        if (snapshotWriter != null) { // a snapshot whose blocks were all copied is still written
+            snapshotWriter.shutdown();
+            try { snapshotWriter.awaitTermination(30, java.util.concurrent.TimeUnit.SECONDS); }
+            catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); }
+        }
     }
 
     /** Minimum Vystorm Core: placeholders through api.placeholders(). */
@@ -1078,6 +1083,52 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    /** Chunks a snapshot copies per tick on the server thread (1.19.2; a 32x32 plot spans 4 to 9 chunks). */
+    static final int SNAPSHOT_CHUNKS_PER_TICK = 16;
+    /** Reads copied chunks and writes snapshot files, one job after another; started with the first snapshot. */
+    private java.util.concurrent.ExecutorService snapshotWriter;
+
+    /**
+     * {@code /estates snapshot}: copies the plot's chunks a few per tick on the server thread; reading the blocks,
+     * packing and writing the file happen on the snapshot thread, and the reply comes back on the server thread.
+     */
+    private void takeSnapshot(String name, PlotSnapshot.Capture capture, CommandSender sender) {
+        if (snapshotWriter == null) snapshotWriter = java.util.concurrent.Executors.newSingleThreadExecutor(job -> {
+            Thread thread = new Thread(job, "VystormEstates snapshots");
+            thread.setDaemon(true);
+            return thread;
+        });
+        java.util.concurrent.ExecutorService writer = snapshotWriter;
+        boolean[] failed = {false};
+        org.bukkit.scheduler.BukkitTask[] task = new org.bukkit.scheduler.BukkitTask[1];
+        task[0] = tasks.timer(1L, 1L, () -> {
+            if (Bukkit.getWorld(capture.world().getName()) != capture.world()) { task[0].cancel(); lang.send(sender, "failed"); return; }
+            List<org.bukkit.ChunkSnapshot> chunks = capture.copy(SNAPSHOT_CHUNKS_PER_TICK);
+            boolean last = capture.copied();
+            if (last) task[0].cancel();
+            try {
+                writer.execute(() -> {
+                    try { if (!failed[0]) for (org.bukkit.ChunkSnapshot chunk : chunks) capture.read(chunk); }
+                    catch (RuntimeException failure) { failed[0] = true; getLogger().log(Level.WARNING, "Could not read the blocks of plot " + name, failure); }
+                    if (!last) return;
+                    if (failed[0]) { onServerThread(() -> lang.send(sender, "failed")); return; }
+                    try {
+                        PlotSnapshot.Data data = capture.data();
+                        snapshots.save(name, data);
+                        onServerThread(() -> lang.send(sender, "snapshot-saved", "name", name, "blocks", Integer.toString(data.blocks().length), "kinds", Integer.toString(data.palette().size())));
+                    } catch (IOException | RuntimeException failure) {
+                        getLogger().log(Level.WARNING, "Could not save snapshot of " + name, failure);
+                        onServerThread(() -> lang.send(sender, "failed"));
+                    }
+                });
+            } catch (java.util.concurrent.RejectedExecutionException stopping) { task[0].cancel(); }
+        });
+    }
+
+    private void onServerThread(Runnable action) {
+        try { tasks.now(action); } catch (RuntimeException stopping) { getLogger().fine("Reply dropped while stopping: " + stopping); }
+    }
+
     private void restoreStep() {
         if (restores.isEmpty() || !enabled(this, Feature.SNAPSHOTS)) return; // a running restore pauses while snapshots are off
         if (restores.getFirst().step(restoreBlocksPerTick)) {
@@ -1704,16 +1755,10 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
                 Plot plot = args.length > 1 ? plots.named(args[1]) : null;
                 World world = plot == null ? null : Bukkit.getWorld(plot.world);
                 if (plot == null || world == null) { lang.send(sender, "unknown-plot", "name", args.length > 1 ? args[1] : ""); return; }
-                try {
-                    PlotSnapshot.Data data = PlotSnapshot.capture(world, plot, maxSnapshotBlocks);
-                    snapshots.save(plot.name, data);
-                    lang.send(sender, "snapshot-saved", "name", plot.name, "blocks", Integer.toString(data.blocks().length), "kinds", Integer.toString(data.palette().size()));
-                } catch (IllegalArgumentException tooBig) {
-                    lang.send(sender, "snapshot-too-big", "max", Long.toString(maxSnapshotBlocks));
-                } catch (IOException failure) {
-                    getLogger().log(Level.WARNING, "Could not save snapshot of " + plot.name, failure);
-                    lang.send(sender, "failed");
-                }
+                PlotSnapshot.Capture capture;
+                try { capture = PlotSnapshot.Capture.of(world, plot, maxSnapshotBlocks); }
+                catch (IllegalArgumentException tooBig) { lang.send(sender, "snapshot-too-big", "max", Long.toString(maxSnapshotBlocks)); return; }
+                takeSnapshot(plot.name, capture, sender);
             }
             case "restore" -> {
                 Plot plot = args.length > 1 ? plots.named(args[1]) : null;
