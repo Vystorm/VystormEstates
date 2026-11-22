@@ -623,6 +623,7 @@ switches:
   restore-when-freed: "Ein Grundstück mit Schnappschuss wird beim Freiwerden wiederhergestellt"
   inactive: "Grundstücke inaktiver Besitzer werden frei"
   regions: "Grundstücke im gemeinsamen Regionsregister von Core"
+  rankings: "Ranglisten estates:plots und estates:area für Tafeln und Platzhalter (braucht Vystorm Core 0.67.0)"
   tutorial: "Tutorial im Hauptmenü (braucht einen Neustart)"
 placeholder:
   plots_owned: "Grundstücke, die dem Spieler gehören"
@@ -670,6 +671,14 @@ switch-names:
   restore-when-freed: "Wiederaufbau beim Freiwerden"
   inactive: "Inaktive Besitzer"
   regions: "Core-Regionsregister"
+  rankings: "Ranglisten"
   tutorial: "Tutorial"
 feature-needs: "<red>Dafür braucht es „{name}“ ({switch}), das auf diesem Server ausgeschaltet ist."
 config-broken: "<red>{file} wurde nicht neu geladen: YAML-Fehler bei {problem}. Die Datei bleibt unverändert; die letzten funktionierenden Einstellungen bleiben aktiv."
+rankings:
+  plots:
+    label: "Eigene Grundstücke"
+    description: "Grundstücke, die ein Spieler besitzt, gekauft oder gemietet"
+  area:
+    label: "Grundstücksfläche"
+    description: "Grundfläche aller Grundstücke eines Spielers, in Blöcken"

@@ -625,6 +625,7 @@ switches:
   restore-when-freed: "Un lotto con istantanea viene ripristinato quando si libera"
   inactive: "I lotti dei proprietari inattivi si liberano"
   regions: "Lotti nel registro regioni comune di Core"
+  rankings: "Classifiche estates:plots ed estates:area per tavole e segnaposto (richiede Vystorm Core 0.67.0)"
   tutorial: "Tutorial nel menu principale (serve un riavvio)"
 placeholder:
   plots_owned: "Lotti posseduti dal giocatore"
@@ -672,6 +673,14 @@ switch-names:
   restore-when-freed: "Ricostruzione quando si libera"
   inactive: "Proprietari inattivi"
   regions: "Registro regioni di Core"
+  rankings: "Classifiche"
   tutorial: "Tutorial"
 feature-needs: "<red>Questo richiede «{name}» ({switch}), che è disattivato su questo server."
 config-broken: "<red>{file} non è stato ricaricato: errore YAML in {problem}. Il file non è stato modificato; restano attive le ultime impostazioni valide."
+rankings:
+  plots:
+    label: "Lotti posseduti"
+    description: "Lotti che un giocatore possiede, comprati o affittati"
+  area:
+    label: "Superficie dei lotti"
+    description: "Superficie a terra di tutti i lotti di un giocatore, in blocchi"

@@ -623,6 +623,7 @@ switches:
   restore-when-freed: "有快照的地块空出时自动恢复"
   inactive: "不活跃地主的地块被释放"
   regions: "Core 共享区域登记中的地块"
+  rankings: "用于看板和占位符的排行榜 estates:plots 和 estates:area（需要 Vystorm Core 0.67.0）"
   tutorial: "主菜单中的教程（需要重启）"
 placeholder:
   plots_owned: "玩家拥有的地块数"
@@ -670,6 +671,14 @@ switch-names:
   restore-when-freed: "空出时重建"
   inactive: "不活跃的所有者"
   regions: "Core 区域登记"
+  rankings: "排行榜"
   tutorial: "教程"
 feature-needs: "<red>这需要 “{name}”（{switch}），但它已在本服务器上关闭。"
 config-broken: "<red>{file} 未重新加载：YAML 错误位于 {problem}。文件保持不变，继续使用上次有效的设置。"
+rankings:
+  plots:
+    label: "拥有的地块"
+    description: "玩家拥有的地块（购买或租用）"
+  area:
+    label: "地块面积"
+    description: "玩家所有地块的占地面积（方块）"

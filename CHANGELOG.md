@@ -1,3 +1,10 @@
+## 1.20.0 — 2026-11-22
+
+- Two new rankings: `estates:plots`, the players with the most plots (bought or rented), and `estates:area`, the players whose plots cover the most ground, counted in blocks (width times length). Vystorm Boards shows them on a board with `{type: top, source: "estates:plots", rows: 10}`, and the same values are placeholders, for example `%vystorm_estates_top_plots_1_name%` and `%vystorm_estates_rank_area%`. They are counted from the plots that `estates.yml` already holds, so players who are offline are listed from the first start. Only names and numbers are shown, never a plot's name or position.
+- The rankings need Vystorm Core 0.67.0 or newer, and Vystorm Boards 1.21.0 or newer to show them on a board. The plugin itself still runs with Vystorm Core 0.65.0 or newer; with an older Core it offers no rankings and everything else works as before.
+- New switch `rankings.enabled`, on by default and listed in `/vadmin features` as "Rankings" in seven languages. Off, or with `plots.enabled` off, the rankings are not offered; the change applies at once without a restart.
+- The file format of `estates.yml` is unchanged.
+
 ## 1.19.2 — 2026-11-20
 
 - `/estates snapshot` no longer stops the server for a moment on large plots. The plot's chunks are copied a few per tick, and reading the blocks, packing and writing the file happen in the background; the reply "snapshot saved" comes when the file is written.

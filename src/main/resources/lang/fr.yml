@@ -628,6 +628,7 @@ switches:
   restore-when-freed: "Un terrain avec instantané est restauré quand il se libère"
   inactive: "Les terrains des propriétaires inactifs se libèrent"
   regions: "Terrains dans le registre de régions commun de Core"
+  rankings: "Classements estates:plots et estates:area pour les tableaux et les placeholders (nécessite Vystorm Core 0.67.0)"
   tutorial: "Tutoriel dans le menu principal (redémarrage nécessaire)"
 placeholder:
   plots_owned: "Terrains possédés par le joueur"
@@ -675,6 +676,14 @@ switch-names:
   restore-when-freed: "Reconstruction à la libération"
   inactive: "Propriétaires inactifs"
   regions: "Registre des régions de Core"
+  rankings: "Classements"
   tutorial: "Tutoriel"
 feature-needs: "<red>Cela nécessite « {name} » ({switch}), qui est désactivé sur ce serveur."
 config-broken: "<red>{file} n'a pas été rechargé : erreur YAML à {problem}. Le fichier n'a pas été modifié ; les derniers réglages valides restent actifs."
+rankings:
+  plots:
+    label: "Terrains possédés"
+    description: "Terrains qu'un joueur possède, achetés ou loués"
+  area:
+    label: "Surface des terrains"
+    description: "Surface au sol de tous les terrains d'un joueur, en blocs"

@@ -55,11 +55,30 @@ One menu for everything on offer. Open it with `/estates market`, the button in 
 
 ## Switches
 
-Every feature has an on/off switch in `config.yml` (all on by default, listed in Vystorm Core's `/vadmin features`, applied without a restart except `tutorial.enabled`): `plots.enabled` (the whole plugin), `signs.enabled`, `protection.enabled`, `protection.unowned-plots`, `protection.explosions`, `protection.fluids-and-pistons`, `members.enabled`, `guests.enabled`, `roles.enabled`, `leave.enabled`, `auto-renew.enabled`, `rent-warnings.enabled`, `plot-limit.enabled`, `transfer.enabled`, `border.enabled`, `info.enabled`, `enter-messages`, `greetings.enabled`, `plot-menu`, `resale.enabled`, `resale.rented-plots`, `market.enabled`, `market.show-distance`, `market.enter-button`, `teleport.enabled`, `auctions.enabled`, `auctions.announce`, `alerts.enabled`, `snapshots.enabled`, `snapshots.restore-when-freed`, `inactive-owners.enabled`, `regions.enabled`, `tutorial.enabled`. A switched-off feature answers "This feature is switched off on this server."; plots, members, guests, roles, offers, auctions and snapshots stay saved. Payments have no switch of their own: plots with price 0 need no economy.
+Every feature has an on/off switch in `config.yml` (all on by default, listed in Vystorm Core's `/vadmin features`, applied without a restart except `tutorial.enabled`): `plots.enabled` (the whole plugin), `signs.enabled`, `protection.enabled`, `protection.unowned-plots`, `protection.explosions`, `protection.fluids-and-pistons`, `members.enabled`, `guests.enabled`, `roles.enabled`, `leave.enabled`, `auto-renew.enabled`, `rent-warnings.enabled`, `plot-limit.enabled`, `transfer.enabled`, `border.enabled`, `info.enabled`, `enter-messages`, `greetings.enabled`, `plot-menu`, `resale.enabled`, `resale.rented-plots`, `market.enabled`, `market.show-distance`, `market.enter-button`, `teleport.enabled`, `auctions.enabled`, `auctions.announce`, `alerts.enabled`, `snapshots.enabled`, `snapshots.restore-when-freed`, `inactive-owners.enabled`, `regions.enabled`, `rankings.enabled` (the rankings below), `tutorial.enabled`. A switched-off feature answers "This feature is switched off on this server."; plots, members, guests, roles, offers, auctions and snapshots stay saved. Payments have no switch of their own: plots with price 0 need no economy.
 
 ## Placeholders
 
 With Vystorm Core 0.65.0 the plugin registers the namespace `estates` (server thread; empty while `plots.enabled` is off): `plots_owned`, `plots_limit`, `plot`, `plot_owner`, `plot_mode`, `plot_price`, `plot_until`, `plot_remaining`, `plot_members`, `plot_is_owner`, `plots_total`, `plots_free`. Examples: `%vystorm_estates_plot_owner%` (owner of the plot the player stands in) and `{estates:plots_owned}`. `/vadmin placeholders estates` lists them.
+
+## Rankings (1.20.0)
+
+With Vystorm Core 0.67.0 or newer the plugin offers two rankings (offline players included, no plot names or positions):
+
+| Source id | Counts |
+| --- | --- |
+| `estates:plots` | Plots a player owns, bought or rented |
+| `estates:area` | Ground area of all plots a player owns, in blocks (width times length) |
+
+Vystorm Boards 1.21.0 or newer shows them on a board; put a text element above as heading:
+
+```yaml
+elements:
+  - {type: text, text: "<gold>Biggest landowners", x: 16, y: 12, size: 22}
+  - {type: top, source: "estates:area", x: 16, y: 48, width: 480, rows: 10, highlight: true}
+```
+
+Placeholders, with `<key>` = `plots` or `area` and `<n>` = 1 to 100: `%vystorm_estates_top_<key>_<n>_name%`, `%vystorm_estates_top_<key>_<n>_value%` (formatted in the viewer's language; `_raw` for the plain number), `%vystorm_estates_rank_<key>%` and `%vystorm_estates_value_<key>%` for the viewer (`-` if none). Short form in Vystorm texts: `{estates:top_plots:1:name}`, `{estates:rank_area}`. `/vadmin placeholders rankings` lists them. Switch: `rankings.enabled`. With an older Core the plugin offers no rankings and works as before.
 
 ## Config
 

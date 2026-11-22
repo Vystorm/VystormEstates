@@ -625,6 +625,7 @@ switches:
   restore-when-freed: "Участок со снимком восстанавливается, когда освобождается"
   inactive: "Участки неактивных владельцев освобождаются"
   regions: "Участки в общем реестре регионов Core"
+  rankings: "Рейтинги estates:plots и estates:area для досок и плейсхолдеров (нужен Vystorm Core 0.67.0)"
   tutorial: "Обучение в главном меню (нужен перезапуск)"
 placeholder:
   plots_owned: "Участки игрока"
@@ -672,6 +673,14 @@ switch-names:
   restore-when-freed: "Восстановление при освобождении"
   inactive: "Неактивные владельцы"
   regions: "Реестр регионов Core"
+  rankings: "Рейтинги"
   tutorial: "Обучение"
 feature-needs: "<red>Для этого нужна функция «{name}» ({switch}), а она отключена на этом сервере."
 config-broken: "<red>{file} не перезагружен: ошибка YAML в {problem}. Файл не изменён; действуют последние рабочие настройки."
+rankings:
+  plots:
+    label: "Участки во владении"
+    description: "Участки игрока, купленные или арендованные"
+  area:
+    label: "Площадь участков"
+    description: "Площадь всех участков игрока в блоках"

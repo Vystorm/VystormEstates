@@ -104,6 +104,13 @@ teleport:
 regions:
   enabled: true
 
+# Rankings for Vystorm Boards and placeholders: estates:plots (plots a player owns, bought or rented) and estates:area
+# (their ground area in blocks). Offline players are included; no plot names or positions are shown. Needs Vystorm
+# Core 0.67.0 or newer; with an older Core nothing is offered and the rest of the plugin works as before.
+# Off (or plots.enabled off): the rankings are not offered.
+rankings:
+  enabled: true
+
 date-format: "dd.MM. HH:mm"
 
 # Action bar with owner or price when a player walks into a plot.

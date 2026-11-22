@@ -176,6 +176,8 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         declareSwitches(core.settings().config(), this, lang);
         try { registerPlaceholders(core.placeholders()); }
         catch (RuntimeException failure) { getLogger().log(Level.WARNING, "Placeholders not registered", failure); }
+        rankingsReady = true;
+        applyRankings();
         registerCommands();
         tasks = core.tasks().of(this, "estates");
         tasks.timer(20L * 30, 20L * 60, this::tick);
@@ -214,6 +216,39 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
             @Override public String money(double amount) { return EstatesPlugin.this.money(amount); }
             @Override public String date(long millis) { return EstatesPlugin.this.date(millis); }
         }, key -> lang == null ? key : lang.ref(key));
+    }
+
+    // ---- rankings estates:plots and estates:area (1.20.0, Core 0.67.0) ----
+
+    /** Set once the placeholders are registered at start; reloads before that do not offer rankings yet. */
+    private boolean rankingsReady, rankingsRefused;
+
+    /** Offers or removes the rankings after the switches were read; nothing at all on a Core older than 0.67.0. */
+    void applyRankings() {
+        if (core == null) return;
+        Throwable refused = rankings(CoreApi.has("placeholder-rankings"), this, core::placeholders,
+                enabled(this, Feature.RANKINGS), () -> plots == null ? List.of() : plots.all(), key -> lang == null ? key : lang.ref(key));
+        if (refused != null && !rankingsRefused) {
+            rankingsRefused = true;
+            java.util.logging.Logger log = getLogger();
+            if (log != null) log.warning("Rankings not offered: " + refused);
+        }
+    }
+
+    /**
+     * Declares (or removes) the rankings when Core has rankings. The class naming Core's ranking types is only loaded
+     * inside this check. Returns the refusal (logged once by the caller), null when it worked or there was nothing to do.
+     */
+    static Throwable rankings(boolean coreHasRankings, org.bukkit.plugin.Plugin plugin,
+                              java.util.function.Supplier<Vystorm.vystorm_core._advancedMethods.placeholderHandler.PlaceholderInterface> registry,
+                              boolean on, java.util.function.Supplier<java.util.Collection<Plot>> plots, java.util.function.UnaryOperator<String> ref) {
+        if (!coreHasRankings) return null;
+        try {
+            EstatesRankings.apply(plugin, registry.get(), on, plots, ref);
+            return null;
+        } catch (RuntimeException | LinkageError refused) {
+            return refused;
+        }
     }
 
     /** The YAML error of config.yml found by the last load ("line L, column C: ..."), null when it parsed. */
@@ -289,6 +324,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
             withdrawn.forEach(this::updateSigns);
         }
         syncRegions();
+        if (rankingsReady) applyRankings();   // rankings.enabled and plots.enabled apply without a restart
         economy = Money.find(this);
         if (economy == null) getLogger().info("No Vault economy found yet: only free plots (price 0) can be rented or bought until one is installed.");
         // help and tab completion ask the switches live; only send online players their command list again

@@ -624,6 +624,7 @@ switches:
   restore-when-freed: "Um terreno com instantâneo é restaurado quando fica livre"
   inactive: "Terrenos de donos inativos ficam livres"
   regions: "Terrenos no registro de regiões comum do Core"
+  rankings: "Rankings estates:plots e estates:area para quadros e placeholders (requer Vystorm Core 0.67.0)"
   tutorial: "Tutorial no menu principal (precisa reiniciar)"
 placeholder:
   plots_owned: "Terrenos do jogador"
@@ -671,6 +672,14 @@ switch-names:
   restore-when-freed: "Reconstrução ao liberar"
   inactive: "Donos inativos"
   regions: "Registro de regiões do Core"
+  rankings: "Rankings"
   tutorial: "Tutorial"
 feature-needs: "<red>Isto precisa de “{name}” ({switch}), que está desligado neste servidor."
 config-broken: "<red>{file} não foi recarregado: erro de YAML em {problem}. O arquivo não foi alterado; as últimas configurações válidas continuam em uso."
+rankings:
+  plots:
+    label: "Terrenos possuídos"
+    description: "Terrenos que um jogador possui, comprados ou alugados"
+  area:
+    label: "Área dos terrenos"
+    description: "Área de chão de todos os terrenos de um jogador, em blocos"

@@ -623,6 +623,7 @@ switches:
   restore-when-freed: "A plot with a snapshot is rebuilt when it becomes free"
   inactive: "Plots of inactive owners become free"
   regions: "Plots in Core's shared region register"
+  rankings: "Rankings estates:plots and estates:area for boards and placeholders (needs Vystorm Core 0.67.0)"
   tutorial: "Tutorial in the main menu (needs a restart)"
 placeholder:
   plots_owned: "Plots the player owns"
@@ -670,6 +671,14 @@ switch-names:
   restore-when-freed: "Rebuild when freed"
   inactive: "Inactive owners"
   regions: "Core region register"
+  rankings: "Rankings"
   tutorial: "Tutorial"
 feature-needs: "<red>This needs “{name}” ({switch}), which is switched off on this server."
 config-broken: "<red>{file} was not reloaded: YAML error at {problem}. The file was left unchanged; the last working settings stay in use."
+rankings:
+  plots:
+    label: "Plots owned"
+    description: "Plots a player owns, bought or rented"
+  area:
+    label: "Plot area"
+    description: "Ground area of all plots a player owns, in blocks"

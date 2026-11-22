@@ -55,6 +55,8 @@ enum Feature {
     RESTORE_WHEN_FREED("snapshots.restore-when-freed"),
     INACTIVE("inactive-owners.enabled"),
     REGIONS("regions.enabled"),
+    /** The rankings estates:plots and estates:area in Core's placeholders (1.20.0; needs Core 0.67.0, otherwise nothing is offered). */
+    RANKINGS("rankings.enabled"),
     /** Read once when the plugin starts. */
     TUTORIAL("tutorial.enabled");
 
