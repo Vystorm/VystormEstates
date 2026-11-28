@@ -28,10 +28,10 @@ class EstatesPanelsTest {
         try (var factory = mockStatic(Panels.class); var plots = mockStatic(PlotMenu.class); var market = mockStatic(MarketMenu.class)) {
             factory.when(() -> Panels.of(plugin)).thenReturn(panels);
             EstatesPanels integration = new EstatesPanels(plugin, Vystorm.vystorm_core.panel.PanelsInterface.DEFAULT); integration.register();
-            assertEquals(java.util.Set.of("plots", "plot", "members", "market", "market-detail"), specs.keySet());
+            assertEquals(java.util.Set.of("plots", "plot", "members", "guests", "market", "market-detail"), specs.keySet());
             for (PanelSpec spec : specs.values()) { assertNotNull(spec.fallback()); assertTrue(spec.access().test(p)); }
             assertNotNull(specs.get("plots").menuCategory()); assertNotNull(specs.get("market").menuCategory());
-            assertNull(specs.get("members").menuCategory());
+            assertNull(specs.get("members").menuCategory()); assertNull(specs.get("guests").menuCategory());
             specs.get("plots").fallback().accept(p); plots.verify(() -> PlotMenu.overviewChest(plugin, p));
             specs.get("market").fallback().accept(p); market.verify(() -> MarketMenu.overviewChest(eq(plugin), eq(p), any()));
             plots.verify(() -> PlotMenu.overview(plugin, p), never()); market.verify(() -> MarketMenu.open(plugin, p), never());

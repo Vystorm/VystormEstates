@@ -22,11 +22,19 @@ final class PlotPanel {
     record Row(String key, String name, Material icon, String owner) {}
     record Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew,
                   boolean resale, boolean offered, boolean teleport, int members, String price, String refund,
-                  String resalePrice, String period, boolean renewOn, boolean membersOn, boolean rolesOn, boolean leaveOn, boolean borderOn) {
+                  String resalePrice, String period, boolean renewOn, boolean membersOn, boolean rolesOn, boolean leaveOn, boolean borderOn,
+                  boolean guestsOn, int guests) {
+        /** Before the guests button (1.21.0): guests off. */
+        Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew, boolean resale, boolean offered, boolean teleport,
+               int members, String price, String refund, String resalePrice, String period, boolean renewOn, boolean membersOn, boolean rolesOn,
+               boolean leaveOn, boolean borderOn) {
+            this(name, lines, manages, rent, renew, resale, offered, teleport, members, price, refund, resalePrice, period, renewOn, membersOn, rolesOn,
+                    leaveOn, borderOn, false, 0);
+        }
         /** Every button of a switched-on feature. */
         Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew, boolean resale, boolean offered, boolean teleport,
                int members, String price, String refund, String resalePrice, String period) {
-            this(name, lines, manages, rent, renew, resale, offered, teleport, members, price, refund, resalePrice, period, true, true, true, true, true);
+            this(name, lines, manages, rent, renew, resale, offered, teleport, members, price, refund, resalePrice, period, true, true, true, true, true, true, 0);
         }
     }
     record Overview(List<Row> rows, String selected, Detail detail, int count, int page, int pages, boolean market) {
@@ -34,6 +42,15 @@ final class PlotPanel {
     }
     record Member(String key, String name, boolean removable) {}
     record Members(String plot, List<Member> rows, String selected, int page, int pages) {}
+    /** A guest of the guests menu (1.21.0): {@code key} is the UUID, {@code left} the time left as text. */
+    record Guest(String key, String name, String left) {}
+    /** {@code duration}: "1h" or "1d", the choice for the next "Add guest". */
+    record Guests(String plot, List<Guest> rows, String duration) {}
+    /** The two durations the guests menu offers; the command takes any duration up to guests.max-duration. */
+    static final List<String> GUEST_DURATIONS = List.of("1h", "1d");
+    static final String DURATION = "guest-duration";
+
+    static String duration(Object value) { return value instanceof String s && GUEST_DURATIONS.contains(s) ? s : GUEST_DURATIONS.getFirst(); }
 
     @FunctionalInterface interface Actions { Result run(Player player, String action, Object value); }
 
@@ -59,6 +76,13 @@ final class PlotPanel {
         if (!visible(p, plot) || members && !manages(p, plot)) PlotMenu.overviewChest(plugin, p);
         else if (members) PlotMenu.membersChest(plugin, p, plot);
         else PlotMenu.detailChest(plugin, p, plot);
+    }
+
+    /** The guests panel's chest: the plot remembered by {@link #target}. */
+    void fallbackGuests(Player p) {
+        Plot plot = targets.get(p.getUniqueId());
+        if (!visible(p, plot) || !manages(p, plot)) PlotMenu.overviewChest(plugin, p);
+        else PlotMenu.guestsChest(plugin, p, plot, GUEST_DURATIONS.getFirst());
     }
 
     boolean access(Player p) { return plugin.isEnabled() && plugin.plotMenuEnabled() && p.hasPermission("vystormestates.use"); }
@@ -136,6 +160,50 @@ final class PlotPanel {
         });
     }
 
+    Panel renderGuests(PanelContext ctx) {
+        Player p = ctx.player(); Plot plot = targets.get(p.getUniqueId());
+        if (!access(p) || !visible(p, plot) || !plugin.mayManageGuests(p, plot)) return unavailable(ctx);
+        String duration = duration(ctx.session() == null ? null : ctx.session().get(DURATION));
+        Guests data = new Guests(plot.name, guestRows(plugin, plot, System.currentTimeMillis()), duration);
+        return guests(ctx, data, (viewer, op, value) -> {
+            if (!access(viewer) || !visible(viewer, plot) || !plugin.mayManageGuests(viewer, plot)) return denied(viewer);
+            if (op.equals("remove-guest")) {
+                UUID id;
+                try { id = UUID.fromString((String) value); } catch (RuntimeException bad) { return denied(viewer); }
+                if (!plot.guests.containsKey(id)) return denied(viewer);
+                String name = Bukkit.getOfflinePlayer(id).getName();
+                plugin.guestChange(viewer, plot, id, name == null ? id.toString().substring(0, 8) : name, "off");
+                return Result.ok();
+            }
+            return act(viewer, plot, op, value);
+        }, a -> addGuest(a, plot));
+    }
+
+    /** "Add guest": Core's player picker (Core 0.71.0), else the typed name; both come back to this panel. */
+    private Result addGuest(PanelAction a, Plot plot) {
+        Player p = a.player();
+        if (!access(p) || !visible(p, plot) || !plugin.mayManageGuests(p, plot)) return denied(p);
+        String duration = duration(a.session().get(DURATION));
+        if (Vystorm.vystorm_core.CoreApi.has("player-picker")) {
+            try { return EstatesPicks.guest(plugin, a, plot, duration); }
+            catch (LinkageError olderCore) { plugin.getLogger().fine("Player picker not available: " + olderCore); }
+        }
+        a.closeAndThen(next -> plugin.promptGuest(next, plot, duration));
+        return Result.ok();
+    }
+
+    /** Active guests of a plot, by name. */
+    static List<Guest> guestRows(EstatesPlugin plugin, Plot plot, long now) {
+        List<Guest> rows = new java.util.ArrayList<>();
+        plot.guests.forEach((id, end) -> {
+            if (end <= now) return;
+            String name = Bukkit.getOfflinePlayer(id).getName();
+            rows.add(new Guest(id.toString(), name == null ? id.toString().substring(0, 8) : name, Durations.format(Math.max(60_000L, end - now))));
+        });
+        rows.sort(java.util.Comparator.comparing(g -> g.name().toLowerCase(java.util.Locale.ROOT)));
+        return rows;
+    }
+
     private Detail detail(Player p, Plot plot) {
         String lore = !manages(p, plot) ? "plots-lore-member" : plot.mode == Plot.Mode.RENT ? "plots-lore-rent" : "plots-lore-buy";
         return new Detail(plot.name, plugin.lang().lines(p, lore, PlotMenu.placeholders(plugin, p, plot)), manages(p, plot),
@@ -143,7 +211,8 @@ final class PlotPanel {
                 p.hasPermission("vystormestates.teleport") && EstatesPlugin.enabled(plugin, Feature.TELEPORT), plot.members.size(), plugin.money(plot.price),
                 plugin.money(plugin.leaveRefund(plot)), plugin.money(plot.resalePrice), Durations.format(plot.period),
                 EstatesPlugin.enabled(plugin, Feature.AUTO_RENEW), EstatesPlugin.enabled(plugin, Feature.MEMBERS), EstatesPlugin.enabled(plugin, Feature.ROLES),
-                EstatesPlugin.enabled(plugin, Feature.LEAVE), EstatesPlugin.enabled(plugin, Feature.BORDER));
+                EstatesPlugin.enabled(plugin, Feature.LEAVE), EstatesPlugin.enabled(plugin, Feature.BORDER),
+                EstatesPlugin.enabled(plugin, Feature.GUESTS), guestRows(plugin, plot, System.currentTimeMillis()).size());
     }
 
     /** Re-check identity, permissions and current ownership even after closeAndThen's deferred callback. */
@@ -171,6 +240,7 @@ final class PlotPanel {
         if (!manages(p, plot)) return denied(p);
         switch (op) {
             case "members" -> PlotMenu.members(plugin, p, plot);
+            case "guests" -> PlotMenu.guests(plugin, p, plot, GUEST_DURATIONS.getFirst());
             case "detail" -> PlotMenu.detail(plugin, p, plot);
             case "add" -> plugin.promptMember(p, plot);
             case "roles" -> plugin.roleMenu(p, plot);
@@ -254,6 +324,8 @@ final class PlotPanel {
             }
             if (d.membersOn()) buttons.child(button(ctx, "members", "member-prompt-title", Material.PLAYER_HEAD, actions, true)
                     .label(ctx.text("plot-members", "members", d.members())));
+            if (d.guestsOn()) buttons.child(button(ctx, "guests", "guests-title-menu", Material.CLOCK, actions, true)
+                    .label(ctx.text("plot-guests", "count", d.guests())));
             if (d.rolesOn()) buttons.child(button(ctx, "roles", "roles-title", Material.IRON_DOOR, actions, true));
             if (d.resale()) buttons.child(d.offered()
                     ? button(ctx, "withdraw", "plot-resale", Material.GOLD_INGOT, actions, false)
@@ -265,6 +337,41 @@ final class PlotPanel {
         if (d.borderOn()) buttons.child(button(ctx, "show", "plot-show", Material.GLOWSTONE_DUST, actions, true));
         if (d.teleport()) buttons.child(button(ctx, "teleport", "plot-teleport", Material.ENDER_PEARL, actions, true));
         return box.child(buttons);
+    }
+
+    /**
+     * The guests of a plot (1.21.0): the duration for the next guest (1 hour or 1 day), "Add guest", and every active
+     * guest with the time left; a click removes (with a confirm). {@code add} starts the player pick.
+     */
+    static Panel guests(PanelContext ctx, Guests data, Actions actions, Ui.Click add) {
+        Ui.Section adding = listLayout(Ui.section(ctx.text("guests-add-section")));
+        Ui.Select duration = Ui.select(DURATION, ctx.text("guest-duration-label")).value(data.duration())
+                .onChange((a, value) -> {
+                    // Core has checked the value against the options it sent
+                    a.session().put(DURATION, duration(value));
+                    a.refresh();
+                    return Result.ok();
+                });
+        for (String option : GUEST_DURATIONS) duration.option(option, ctx.text("guest-duration-" + option));
+        adding.child(duration);
+        adding.child(Ui.button("add-guest").label(ctx.text("guest-add")).icon(Ui.item(Material.CLOCK)).primary()
+                .tooltip(ctx.text("guest-add-hint", "duration", ctx.text("guest-duration-" + data.duration()))).onClick(add));
+        Ui.Section list = listLayout(Ui.section(ctx.text("guests-list", "count", data.rows().size())));
+        if (data.rows().isEmpty()) list.child(Ui.text(ctx.text("guests-none")).style(Ui.TextStyle.MUTED));
+        for (Guest guest : data.rows()) {
+            list.child(Ui.button("guest-" + guest.key()).label(guest.name()).icon(Ui.item(Material.PLAYER_HEAD)).danger()
+                    .tooltip(ctx.text("guest-left", "left", guest.left()))
+                    .confirm(ctx.text("guest-remove-title"), ctx.text("guest-remove-confirm", "player", guest.name(), "name", data.plot()))
+                    .onClick(a -> change(a, actions, "remove-guest", guest.key())));
+        }
+        return Panel.page(ctx.text("guests-title-plot", "name", data.plot())).icon(Ui.item(Material.CLOCK)).size(Panel.Size.MEDIUM)
+                .child(adding).child(list)
+                .footer(button(ctx, "detail", "plots-back", Material.ARROW, actions, true));
+    }
+
+    /** The list layout of Vystorm Screens exists since Core 0.66.0; an older Core shows a normal section. */
+    static Ui.Section listLayout(Ui.Section section) {
+        return Vystorm.vystorm_core.CoreApi.has("panel-list-layout") ? section.list() : section;
     }
 
     static Panel members(PanelContext ctx, Members data, Actions actions) {

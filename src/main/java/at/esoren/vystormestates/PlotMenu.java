@@ -141,6 +141,10 @@ final class PlotMenu implements InventoryHolder {
         }
         if (manages && EstatesPlugin.enabled(plugin, Feature.MEMBERS))
             menu.put(12, item(platform, lang, player, Material.PLAYER_HEAD, "plot-members", "plot-members-lore", values), viewer -> members(plugin, viewer, plot));
+        if (manages && EstatesPlugin.enabled(plugin, Feature.GUESTS))
+            menu.put(20, item(platform, lang, player, Material.CLOCK, "plot-guests", "plot-guests-lore",
+                    "count", Integer.toString(PlotPanel.guestRows(plugin, plot, System.currentTimeMillis()).size())),
+                    viewer -> guests(plugin, viewer, plot, PlotPanel.GUEST_DURATIONS.getFirst()));
         if (manages && EstatesPlugin.enabled(plugin, Feature.ROLES)) menu.put(21, item(platform, lang, player, Material.IRON_DOOR, "roles-title", "roles-prompt"),
                 viewer -> { viewer.closeInventory(); plugin.roleMenu(viewer, plot); });
         if (EstatesPlugin.enabled(plugin, Feature.BORDER))
@@ -201,6 +205,53 @@ final class PlotMenu implements InventoryHolder {
                 "page", Integer.toString(page), "pages", Integer.toString(pages)), viewer -> members(plugin, viewer, plot, page - 1));
         if (page + 1 < pages) menu.put(53, item(platform, lang, player, Material.ARROW, "market-next", null,
                 "page", Integer.toString(page + 2), "pages", Integer.toString(pages)), viewer -> members(plugin, viewer, plot, page + 1));
+        player.openInventory(menu.inventory);
+    }
+
+    /** Guests of a plot (1.21.0): the screen when it can open, else the chest. */
+    static void guests(EstatesPlugin plugin, Player player, Plot plot, String duration) {
+        if (!EstatesPlugin.enabled(plugin, Feature.GUESTS)) { plugin.lang().send(player, "feature-off"); return; }
+        if (plugin.openGuestsPanel(player, plot)) return;
+        guestsChest(plugin, player, plot, duration);
+    }
+
+    /**
+     * Guests as heads with the time left; a click removes one. The clock switches the duration for the next guest
+     * between 1 hour and 1 day, the book adds one (player picker on Core 0.71.0, else a typed name).
+     */
+    static void guestsChest(EstatesPlugin plugin, Player player, Plot plot, String duration) {
+        if (!EstatesPlugin.enabled(plugin, Feature.GUESTS)) { plugin.lang().send(player, "feature-off"); return; }
+        if (!plugin.mayManageGuests(player, plot)) { overview(plugin, player); return; }
+        var platform = plugin.core().compat().platform();
+        Lang lang = plugin.lang();
+        String chosen = PlotPanel.duration(duration);
+        PlotMenu menu = open(plugin, player, 54, "guests-title-plot", "name", plot.name);
+        int slot = 0;
+        for (PlotPanel.Guest guest : PlotPanel.guestRows(plugin, plot, System.currentTimeMillis())) {
+            if (slot >= 45) break;
+            UUID id = UUID.fromString(guest.key());
+            ItemStack head = item(platform, lang, player, Material.PLAYER_HEAD, "member-name", "guest-chest-lore", "player", guest.name(), "left", guest.left());
+            platform.editMeta(head, SkullMeta.class, meta -> meta.setOwningPlayer(Bukkit.getOfflinePlayer(id)));
+            menu.put(slot++, head, viewer -> {
+                if (plugin.mayManageGuests(viewer, plot) && plot.guests.containsKey(id)) plugin.guestChange(viewer, plot, id, guest.name(), "off");
+                guestsChest(plugin, viewer, plot, chosen);
+            });
+        }
+        if (slot == 0) menu.put(22, item(platform, lang, player, Material.PAPER, "guests-none", null), null);
+        String other = chosen.equals(PlotPanel.GUEST_DURATIONS.getFirst()) ? PlotPanel.GUEST_DURATIONS.get(1) : PlotPanel.GUEST_DURATIONS.getFirst();
+        menu.put(47, item(platform, lang, player, Material.CLOCK, "guest-duration-chest", "guest-duration-chest-lore",
+                "duration", lang.plain(player, "guest-duration-" + chosen)), viewer -> guestsChest(plugin, viewer, plot, other));
+        menu.put(49, item(platform, lang, player, Material.WRITABLE_BOOK, "guest-add", "guest-add-lore",
+                "duration", lang.plain(player, "guest-duration-" + chosen)), viewer -> {
+            viewer.closeInventory();
+            if (!plugin.mayManageGuests(viewer, plot)) { lang.send(viewer, "denied"); return; }
+            if (Vystorm.vystorm_core.CoreApi.has("player-picker")) {
+                try { EstatesPicks.guest(plugin, viewer, plot, chosen); return; }
+                catch (LinkageError olderCore) { plugin.getLogger().fine("Player picker not available: " + olderCore); }
+            }
+            plugin.promptGuest(viewer, plot, chosen);
+        });
+        menu.put(45, item(platform, lang, player, Material.ARROW, "plots-back", null), viewer -> detail(plugin, viewer, plot));
         player.openInventory(menu.inventory);
     }
 

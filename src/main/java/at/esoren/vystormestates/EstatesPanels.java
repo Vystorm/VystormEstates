@@ -37,6 +37,9 @@ final class EstatesPanels {
         panels.register("members", PanelSpec.builder(lang.ref("member-prompt-title"))
                 .access(this::plotAccess).render(plots::renderMembers)
                 .fallback(p -> plots.fallback(p, true)).build());
+        panels.register("guests", PanelSpec.builder(lang.ref("guests-title-menu"))
+                .access(this::plotAccess).render(plots::renderGuests)
+                .fallback(plots::fallbackGuests).build());
         panels.register("market", PanelSpec.builder(lang.ref("vmenu-market"))
                 .access(this::access).render(market::renderOverview)
                 .menu(MenuCategory.ECONOMY, Material.MAP, lang.ref("vmenu-market-desc"))
@@ -56,6 +59,13 @@ final class EstatesPanels {
         return opened(panels.open(player, plot == null ? "plots" : members ? "members" : "plot"));
     }
 
+    /** The guests of one plot (1.21.0). */
+    boolean openGuests(Player player, Plot plot) {
+        if (!plotAccess(player)) { plugin.lang().send(player, plugin.plotMenuEnabled() ? "denied" : "feature-off"); return true; }
+        plots.target(player, plot);
+        return opened(panels.open(player, "guests"));
+    }
+
     boolean openMarket(Player player, Plot plot, Market.State state) {
         if (!access(player)) { plugin.lang().send(player, EstatesPlugin.enabled(plugin, Feature.MARKET) ? "denied" : "feature-off"); return true; }
         market.target(player, plot, state);
@@ -68,7 +78,7 @@ final class EstatesPanels {
     void clear() { plots.clear(); market.clear(); }
 
     void unregister() {
-        for (String name : List.of("plots", "plot", "members", "market", "market-detail")) {
+        for (String name : List.of("plots", "plot", "members", "guests", "market", "market-detail")) {
             try { panels.unregister(name); } catch (RuntimeException ignored) { }
         }
         clear();

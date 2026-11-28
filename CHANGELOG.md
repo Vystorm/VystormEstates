@@ -1,3 +1,10 @@
+## 1.21.0 — 2026-11-27
+
+- Temporary guests have a menu now: the plot page of `/estates menu` has a new **Guests** button (owners and admins with bypass). It lists the active guests with the time they have left, each with a remove button that asks first, and **Add guest** with the choice 1 hour or 1 day. Nobody has to type `/estates guest PLAYER 1h` any more; the menu runs the same code, with the same limits (`guests.max-duration`, `guests.max-per-plot`) and messages.
+- **Add guest** opens Vystorm Core's player picker (online, nearby, recent and search; the plot's owner and permanent members are left out) on Core 0.71.0 or newer, and comes back to the guests list. With an older Core it asks for the name in a text window. Works as a Vystorm Screen and as a chest menu (Spigot, Paper 1.20.6, screens off); in the chest the clock switches between 1 hour and 1 day and a click on a head removes that guest.
+- `/estates guest` and `/estates guests` stay as they were; the command still takes any duration up to `guests.max-duration`.
+- Still runs with Vystorm Core 0.65.0 or newer. `estates.yml` and `config.yml` are unchanged.
+
 ## 1.20.0 — 2026-11-22
 
 - Two new rankings: `estates:plots`, the players with the most plots (bought or rented), and `estates:area`, the players whose plots cover the most ground, counted in blocks (width times length). Vystorm Boards shows them on a board with `{type: top, source: "estates:plots", rows: 10}`, and the same values are placeholders, for example `%vystorm_estates_top_plots_1_name%` and `%vystorm_estates_rank_area%`. They are counted from the plots that `estates.yml` already holds, so players who are offline are listed from the first start. Only names and numbers are shown, never a plot's name or position.

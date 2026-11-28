@@ -1635,21 +1635,54 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         }
         OfflinePlayer other = core.compat().platform().getOfflinePlayerIfCached(args[1]);
         if (other == null) { lang.send(player, "unknown-player", "player", args[1]); return; }
-        if (args[2].equalsIgnoreCase("off")) {
-            plot.guests.remove(other.getUniqueId());
+        guestChange(player, plot, other.getUniqueId(), args[1], args[2]);
+    }
+
+    /**
+     * The guest change itself, shared by {@code /estates guest}, the guests menu and its player picker (1.21.0):
+     * {@code duration} is "off" or a duration such as 1h or 1d. The caller has checked the switch and the plot owner.
+     */
+    void guestChange(Player player, Plot plot, UUID guest, String guestName, String duration) {
+        if (duration.equalsIgnoreCase("off")) {
+            plot.guests.remove(guest);
             persistGuests();
-            lang.send(player, "guest-removed", "name", plot.name, "player", args[1]);
+            lang.send(player, "guest-removed", "name", plot.name, "player", guestName);
             return;
         }
-        long duration;
-        try { duration = Durations.parse(args[2]); }
+        long millis;
+        try { millis = Durations.parse(duration); }
         catch (IllegalArgumentException wrong) { lang.send(player, "guest-duration", "max", Durations.format(guestMaxDuration)); return; }
-        if (duration > guestMaxDuration) { lang.send(player, "guest-duration", "max", Durations.format(guestMaxDuration)); return; }
-        if (!plot.grantGuest(other.getUniqueId(), System.currentTimeMillis(), duration, guestMaxDuration, guestLimit)) {
+        if (millis > guestMaxDuration) { lang.send(player, "guest-duration", "max", Durations.format(guestMaxDuration)); return; }
+        if (!plot.grantGuest(guest, System.currentTimeMillis(), millis, guestMaxDuration, guestLimit)) {
             lang.send(player, "guest-refused", "max", Integer.toString(guestLimit)); return;
         }
         persistGuests();
-        lang.send(player, "guest-added", "name", plot.name, "player", args[1], "until", date(plot.guests.get(other.getUniqueId())));
+        lang.send(player, "guest-added", "name", plot.name, "player", guestName, "until", date(plot.guests.get(guest)));
+    }
+
+    /** The guests menu may change this plot's guests: switch on, permission, owner or bypass (same as the command). */
+    boolean mayManageGuests(Player player, Plot plot) {
+        return enabled(this, Feature.GUESTS) && player.hasPermission("vystormestates.use") && plot != null && plots.named(plot.name) == plot
+                && PlotMenu.manages(plot, player.getUniqueId(), player.hasPermission("vystormestates.bypass"));
+    }
+
+    /** "Add guest" without the player picker: the name in a Core text prompt, then the guests menu again. */
+    void promptGuest(Player player, Plot plot, String duration) {
+        if (off(player, Feature.GUESTS)) return;
+        dialogs().prompt(this, player, lang.ref("guest-prompt-title"), lang.ref("guest-prompt"), "",
+                text -> {
+                    if (!text.isBlank() && mayManageGuests(player, plot)) guest(player, new String[]{"guest", text.trim(), duration, plot.name});
+                    if (player.isOnline()) PlotMenu.guests(this, player, plot, duration);
+                }, () -> { if (player.isOnline()) PlotMenu.guests(this, player, plot, duration); }, Player::isOnline);
+    }
+
+    boolean openGuestsPanel(Player player, Plot plot) {
+        if (panelMenus == null) return false;
+        try { return panelMenus.openGuests(player, plot); }
+        catch (RuntimeException failure) {
+            getLogger().log(Level.FINE, "Guests panel unavailable; using chest menu", failure);
+            return false;
+        }
     }
 
     void guestList(Player player, String[] args) {
