@@ -76,6 +76,8 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     /** The hub for this plugin's static menu builders, which all receive the plugin. */
     API core() { return core; }
     private Lang lang;
+    private EstateFlags flags = EstateFlags.NONE;
+    private boolean supportsAreaFlags;
     private Plots plots;
     private Auctions auctions;
     private Money economy;
@@ -146,6 +148,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
             return;
         }
         core = CoreApi.api().orElseThrow();
+        supportsAreaFlags = CoreApi.has("area-flags");
 
         core.admin().updates().spigot(this, 140053);
         saveDefaultConfig();
@@ -288,6 +291,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
         catch (IllegalArgumentException wrong) { guestMaxDuration = 604_800_000L; }
         guestLimit = Math.max(0, getConfig().getInt("guests.max-per-plot", 10));
         if (lang != null) lang.reload();
+        flags = EstateFlags.load(supportsAreaFlags, core, this, lang);
         protectUnowned = enabled(this, Feature.UNOWNED);
         protectExplosions = enabled(this, Feature.EXPLOSIONS);
         protectFluids = enabled(this, Feature.FLUIDS);
@@ -1205,10 +1209,30 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     /** Entering a plot (Core region events): owner or price in the action bar. */
     @EventHandler
     public void onEnter(Vystorm.vystorm_core.region.RegionEnterEvent event) {
+        if (!enterMessages && !marketEnterButton) return;
         if (!"estate".equals(event.region().kind())) return;
         Plot plot = plots.named(event.region().id());
         if (plot == null) return;
         Player player = event.getPlayer();
+        Location at = player.getLocation();
+        if (flags != EstateFlags.NONE && !inside(plot, at)) {
+            // Core can fire the entry from a move or teleport before Bukkit updates the player's location.
+            Bukkit.getScheduler().runTask(this, () -> {
+                Location arrived = player.getLocation();
+                if (player.isOnline() && plots.named(plot.name) == plot && inside(plot, arrived))
+                    showEntry(player, plot, arrived);
+            });
+            return;
+        }
+        showEntry(player, plot, at);
+    }
+
+    private static boolean inside(Plot plot, Location at) {
+        return plot.contains(at.getWorld().getName(), at.getBlockX(), at.getBlockY(), at.getBlockZ());
+    }
+
+    private void showEntry(Player player, Plot plot, Location at) {
+        if (!flags.enterMessages().test(player, at)) return;
         enterButton(player, plot);
         if (!enterMessages) return;
         if (plot.owned() && resaleEnabled && plot.forResale())
@@ -1857,6 +1881,7 @@ public final class EstatesPlugin extends JavaPlugin implements Listener {
     /** create <name> <rent|buy> <price> [period] [max-ahead] [full-height] */
     private void create(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) { lang.send(sender, "player-only"); return; }
+        if (!flags.create().test(player, player.getLocation())) return;
         Corner[] corners = selections.get(player.getUniqueId());
         if (corners == null || corners[0] == null || corners[1] == null || !corners[0].world().equals(corners[1].world())) { lang.send(player, "select-first"); return; }
         if (args.length < 4) { lang.send(player, "usage-create"); return; }

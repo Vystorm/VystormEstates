@@ -1,3 +1,7 @@
+## 1.22.0 — 2026-11-29
+
+- In Vystorm Protect's **Plugins** menu, you can now block plot creation where the admin stands or silence plot entry messages and market buttons for players in an area. These controls need Vystorm Core 0.74.0 or newer and Vystorm Protect. Without them, Estates works as before and still supports Core 0.65.0.
+
 ## 1.21.0 — 2026-11-27
 
 - Temporary guests have a menu now: the plot page of `/estates menu` has a new **Guests** button (owners and admins with bypass). It lists the active guests with the time they have left, each with a remove button that asks first, and **Add guest** with the choice 1 hour or 1 day. Nobody has to type `/estates guest PLAYER 1h` any more; the menu runs the same code, with the same limits (`guests.max-duration`, `guests.max-per-plot`) and messages.

@@ -708,3 +708,9 @@ guest-prompt: "Name des Spielers, der hier eine Weile bauen darf:"
 guest-pick-title: "Gast hinzufügen"
 guest-pick-subtitle-1h: "Darf 1 Stunde auf deinem Grundstück bauen"
 guest-pick-subtitle-1d: "Darf 1 Tag auf deinem Grundstück bauen"
+
+area-flag:
+  plot-create: "Grundstückserstellung"
+  plot-create-desc: "Bei gesperrter Flagge können Admins hier keine Grundstücke erstellen."
+  plot-enter-messages: "Grundstücksmeldungen beim Betreten"
+  plot-enter-messages-desc: "Bei gesperrter Flagge bleiben hier die Meldungen beim Betreten und die Schaltfläche zum Marktangebot verborgen."

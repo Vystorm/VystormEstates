@@ -709,3 +709,9 @@ guest-prompt: "Nome do jogador que poderá construir aqui por um tempo:"
 guest-pick-title: "Adicionar um convidado"
 guest-pick-subtitle-1h: "Poderá construir no seu terreno por 1 hora"
 guest-pick-subtitle-1d: "Poderá construir no seu terreno por 1 dia"
+
+area-flag:
+  plot-create: "Criação de terrenos"
+  plot-create-desc: "Desativar esta opção impede que administradores criem terrenos enquanto estiverem aqui."
+  plot-enter-messages: "Mensagens de entrada em terrenos"
+  plot-enter-messages-desc: "Desativar esta opção oculta aqui os avisos de entrada e o botão da oferta no mercado."

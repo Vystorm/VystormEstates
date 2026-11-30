@@ -708,3 +708,9 @@ guest-prompt: "Name of the player who may build here for a while:"
 guest-pick-title: "Add a guest"
 guest-pick-subtitle-1h: "May build on your plot for 1 hour"
 guest-pick-subtitle-1d: "May build on your plot for 1 day"
+
+area-flag:
+  plot-create: "Plot creation"
+  plot-create-desc: "Denying this flag prevents admins from creating plots while standing here."
+  plot-enter-messages: "Plot entry messages"
+  plot-enter-messages-desc: "Denying this flag hides plot entry notices and the market offer button here."

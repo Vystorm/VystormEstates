@@ -713,3 +713,9 @@ guest-prompt: "Nom du joueur qui pourra construire ici un moment :"
 guest-pick-title: "Ajouter un invité"
 guest-pick-subtitle-1h: "Pourra construire sur ton terrain pendant 1 heure"
 guest-pick-subtitle-1d: "Pourra construire sur ton terrain pendant 1 jour"
+
+area-flag:
+  plot-create: "Création de parcelles"
+  plot-create-desc: "Si cette option est refusée, les administrateurs présents ici ne peuvent pas créer de parcelle."
+  plot-enter-messages: "Messages d’entrée sur une parcelle"
+  plot-enter-messages-desc: "Si cette option est refusée, les messages d’entrée et le bouton de l’offre du marché sont masqués ici."

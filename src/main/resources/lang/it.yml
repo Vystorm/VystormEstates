@@ -710,3 +710,9 @@ guest-prompt: "Nome del giocatore che potrà costruire qui per un po':"
 guest-pick-title: "Aggiungi un ospite"
 guest-pick-subtitle-1h: "Potrà costruire sul tuo terreno per 1 ora"
 guest-pick-subtitle-1d: "Potrà costruire sul tuo terreno per 1 giorno"
+
+area-flag:
+  plot-create: "Creazione di lotti"
+  plot-create-desc: "Se questa opzione è negata, gli amministratori che si trovano qui non possono creare lotti."
+  plot-enter-messages: "Messaggi di ingresso nei lotti"
+  plot-enter-messages-desc: "Se questa opzione è negata, qui vengono nascosti i messaggi di ingresso e il pulsante dell’offerta di mercato."

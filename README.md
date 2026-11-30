@@ -42,6 +42,13 @@ One menu for everything on offer. Open it with `/estates market`, the button in 
 - **Detail page:** rent or buy straight from the menu with a confirmation that shows price and period. It is the same purchase as at the sign: same limits (`vystormestates.limit.<n>`), same Vault payment, same resale hand-over. Also: show the border with particles (only you see them) and teleport in front of the sign (`vystormestates.teleport`).
 - Respects everything else: without an economy plugin only free plots can be taken, plots in unloaded worlds are hidden, your own offers cannot be bought by yourself, and players without `vystormestates.use` can look but not buy.
 
+## Area flags
+
+With Vystorm Core 0.74.0 or newer and Vystorm Protect, admins can set these player flags per area under **Plugins** in Protect's menu.
+
+- `plot-create` controls whether an admin standing in the area can run `/estates create`.
+- `plot-enter-messages` controls plot entry notices, including owner greetings, prices and the market offer button.
+
 ## Permissions
 
 | | |
@@ -102,7 +109,7 @@ Placeholders, with `<key>` = `plots` or `area` and `<n>` = 1 to 100: `%vystorm_e
 
 `./gradlew build` → `build/libs/VystormEstates-<version>.jar`
 
-Build with JDK 25; all Java sources target release 21. Supply Core 0.65.0+ with `-PvystormCoreJar=<path-to-core.jar>` (default: `libs/Vystorm_Core.jar`). `check` includes `compat1206`, compiling all main sources against local Paper 1.20.6 jars, and `test1206`, running compatibility tests against those libraries. Set `-Ppaper1206Libraries=<libraries-directory>` if they are not at `<home>/source/tools/smoke-1206/libraries`. These checks work offline with cached Gradle dependencies. Modern Paper adapters are supplied by Core's compatibility module; Estates needs no separate adapter source set.
+Build with JDK 25; all Java sources target release 21. Compile against Core 0.74.0 or newer with `-PvystormCoreJar=<path-to-core.jar>` (default: `libs/Vystorm_Core.jar`). `check` includes `compat1206`, compiling all main sources against local Paper 1.20.6 jars, and `test1206`, running compatibility tests against those libraries. Set `-Ppaper1206Libraries=<libraries-directory>` if they are not at `<home>/source/tools/smoke-1206/libraries`. These checks work offline with cached Gradle dependencies. Modern Paper adapters are supplied by Core's compatibility module; Estates needs no separate adapter source set.
 
 ## Plot bounds and damaged data
 
