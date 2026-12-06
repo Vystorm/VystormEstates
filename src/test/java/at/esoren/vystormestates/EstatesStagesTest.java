@@ -58,9 +58,10 @@ class EstatesStagesTest {
             field.setAccessible(true);
             field.set(estates, entry.getValue());
         }
-        doReturn("VystormEstates").when(estates).getName();
+        TestCore.bindOwner(estates);
         doReturn(true).when(estates).isEnabled();
         doNothing().when(estates).deny(any());
+        doNothing().when(estates).deny(any(), any(), any());
         doNothing().when(estates).save();
         when(player.getUniqueId()).thenReturn(UUID.randomUUID());
         World world = mock(World.class);
@@ -107,7 +108,7 @@ class EstatesStagesTest {
         assertTrue(harness.fire(placing()).isCancelled());
 
         assertEquals(List.of(), calls);
-        verify(estates, org.mockito.Mockito.times(2)).deny(player);
+        verify(estates, org.mockito.Mockito.times(2)).deny(player, block, Plot.Role.BUILD);
     }
 
     @Test

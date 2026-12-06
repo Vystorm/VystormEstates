@@ -289,7 +289,7 @@ market-confirm-buy-title: Comprar {name}?
 market-confirm-buy: Você compra {name} ({size}, {world}) por {price}. Então é seu para sempre.
 market-gone: <red>{name} não estão mais em oferta assim.
 market-enter-chat: <gray>{name} está disponível para {price}.
-market-enter-button: <green>[Show offer]
+market-enter-button: <green>[Ver oferta]
 market-enter-hover: <gray>Abra {name} no mercado de parcelas
 direction-n: Norte
 direction-ne: Nordeste
@@ -304,6 +304,42 @@ commands:
     description: 'Traços: alugar, comprar, vender e gerenciar parcelas'
     aliases: []
     sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Mapa e lista dos terrenos ao seu redor"
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleportar para um terreno"
+        args:
+          plot: TERRENO
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Barra de configuração para criar terrenos (de novo para sair)"
+        args:
+          action: "sair"
+      admin:
+        name: admin
+        aliases: []
+        description: "Todos os terrenos e suas configurações"
+      auto:
+        name: auto
+        aliases: []
+        description: "Terrenos em grade com ruas: prévia, aplicar, desfazer"
+        args:
+          size: "TAMANHO|aplicar|desfazer|descartar"
+          road: RUA
+          road-block: BLOCO
+          border-block: BLOCO
+      detect:
+        name: detect
+        aliases: []
+        description: "Sugerir terrenos a partir do mundo ao seu redor"
+        args:
+          action: "lista|aceitar|pular|todos|descartar"
+          number: NÚMERO
       menu:
         name: menu
         aliases: []
@@ -326,6 +362,12 @@ commands:
         description: O mercado de parcelas, ou a página de uma parcela em oferta
         args:
           plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Use /estates notices com offers, greetings ou auctions."
+        args:
+          kind: "offers/greetings/auctions"
       alerts:
         name: alerts
         aliases: []
@@ -478,6 +520,7 @@ commands:
         description: Apague uma conspiração e limpe seus sinais
         args:
           plot: PLOT
+          confirm: REPETIR-TERRENO
       setprice:
         name: setprice
         aliases: []
@@ -491,18 +534,22 @@ commands:
         description: 'Livre um enredo: proprietário e membros são removidos'
         args:
           plot: PLOT
+          confirm: REPETIR-TERRENO
       snapshot:
         name: snapshot
         aliases: []
         description: Guarde os blocos de um enredo para uma restauração posterior
         args:
           plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
       restore:
         name: restore
         aliases: []
         description: Coloque os blocos salvos de um enredo de volta
         args:
           plot: PLOT
+          confirm: REPETIR-TERRENO
       reload:
         name: reload
         aliases: []
@@ -516,6 +563,14 @@ commands:
         aliases: []
         description: "Permissões do terreno"
     values:
+      exit: sair
+      apply: aplicar
+      undo: desfazer
+      cancel: descartar
+      list: lista
+      accept: aceitar
+      skip: pular
+      all: todos
       free: Livre
       mine: Meu
       rent: aluguel
@@ -592,6 +647,13 @@ panel:
   buy-confirm: "Continuar com {name} por {price}?"
 feature-off: "<red>Este recurso está desligado neste servidor."
 switches:
+  setup-bar: "Barra de configuração para admins: cantos, preço, placa, aluguel ou compra, desfazer (/estates createbar)"
+  hub: "Só /estates abre um mapa e uma lista dos terrenos próximos com teleporte"
+  admin-menu: "Menu de admin com todos os terrenos e suas configurações (/estates admin)"
+  auto-grid: "Terrenos em grade com ruas sobre uma área (/estates auto)"
+  detection: "Sugestões de terrenos lidas do mundo (/estates detect)"
+  edges: "Partículas coloridas nas bordas dos terrenos perto dos jogadores"
+  holograms: "Dono ou Livre como texto flutuante em um canto do terreno"
   plots: "O plugin inteiro: terrenos, placas, proteção, menus e aluguéis"
   signs: "Placas de aluguel e venda reagem a cliques"
   protection: "Terrenos protegem blocos, baús, portas e entidades"
@@ -625,7 +687,7 @@ switches:
   inactive: "Terrenos de donos inativos ficam livres"
   regions: "Terrenos no registro de regiões comum do Core"
   rankings: "Rankings estates:plots e estates:area para quadros e placeholders (requer Vystorm Core 0.67.0)"
-  tutorial: "Tutorial no menu principal (precisa reiniciar)"
+  tutorial: "Tutorial"
 placeholder:
   plots_owned: "Terrenos do jogador"
   plots_limit: "Terrenos que o jogador pode ter"
@@ -640,6 +702,13 @@ placeholder:
   plots_total: "Todos os terrenos"
   plots_free: "Terrenos livres"
 switch-names:
+  setup-bar: "Barra de configuração"
+  hub: "Visão dos terrenos"
+  admin-menu: "Menu de admin"
+  auto-grid: "Grade automática"
+  detection: "Detecção de terrenos"
+  edges: "Partículas de borda"
+  holograms: "Hologramas de terreno"
   plots: "Terrenos"
   signs: "Placas de aluguel e compra"
   protection: "Proteção dos terrenos"
@@ -692,8 +761,8 @@ guest-duration-label: "Acesso por"
 guest-duration-1h: "1 hora"
 guest-duration-1d: "1 dia"
 guest-add: "<green>Adicionar convidado"
-guest-add-hint: "Escolha um jogador que poderá construir aqui por {duration}."
-guest-add-lore: "<gray>Escolha um jogador que poderá construir aqui por {duration}."
+guest-add-hint: "Construir, usar portas e abrir depósitos privados por {duration}."
+guest-add-lore: "<gray>Construir, usar portas e abrir depósitos privados por {duration}."
 guests-list: "Convidados ativos ({count})"
 guests-none: "Nenhum convidado ativo"
 guest-left: "faltam {left}"
@@ -703,7 +772,7 @@ guest-chest-lore:
   - "<gray>faltam {left}"
   - "<red>Clique para remover"
 guest-duration-chest: "<yellow>Acesso por: {duration}"
-guest-duration-chest-lore: "<gray>Clique para alternar entre 1 hora e 1 dia"
+guest-duration-chest-lore: "<gray>Alterar a duração do acesso"
 guest-prompt-title: "Adicionar convidado"
 guest-prompt: "Nome do jogador que poderá construir aqui por um tempo:"
 guest-pick-title: "Adicionar um convidado"
@@ -715,3 +784,241 @@ area-flag:
   plot-create-desc: "Desativar esta opção impede que administradores criem terrenos enquanto estiverem aqui."
   plot-enter-messages: "Mensagens de entrada em terrenos"
   plot-enter-messages-desc: "Desativar esta opção oculta aqui os avisos de entrada e o botão da oferta no mercado."
+
+qol-release: "Liberar {name} com reembolso de {refund}? Restaurar blocos: {restore}."
+qol-resign: "Sair do terreno"
+qol-resign-confirm: "Sair de {name} e perder o direito de construir como membro?"
+qol-transfer: "Transferir propriedade"
+qol-transfer-confirm: "Dar {name} a {player}? Isso remove membros, convidados, funções, renovação automática, oferta e saudação."
+qol-self: "Escolha outro proprietário."
+qol-player: "Escolher jogador"
+qol-hub: "Voltar a /vmenu"
+qol-rights: "{player} em {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Dar lance"
+qol-bid-confirm: "Reservar {price} para o seu lance em {name}?"
+qol-auction: "Leilão {bid} · restam {time}"
+qol-admin: "Revisar operação"
+qol-admin-preview: "{action} — {name}, mundo {world}, proprietário {owner}."
+qol-console: "Confirme com /estates {operation} {name} {name}"
+qol-create: "Criar terreno"
+qol-create-preview: "Criar {name} em {world}, limites {bounds}? {mode}, preço {price}."
+qol-preview: "Prévia"
+qol-alerts: "Alertas de terrenos"
+qol-search: "Buscar terrenos"
+qol-ceiling: "Preço máximo: {price}"
+qol-clear: "Remover preço máximo"
+qol-transfer-usage: "/estates transfer JOGADOR [terreno]"
+qol-filters: "Filtros do mercado"
+
+storage-paused: "Armazenamento suspenso. Repare {file} como estates.yml e recarregue."
+auction-repair: "Leilão {name} suspenso. Repare auctions.yml e recarregue."
+auction-awaiting: "Encerrado, aguardando resultado"
+charge-failed: "Falha no pagamento de {price} por {name}. Confira o saldo antes de tentar novamente."
+seller-receipt: "{player} comprou {name} por {price}. Imposto {tax}, valor recebido {share}."
+seller-receipt-inbox: "{player} comprou {name} por {price}. Imposto {tax}, valor recebido {share}."
+auction-rented: "Seu lance de {bid} alugou {name} até {until}. Depois, {price} por {period}."
+auction-rented-inbox: "Seu lance de {bid} alugou {name} até {until}. Depois, {price} por {period}."
+scheduled-renewal: "Renovação de {name} em {until}. Débito previsto {price}."
+scheduled-renewal-inbox: "Renovação de {name} em {until}. Débito previsto {price}."
+renew-outage: "Pagamento indisponível para {name} ({price}). Tentaremos de novo. Reservado pelo menos até {until}."
+renew-outage-inbox: "Pagamento indisponível para {name} ({price}). Tentaremos de novo. Reservado pelo menos até {until}."
+renew-funds: "Disponibilize {price} para renovar {name} antes de {until}."
+renew-funds-inbox: "Disponibilize {price} para renovar {name} antes de {until}."
+renew-price: "O aluguel de {name} subiu para {price}. Aceite com /estates extend antes de {until}."
+renew-price-inbox: "O aluguel de {name} subiu para {price}. Aceite com /estates extend antes de {until}."
+inactive-policy: "{name} pode ser retomado após {period} de inatividade."
+inactive-warning: "Entre antes de {until} para manter {name}."
+inactive-warning-inbox: "Entre antes de {until} para manter {name}."
+inactive-receipt: "{name} foi retomado por inatividade em {until}."
+inactive-receipt-inbox: "{name} foi retomado por inatividade em {until}."
+prepay-limit: "Pago até {until}. Outra parcela pode ser paga em {next}."
+purchase-info: "{name} ({size}) · Preço de compra {price} · Proprietário {owner} · Membros {members}"
+sign-rent: "Pagar {price} para alugar {name} até {until}?"
+restore-finished: "Restauração de {name} concluída. Estados ignorados {skipped}."
+snapshot-queued: "Captura de {name} na fila."
+baseline-needed: "Escolha alturas de {min} a {max} com /estates snapshot {name} minY maxY."
+no-landing: "Nenhum destino seguro perto de {name}."
+guest-shorten: "Encurtar o acesso de {player} a {name} de {old} para {next}?"
+guest-rights-preview: "Visitantes podem construir, usar portas e abrir depósitos privados."
+guest-rights: "Você pode construir, usar portas e abrir depósitos em {name} até {until}."
+guest-rights-inbox: "Você pode construir, usar portas e abrir depósitos em {name} até {until}."
+member-rights: "Agora você pode construir e usar portas e depósitos em {name}."
+member-rights-inbox: "Agora você pode construir e usar portas e depósitos em {name}."
+access-removed: "Seu acesso a {name} foi revogado."
+access-removed-inbox: "Seu acesso a {name} foi revogado."
+access-role: "Acesso a {name} alterado. {role} = {state}."
+access-role-inbox: "Acesso a {name} alterado. {role} = {state}."
+container-revoked: "Seu acesso ao depósito terminou. Inventário fechado."
+access-needed: "{name} exige {right}."
+vacant-locked: "O terreno livre {name} está protegido."
+notices-usage: "Use /estates notices com offers, greetings ou auctions."
+notices-muted: "Avisos {kind} silenciados."
+notices-enabled: "Avisos {kind} ativados."
+
+expired-inbox: <red>Seu aluguel de {name} terminou, o lote está livre novamente.
+
+expires-soon-inbox: <gold>Seu aluguel de {name} termina em {until}. Clique em seu sinal ou use /estates extend Para mantê-lo.
+
+snapshot-omissions: "A captura de {name} contém {count} estados incompatíveis, decorações ou recipientes cheios. Conteúdos e decorações serão omitidos. Usar esta base?"
+restore-wait: "Restauração de {name} pausada. Haverá nova tentativa."
+remaining-days: "{n} d restantes"
+remaining-hours: "{n} h restantes"
+remaining-minutes: "{n} min restantes"
+remaining-seconds: "{n} s restantes"
+
+bid-rent-terms: "O lance vencedor cobre um período de {period}. Depois, o aluguel é de {price} por período."
+bid-buy-terms: "O lance vencedor compra o terreno em definitivo."
+
+duration-fallback: "Durações inválidas e valores alternativos ativos: {keys}"
+
+setup:
+  tool-corner-one: "<green>Canto 1"
+  tool-corner-two: "<aqua>Canto 2"
+  tool-price: "<gold>Preço"
+  tool-info: "<yellow>Ponto da placa"
+  tool-mode: "<yellow>Aluguel ou compra"
+  tool-settings: "<white>Configurações do terreno"
+  tool-undo: "<gray>Desfazer"
+  tool-confirm: "<green>Criar terreno"
+  tool-cancel: "<red>Sair da configuração"
+  hint-corner-one: "<gray>Clique em um bloco: primeiro canto"
+  hint-corner-two: "<gray>Clique em um bloco: canto oposto"
+  hint-price: "<gray>Clique: digite o preço"
+  hint-info: "<gray>Clique direito em uma placa ou num ponto para uma placa nova, clique esquerdo: remover"
+  hint-mode: "<gray>Clique direito: aluguel ou compra, agachado ou clique esquerdo: período e renovação"
+  hint-settings: "<gray>Clique: todas as configurações, clique em um terreno: o menu dele"
+  hint-undo: "<gray>Clique: desfazer o último passo"
+  hint-confirm: "<gray>Clique: verificar e criar o terreno"
+  hint-cancel: "<gray>Clique: sair, seu inventário volta"
+  entered: "<green>Barra de configuração ativa. Seu inventário foi guardado e volta quando você sair (/estates createbar de novo)."
+  left: "<gray>Barra de configuração desativada, seu inventário voltou."
+  busy: "<red>Solte o item do cursor e tente de novo."
+  needs-core: "<red>A barra de configuração precisa de um Vystorm Core mais novo."
+  look-at-block: "<red>Olhe para um bloco a até 64 blocos."
+  corner-set: "<green>Canto {corner}: {x} {y} {z}"
+  price-set: "<green>Preço: {price}"
+  mode-set: "<green>Modo: {mode}"
+  info-set: "<green>Ponto da placa: {x} {y} {z}"
+  info-cleared: "<gray>Ponto da placa removido."
+  terms-set: "<green>Período de aluguel {period}, pagamento adiantado até {renewal}."
+  undone: "<gray>Desfeito."
+  nothing-to-undo: "<gray>Nada para desfazer."
+  need-corners: "<red>Defina primeiro os dois cantos (no mesmo mundo)."
+  too-large: "<red>O terreno passa de {max} blocos de área."
+  bad-price: "<red>Digite um número de 0 ou mais, por exemplo 250 ou 99.5."
+  bad-terms: "<red>Use durações como 7d ou 12h; o adiantamento deve ser de pelo menos um período."
+  overlaps: "<red>A área de {name} se sobrepõe a outro terreno."
+  changed: "<red>O rascunho mudou nesse meio-tempo; confira e crie de novo."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· placa:</gray> {sign}"
+  status-terms: " / {period} (adiantado até {renewal})"
+  status-auto-name: "nome automático"
+  status-no-area: "sem área"
+  sign-set: "sim"
+  sign-none: "não"
+  created: "<green>Terreno {name} criado. Marque o próximo ou saia da barra."
+  undo-plot: "<gray>Terreno {name} removido de novo."
+  undo-plot-kept: "<red>{name} agora tem dono, leilão ou reconstrução e fica."
+  sign-blocked: "<yellow>O ponto da placa não está livre. Coloque ali uma placa com [estate] e {name}."
+  price-title: "Preço do terreno"
+  price-label: "Preço (0 = grátis)"
+  terms-title: "Condições de aluguel"
+  period-label: "Período de aluguel, por exemplo 7d"
+  renewal-label: "Adiantamento até, por exemplo 30d"
+  settings-title: "Configurações do terreno"
+  name-label: "Nome (vazio = automático)"
+  rent-label: "Aluguel (desligado = compra única)"
+  full-height-label: "Da rocha-mãe ao céu"
+  save: "Salvar"
+  cancel: "Cancelar"
+  saved: "<green>Salvo."
+  confirm-title: "Criar terreno?"
+  confirm-text: "Criar o terreno “{name}” ({size}) no mundo “{world}”, {mode} por {price}?"
+  menu-title: "Configurações: {name}"
+  menu-where: "Área"
+  menu-owner: "Dono"
+  menu-owner-none: "ninguém"
+  menu-mode: "Modo"
+  menu-terms: "Condições de aluguel"
+  menu-until: "Pago até"
+  menu-signs: "Placas"
+  menu-section-terms: "Preço e condições"
+  menu-section-owner: "Dono"
+  menu-section-flags: "Configurações e ferramentas"
+  btn-price: "Mudar preço"
+  btn-mode: "Alternar aluguel/compra"
+  btn-terms: "Condições de aluguel"
+  btn-owner: "Definir dono"
+  btn-free: "Liberar terreno"
+  btn-members: "Membros"
+  btn-renew: "Renovação automática"
+  btn-greeting: "Remover saudação"
+  btn-resale: "Retirar oferta de revenda"
+  btn-delete: "Excluir terreno"
+  toggle-on: "<green>ligado"
+  toggle-off: "<red>desligado"
+  owner-title: "Definir dono"
+  owner-label: "Nome do jogador"
+  owner-set: "<green>{player} agora é dono de {name}."
+  owner-unknown: "<red>Nenhum jogador chamado {player} jogou aqui."
+  owned-locked: "<red>Libere o terreno primeiro para mudar o modo ou as condições."
+  state-free: "livre"
+  state-for-sale: "à venda"
+  state-rented: "alugado"
+  state-sold: "vendido"
+  state-owned: "seu"
+  hub-title: "Terrenos"
+  hub-sub: "Terrenos num raio de {radius} blocos"
+  hub-none: "Nenhum terreno num raio de {radius} blocos."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Meus terrenos"
+  hub-teleport: "Teleportar"
+  hub-offer: "Ver oferta"
+  hub-click-teleport: "<gray>Clique esquerdo: teleportar"
+  hub-click-offer: "<gray>Clique direito: ver oferta"
+  hub-cooldown: "<red>Espere {left} antes do próximo teleporte."
+  admin-title: "Gestão de terrenos"
+  admin-sub: "{count} terrenos"
+  admin-none: "Ainda não há terrenos. Comece com a barra de configuração."
+  admin-settings: "Configurações"
+  admin-createbar: "Barra de configuração"
+  admin-auto: "Grade"
+  admin-detect: "Detectar terrenos"
+  admin-click: "<gray>Clique esquerdo: configurações, clique direito: teleportar"
+  auto-help: "<gray>Escolha uma área com os cantos da barra de configuração (ou /estates pos1 e pos2), depois /estates auto TAMANHO [RUA] [BLOCO-RUA] [BLOCO-BORDA]."
+  auto-need-area: "<red>Escolha primeiro a área: cantos da barra de configuração ou /estates pos1 e pos2."
+  auto-too-large: "<red>A área tem {area} colunas; no máximo {max} são permitidas."
+  auto-bad: "<red>Tamanho do terreno de 1 a 256 e largura da rua de 0 a 32."
+  auto-bad-block: "<red>{block} não é um bloco que pode ser colocado."
+  auto-nothing: "<red>Nenhum terreno livre inteiro cabe na área."
+  auto-preview: "<green>Prévia: {count} terrenos de {size}×{size}, {roads} colunas de rua. /estates auto apply constrói, /estates auto cancel descarta."
+  auto-skipped: "<yellow>{count} células da grade se sobrepõem a terrenos existentes e ficam de fora."
+  auto-running: "<gray>Construindo a grade ({total} colunas de rua) …"
+  auto-done: "<green>Grade construída: {count} terrenos criados, {blocks} blocos mudados. /estates auto undo desfaz."
+  auto-undone: "<green>Grade desfeita: {blocks} blocos restaurados, {count} terrenos excluídos, {kept} mantidos (dono, leilão ou reconstrução)."
+  auto-none: "<red>Nada para aplicar ou desfazer."
+  auto-cancelled: "<gray>Prévia descartada."
+  auto-busy: "<red>Uma grade ou detecção está em andamento; espere terminar."
+  detect-title: "Sugestões de terrenos"
+  detect-sub: "{count} sugestões"
+  detect-scanning: "<gray>Lendo a área … ({width}×{length})"
+  detect-found: "<green>{count} sugestões de terrenos, {buildings} delas ao redor de construções."
+  detect-none: "<yellow>Nenhum terreno adequado encontrado aqui."
+  detect-empty: "<gray>Marque uma área maior com /estates pos1 e pos2, ou vá para um terreno livre e execute /estates detect de novo."
+  detect-unloaded: "<yellow>{count} colunas estão em chunks não carregados e ficaram de fora."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} em {x} {z} · nota {score}"
+  detect-kind-building: "Construção"
+  detect-kind-empty: "Terreno livre"
+  detect-accept: "Aceitar"
+  detect-skip: "Pular"
+  detect-all: "Aceitar todos"
+  detect-all-confirm: "Criar todos os {count} terrenos sugeridos?"
+  detect-click: "<gray>Clique esquerdo: aceitar, clique direito: pular"
+  detect-accepted: "<green>Terreno {name} criado a partir da sugestão #{number}."
+  detect-skipped: "<gray>Sugestão #{number} pulada."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>à venda: {price}"
+  hologram-free: "<green>Disponível"
+  hologram-rent: "Para alugar: {price} / {period}"
+  hologram-buy: "À venda: {price}"

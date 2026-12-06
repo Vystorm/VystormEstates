@@ -301,6 +301,42 @@ commands:
     description: "Grundstücke: mieten, kaufen, verkaufen und verwalten"
     aliases: [grundstuecke, grundstücke]
     sub:
+      hub:
+        name: übersicht
+        aliases: []
+        description: "Karte und Liste der Grundstücke in deiner Nähe"
+      tp:
+        name: tp
+        aliases: []
+        description: "Zu einem Grundstück teleportieren"
+        args:
+          plot: GRUNDSTÜCK
+      createbar:
+        name: einrichten
+        aliases: []
+        description: "Einrichtungs-Hotbar zum Anlegen von Grundstücken (nochmal zum Verlassen)"
+        args:
+          action: "verlassen"
+      admin:
+        name: verwaltung
+        aliases: []
+        description: "Alle Grundstücke und ihre Einstellungen"
+      auto:
+        name: raster
+        aliases: []
+        description: "Grundstücke im Raster mit Straßen: Vorschau, anwenden, zurück"
+        args:
+          size: "GRÖSSE|anwenden|zurück|abbrechen"
+          road: STRASSE
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: erkennen
+        aliases: []
+        description: "Grundstücke aus der Welt um dich vorschlagen"
+        args:
+          action: "liste|annehmen|überspringen|alle|abbrechen"
+          number: NUMMER
       menu:
         name: menü
         aliases: [menue]
@@ -323,6 +359,12 @@ commands:
         description: "Der Grundstücksmarkt oder die Seite eines angebotenen Grundstücks"
         args:
           plot: GRUNDSTÜCK
+      notices:
+        name: notices
+        aliases: []
+        description: "Mit /estates notices offers, greetings oder auctions umschalten."
+        args:
+          kind: "offers/greetings/auctions"
       alerts:
         name: alerts
         aliases: []
@@ -475,6 +517,7 @@ commands:
         description: "Ein Grundstück löschen und seine Schilder leeren"
         args:
           plot: GRUNDSTÜCK
+          confirm: GRUNDSTÜCK-WIEDERHOLEN
       setprice:
         name: preis
         aliases: []
@@ -488,18 +531,22 @@ commands:
         description: "Ein Grundstück freigeben: Besitzer und Mitglieder werden entfernt"
         args:
           plot: GRUNDSTÜCK
+          confirm: GRUNDSTÜCK-WIEDERHOLEN
       snapshot:
         name: schnappschuss
         aliases: []
         description: "Die Blöcke eines Grundstücks für eine spätere Wiederherstellung speichern"
         args:
           plot: GRUNDSTÜCK
+          min-y: "Y min"
+          max-y: "Y max"
       restore:
         name: wiederherstellen
         aliases: []
         description: "Die gespeicherten Blöcke eines Grundstücks zurücksetzen"
         args:
           plot: GRUNDSTÜCK
+          confirm: GRUNDSTÜCK-WIEDERHOLEN
       reload:
         name: neuladen
         aliases: []
@@ -513,6 +560,14 @@ commands:
         aliases: []
         description: "Grundstücksrechte"
     values:
+      exit: verlassen
+      apply: anwenden
+      undo: zurück
+      cancel: abbrechen
+      list: liste
+      accept: annehmen
+      skip: überspringen
+      all: alle
       free: frei
       mine: meine
       rent: [miete, mieten]
@@ -591,6 +646,13 @@ panel:
   buy-confirm: "Mit {name} für {price} fortfahren?"
 feature-off: "<red>Diese Funktion ist auf diesem Server ausgeschaltet."
 switches:
+  setup-bar: "Einrichtungs-Hotbar für Admins: Ecken, Preis, Schild, Miete oder Kauf, Rückgängig (/estates createbar)"
+  hub: "Bloßes /estates öffnet eine Karte und Liste der Grundstücke in der Nähe mit Teleport"
+  admin-menu: "Admin-Menü mit allen Grundstücken und ihren Einstellungen (/estates admin)"
+  auto-grid: "Grundstücke im Raster mit Straßen über ein Gebiet (/estates auto)"
+  detection: "Grundstücksvorschläge aus der Welt gelesen (/estates detect)"
+  edges: "Farbige Partikel an den Grundstücksgrenzen in Spielernähe"
+  holograms: "Besitzer oder Frei als schwebender Text an einer Grundstücksecke"
   plots: "Das ganze Plugin: Grundstücke, Schilder, Schutz, Menüs und Mietzeiten"
   signs: "Miet- und Kaufschilder reagieren auf Klicks"
   protection: "Grundstücke schützen Blöcke, Behälter, Türen und Objekte"
@@ -624,7 +686,7 @@ switches:
   inactive: "Grundstücke inaktiver Besitzer werden frei"
   regions: "Grundstücke im gemeinsamen Regionsregister von Core"
   rankings: "Ranglisten estates:plots und estates:area für Tafeln und Platzhalter (braucht Vystorm Core 0.67.0)"
-  tutorial: "Tutorial im Hauptmenü (braucht einen Neustart)"
+  tutorial: "Tutorial"
 placeholder:
   plots_owned: "Grundstücke, die dem Spieler gehören"
   plots_limit: "Grundstücke, die der Spieler besitzen darf"
@@ -639,6 +701,13 @@ placeholder:
   plots_total: "Alle Grundstücke"
   plots_free: "Freie Grundstücke"
 switch-names:
+  setup-bar: "Einrichtungs-Hotbar"
+  hub: "Grundstücks-Übersicht"
+  admin-menu: "Admin-Menü"
+  auto-grid: "Automatisches Raster"
+  detection: "Grundstückserkennung"
+  edges: "Grenzpartikel"
+  holograms: "Grundstücks-Hologramme"
   plots: "Grundstücke"
   signs: "Miet- und Kaufschilder"
   protection: "Grundstücksschutz"
@@ -691,8 +760,8 @@ guest-duration-label: "Zugang für"
 guest-duration-1h: "1 Stunde"
 guest-duration-1d: "1 Tag"
 guest-add: "<green>Gast hinzufügen"
-guest-add-hint: "Wähle einen Spieler, der hier {duration} lang bauen darf."
-guest-add-lore: "<gray>Wähle einen Spieler, der hier {duration} lang bauen darf."
+guest-add-hint: "Für {duration} bauen, Türen benutzen und private Lager öffnen."
+guest-add-lore: "<gray>Für {duration} bauen, Türen benutzen und private Lager öffnen."
 guests-list: "Aktive Gäste ({count})"
 guests-none: "Keine aktiven Gäste"
 guest-left: "noch {left}"
@@ -702,7 +771,7 @@ guest-chest-lore:
   - "<gray>noch {left}"
   - "<red>Klicken zum Entfernen"
 guest-duration-chest: "<yellow>Zugang für: {duration}"
-guest-duration-chest-lore: "<gray>Klicken wechselt zwischen 1 Stunde und 1 Tag"
+guest-duration-chest-lore: "<gray>Zugriffsdauer ändern"
 guest-prompt-title: "Gast hinzufügen"
 guest-prompt: "Name des Spielers, der hier eine Weile bauen darf:"
 guest-pick-title: "Gast hinzufügen"
@@ -714,3 +783,241 @@ area-flag:
   plot-create-desc: "Bei gesperrter Flagge können Admins hier keine Grundstücke erstellen."
   plot-enter-messages: "Grundstücksmeldungen beim Betreten"
   plot-enter-messages-desc: "Bei gesperrter Flagge bleiben hier die Meldungen beim Betreten und die Schaltfläche zum Marktangebot verborgen."
+
+qol-release: "{name} für {refund} Erstattung freigeben? Blöcke wiederherstellen: {restore}."
+qol-resign: "Mitgliedschaft beenden"
+qol-resign-confirm: "{name} verlassen und das Baurecht als Mitglied verlieren?"
+qol-transfer: "Eigentum übertragen"
+qol-transfer-confirm: "{name} an {player} übertragen? Mitglieder, Gäste, Rollen, automatische Verlängerung, Angebot und Begrüßung werden entfernt."
+qol-self: "Wähle einen anderen Eigentümer."
+qol-player: "Spieler auswählen"
+qol-hub: "Zurück zu /vmenu"
+qol-rights: "{player} auf {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Bieten"
+qol-bid-confirm: "{price} für dein Gebot auf {name} hinterlegen?"
+qol-auction: "Auktionspreis {bid} · noch {time}"
+qol-admin: "Grundstücksaktion prüfen"
+qol-admin-preview: "{action} — {name}, Welt {world}, Eigentümer {owner}."
+qol-console: "Bestätigen mit /estates {operation} {name} {name}"
+qol-create: "Grundstück erstellen"
+qol-create-preview: "{name} in {world} erstellen, Grenzen {bounds}? {mode}, Preis {price}."
+qol-preview: "Vorschau"
+qol-alerts: "Grundstücksalarme"
+qol-search: "Grundstücke suchen"
+qol-ceiling: "Preisgrenze: {price}"
+qol-clear: "Preisgrenze löschen"
+qol-transfer-usage: "/estates transfer SPIELER [Grundstück]"
+qol-filters: "Marktfilter"
+
+storage-paused: "Grundstücksspeicher gesperrt. {file} als estates.yml reparieren und neu laden."
+auction-repair: "Auktion {name} gesperrt. auctions.yml reparieren und neu laden."
+auction-awaiting: "Beendet, Ergebnis steht aus"
+charge-failed: "Zahlung von {price} für {name} fehlgeschlagen. Vor einem neuen Versuch Kontostand prüfen."
+seller-receipt: "{player} kaufte {name} für {price}. Steuer {tax}, Auszahlung {share}."
+seller-receipt-inbox: "{player} kaufte {name} für {price}. Steuer {tax}, Auszahlung {share}."
+auction-rented: "Dein Gebot von {bid} mietet {name} bis {until}. Danach kostet jede Periode ({period}) {price}."
+auction-rented-inbox: "Dein Gebot von {bid} mietet {name} bis {until}. Danach kostet jede Periode ({period}) {price}."
+scheduled-renewal: "{name} verlängert sich am {until}. Abbuchung {price}."
+scheduled-renewal-inbox: "{name} verlängert sich am {until}. Abbuchung {price}."
+renew-outage: "Zahlungsdienst für {name} ({price}) nicht verfügbar. Neuer Versuch folgt. Reserviert bis mindestens {until}."
+renew-outage-inbox: "Zahlungsdienst für {name} ({price}) nicht verfügbar. Neuer Versuch folgt. Reserviert bis mindestens {until}."
+renew-funds: "Für {name} werden {price} benötigt. Reservierung endet am {until}."
+renew-funds-inbox: "Für {name} werden {price} benötigt. Reservierung endet am {until}."
+renew-price: "Miete für {name} auf {price} erhöht. Bis {until} mit /estates extend annehmen."
+renew-price-inbox: "Miete für {name} auf {price} erhöht. Bis {until} mit /estates extend annehmen."
+inactive-policy: "{name} kann nach {period} Inaktivität freigegeben werden."
+inactive-warning: "Melde dich vor {until} an, um {name} zu behalten."
+inactive-warning-inbox: "Melde dich vor {until} an, um {name} zu behalten."
+inactive-receipt: "{name} wurde am {until} wegen Inaktivität freigegeben."
+inactive-receipt-inbox: "{name} wurde am {until} wegen Inaktivität freigegeben."
+prepay-limit: "Bezahlt bis {until}. Eine weitere Periode ist ab {next} möglich."
+purchase-info: "{name} ({size}) · Kaufpreis {price} · Besitzer {owner} · Mitglieder {members}"
+sign-rent: "{price} bezahlen und {name} bis {until} mieten?"
+restore-finished: "Wiederherstellung von {name} beendet. Übersprungene Zustände {skipped}."
+snapshot-queued: "Aufnahme von {name} eingereiht."
+baseline-needed: "Höhen zwischen {min} und {max} wählen mit /estates snapshot {name} minY maxY."
+no-landing: "Kein sicherer Landeplatz bei {name}."
+guest-shorten: "Zugriff von {player} auf {name} von {old} auf {next} verkürzen?"
+guest-rights-preview: "Gäste können bauen, Türen benutzen und private Lager öffnen."
+guest-rights: "Bis {until} darfst du auf {name} bauen, Türen benutzen und Lager öffnen."
+guest-rights-inbox: "Bis {until} darfst du auf {name} bauen, Türen benutzen und Lager öffnen."
+member-rights: "Du darfst jetzt auf {name} bauen, Türen benutzen und Lager öffnen."
+member-rights-inbox: "Du darfst jetzt auf {name} bauen, Türen benutzen und Lager öffnen."
+access-removed: "Dein Zugriff auf {name} wurde entzogen."
+access-removed-inbox: "Dein Zugriff auf {name} wurde entzogen."
+access-role: "Zugriff auf {name} geändert. {role} = {state}."
+access-role-inbox: "Zugriff auf {name} geändert. {role} = {state}."
+container-revoked: "Dein Lagerzugriff ist abgelaufen. Das Inventar wurde geschlossen."
+access-needed: "{name} erfordert {right}."
+vacant-locked: "Das freie Grundstück {name} ist geschützt."
+notices-usage: "Mit /estates notices offers, greetings oder auctions umschalten."
+notices-muted: "Meldungen für {kind} stummgeschaltet."
+notices-enabled: "Meldungen für {kind} aktiviert."
+
+expired-inbox: "<red>Deine Miete für {name} ist abgelaufen; das Grundstück ist wieder frei."
+
+expires-soon-inbox: "<gold>Deine Miete für {name} endet am {until}. Klick auf das Schild oder /estates extend, um es zu behalten."
+
+snapshot-omissions: "Aufnahme von {name} enthält {count} nicht unterstützte Zustände, Dekorationen oder gefüllte Behälter. Inhalte und Dekorationen werden ausgelassen. Vorlage verwenden?"
+restore-wait: "Wiederaufbau von {name} pausiert, neuer Versuch folgt."
+remaining-days: "{n} T übrig"
+remaining-hours: "{n} Std übrig"
+remaining-minutes: "{n} Min übrig"
+remaining-seconds: "{n} Sek übrig"
+
+bid-rent-terms: "Das Höchstgebot deckt eine Periode von {period}. Danach kostet jede Periode {price}."
+bid-buy-terms: "Das Höchstgebot kauft das Grundstück dauerhaft."
+
+duration-fallback: "Ungültige Zeitspannen und aktive Ersatzwerte: {keys}"
+
+setup:
+  tool-corner-one: "<green>Ecke 1"
+  tool-corner-two: "<aqua>Ecke 2"
+  tool-price: "<gold>Preis"
+  tool-info: "<yellow>Schildpunkt"
+  tool-mode: "<yellow>Miete oder Kauf"
+  tool-settings: "<white>Grundstückseinstellungen"
+  tool-undo: "<gray>Rückgängig"
+  tool-confirm: "<green>Grundstück anlegen"
+  tool-cancel: "<red>Einrichtung verlassen"
+  hint-corner-one: "<gray>Block anklicken: erste Ecke"
+  hint-corner-two: "<gray>Block anklicken: gegenüberliegende Ecke"
+  hint-price: "<gray>Klick: Preis eingeben"
+  hint-info: "<gray>Rechtsklick auf ein Schild oder eine Stelle für ein neues Schild, Linksklick: entfernen"
+  hint-mode: "<gray>Rechtsklick: Miete oder Kauf, Schleichen oder Linksklick: Mietdauer und Verlängerung"
+  hint-settings: "<gray>Klick: alle Einstellungen, Klick auf ein Grundstück: dessen Menü"
+  hint-undo: "<gray>Klick: letzten Schritt zurücknehmen"
+  hint-confirm: "<gray>Klick: prüfen und Grundstück anlegen"
+  hint-cancel: "<gray>Klick: verlassen, dein Inventar kommt zurück"
+  entered: "<green>Einrichtungs-Hotbar an. Dein Inventar ist gespeichert und kommt beim Verlassen zurück (nochmal /estates createbar)."
+  left: "<gray>Einrichtungs-Hotbar aus, dein Inventar ist zurück."
+  busy: "<red>Leg das Item an deinem Mauszeiger ab und versuch es nochmal."
+  needs-core: "<red>Die Einrichtungs-Hotbar braucht einen neueren Vystorm Core."
+  look-at-block: "<red>Schau auf einen Block in höchstens 64 Blöcken Entfernung."
+  corner-set: "<green>Ecke {corner}: {x} {y} {z}"
+  price-set: "<green>Preis: {price}"
+  mode-set: "<green>Art: {mode}"
+  info-set: "<green>Schildpunkt: {x} {y} {z}"
+  info-cleared: "<gray>Schildpunkt entfernt."
+  terms-set: "<green>Mietdauer {period}, Vorauszahlung bis {renewal}."
+  undone: "<gray>Rückgängig gemacht."
+  nothing-to-undo: "<gray>Nichts zum Rückgängigmachen."
+  need-corners: "<red>Setz zuerst beide Ecken (in derselben Welt)."
+  too-large: "<red>Das Grundstück ist größer als {max} Blöcke Grundfläche."
+  bad-price: "<red>Gib eine Zahl ab 0 ein, zum Beispiel 250 oder 99,5."
+  bad-terms: "<red>Nutze Dauern wie 7d oder 12h; die Vorauszahlung muss mindestens eine Mietdauer sein."
+  overlaps: "<red>Die Fläche von {name} überschneidet ein anderes Grundstück."
+  changed: "<red>Der Entwurf hat sich inzwischen geändert; prüf ihn und leg das Grundstück erneut an."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· Schild:</gray> {sign}"
+  status-terms: " / {period} (voraus bis {renewal})"
+  status-auto-name: "automatischer Name"
+  status-no-area: "keine Fläche"
+  sign-set: "ja"
+  sign-none: "nein"
+  created: "<green>Grundstück {name} angelegt. Markier das nächste oder verlass die Hotbar."
+  undo-plot: "<gray>Grundstück {name} wieder entfernt."
+  undo-plot-kept: "<red>{name} hat jetzt einen Besitzer, eine Auktion oder einen Wiederaufbau und bleibt."
+  sign-blocked: "<yellow>Der Schildpunkt ist nicht frei. Setz dort ein Schild mit [estate] und {name}."
+  price-title: "Grundstückspreis"
+  price-label: "Preis (0 = kostenlos)"
+  terms-title: "Mietbedingungen"
+  period-label: "Mietdauer, zum Beispiel 7d"
+  renewal-label: "Vorauszahlung bis, zum Beispiel 30d"
+  settings-title: "Grundstückseinstellungen"
+  name-label: "Name (leer = automatisch)"
+  rent-label: "Miete (aus = einmal kaufen)"
+  full-height-label: "Vom Grundgestein bis zum Himmel"
+  save: "Speichern"
+  cancel: "Abbrechen"
+  saved: "<green>Gespeichert."
+  confirm-title: "Grundstück anlegen?"
+  confirm-text: "Grundstück „{name}“ ({size}) in Welt „{world}“ anlegen, {mode} für {price}?"
+  menu-title: "Einstellungen: {name}"
+  menu-where: "Fläche"
+  menu-owner: "Besitzer"
+  menu-owner-none: "niemand"
+  menu-mode: "Art"
+  menu-terms: "Mietbedingungen"
+  menu-until: "Bezahlt bis"
+  menu-signs: "Schilder"
+  menu-section-terms: "Preis und Bedingungen"
+  menu-section-owner: "Besitzer"
+  menu-section-flags: "Einstellungen und Werkzeuge"
+  btn-price: "Preis ändern"
+  btn-mode: "Miete/Kauf wechseln"
+  btn-terms: "Mietbedingungen"
+  btn-owner: "Besitzer setzen"
+  btn-free: "Grundstück freigeben"
+  btn-members: "Mitglieder"
+  btn-renew: "Automatisch verlängern"
+  btn-greeting: "Begrüßung entfernen"
+  btn-resale: "Weiterverkauf zurückziehen"
+  btn-delete: "Grundstück löschen"
+  toggle-on: "<green>an"
+  toggle-off: "<red>aus"
+  owner-title: "Besitzer setzen"
+  owner-label: "Spielername"
+  owner-set: "<green>{player} besitzt jetzt {name}."
+  owner-unknown: "<red>Kein Spieler namens {player} hat hier gespielt."
+  owned-locked: "<red>Gib das Grundstück zuerst frei, um Art oder Mietbedingungen zu ändern."
+  state-free: "frei"
+  state-for-sale: "zu verkaufen"
+  state-rented: "vermietet"
+  state-sold: "verkauft"
+  state-owned: "deins"
+  hub-title: "Grundstücke"
+  hub-sub: "Grundstücke im Umkreis von {radius} Blöcken"
+  hub-none: "Keine Grundstücke im Umkreis von {radius} Blöcken."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Meine Grundstücke"
+  hub-teleport: "Teleportieren"
+  hub-offer: "Angebot zeigen"
+  hub-click-teleport: "<gray>Linksklick: teleportieren"
+  hub-click-offer: "<gray>Rechtsklick: Angebot zeigen"
+  hub-cooldown: "<red>Warte {left} bis zum nächsten Teleport."
+  admin-title: "Grundstücke verwalten"
+  admin-sub: "{count} Grundstücke"
+  admin-none: "Noch keine Grundstücke. Fang mit der Einrichtungs-Hotbar an."
+  admin-settings: "Einstellungen"
+  admin-createbar: "Einrichtungs-Hotbar"
+  admin-auto: "Raster"
+  admin-detect: "Grundstücke erkennen"
+  admin-click: "<gray>Linksklick: Einstellungen, Rechtsklick: teleportieren"
+  auto-help: "<gray>Wähl ein Gebiet mit den Ecken der Einrichtungs-Hotbar (oder /estates pos1 und pos2), dann /estates auto GRÖSSE [STRASSE] [STRASSENBLOCK] [RANDBLOCK]."
+  auto-need-area: "<red>Wähl zuerst das Gebiet: Ecken der Einrichtungs-Hotbar oder /estates pos1 und pos2."
+  auto-too-large: "<red>Das Gebiet hat {area} Spalten; erlaubt sind höchstens {max}."
+  auto-bad: "<red>Grundstücksgröße 1 bis 256 und Straßenbreite 0 bis 32."
+  auto-bad-block: "<red>{block} ist kein Block, der gesetzt werden kann."
+  auto-nothing: "<red>Kein ganzes freies Grundstück passt in das Gebiet."
+  auto-preview: "<green>Vorschau: {count} Grundstücke mit {size}×{size}, {roads} Straßenspalten. /estates auto apply baut es, /estates auto cancel verwirft es."
+  auto-skipped: "<yellow>{count} Rasterfelder überschneiden bestehende Grundstücke und werden ausgelassen."
+  auto-running: "<gray>Das Raster wird gebaut ({total} Straßenspalten) …"
+  auto-done: "<green>Raster gebaut: {count} Grundstücke angelegt, {blocks} Blöcke geändert. /estates auto undo nimmt es zurück."
+  auto-undone: "<green>Raster zurückgenommen: {blocks} Blöcke wiederhergestellt, {count} Grundstücke gelöscht, {kept} behalten (Besitzer, Auktion oder Wiederaufbau)."
+  auto-none: "<red>Nichts zum Anwenden oder Zurücknehmen."
+  auto-cancelled: "<gray>Vorschau verworfen."
+  auto-busy: "<red>Ein Raster oder eine Erkennung läuft gerade; warte, bis sie fertig ist."
+  detect-title: "Grundstücksvorschläge"
+  detect-sub: "{count} Vorschläge"
+  detect-scanning: "<gray>Das Gebiet wird gelesen … ({width}×{length})"
+  detect-found: "<green>{count} Grundstücksvorschläge, davon {buildings} um Gebäude."
+  detect-none: "<yellow>Hier wurden keine sinnvollen Grundstücke gefunden."
+  detect-empty: "<gray>Markiere mit /estates pos1 und pos2 ein größeres Gebiet oder geh auf freies Gelände und starte /estates detect erneut."
+  detect-unloaded: "<yellow>{count} Spalten liegen in nicht geladenen Chunks und wurden ausgelassen."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} bei {x} {z} · Wertung {score}"
+  detect-kind-building: "Gebäude"
+  detect-kind-empty: "Freie Fläche"
+  detect-accept: "Annehmen"
+  detect-skip: "Überspringen"
+  detect-all: "Alle annehmen"
+  detect-all-confirm: "Alle {count} vorgeschlagenen Grundstücke anlegen?"
+  detect-click: "<gray>Linksklick: annehmen, Rechtsklick: überspringen"
+  detect-accepted: "<green>Grundstück {name} aus Vorschlag #{number} angelegt."
+  detect-skipped: "<gray>Vorschlag #{number} übersprungen."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>zu verkaufen: {price}"
+  hologram-free: "<green>Verfügbar"
+  hologram-rent: "Zu mieten: {price} / {period}"
+  hologram-buy: "Zu verkaufen: {price}"

@@ -43,7 +43,7 @@ class BugFixTest {
     }
 
     private Plots store(Plot plot) {
-        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         plots.add(plot);
         return plots;
     }
@@ -54,7 +54,6 @@ class BugFixTest {
         field(plugin, "lang", mock(Lang.class));
         field(plugin, "core", TestCore.api());
         field(plugin, "economy", mock(Money.class));
-        field(plugin, "warned", new HashMap<>());
         field(plugin, "regionCache", new HashMap<>());
         field(plugin, "restores", new LinkedList<>());
         field(plugin, "restoring", new HashMap<>());
@@ -75,6 +74,363 @@ class BugFixTest {
         when(buyer.isOnline()).thenReturn(true);
         when(buyer.hasPermission("vystormestates.use")).thenReturn(true);
         return buyer;
+    }
+
+    @Test void warningSurvivesReloadAndDescribesScheduledDebit() throws Exception {
+        Plot plot = plot();
+        Player tenant = buyer();
+        plot.owner = tenant.getUniqueId();
+        plot.autoRenew = true;
+        plot.until = System.currentTimeMillis() + 60_000;
+        Plots plots = store(plot);
+        EstatesPlugin plugin = plugin(plots);
+        field(plugin, "warnBefore", 120_000L);
+        try (var bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(() -> Bukkit.getPlayer(plot.owner)).thenReturn(tenant);
+            call(plugin, "tick", new Class<?>[0]);
+            plots.load();
+            call(plugin, "tick", new Class<?>[0]);
+        }
+        verify(plugin.lang(), times(1)).send(eq(tenant), eq("scheduled-renewal"), any(Object[].class));
+        assertEquals(plot.until, plots.named(plot.name).warningDeadline);
+    }
+
+    @Test void rejectedRenewalKeepsTheTenantThroughOutageAndRecovers() throws Exception {
+        Player tenant = buyer();
+        Plot plot = plot();
+        plot.owner = tenant.getUniqueId();
+        plot.autoRenew = true;
+        plot.until = 1;
+        Plots plots = store(plot);
+        EstatesPlugin plugin = plugin(plots);
+        Money bank = mock(Money.class);
+        when(bank.has(tenant, plot.price)).thenReturn(true);
+        when(bank.withdraw(tenant, plot.price)).thenReturn(false, false, true);
+        field(plugin, "economy", bank);
+        try (var bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(() -> Bukkit.getPlayer(tenant.getUniqueId())).thenReturn(tenant);
+            bukkit.when(() -> Bukkit.getOfflinePlayer(tenant.getUniqueId())).thenReturn(tenant);
+            call(plugin, "tick", new Class<?>[0]);
+            assertEquals(tenant.getUniqueId(), plot.owner);
+            assertTrue(plot.recoveryUntil > System.currentTimeMillis());
+            plot.recoveryUntil = 1;
+            call(plugin, "tick", new Class<?>[0]);
+            assertEquals(tenant.getUniqueId(), plot.owner);
+            call(plugin, "tick", new Class<?>[0]);
+            assertTrue(plot.until > System.currentTimeMillis());
+            assertEquals(0, plot.recoveryUntil);
+        }
+        verify(plugin.lang(), times(1)).send(eq(tenant), eq("renew-outage"), any(Object[].class));
+    }
+
+    @Test void higherRentRequiresAcceptanceAndARejectedDebitIsReported() throws Exception {
+        Plot plot = plot();
+        Player tenant = buyer();
+        plot.owner = tenant.getUniqueId();
+        plot.acceptedRent = plot.price - 1;
+        EstatesPlugin plugin = plugin(store(plot));
+        Money bank = mock(Money.class);
+        field(plugin, "economy", bank);
+        assertEquals(EstatesPlugin.Renewal.PRICE, call(plugin, "autoRenew", new Class<?>[]{Plot.class}, plot));
+        verifyNoInteractions(bank);
+        when(bank.has(tenant, plot.price)).thenReturn(true);
+        assertEquals(false, call(plugin, "pay", new Class<?>[]{Player.class, Plot.class, double.class}, tenant, plot, plot.price));
+        verify(plugin.lang()).send(eq(tenant), eq("charge-failed"), any(Object[].class));
+    }
+
+    @Test void signExtensionRejectsStalePricesAndDebitsOnlyOnce() throws Exception {
+        Player player = buyer();
+        Plot plot = plot();
+        plot.owner = player.getUniqueId();
+        plot.until = System.currentTimeMillis() + 1000;
+        EstatesPlugin plugin = plugin(store(plot));
+        field(plugin, "signDialogs", new HashMap<>());
+        doNothing().when(plugin).save();
+        Money bank = mock(Money.class);
+        when(bank.has(eq(player), anyDouble())).thenReturn(true);
+        when(bank.withdraw(eq(player), anyDouble())).thenReturn(true);
+        field(plugin, "economy", bank);
+        var accept = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+        doNothing().when(plugin).dialog(eq(player), anyString(), eq("sign-rent"), accept.capture(), any(), any(Object[].class));
+        Class<?>[] signature = {Player.class, Plot.class, boolean.class};
+        call(plugin, "confirmSign", signature, player, plot, true);
+        call(plugin, "confirmSign", signature, player, plot, true);
+        assertEquals(1, accept.getAllValues().size());
+        plot.price = 120;
+        accept.getValue().run();
+        verify(bank, never()).withdraw(any(), anyDouble());
+        call(plugin, "confirmSign", signature, player, plot, true);
+        accept.getValue().run();
+        accept.getValue().run();
+        verify(bank, times(1)).withdraw(player, 120);
+    }
+
+    @Test void cooldownRemembersEachPlotAndEachTypeOfNotice() throws Exception {
+        Player player = buyer();
+        Plot a = plot(), b = new Plot("bay", "world", 0, 0, 0, 1, 1, 1, Plot.Mode.BUY, 0, 1, 1);
+        EstatesPlugin plugin = plugin(store(a));
+        field(plugin, "enterButtons", new HashMap<>());
+        Class<?>[] signature = {Player.class, Plot.class, String.class, long.class};
+        assertEquals(false, call(plugin, "recentEntry", signature, player, a, "offer", 100L));
+        assertEquals(false, call(plugin, "recentEntry", signature, player, b, "offer", 200L));
+        assertEquals(true, call(plugin, "recentEntry", signature, player, a, "offer", 300L));
+        assertEquals(false, call(plugin, "recentEntry", signature, player, a, "greeting", 300L));
+        assertEquals(false, call(plugin, "recentEntry", signature, player, a, "offer", 600100L));
+    }
+
+    @Test void negativeListingPriceIsRejectedButExplicitZeroWorks() throws Exception {
+        Plot plot = plot();
+        EstatesPlugin plugin = plugin(store(plot));
+        var admin = mock(org.bukkit.command.CommandSender.class);
+        doNothing().when(plugin).save();
+        plugin.adminCommand(admin, "setprice", new String[]{"setprice", plot.name, "-1"});
+        assertEquals(100, plot.price);
+        plugin.adminCommand(admin, "setprice", new String[]{"setprice", plot.name, "0"});
+        assertEquals(0, plot.price);
+    }
+
+    @Test void shortGuestLimitsAndSubMinuteAuctionCountdowns() throws Exception {
+        EstatesPlugin plugin = plugin(store(plot()));
+        field(plugin, "guestMaxDuration", 900_000L);
+        assertEquals(List.of("15m"), plugin.guestDurations());
+        field(plugin, "guestMaxDuration", 7200_000L);
+        assertEquals(List.of("1h", "2h"), plugin.guestDurations());
+        Player viewer = buyer();
+        assertEquals("4s", plugin.left(viewer, 4500));
+        plugin.left(viewer, 0);
+        verify(plugin.lang()).plain(viewer, "auction-awaiting");
+    }
+
+    @Test void sameNameCannotInheritAnAuctionAndPendingRebuildBlocksLite() throws Exception {
+        Plot plot = plot();
+        Plots plots = store(plot);
+        plot.pendingRestore = true;
+        plots.save(); plots.load();
+        Plot reloaded = plots.named(plot.name);
+        assertEquals(plot.id, reloaded.id);
+        assertTrue(reloaded.pendingRestore);
+        assertFalse(Market.onOffer(reloaded, true));
+        assertEquals(Market.Route.NONE, Market.route(reloaded, UUID.randomUUID(), true));
+        assertEquals("Plot restoration is pending.", LiteMode.take(reloaded, UUID.randomUUID(), "Buyer", 1000));
+        Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        auctions.start(plot.name, plot.id, 1000, 1);
+        var held = auctions.of(plot.name).orElseThrow();
+        assertTrue(held.matches(reloaded));
+        assertFalse(held.matches(plot()));
+    }
+
+    @Test void undergroundLandingNeedsFootingAndTwoClearBlocksInsideThePlot() {
+        Plot plot = new Plot("cave", "world", 0, 5, 0, 0, 8, 0, Plot.Mode.BUY, 0, 1, 1);
+        World world = mock(World.class);
+        when(world.getMinHeight()).thenReturn(-64);
+        when(world.getMaxHeight()).thenReturn(320);
+        when(world.getHighestBlockYAt(0, 0)).thenReturn(140);
+        Block solid = mock(Block.class), air = mock(Block.class);
+        var stone = mock(org.bukkit.block.data.BlockData.class);
+        var empty = mock(org.bukkit.block.data.BlockData.class);
+        when(solid.getBlockData()).thenReturn(stone);
+        when(air.getBlockData()).thenReturn(empty);
+        when(stone.isFaceSturdy(BlockFace.UP, org.bukkit.block.BlockSupport.FULL)).thenReturn(true);
+        when(solid.getType()).thenReturn(Material.STONE);
+        when(air.isEmpty()).thenReturn(true);
+        when(world.getBlockAt(eq(0), anyInt(), eq(0))).thenReturn(solid);
+        when(world.getBlockAt(0, 6, 0)).thenReturn(air);
+        try (var bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(() -> Bukkit.getWorld("world")).thenReturn(world);
+            assertNull(MarketMenu.landing(plot));
+            when(world.getBlockAt(0, 7, 0)).thenReturn(air);
+            var landing = MarketMenu.landing(plot);
+            assertFalse(landing.sign());
+            assertEquals(6, landing.location().getBlockY());
+        }
+    }
+
+    @Test void sellerAndPriceCrossingAlertsReachOnlyTheirOfflineRecipients() throws Exception {
+        Plot plot = plot();
+        plot.mode = Plot.Mode.BUY;
+        plot.owner = UUID.randomUUID();
+        UUID seller = plot.owner;
+        plot.ownerName = "Seller";
+        plot.resalePrice = 80;
+        Player buyer = buyer();
+        EstatesPlugin plugin = plugin(store(plot));
+        doNothing().when(plugin).save();
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        field(plugin, "core", core);
+        var owner = TestCore.bindOwner(plugin);
+        field(plugin, "resaleTax", .25);
+        Money bank = mock(Money.class);
+        field(plugin, "economy", bank);
+        when(bank.format(anyDouble())).thenAnswer(call -> Money.plain(call.getArgument(0)));
+        when(bank.has(buyer, 80)).thenReturn(true);
+        when(bank.withdraw(buyer, 80)).thenReturn(true);
+        OfflinePlayer recipient = mock(OfflinePlayer.class);
+        when(bank.deposit(recipient, 60)).thenReturn(true);
+        PlotAlerts alerts = new PlotAlerts();
+        UUID crossed = UUID.randomUUID(), alreadyEligible = UUID.randomUUID();
+        alerts.maxPrice(crossed, 90);
+        alerts.maxPrice(alreadyEligible, 150);
+        field(plugin, "alerts", alerts);
+        try (var bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(() -> Bukkit.getWorld("world")).thenReturn(mock(World.class));
+            bukkit.when(() -> Bukkit.getOfflinePlayer(seller)).thenReturn(recipient);
+            call(plugin, "announceAvailable", new Class<?>[]{Plot.class, double.class, boolean.class, UUID.class, double.class},
+                    plot, 80d, true, seller, 100d);
+            call(plugin, "buyResale", new Class<?>[]{Player.class, Plot.class, UUID.class, double.class}, buyer, plot, seller, 80d);
+        }
+        var inbox = core.message().inbox();
+        verify(inbox).send(eq(owner), eq(crossed), eq("alert.resale-inbox"), any(Object[].class));
+        verify(inbox, never()).send(eq(owner), eq(alreadyEligible), anyString(), any(Object[].class));
+        verify(inbox).send(owner, seller, "seller-receipt-inbox", "name", "shop", "player", "Buyer",
+                "price", "80.00", "tax", "20.00", "share", "60.00");
+    }
+
+    @Test void inactivityWarningPrecedesReleaseAndReceipt() throws Exception {
+        Plot plot = plot();
+        plot.mode = Plot.Mode.BUY;
+        plot.owner = UUID.randomUUID();
+        UUID former = plot.owner;
+        EstatesPlugin plugin = plugin(store(plot));
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        field(plugin, "core", core);
+        var owner = TestCore.bindOwner(plugin);
+        var inbox = core.message().inbox();
+        when(inbox.send(eq(owner), eq(former), anyString(), any(Object[].class))).thenReturn(true);
+        OfflinePlayer inactive = mock(OfflinePlayer.class);
+        when(inactive.getLastPlayed()).thenReturn(1L);
+        field(plugin, "freeInactiveAfter", 1000L);
+        doNothing().when(plugin).announceAvailable(any(), anyDouble(), anyBoolean(), any());
+        try (var bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(() -> Bukkit.getOfflinePlayer(former)).thenReturn(inactive);
+            call(plugin, "tick", new Class<?>[0]);
+            assertEquals(former, plot.owner);
+            assertTrue(plot.inactivityWarning > System.currentTimeMillis());
+            plot.inactivityWarning = 1;
+            call(plugin, "tick", new Class<?>[0]);
+        }
+        assertNull(plot.owner);
+        verify(inbox).send(eq(owner), eq(former), eq("inactive-warning-inbox"), any(Object[].class));
+        verify(inbox).send(eq(owner), eq(former), eq("inactive-receipt-inbox"), any(Object[].class));
+    }
+
+    @Test void plotInfoAndPrepaymentLimitUseTheRightTerms() throws Exception {
+        Plot plot = plot();
+        Player tenant = buyer();
+        EstatesPlugin plugin = plugin(store(plot));
+        plot.owner = tenant.getUniqueId();
+        plot.mode = Plot.Mode.BUY;
+        plugin.infoCommand(tenant, new String[]{"info", "shop"});
+        verify(plugin.lang()).send(eq(tenant), eq("purchase-info"), any(Object[].class));
+        plot.mode = Plot.Mode.RENT;
+        plot.until = System.currentTimeMillis() + 15_000;
+        doReturn("paid-through").when(plugin).deadline(tenant, plot.until);
+        doReturn("try-again").when(plugin).deadline(tenant, plot.until - (plot.maxAhead - plot.period));
+        call(plugin, "extend", new Class<?>[]{Player.class, Plot.class}, tenant, plot);
+        verify(plugin.lang()).send(tenant, "prepay-limit", "until", "paid-through", "next", "try-again");
+    }
+
+    @Test void aFailedTeleportCannotAnnounceArrival() throws Exception {
+        Plot plot = plot();
+        Player visitor = buyer();
+        when(visitor.hasPermission("vystormestates.teleport")).thenReturn(true);
+        EstatesPlugin plugin = plugin(store(plot));
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        field(plugin, "core", core);
+        doAnswer(call -> { call.<Runnable>getArgument(0).run(); return null; }).when(plugin).onServerThread(any());
+        Location target = mock(Location.class);
+        var pending = new java.util.concurrent.CompletableFuture<Boolean>();
+        when(core.compat().platform().teleportAsync(visitor, target)).thenReturn(pending);
+        try (var menu = mockStatic(MarketMenu.class, CALLS_REAL_METHODS); var bukkit = mockStatic(Bukkit.class)) {
+            menu.when(() -> MarketMenu.landing(plot)).thenReturn(new MarketMenu.Landing(target, false));
+            MarketMenu.teleport(plugin, visitor, plot);
+            verifyNoInteractions(plugin.lang());
+            pending.complete(false);
+            verify(plugin.lang()).send(visitor, "failed", "name", plot.name);
+            when(core.compat().platform().teleportAsync(visitor, target)).thenReturn(java.util.concurrent.CompletableFuture.completedFuture(true));
+            MarketMenu.teleport(plugin, visitor, plot);
+            verify(plugin.lang()).send(visitor, "plot-teleported", "name", plot.name);
+            verify(plugin.lang(), never()).send(eq(visitor), eq("market-teleport"), any(Object[].class));
+        }
+    }
+
+    @Test void preferencesRestoreTheMarketFiltersOnTheNextVisit() throws Exception {
+        EstatesPlugin plugin = plugin(store(plot()));
+        var owner = TestCore.bindOwner(plugin);
+        when(owner.namespace()).thenReturn("vystormestates");
+        field(plugin, "marketSort", Market.Sort.NEWEST);
+        Player viewer = buyer();
+        var data = mock(org.bukkit.persistence.PersistentDataContainer.class, RETURNS_DEEP_STUBS);
+        var saved = mock(org.bukkit.persistence.PersistentDataContainer.class);
+        when(viewer.getPersistentDataContainer()).thenReturn(data);
+        when(data.getAdapterContext().newPersistentDataContainer()).thenReturn(saved);
+        var root = new org.bukkit.NamespacedKey(owner, "market-filters");
+        var type = org.bukkit.persistence.PersistentDataType.TAG_CONTAINER;
+        var string = org.bukkit.persistence.PersistentDataType.STRING;
+        var integer = org.bukkit.persistence.PersistentDataType.INTEGER;
+        var state = new Market.State(Market.Sort.SIZE);
+        state.world = "nether";
+        state.kind = Market.Kind.RENT;
+        state.price = 2;
+        state.size = Market.SizeClass.SMALL;
+        plugin.rememberMarket(viewer, state);
+        verify(data).set(root, type, saved);
+        Map<String, String> values = Map.of("kind", "RENT", "size", "SMALL", "sort", "SIZE", "world", "nether");
+        for (var entry : values.entrySet()) {
+            var key = new org.bukkit.NamespacedKey(owner, entry.getKey());
+            verify(saved).set(key, string, entry.getValue());
+            when(saved.getOrDefault(eq(key), eq(string), anyString())).thenReturn(entry.getValue());
+            when(saved.get(key, string)).thenReturn(entry.getValue());
+        }
+        var price = new org.bukkit.NamespacedKey(owner, "price");
+        verify(saved).set(price, integer, 2);
+        when(saved.getOrDefault(price, integer, 0)).thenReturn(2);
+        when(data.get(root, type)).thenReturn(saved);
+        var back = plugin.marketState(viewer);
+        assertEquals(state.world, back.world);
+        assertEquals(state.kind, back.kind);
+        assertEquals(state.size, back.size);
+        assertEquals(state.price, back.price);
+        assertEquals(state.sort, back.sort);
+    }
+
+    @Test void borderReplacesThePreviousTaskAndUsesBothPlotHeights() throws Exception {
+        Plot plot = plot();
+        Player viewer = buyer();
+        World world = mock(World.class);
+        when(world.getName()).thenReturn(plot.world);
+        when(viewer.getWorld()).thenReturn(world);
+        EstatesPlugin plugin = plugin(store(plot));
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        field(plugin, "core", core);
+        when(core.particle().paths().line(any(), any(), anyInt())).thenReturn(List.of());
+        doReturn(false).when(plugin).fullHeight(plot);
+        field(plugin, "borders", new HashMap<>());
+        var tasks = mock(Vystorm.vystorm_core.schedule.TaskGroup.class);
+        field(plugin, "tasks", tasks);
+        var prior = mock(org.bukkit.scheduler.BukkitTask.class);
+        when(tasks.timer(anyLong(), anyLong(), any())).thenReturn(prior, mock(org.bukkit.scheduler.BukkitTask.class));
+        plugin.showBorder(viewer, plot);
+        plugin.showBorder(viewer, plot);
+        verify(prior).cancel();
+        var points = org.mockito.ArgumentCaptor.forClass(Vystorm.vystorm_core.visual.Point3.class);
+        verify(core.particle().paths(), times(16)).line(points.capture(), any(), anyInt());
+        assertEquals(Set.of(.1, 9.9), points.getAllValues().stream().map(Vystorm.vystorm_core.visual.Point3::y).collect(java.util.stream.Collectors.toSet()));
+    }
+
+    @Test void retiringAnUnloadedSignSurvivesRestartAndRelinking() throws Exception {
+        Plot plot = plot();
+        Plots plots = store(plot);
+        var at = new Plot.SignAt("elsewhere", -40, 90, 64);
+        plots.link(plot, at);
+        plots.retiredSigns.add(at);
+        plots.remove(plot);
+        plots.save(); plots.load();
+        assertTrue(plots.retiredSigns.contains(at));
+        assertEquals(List.of(at), plots.signsIn("elsewhere", -3, 4));
+        Plot replacement = plot();
+        plots.add(replacement); plots.link(replacement, at);
+        assertFalse(plots.retiredSigns.contains(at));
+        assertSame(replacement, plots.bySign(at));
     }
 
     @Test void secondPrecisionRentTermsSurviveSaveAndReload() throws Exception {
@@ -130,7 +486,7 @@ class BugFixTest {
 
     /** The plugin's handlers on a registry of Vystorm Core that is not connected to a server. */
     private static EventStageTesting stages(EstatesPlugin plugin) {
-        doReturn("VystormEstates").when(plugin).getName();
+        TestCore.bindOwner(plugin);
         doReturn(true).when(plugin).isEnabled();
         EventStageTesting stages = EventStageTesting.detached();
         plugin.handleSharedEvents(stages.stages());
@@ -212,7 +568,7 @@ class BugFixTest {
         EstatesPlugin plugin = plugin(store(plot)); field(plugin, "economy", mock(Money.class));
         long now = System.currentTimeMillis();
         try (var bukkit = mockStatic(Bukkit.class)) {
-            assertEquals(true, call(plugin, "autoRenew", new Class<?>[]{Plot.class}, plot));
+            assertEquals(EstatesPlugin.Renewal.PAID, call(plugin, "autoRenew", new Class<?>[]{Plot.class}, plot));
         }
         assertTrue(plot.until >= now + plot.period);
     }
@@ -267,10 +623,9 @@ class BugFixTest {
     @Test void quittingReleasesSelectionsAndWarningEntries() throws Exception {
         EstatesPlugin plugin = plugin(store(plot())); Player player = buyer(); UUID id = player.getUniqueId();
         Map<UUID, Object> selections = new HashMap<>(); selections.put(id, null);
-        Map<String, UUID> warned = new HashMap<>(); warned.put("shop", id);
-        field(plugin, "selections", selections); field(plugin, "warned", warned); field(plugin, "enterButtons", new HashMap<>());
+        field(plugin, "selections", selections); field(plugin, "enterButtons", new HashMap<>());
         plugin.onQuit(new org.bukkit.event.player.PlayerQuitEvent(player, ""));
-        assertTrue(selections.isEmpty()); assertTrue(warned.isEmpty());
+        assertTrue(selections.isEmpty());
     }
 
     @Test void marketCompletionHidesUnloadedWorlds() throws Exception {
@@ -282,7 +637,7 @@ class BugFixTest {
         Plot plot = plot(); plot.price = 0;
         Plots plots = store(plot); EstatesPlugin plugin = plugin(plots); Player player = buyer();
         PlotSnapshot snapshots = new PlotSnapshot(folder.resolve("snapshots"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
-        snapshots.save(plot.name, new PlotSnapshot.Data(0, 0, 0, 1, 1, 1, List.of("minecraft:stone"), new int[]{0}));
+        snapshots.save(plot.id.toString(), new PlotSnapshot.Data(0, 0, 0, 1, 1, 1, List.of("minecraft:stone"), new int[]{0}));
         field(plugin, "snapshots", snapshots);
         World world = mock(World.class); when(world.getName()).thenReturn("world");
         try (var bukkit = mockStatic(Bukkit.class)) {
@@ -296,6 +651,8 @@ class BugFixTest {
     @Test void nonFiniteRefundConfigurationUsesTheDefault() throws Exception {
         Plot plot = plot(); plot.mode = Plot.Mode.BUY;
         EstatesPlugin plugin = plugin(store(plot));
+        var owner = TestCore.bindOwner(plugin);
+        when(owner.getDataFolder()).thenReturn(folder.toFile());
         YamlConfiguration config = new YamlConfiguration(); config.set("refund.sell-bought", Double.NaN);
         doReturn(config).when(plugin).getConfig(); doNothing().when(plugin).reloadConfig(); doNothing().when(plugin).saveConfig();
         try (var bukkit = mockStatic(Bukkit.class); var money = mockStatic(Money.class)) {
@@ -309,8 +666,8 @@ class BugFixTest {
         Plot nested = new Plot("nested", "world", 1, 0, 0, 1, 0, 0, Plot.Mode.BUY, 0, 1000, 10000);
         nested.owner = UUID.randomUUID(); plots.add(nested);
         PlotSnapshot snapshots = new PlotSnapshot(folder.resolve("snapshots"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
-        snapshots.save(plot.name, new PlotSnapshot.Data(0, 0, 0, 2, 1, 1, List.of("minecraft:stone"), new int[]{0, 0}));
-        field(plugin, "snapshots", snapshots); field(plugin, "restoreBlocksPerTick", 100);
+        snapshots.save(plot.id.toString(), new PlotSnapshot.Data(0, 0, 0, 2, 1, 1, List.of("minecraft:stone"), new int[]{0, 0}));
+        field(plugin, "snapshots", snapshots); field(plugin, "restoreReports", new HashMap<>()); field(plugin, "restoreBlocksPerTick", 100);
         World world = mock(World.class); when(world.getName()).thenReturn("world"); when(world.getMaxHeight()).thenReturn(256);
         Block outerBlock = block(world, 0), innerBlock = block(world, 1);
         var stone = mock(org.bukkit.block.data.BlockData.class); var air = mock(org.bukkit.block.data.BlockData.class);

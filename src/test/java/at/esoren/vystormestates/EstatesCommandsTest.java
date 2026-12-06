@@ -74,17 +74,30 @@ class EstatesCommandsTest {
     void givenLanguages_whenCompleting_thenSubcommandsInPlayersLanguage() throws Exception {
         CommandRegistration r = registration(null);
         String[] none = {""};
-        assertEquals(List.of("menu", "info", "list", "market", "alerts", "auction", "show", "add", "remove", "transfer", "extend", "autorenew", "resell", "greeting", "leave", "sell", "resign", "guest", "guests", "role", "roles", "help"),
+        assertEquals(List.of("menu", "hub", "info", "list", "market", "notices", "alerts", "auction", "show", "add", "remove", "transfer", "extend", "autorenew", "resell", "greeting", "leave", "sell", "resign", "guest", "guests", "role", "roles", "help"),
                 r.suggest(player(Locale.US, USE), "estates", none));
-        assertEquals(List.of("menü", "info", "liste", "markt", "alerts", "auction", "zeigen", "hinzufügen", "entfernen", "übertragen", "verlängern", "autoverlängern",
+        assertEquals(List.of("menü", "übersicht", "einrichten", "verwaltung", "raster", "erkennen", "info", "liste", "markt", "notices", "alerts", "auction", "zeigen", "hinzufügen", "entfernen", "übertragen", "verlängern", "autoverlängern",
                         "weiterverkaufen", "begruessung", "aufgeben", "verkaufen", "austreten", "gast", "gaeste", "rolle", "rechte", "pos1", "pos2", "erstellen", "löschen", "preis", "zurücksetzen", "schnappschuss",
                         "wiederherstellen", "neuladen", "hilfe"),
                 r.suggest(player(Locale.GERMANY, USE, ADMIN), "estates", none));
-        assertEquals(List.of("菜单", "信息", "列表", "市场", "alerts", "auction", "显示", "添加", "移除", "转让", "续租", "自动续租", "转售", "欢迎语", "退租", "出售", "退出成员", "访客", "访客列表", "权限", "权限列表", "帮助"),
+        assertEquals(List.of("菜单", "总览", "信息", "列表", "市场", "notices", "alerts", "auction", "显示", "添加", "移除", "转让", "续租", "自动续租", "转售", "欢迎语", "退租", "出售", "退出成员", "访客", "访客列表", "权限", "权限列表", "帮助"),
                 r.suggest(player(Locale.SIMPLIFIED_CHINESE, USE), "estates", none));
         assertEquals(List.of("info", "list", "market", "show", "help"), r.suggest(player(Locale.US), "estates", none), "without vystormestates.use");
         assertEquals(List.of("alle", "frei", "meine"), r.suggest(player(Locale.GERMANY, USE), "estates", new String[]{"liste", ""}));
         assertEquals(List.of("estate"), r.fixedAliases());
+    }
+
+    @Test
+    void givenBareCommand_whenTheHubIsOn_thenTheHubOpensInsteadOfTheMenu() throws Exception {
+        EstatesPlugin p = mock(EstatesPlugin.class);
+        SetupMenus menus = mock(SetupMenus.class);
+        when(p.setupMenus()).thenReturn(menus);
+        when(p.menuOnBareCommand()).thenReturn(true);
+        Player player = player(Locale.US, USE);
+        when(p.hubOnBareCommand(player)).thenReturn(true);
+        registration(p).execute(player, "estates", new String[0]);
+        verify(menus).openHub(player);
+        verify(p, never()).menu(any());
     }
 
     @Test
@@ -271,6 +284,25 @@ class EstatesCommandsTest {
         verify(p, never()).guestList(any(), any());
         assertEquals("Only players can do that.", chat.get(0));
         assertTrue(String.join("\n", chat.subList(2, chat.size())).contains("/estates gast"), chat.toString());
+    }
+
+    @Test void ownerSuggestionsUseTenureAndBypassAndConsoleRepeatsTheSelectedName() throws Exception {
+        EstatesPlugin p = mock(EstatesPlugin.class);
+        Player owner = player(Locale.US, USE);
+        Plot rent = new Plot("rent", "world", 0, 0, 0, 1, 1, 1, Plot.Mode.RENT, 0, 1, 1);
+        Plot buy = new Plot("buy", "world", 0, 0, 0, 1, 1, 1, Plot.Mode.BUY, 0, 1, 1);
+        Plot other = new Plot("other", "world", 0, 0, 0, 1, 1, 1, Plot.Mode.RENT, 0, 1, 1);
+        rent.owner = buy.owner = owner.getUniqueId();
+        other.owner = UUID.randomUUID();
+        when(p.plotList()).thenReturn(List.of(rent, buy, other));
+        when(p.manageableNames(any(), anyBoolean())).thenCallRealMethod();
+        var commands = registration(p);
+        for (String op : List.of("extend", "autorenew"))
+            assertEquals(List.of("rent"), commands.suggest(owner, "estates", new String[]{op, ""}));
+        assertEquals(List.of("buy", "rent"), commands.suggest(owner, "estates", new String[]{"transfer", "Bob", ""}));
+        when(owner.hasPermission("vystormestates.bypass")).thenReturn(true);
+        assertEquals(List.of("other", "rent"), commands.suggest(owner, "estates", new String[]{"extend", ""}));
+        assertEquals(List.of("shop"), commands.suggest(console(), "estates", new String[]{"delete", "shop", ""}));
     }
 
     private static void collect(CommandSpec node, List<CommandSpec> out) {

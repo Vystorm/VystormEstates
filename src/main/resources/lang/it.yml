@@ -290,7 +290,7 @@ market-confirm-buy-title: Compra {name}?
 market-confirm-buy: Compra {name} ({size}, {world}) per {price}. Allora è tuo per sempre.
 market-gone: <red>{name} non è più in offerta così.
 market-enter-chat: <gray>{name} è in offerta per {price}.
-market-enter-button: <green>[Show offer]
+market-enter-button: <green>[Mostra offerta]
 market-enter-hover: <gray>Aperto {name} nel mercato della trama
 direction-n: nord
 direction-ne: nord-est
@@ -305,6 +305,42 @@ commands:
     description: 'Trama: affitto, comprare, vendere e gestire trame'
     aliases: []
     sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Mappa ed elenco dei lotti intorno a te"
+      tp:
+        name: tp
+        aliases: []
+        description: "Teletrasporto a un lotto"
+        args:
+          plot: LOTTO
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Barra di configurazione per creare lotti (di nuovo per uscire)"
+        args:
+          action: "esci"
+      admin:
+        name: admin
+        aliases: []
+        description: "Tutti i lotti e le loro impostazioni"
+      auto:
+        name: auto
+        aliases: []
+        description: "Lotti a griglia con strade: anteprima, applica, annulla"
+        args:
+          size: "DIMENSIONE|applica|annulla|scarta"
+          road: STRADA
+          road-block: BLOCCO
+          border-block: BLOCCO
+      detect:
+        name: detect
+        aliases: []
+        description: "Proponi lotti dal mondo intorno a te"
+        args:
+          action: "elenco|accetta|salta|tutti|scarta"
+          number: NUMERO
       menu:
         name: menu
         aliases: []
@@ -327,6 +363,12 @@ commands:
         description: Il mercato della trama, o la pagina di un appezzamento in offerta
         args:
           plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Usa /estates notices con offers, greetings o auctions."
+        args:
+          kind: "offers/greetings/auctions"
       alerts:
         name: alerts
         aliases: []
@@ -479,6 +521,7 @@ commands:
         description: Eliminare una trama e cancellare i suoi segni
         args:
           plot: PLOT
+          confirm: RIPETI-LOTTO
       setprice:
         name: setprice
         aliases: []
@@ -492,18 +535,22 @@ commands:
         description: 'Gratis un appezzamento: proprietario e membri sono rimossi'
         args:
           plot: PLOT
+          confirm: RIPETI-LOTTO
       snapshot:
         name: snapshot
         aliases: []
         description: Salvare i blocchi di una trama per un ripristino successivo
         args:
           plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
       restore:
         name: restore
         aliases: []
         description: Rimetti i blocchi salvati di una trama
         args:
           plot: PLOT
+          confirm: RIPETI-LOTTO
       reload:
         name: reload
         aliases: []
@@ -517,6 +564,14 @@ commands:
         aliases: []
         description: "Permessi del terreno"
     values:
+      exit: esci
+      apply: applica
+      undo: annulla
+      cancel: scarta
+      list: elenco
+      accept: accetta
+      skip: salta
+      all: tutti
       free: gratis
       mine: miniera
       rent: affitto
@@ -593,6 +648,13 @@ panel:
   buy-confirm: "Continuare con {name} per {price}?"
 feature-off: "<red>Questa funzione è disattivata su questo server."
 switches:
+  setup-bar: "Barra di configurazione per admin: angoli, prezzo, cartello, affitto o acquisto, annulla (/estates createbar)"
+  hub: "Solo /estates apre una mappa e un elenco dei lotti vicini con teletrasporto"
+  admin-menu: "Menu admin con tutti i lotti e le loro impostazioni (/estates admin)"
+  auto-grid: "Lotti a griglia con strade su un'area (/estates auto)"
+  detection: "Proposte di lotti lette dal mondo (/estates detect)"
+  edges: "Particelle colorate lungo i confini dei lotti vicino ai giocatori"
+  holograms: "Proprietario o Libero come testo fluttuante in un angolo del lotto"
   plots: "L'intero plugin: lotti, cartelli, protezione, menu e affitti"
   signs: "I cartelli di affitto e vendita reagiscono ai clic"
   protection: "I lotti proteggono blocchi, contenitori, porte ed entità"
@@ -626,7 +688,7 @@ switches:
   inactive: "I lotti dei proprietari inattivi si liberano"
   regions: "Lotti nel registro regioni comune di Core"
   rankings: "Classifiche estates:plots ed estates:area per tavole e segnaposto (richiede Vystorm Core 0.67.0)"
-  tutorial: "Tutorial nel menu principale (serve un riavvio)"
+  tutorial: "Tutorial"
 placeholder:
   plots_owned: "Lotti posseduti dal giocatore"
   plots_limit: "Lotti che il giocatore può possedere"
@@ -641,6 +703,13 @@ placeholder:
   plots_total: "Tutti i lotti"
   plots_free: "Lotti liberi"
 switch-names:
+  setup-bar: "Barra di configurazione"
+  hub: "Panoramica lotti"
+  admin-menu: "Menu admin"
+  auto-grid: "Griglia automatica"
+  detection: "Rilevamento lotti"
+  edges: "Particelle di confine"
+  holograms: "Ologrammi dei lotti"
   plots: "Lotti"
   signs: "Cartelli di affitto e acquisto"
   protection: "Protezione dei lotti"
@@ -693,8 +762,8 @@ guest-duration-label: "Accesso per"
 guest-duration-1h: "1 ora"
 guest-duration-1d: "1 giorno"
 guest-add: "<green>Aggiungi ospite"
-guest-add-hint: "Scegli un giocatore che potrà costruire qui per {duration}."
-guest-add-lore: "<gray>Scegli un giocatore che potrà costruire qui per {duration}."
+guest-add-hint: "Costruire, usare porte e aprire depositi privati per {duration}."
+guest-add-lore: "<gray>Costruire, usare porte e aprire depositi privati per {duration}."
 guests-list: "Ospiti attivi ({count})"
 guests-none: "Nessun ospite attivo"
 guest-left: "ancora {left}"
@@ -704,7 +773,7 @@ guest-chest-lore:
   - "<gray>ancora {left}"
   - "<red>Clicca per rimuovere"
 guest-duration-chest: "<yellow>Accesso per: {duration}"
-guest-duration-chest-lore: "<gray>Clicca per passare tra 1 ora e 1 giorno"
+guest-duration-chest-lore: "<gray>Cambia la durata di accesso"
 guest-prompt-title: "Aggiungi ospite"
 guest-prompt: "Nome del giocatore che potrà costruire qui per un po':"
 guest-pick-title: "Aggiungi un ospite"
@@ -716,3 +785,241 @@ area-flag:
   plot-create-desc: "Se questa opzione è negata, gli amministratori che si trovano qui non possono creare lotti."
   plot-enter-messages: "Messaggi di ingresso nei lotti"
   plot-enter-messages-desc: "Se questa opzione è negata, qui vengono nascosti i messaggi di ingresso e il pulsante dell’offerta di mercato."
+
+qol-release: "Liberare {name} con rimborso di {refund}? Ripristino blocchi: {restore}."
+qol-resign: "Lascia il lotto"
+qol-resign-confirm: "Lasciare {name} e perdere il diritto di costruire come membro?"
+qol-transfer: "Trasferisci proprietà"
+qol-transfer-confirm: "Dare {name} a {player}? Membri, ospiti, ruoli, rinnovo automatico, offerta e saluto verranno rimossi."
+qol-self: "Scegli un altro proprietario."
+qol-player: "Scegli un giocatore"
+qol-hub: "Torna a /vmenu"
+qol-rights: "{player} su {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Fai un’offerta"
+qol-bid-confirm: "Bloccare {price} per la tua offerta su {name}?"
+qol-auction: "Asta {bid} · tempo rimasto {time}"
+qol-admin: "Verifica operazione"
+qol-admin-preview: "{action} — {name}, mondo {world}, proprietario {owner}."
+qol-console: "Conferma con /estates {operation} {name} {name}"
+qol-create: "Crea lotto"
+qol-create-preview: "Creare {name} in {world}, confini {bounds}? {mode}, prezzo {price}."
+qol-preview: "Anteprima"
+qol-alerts: "Avvisi lotti"
+qol-search: "Cerca lotti"
+qol-ceiling: "Prezzo massimo: {price}"
+qol-clear: "Rimuovi prezzo massimo"
+qol-transfer-usage: "/estates transfer GIOCATORE [lotto]"
+qol-filters: "Filtri del mercato"
+
+storage-paused: "Archivio sospeso. Ripara {file} come estates.yml e ricarica."
+auction-repair: "Asta {name} sospesa. Ripara auctions.yml e ricarica."
+auction-awaiting: "Chiusa, in attesa del risultato"
+charge-failed: "Pagamento di {price} per {name} fallito. Controlla il saldo prima di riprovare."
+seller-receipt: "{player} ha comprato {name} per {price}. Imposta {tax}, netto {share}."
+seller-receipt-inbox: "{player} ha comprato {name} per {price}. Imposta {tax}, netto {share}."
+auction-rented: "La tua offerta di {bid} affitta {name} fino a {until}. Poi {price} ogni {period}."
+auction-rented-inbox: "La tua offerta di {bid} affitta {name} fino a {until}. Poi {price} ogni {period}."
+scheduled-renewal: "Rinnovo di {name} il {until}. Addebito previsto {price}."
+scheduled-renewal-inbox: "Rinnovo di {name} il {until}. Addebito previsto {price}."
+renew-outage: "Pagamento non disponibile per {name} ({price}). Nuovo tentativo previsto. Riservato almeno fino a {until}."
+renew-outage-inbox: "Pagamento non disponibile per {name} ({price}). Nuovo tentativo previsto. Riservato almeno fino a {until}."
+renew-funds: "Servono {price} per rinnovare {name} entro {until}."
+renew-funds-inbox: "Servono {price} per rinnovare {name} entro {until}."
+renew-price: "Affitto di {name} salito a {price}. Accetta con /estates extend entro {until}."
+renew-price-inbox: "Affitto di {name} salito a {price}. Accetta con /estates extend entro {until}."
+inactive-policy: "{name} può essere recuperato dopo {period} di inattività."
+inactive-warning: "Accedi prima di {until} per conservare {name}."
+inactive-warning-inbox: "Accedi prima di {until} per conservare {name}."
+inactive-receipt: "{name} è stato recuperato per inattività il {until}."
+inactive-receipt-inbox: "{name} è stato recuperato per inattività il {until}."
+prepay-limit: "Pagato fino a {until}. Prossimo rinnovo possibile il {next}."
+purchase-info: "{name} ({size}) · Prezzo di acquisto {price} · Proprietario {owner} · Membri {members}"
+sign-rent: "Pagare {price} per affittare {name} fino a {until}?"
+restore-finished: "Ripristino di {name} completato. Stati saltati {skipped}."
+snapshot-queued: "Acquisizione di {name} in coda."
+baseline-needed: "Scegli le altezze tra {min} e {max} con /estates snapshot {name} minY maxY."
+no-landing: "Nessun punto di arrivo sicuro vicino a {name}."
+guest-shorten: "Ridurre l’accesso di {player} a {name} da {old} a {next}?"
+guest-rights-preview: "Gli ospiti possono costruire, usare porte e aprire depositi privati."
+guest-rights: "Puoi costruire, usare porte e aprire depositi su {name} fino a {until}."
+guest-rights-inbox: "Puoi costruire, usare porte e aprire depositi su {name} fino a {until}."
+member-rights: "Ora puoi costruire e usare porte e depositi su {name}."
+member-rights-inbox: "Ora puoi costruire e usare porte e depositi su {name}."
+access-removed: "Il tuo accesso a {name} è stato revocato."
+access-removed-inbox: "Il tuo accesso a {name} è stato revocato."
+access-role: "Accesso a {name} modificato. {role} = {state}."
+access-role-inbox: "Accesso a {name} modificato. {role} = {state}."
+container-revoked: "Accesso al deposito scaduto. Inventario chiuso."
+access-needed: "{name} richiede {right}."
+vacant-locked: "Il lotto libero {name} è protetto."
+notices-usage: "Usa /estates notices con offers, greetings o auctions."
+notices-muted: "Avvisi {kind} disattivati."
+notices-enabled: "Avvisi {kind} attivati."
+
+expired-inbox: <red>Il vostro affitto di {name} è terminato; la trama è libera di nuovo.
+
+expires-soon-inbox: <gold>Il tuo affitto {name} finisce a {until}. Fare clic sul suo segno o utilizzare /estates extend per tenerlo.
+
+snapshot-omissions: "La cattura di {name} contiene {count} stati non supportati, decorazioni o contenitori pieni. Contenuti e decorazioni saranno esclusi. Usare questa base?"
+restore-wait: "Ripristino di {name} sospeso, seguirà un nuovo tentativo."
+remaining-days: "{n} g rimasti"
+remaining-hours: "{n} h rimaste"
+remaining-minutes: "{n} min rimasti"
+remaining-seconds: "{n} s rimasti"
+
+bid-rent-terms: "L’offerta vincente copre un periodo di {period}. Poi il canone è di {price} a periodo."
+bid-buy-terms: "L’offerta vincente acquista il lotto a titolo definitivo."
+
+duration-fallback: "Durate non valide e valori sostitutivi attivi: {keys}"
+
+setup:
+  tool-corner-one: "<green>Angolo 1"
+  tool-corner-two: "<aqua>Angolo 2"
+  tool-price: "<gold>Prezzo"
+  tool-info: "<yellow>Punto del cartello"
+  tool-mode: "<yellow>Affitto o acquisto"
+  tool-settings: "<white>Impostazioni del lotto"
+  tool-undo: "<gray>Annulla"
+  tool-confirm: "<green>Crea lotto"
+  tool-cancel: "<red>Esci dalla configurazione"
+  hint-corner-one: "<gray>Clicca un blocco: primo angolo"
+  hint-corner-two: "<gray>Clicca un blocco: angolo opposto"
+  hint-price: "<gray>Clic: inserisci il prezzo"
+  hint-info: "<gray>Clic destro su un cartello o un punto per un nuovo cartello, clic sinistro: rimuovi"
+  hint-mode: "<gray>Clic destro: affitto o acquisto, accovacciato o clic sinistro: durata e rinnovo"
+  hint-settings: "<gray>Clic: tutte le impostazioni, clic su un lotto: il suo menu"
+  hint-undo: "<gray>Clic: annulla l'ultimo passo"
+  hint-confirm: "<gray>Clic: controlla e crea il lotto"
+  hint-cancel: "<gray>Clic: esci, il tuo inventario torna"
+  entered: "<green>Barra di configurazione attiva. Il tuo inventario è salvato e torna quando esci (/estates createbar di nuovo)."
+  left: "<gray>Barra di configurazione disattivata, il tuo inventario è tornato."
+  busy: "<red>Posa l'oggetto sul cursore e riprova."
+  needs-core: "<red>La barra di configurazione richiede un Vystorm Core più recente."
+  look-at-block: "<red>Guarda un blocco entro 64 blocchi."
+  corner-set: "<green>Angolo {corner}: {x} {y} {z}"
+  price-set: "<green>Prezzo: {price}"
+  mode-set: "<green>Modalità: {mode}"
+  info-set: "<green>Punto del cartello: {x} {y} {z}"
+  info-cleared: "<gray>Punto del cartello rimosso."
+  terms-set: "<green>Durata dell'affitto {period}, pagamento anticipato fino a {renewal}."
+  undone: "<gray>Annullato."
+  nothing-to-undo: "<gray>Niente da annullare."
+  need-corners: "<red>Imposta prima entrambi gli angoli (nello stesso mondo)."
+  too-large: "<red>Il lotto supera {max} blocchi di superficie."
+  bad-price: "<red>Inserisci un numero da 0 in su, per esempio 250 o 99.5."
+  bad-terms: "<red>Usa durate come 7d o 12h; l'anticipo deve essere almeno un periodo."
+  overlaps: "<red>L'area di {name} si sovrappone a un altro lotto."
+  changed: "<red>La bozza è cambiata nel frattempo; controllala e crea di nuovo."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· cartello:</gray> {sign}"
+  status-terms: " / {period} (anticipo fino a {renewal})"
+  status-auto-name: "nome automatico"
+  status-no-area: "nessuna area"
+  sign-set: "sì"
+  sign-none: "no"
+  created: "<green>Lotto {name} creato. Segna il prossimo o esci dalla barra."
+  undo-plot: "<gray>Lotto {name} rimosso di nuovo."
+  undo-plot-kept: "<red>{name} ora ha un proprietario, un'asta o una ricostruzione e resta."
+  sign-blocked: "<yellow>Il punto del cartello non è libero. Metti lì un cartello con [estate] e {name}."
+  price-title: "Prezzo del lotto"
+  price-label: "Prezzo (0 = gratis)"
+  terms-title: "Condizioni d'affitto"
+  period-label: "Durata dell'affitto, per esempio 7d"
+  renewal-label: "Anticipo fino a, per esempio 30d"
+  settings-title: "Impostazioni del lotto"
+  name-label: "Nome (vuoto = automatico)"
+  rent-label: "Affitto (spento = acquisto unico)"
+  full-height-label: "Dalla roccia madre al cielo"
+  save: "Salva"
+  cancel: "Annulla"
+  saved: "<green>Salvato."
+  confirm-title: "Creare il lotto?"
+  confirm-text: "Creare il lotto «{name}» ({size}) nel mondo «{world}», {mode} a {price}?"
+  menu-title: "Impostazioni: {name}"
+  menu-where: "Area"
+  menu-owner: "Proprietario"
+  menu-owner-none: "nessuno"
+  menu-mode: "Modalità"
+  menu-terms: "Condizioni d'affitto"
+  menu-until: "Pagato fino a"
+  menu-signs: "Cartelli"
+  menu-section-terms: "Prezzo e condizioni"
+  menu-section-owner: "Proprietario"
+  menu-section-flags: "Impostazioni e strumenti"
+  btn-price: "Cambia prezzo"
+  btn-mode: "Cambia affitto/acquisto"
+  btn-terms: "Condizioni d'affitto"
+  btn-owner: "Imposta proprietario"
+  btn-free: "Libera il lotto"
+  btn-members: "Membri"
+  btn-renew: "Rinnovo automatico"
+  btn-greeting: "Rimuovi benvenuto"
+  btn-resale: "Ritira l'offerta di rivendita"
+  btn-delete: "Elimina lotto"
+  toggle-on: "<green>attivo"
+  toggle-off: "<red>spento"
+  owner-title: "Imposta proprietario"
+  owner-label: "Nome del giocatore"
+  owner-set: "<green>{player} ora possiede {name}."
+  owner-unknown: "<red>Nessun giocatore di nome {player} ha giocato qui."
+  owned-locked: "<red>Libera prima il lotto per cambiarne modalità o condizioni."
+  state-free: "libero"
+  state-for-sale: "in vendita"
+  state-rented: "affittato"
+  state-sold: "venduto"
+  state-owned: "tuo"
+  hub-title: "Lotti"
+  hub-sub: "Lotti entro {radius} blocchi"
+  hub-none: "Nessun lotto entro {radius} blocchi."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "I miei lotti"
+  hub-teleport: "Teletrasporta"
+  hub-offer: "Mostra offerta"
+  hub-click-teleport: "<gray>Clic sinistro: teletrasporta"
+  hub-click-offer: "<gray>Clic destro: mostra offerta"
+  hub-cooldown: "<red>Aspetta {left} prima del prossimo teletrasporto."
+  admin-title: "Gestione lotti"
+  admin-sub: "{count} lotti"
+  admin-none: "Ancora nessun lotto. Inizia con la barra di configurazione."
+  admin-settings: "Impostazioni"
+  admin-createbar: "Barra di configurazione"
+  admin-auto: "Griglia"
+  admin-detect: "Rileva lotti"
+  admin-click: "<gray>Clic sinistro: impostazioni, clic destro: teletrasporta"
+  auto-help: "<gray>Scegli un'area con gli angoli della barra di configurazione (o /estates pos1 e pos2), poi /estates auto DIMENSIONE [STRADA] [BLOCCO-STRADA] [BLOCCO-BORDO]."
+  auto-need-area: "<red>Scegli prima l'area: angoli della barra di configurazione o /estates pos1 e pos2."
+  auto-too-large: "<red>L'area ha {area} colonne; ne sono permesse al massimo {max}."
+  auto-bad: "<red>Dimensione del lotto da 1 a 256 e larghezza della strada da 0 a 32."
+  auto-bad-block: "<red>{block} non è un blocco che si può piazzare."
+  auto-nothing: "<red>Nessun lotto libero intero entra nell'area."
+  auto-preview: "<green>Anteprima: {count} lotti di {size}×{size}, {roads} colonne di strada. /estates auto apply la costruisce, /estates auto cancel la scarta."
+  auto-skipped: "<yellow>{count} celle della griglia si sovrappongono a lotti esistenti e vengono escluse."
+  auto-running: "<gray>Costruzione della griglia ({total} colonne di strada) …"
+  auto-done: "<green>Griglia costruita: {count} lotti creati, {blocks} blocchi cambiati. /estates auto undo la annulla."
+  auto-undone: "<green>Griglia annullata: {blocks} blocchi ripristinati, {count} lotti eliminati, {kept} tenuti (proprietario, asta o ricostruzione)."
+  auto-none: "<red>Niente da applicare o annullare."
+  auto-cancelled: "<gray>Anteprima scartata."
+  auto-busy: "<red>Una griglia o un rilevamento è in corso; aspetta che finisca."
+  detect-title: "Proposte di lotti"
+  detect-sub: "{count} proposte"
+  detect-scanning: "<gray>Lettura dell'area … ({width}×{length})"
+  detect-found: "<green>{count} proposte di lotti, di cui {buildings} intorno a edifici."
+  detect-none: "<yellow>Nessun lotto sensato trovato qui."
+  detect-empty: "<gray>Segna un'area più grande con /estates pos1 e pos2, oppure vai su un terreno libero e riesegui /estates detect."
+  detect-unloaded: "<yellow>{count} colonne sono in chunk non caricati e sono state escluse."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} a {x} {z} · punteggio {score}"
+  detect-kind-building: "Edificio"
+  detect-kind-empty: "Terreno libero"
+  detect-accept: "Accetta"
+  detect-skip: "Salta"
+  detect-all: "Accetta tutti"
+  detect-all-confirm: "Creare tutti i {count} lotti proposti?"
+  detect-click: "<gray>Clic sinistro: accetta, clic destro: salta"
+  detect-accepted: "<green>Lotto {name} creato dalla proposta #{number}."
+  detect-skipped: "<gray>Proposta #{number} saltata."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>in vendita: {price}"
+  hologram-free: "<green>Disponibile"
+  hologram-rent: "In affitto: {price} / {period}"
+  hologram-buy: "In vendita: {price}"

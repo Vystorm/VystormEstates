@@ -18,9 +18,9 @@ class PlotRolesTest {
         assertTrue(plot.grantRole(visitor, Plot.Role.VISITOR, true));
         assertTrue(plot.grantRole(storage, Plot.Role.CONTAINER, true));
         assertTrue(plot.grantRole(builder, Plot.Role.BUILD, true));
-        Plots store = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT); store.add(plot);
+        Plots store = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write); store.add(plot);
         store.backgroundWrites(); store.save(); store.saveConfirmed(); store.close();
-        Plots restart = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT); restart.load();
+        Plots restart = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write); restart.load();
         Plot read = restart.named("shop");
         assertTrue(read.may(visitor, Plot.Role.VISITOR, 1)); assertFalse(read.mayBuild(visitor));
         assertTrue(read.may(storage, Plot.Role.CONTAINER, 1)); assertFalse(read.mayBuild(storage));

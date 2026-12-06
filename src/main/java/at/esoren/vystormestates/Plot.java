@@ -19,9 +19,17 @@ public final class Plot {
 
     /** A sign position selling this plot. */
     public record SignAt(String world, int x, int y, int z) {
+        static SignAt parse(String key) {
+            String[] parts = key.split(";");
+            if (parts.length != 4) return null;
+            try { return new SignAt(parts[0], Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3])); }
+            catch (NumberFormatException invalid) { return null; }
+        }
         String key() { return world + ";" + x + ";" + y + ";" + z; }
     }
 
+    UUID id = UUID.randomUUID();
+    boolean legacySnapshot;
     public final String name;
     public final String world;
     public final int minX, minY, minZ, maxX, maxY, maxZ;
@@ -32,10 +40,28 @@ public final class Plot {
     public UUID owner;
     public String ownerName;
     public long until;
+    long warningDeadline, recoveryUntil, inactivityWarning;
+    String lastAuctionAward, recoveryReason;
+    boolean pendingRestore, announceAfterRestore;
+    double legacyRent = Double.NaN;
+    double acceptedRent = Double.NaN, paidPurchase = Double.NaN;
+    private final java.util.SortedMap<Long, Double> payments = new java.util.TreeMap<>();
+
+    void recordPayment(long end, double amount) {
+        if (mode == Mode.BUY) paidPurchase = amount;
+        else {
+            payments.headMap(end - Math.max(maxAhead, period)).clear();
+            payments.put(end, amount);
+        }
+        until = end;
+        warningDeadline = recoveryUntil = 0;
+    }
+
     /** Pay the next period automatically when the rent runs out (if the owner can afford it). */
     public boolean autoRenew;
     /** Price the owner asks from other players (resale); 0 = not offered. */
     public double resalePrice;
+    boolean resaleSuspended;
     /** Owner's welcome line shown to players walking in; null = none. Cleared when the plot changes hands. */
     public String greeting;
     /** Temporary builders: player UUID to absolute expiry time, also while offline. */
@@ -140,13 +166,18 @@ public final class Plot {
 
     /** Money back when a tenant leaves early: the unused share of the paid periods times {@code fraction}. */
     public double refund(long now, double fraction) {
-        if (mode == Mode.BUY) return Math.max(0, price * fraction);
+        if (mode == Mode.BUY) return Math.max(0, (Double.isNaN(paidPurchase) ? price : paidPurchase) * fraction);
         if (until <= now || period <= 0) return 0;
-        return Math.max(0, price * ((until - now) / (double) period) * fraction);
+        double value = 0;
+        long legacyEnd = payments.isEmpty() ? until : payments.firstKey() - period;
+        if (legacyEnd > now) value = (Double.isNaN(legacyRent) ? price : legacyRent) * ((legacyEnd - now) / (double) period);
+        for (var entry : payments.tailMap(now).entrySet())
+            value += entry.getValue() * Math.min(1, (entry.getKey() - now) / (double) period);
+        return Math.max(0, value * fraction);
     }
 
     /** The owner offers the plot to other players. */
-    public boolean forResale() { return owner != null && resalePrice > 0; }
+    public boolean forResale() { return owner != null && resalePrice > 0 && !resaleSuspended; }
 
     /** The owner may put this plot up for resale: owned, and bought (rented plots only when allowed). */
     public boolean mayResell(boolean rentedToo) { return owner != null && (mode == Mode.BUY || rentedToo); }
@@ -156,6 +187,7 @@ public final class Plot {
 
     /** Hands the plot to a buyer: new owner, no members, no auto-renew, no longer offered. The rent end stays. */
     public void handOver(UUID newOwner, String newOwnerName) {
+        warningDeadline = recoveryUntil = inactivityWarning = 0;
         owner = newOwner;
         ownerName = newOwnerName;
         members.clear();
@@ -175,6 +207,9 @@ public final class Plot {
         return text.length() > max ? text.substring(0, max).strip() : text;
     }
     public void clearOwner() {
+        payments.clear();
+        paidPurchase = acceptedRent = legacyRent = Double.NaN;
+        warningDeadline = recoveryUntil = inactivityWarning = 0;
         owner = null;
         ownerName = null;
         until = 0;
@@ -189,6 +224,20 @@ public final class Plot {
     // ------------------------------------------------------------------ YAML
 
     void write(ConfigurationSection c) {
+        c.set("rent-warning", warningDeadline == 0 ? null : warningDeadline);
+        c.set("recovery-reason", recoveryUntil == 0 ? null : recoveryReason);
+        c.set("recovery", recoveryUntil == 0 ? null : recoveryUntil);
+        c.set("inactive-warning", inactivityWarning == 0 ? null : inactivityWarning);
+        c.set("restore-pending", pendingRestore ? true : null);
+        c.set("announce-restored", announceAfterRestore ? true : null);
+        c.set("legacy-rent", Double.isNaN(legacyRent) ? null : legacyRent);
+        c.set("accepted-rent", Double.isNaN(acceptedRent) ? null : acceptedRent);
+        c.set("paid-purchase", Double.isNaN(paidPurchase) ? null : paidPurchase);
+        c.set("payments", null);
+        payments.forEach((end, amount) -> c.set("payments." + end, amount));
+        c.set("last-auction-award", lastAuctionAward);
+        c.set("id", id.toString());
+        c.set("legacy-snapshot", legacySnapshot ? true : null);
         c.set("world", world);
         c.set("min", List.of(minX, minY, minZ));
         c.set("max", List.of(maxX, maxY, maxZ));
@@ -200,7 +249,7 @@ public final class Plot {
         c.set("owner-name", ownerName);
         c.set("until", until == 0 ? null : until);
         c.set("auto-renew", autoRenew ? true : null);
-        c.set("resale-price", forResale() ? resalePrice : null);
+        c.set("resale-price", owned() && resalePrice > 0 ? resalePrice : null);
         c.set("greeting", owner == null ? null : greeting);
         c.set("guests", null);
         if (owned()) guests.forEach((id, end) -> c.set("guests." + id, end));
@@ -211,6 +260,7 @@ public final class Plot {
     }
 
     static Plot read(String name, ConfigurationSection c) {
+        if (name.contains("/") || name.contains("\\") || name.contains(":")) throw new IllegalArgumentException("Invalid plot name");
         List<Integer> min = c.getIntegerList("min"), max = c.getIntegerList("max");
         if (min.size() != 3 || max.size() != 3) throw new IllegalArgumentException("min/max need three numbers");
         Mode mode = "buy".equalsIgnoreCase(c.getString("mode")) ? Mode.BUY : Mode.RENT;
@@ -218,9 +268,24 @@ public final class Plot {
             throw new IllegalArgumentException("prices must be finite");
         Plot plot = new Plot(name, c.getString("world", "world"), min.get(0), min.get(1), min.get(2), max.get(0), max.get(1), max.get(2), mode,
                 Math.max(0, c.getDouble("price")), Durations.parse(c.getString("period", "7d")), Durations.parse(c.getString("max-ahead", "30d")));
+        if (c.contains("id")) plot.id = UUID.fromString(c.getString("id"));
+        else plot.id = UUID.nameUUIDFromBytes(("estates:" + name.toLowerCase(Locale.ROOT)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        plot.legacySnapshot = c.getBoolean("legacy-snapshot", !c.contains("id"));
+        plot.lastAuctionAward = c.getString("last-auction-award");
+        plot.pendingRestore = c.getBoolean("restore-pending");
+        plot.announceAfterRestore = c.getBoolean("announce-restored");
         String owner = c.getString("owner");
         if (owner != null) {
             plot.owner = UUID.fromString(owner);
+            plot.warningDeadline = c.getLong("rent-warning");
+            plot.recoveryReason = c.getString("recovery-reason");
+            plot.recoveryUntil = c.getLong("recovery");
+            plot.inactivityWarning = c.getLong("inactive-warning");
+            plot.legacyRent = c.getDouble("legacy-rent", plot.price);
+            plot.acceptedRent = c.getDouble("accepted-rent", plot.price);
+            plot.paidPurchase = c.getDouble("paid-purchase", plot.price);
+            ConfigurationSection paid = c.getConfigurationSection("payments");
+            if (paid != null) for (String end : paid.getKeys(false)) plot.payments.put(Long.parseLong(end), paid.getDouble(end));
             plot.ownerName = c.getString("owner-name", "?");
             plot.until = c.getLong("until", 0);
             plot.autoRenew = c.getBoolean("auto-renew", false);
@@ -247,11 +312,8 @@ public final class Plot {
             } catch (IllegalArgumentException ignored) { }
         }
         for (String sign : c.getStringList("signs")) {
-            String[] parts = sign.split(";");
-            if (parts.length == 4) {
-                try { plot.signs.add(new SignAt(parts[0], Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3]))); }
-                catch (NumberFormatException ignored) { }
-            }
+            SignAt at = SignAt.parse(sign);
+            if (at != null) plot.signs.add(at);
         }
         return plot;
     }

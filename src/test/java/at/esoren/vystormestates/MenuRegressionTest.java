@@ -75,6 +75,78 @@ class MenuRegressionTest {
         }
     }
 
+    @Test void guestsKeepDurationAcrossPagesAndRemovalRequiresConfirmation() throws Exception {
+        EstatesPlugin plugin = mock(EstatesPlugin.class);
+        when(plugin.guestDurations()).thenReturn(PlotPanel.GUEST_DURATIONS);
+        Player player = mock(Player.class);
+        var core = TestCore.api(); when(plugin.core()).thenReturn(core);
+        when(plugin.lang()).thenReturn(mock(Lang.class));
+        Plot plot = plot("shop", UUID.randomUUID());
+        when(plugin.mayManageGuests(player, plot)).thenReturn(true);
+        for (int i = 0; i < 46; i++) plot.guests.put(new UUID(0, i), Long.MAX_VALUE);
+        List<PlotMenu> opened = new ArrayList<>();
+        var guest = mock(org.bukkit.OfflinePlayer.class);
+        try (var stacks = mockConstruction(ItemStack.class); var platform = mockStatic(PlatformCompat.class); var bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(() -> Bukkit.getOfflinePlayer(any(UUID.class))).thenReturn(guest);
+            platform.when(() -> PlatformCompat.createInventory(any(InventoryHolder.class), anyInt(), isNull(Component.class)))
+                    .thenAnswer(call -> { opened.add(call.getArgument(0)); return mock(Inventory.class); });
+            PlotMenu.guestsChest(plugin, player, plot, "1d");
+            actions(opened.getLast()).get(53).accept(player);
+            verify(plugin.lang(), atLeastOnce()).plain(player, "guest-duration-1d");
+            assertFalse(actions(opened.getLast()).containsKey(1));
+            actions(opened.getLast()).get(0).accept(player);
+            var yes = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+            verify(plugin).confirm(eq(player), eq("guest-remove-title"), eq("guest-remove-confirm"), yes.capture(), any(Object[].class));
+            verify(plugin, never()).guestChange(any(), any(), any(), any(), any());
+            yes.getValue().run();
+            verify(plugin).guestChange(eq(player), eq(plot), any(UUID.class), anyString(), eq("off"));
+        }
+    }
+
+    @Test void filteredAlertRowsAndPriceClearUseCommandHandlers() throws Exception {
+        EstatesPlugin plugin = mock(EstatesPlugin.class);
+        Player player = mock(Player.class);
+        var core = TestCore.api(); when(plugin.core()).thenReturn(core);
+        when(player.hasPermission("vystormestates.use")).thenReturn(true);
+        when(plugin.lang()).thenReturn(mock(Lang.class));
+        when(plugin.alertSettings(player)).thenReturn(new PlotAlerts.Alerts());
+        when(plugin.plotNames()).thenReturn(List.of("quarry", "harbour"));
+        List<PlotMenu> opened = new ArrayList<>();
+        try (var stacks = mockConstruction(ItemStack.class); var platform = mockStatic(PlatformCompat.class)) {
+            platform.when(() -> PlatformCompat.createInventory(any(InventoryHolder.class), anyInt(), isNull(Component.class)))
+                    .thenAnswer(call -> { opened.add(call.getArgument(0)); return mock(Inventory.class); });
+            PlotMenu.alerts(plugin, player, "HAR", 0);
+            assertFalse(actions(opened.getLast()).containsKey(1));
+            actions(opened.getLast()).get(0).accept(player);
+            verify(plugin).alertsCommand(player, "watch", "harbour");
+            actions(opened.getLast()).get(50).accept(player);
+            verify(plugin).alertsCommand(player, "price", "off");
+        }
+    }
+
+    @Test void roleButtonsSendTheSelectedPlayerRightAndOppositeState() throws Exception {
+        EstatesPlugin plugin = mock(EstatesPlugin.class);
+        Player player = mock(Player.class);
+        var core = TestCore.api(); when(plugin.core()).thenReturn(core);
+        when(plugin.lang()).thenReturn(mock(Lang.class));
+        Plot plot = plot("shop", UUID.randomUUID());
+        when(plugin.canManage(player, plot, Feature.ROLES)).thenReturn(true);
+        var target = mock(org.bukkit.OfflinePlayer.class);
+        UUID id = UUID.randomUUID(); when(target.getUniqueId()).thenReturn(id);
+        plot.roles.put(id, Set.of(Plot.Role.VISITOR));
+        List<PlotMenu> opened = new ArrayList<>();
+        try (var stacks = mockConstruction(ItemStack.class); var platform = mockStatic(PlatformCompat.class)) {
+            platform.when(() -> PlatformCompat.getOfflinePlayerIfCached("Alex")).thenReturn(target);
+            platform.when(() -> PlatformCompat.createInventory(any(InventoryHolder.class), anyInt(), isNull(Component.class)))
+                    .thenAnswer(call -> { opened.add(call.getArgument(0)); return mock(Inventory.class); });
+            PlotMenu.roles(plugin, player, plot, "Alex");
+            actions(opened.getLast()).get(2).accept(player);
+            verify(plugin).role(player, new String[]{"role", "Alex", "visitor", "off", "shop"});
+            actions(opened.getLast()).get(3).accept(player);
+            verify(plugin).role(player, new String[]{"role", "Alex", "container", "on", "shop"});
+        }
+    }
+
     @Test void plotTeleportRechecksPermissionAfterTheMenuOpened() throws Exception {
         EstatesPlugin plugin = mock(EstatesPlugin.class); Player player = mock(Player.class);
         var core = TestCore.api(); when(plugin.core()).thenReturn(core);
@@ -87,12 +159,10 @@ class MenuRegressionTest {
         try (var stacks = mockConstruction(ItemStack.class); var platform = mockStatic(PlatformCompat.class); var market = mockStatic(MarketMenu.class)) {
             platform.when(() -> PlatformCompat.createInventory(any(InventoryHolder.class), anyInt(), isNull(Component.class)))
                     .thenAnswer(call -> { opened.add(call.getArgument(0)); return mock(Inventory.class); });
-            org.bukkit.Location destination = mock(org.bukkit.Location.class);
-            market.when(() -> MarketMenu.destination(plot)).thenReturn(destination);
             PlotMenu.detail(plugin, player, plot);
             when(player.hasPermission("vystormestates.teleport")).thenReturn(false);
             actions(opened.getLast()).get(14).accept(player);
-            platform.verify(() -> PlatformCompat.teleportAsync(player, destination), never());
+            market.verify(() -> MarketMenu.teleport(plugin, player, plot), never());
         }
     }
 }

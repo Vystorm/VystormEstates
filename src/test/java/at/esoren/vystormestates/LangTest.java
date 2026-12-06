@@ -12,6 +12,14 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 class LangTest {
+    @Test void entryButtonsAndRussianFilterInstructionsAreTranslated() {
+        for (String code : new String[]{"fr", "it", "pt_br", "ru"}) {
+            String label = load(code + ".yml").getString("market-enter-button", "").replaceAll("<[^>]+>", "");
+            assertFalse(label.isBlank() || label.contains("Show offer"), code);
+        }
+        assertFalse(load("ru.yml").getStringList("market-filter-lore").toString().contains("click"));
+    }
+
     @Test void snapshotFailureMessageExistsInEveryLanguage() {
         for (String code : new String[]{"en", "de", "zh_cn", "fr", "pt_br", "it", "ru"})
             assertFalse(load(code + ".yml").getString("failed", "").isBlank(), code);

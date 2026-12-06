@@ -32,6 +32,71 @@ class AuctionsTest {
     }
 
     @Test
+    void failedStartAndRemovalKeepPreviousState(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("auctions.yml");
+        var files = org.mockito.Mockito.mock(Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.class);
+        org.mockito.Mockito.doThrow(new java.io.IOException()).doNothing().doNothing().doThrow(new java.io.IOException())
+                .when(files).write(org.mockito.Mockito.eq(file), org.mockito.ArgumentMatchers.any(byte[].class));
+        Auctions a = new Auctions(file, files);
+        assertThrows(java.io.IOException.class, () -> a.start("Hill", 100, 1));
+        assertFalse(a.running("Hill"));
+        a.start("Hill", 100, 1);
+        a.bid("Hill", A, "A", 2, 0, 1, 0, 0);
+        assertThrows(java.io.IOException.class, () -> a.remove("Hill"));
+        assertEquals(A, a.of("Hill").orElseThrow().bidder());
+    }
+
+    @Test
+    void rejectedOutbidRefundSurvivesRestartAndIsPaidOnce(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("auctions.yml");
+        var files = Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT;
+        Auctions auctions = new Auctions(file, files);
+        auctions.start("Bay", 100, 1);
+        auctions.bid("Bay", A, "A", 10, 0, 1, 0, 0);
+        auctions.bid("Bay", B, "B", 15, 0, 1, 0, 0);
+        assertEquals(0, auctions.leading(A));
+        assertEquals(1, auctions.leading(B));
+        auctions.payRefunds(r -> false, r -> fail());
+        Auctions restarted = new Auctions(file, files);
+        var receipts = new java.util.ArrayList<Auctions.Refund>();
+        restarted.payRefunds(r -> true, receipts::add);
+        restarted.payRefunds(r -> fail(), r -> fail());
+        assertEquals(1, receipts.size());
+        assertEquals(A, receipts.getFirst().player());
+        assertEquals(10, receipts.getFirst().amount());
+    }
+
+    @Test
+    void damagedBidIsHeldAndPreservedWhileOtherAuctionsChange(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("auctions.yml");
+        java.nio.file.Files.writeString(file, "auctions:\n  broken:\n    bidder: invalid-uuid\n    bid: 120\n");
+        var files = Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT;
+        Auctions auctions = new Auctions(file, files);
+        assertTrue(auctions.running("BROKEN"));
+        assertTrue(auctions.due(Long.MAX_VALUE).isEmpty());
+        assertFalse(auctions.start("Broken", 100, 1));
+        auctions.start("Bay", 100, 1);
+        var saved = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(file.toFile());
+        assertEquals("invalid-uuid", saved.getString("auctions.broken.bidder"));
+        assertEquals(120, saved.getDouble("auctions.broken.bid"));
+        saved.set("auctions.broken.bidder", A.toString());
+        saved.save(file.toFile());
+        assertEquals(A, new Auctions(file, files).of("broken").orElseThrow().bidder());
+    }
+
+    @Test
+    void interruptedDepositIsNeverIssuedTwice(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("auctions.yml");
+        var files = Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT;
+        Auctions auctions = new Auctions(file, files);
+        auctions.start("Bay", 100, 1);
+        auctions.bid("Bay", A, "A", 10, 0, 1, 0, 0);
+        auctions.remove("Bay", true);
+        auctions.payRefunds(r -> { throw new IllegalStateException("unknown outcome"); }, r -> fail());
+        new Auctions(file, files).payRefunds(r -> fail(), r -> fail());
+    }
+
+    @Test
     void givenLateBid_whenPlaced_thenDeadlineMovesAndDueAfterwards(@TempDir Path dir) throws Exception {
         Auctions auctions = new Auctions(dir.resolve("a.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
         auctions.start("Bay", 10_000, 0);

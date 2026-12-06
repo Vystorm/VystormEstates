@@ -106,6 +106,7 @@ final class PlotMenu implements InventoryHolder {
             });
             menu.put(slot++, item, viewer -> detail(plugin, viewer, plot));
         }
+        menu.put(size - 4, item(platform, lang, player, Material.COMPASS, "qol-hub", null), viewer -> viewer.performCommand("vmenu"));
         if (mine.isEmpty()) menu.put(4, item(platform, lang, player, Material.PAPER, "plots-none", "plots-none-lore"), null);
         if (EstatesPlugin.enabled(plugin, Feature.MARKET))
             menu.put(size - 5, item(platform, lang, player, Material.MAP, "plots-market", "plots-market-lore"), viewer -> viewer.performCommand("estates market"));
@@ -145,7 +146,7 @@ final class PlotMenu implements InventoryHolder {
             menu.put(20, item(platform, lang, player, Material.CLOCK, "plot-guests", "plot-guests-lore",
                     "count", Integer.toString(PlotPanel.guestRows(plugin, plot, System.currentTimeMillis()).size())),
                     viewer -> guests(plugin, viewer, plot, PlotPanel.GUEST_DURATIONS.getFirst()));
-        if (manages && EstatesPlugin.enabled(plugin, Feature.ROLES)) menu.put(21, item(platform, lang, player, Material.IRON_DOOR, "roles-title", "roles-prompt"),
+        if (manages && EstatesPlugin.enabled(plugin, Feature.ROLES)) menu.put(21, item(platform, lang, player, Material.IRON_DOOR, "roles-title", "qol-player"),
                 viewer -> { viewer.closeInventory(); plugin.roleMenu(viewer, plot); });
         if (EstatesPlugin.enabled(plugin, Feature.BORDER))
             menu.put(13, item(platform, lang, player, Material.GLOWSTONE_DUST, "plot-show", "plot-show-lore", values), viewer -> { viewer.closeInventory(); plugin.showBorder(viewer, plot); });
@@ -153,9 +154,12 @@ final class PlotMenu implements InventoryHolder {
             menu.put(14, item(platform, lang, player, Material.ENDER_PEARL, "plot-teleport", "plot-teleport-lore", values), viewer -> {
                 viewer.closeInventory();
                 if (!viewer.hasPermission("vystormestates.teleport")) { lang.send(viewer, "denied"); return; }
-                Location target = MarketMenu.destination(plot);
-                if (target != null) { platform.teleportAsync(viewer, target); lang.send(viewer, "plot-teleported", "name", name); }
+                MarketMenu.teleport(plugin, viewer, plot);
             });
+        if (!manages) menu.put(16, item(platform, lang, player, Material.BARRIER, "qol-resign", null),
+                viewer -> plugin.confirmResign(viewer, plot));
+        if (manages && EstatesPlugin.enabled(plugin, Feature.TRANSFER)) menu.put(23, item(platform, lang, player, Material.NAME_TAG, "qol-transfer", null),
+                viewer -> plugin.pickManagerTarget(viewer, plot, true));
         if (manages && plugin.resaleAllowed(player, plot)) {
             if (plot.forResale())
                 menu.put(15, item(platform, lang, player, Material.GOLD_INGOT, "plot-resale-stop", "plot-resale-stop-lore", values),
@@ -168,6 +172,67 @@ final class PlotMenu implements InventoryHolder {
             menu.put(16, item(platform, lang, player, Material.BARRIER, plot.mode == Plot.Mode.RENT ? "plot-leave" : "plot-sell", "plot-leave-lore", values),
                     viewer -> { viewer.closeInventory(); plugin.confirmLeave(viewer, plot); });
         menu.put(22, item(platform, lang, player, Material.ARROW, "plots-back", null), viewer -> overview(plugin, viewer));
+        player.openInventory(menu.inventory);
+    }
+
+    static void alerts(EstatesPlugin plugin, Player player, String query, int requestedPage) {
+        if (!player.hasPermission("vystormestates.use") || !EstatesPlugin.enabled(plugin, Feature.ALERTS)) return;
+        var platform = plugin.core().compat().platform();
+        Lang lang = plugin.lang();
+        var preferences = plugin.alertSettings(player);
+        List<String> matches = plugin.plotNames().stream()
+                .filter(name -> name.toLowerCase(java.util.Locale.ROOT).contains(query.toLowerCase(java.util.Locale.ROOT))).sorted().toList();
+        int pages = Market.pages(matches.size(), 45), page = Math.clamp(requestedPage, 0, pages - 1);
+        PlotMenu menu = open(plugin, player, 54, "qol-alerts");
+        int slot = 0;
+        for (String name : Market.page(matches, page, 45)) {
+            boolean on = preferences.plots.contains(name.toLowerCase(java.util.Locale.ROOT));
+            menu.put(slot++, item(platform, lang, player, on ? Material.LIME_DYE : Material.GRAY_DYE, "qol-toggle", null,
+                    "label", name, "state", lang.plain(player, on ? "plots-yes" : "plots-no")), viewer -> {
+                plugin.alertsCommand(viewer, "watch", name);
+                alerts(plugin, viewer, query, page);
+            });
+        }
+        menu.put(45, item(platform, lang, player, Material.ARROW, "plots-back", null), viewer -> MarketMenu.open(plugin, viewer));
+        if (page > 0) menu.put(46, item(platform, lang, player, Material.ARROW, "market-prev", null, "page", page, "pages", pages),
+                viewer -> alerts(plugin, viewer, query, page - 1));
+        menu.put(48, item(platform, lang, player, Material.COMPASS, "qol-search", null), viewer ->
+                plugin.dialogs().prompt(plugin.owner(), viewer, lang.ref("qol-alerts"), lang.ref("qol-search"), query,
+                        text -> alerts(plugin, viewer, text.trim(), 0), () -> alerts(plugin, viewer, query, page), Player::isOnline));
+        menu.put(49, item(platform, lang, player, Material.GOLD_INGOT, "qol-ceiling", null,
+                "price", preferences.maxPrice > 0 ? plugin.money(preferences.maxPrice) : lang.plain(player, "plots-no")), viewer ->
+                plugin.dialogs().prompt(plugin.owner(), viewer, lang.ref("qol-alerts"), lang.ref("panel.price"), "", text -> {
+                    plugin.alertsCommand(viewer, "price", text.trim());
+                    alerts(plugin, viewer, query, page);
+                }, () -> alerts(plugin, viewer, query, page), Player::isOnline));
+        menu.put(50, item(platform, lang, player, Material.BARRIER, "qol-clear", null), viewer -> {
+            plugin.alertsCommand(viewer, "price", "off");
+            alerts(plugin, viewer, query, page);
+        });
+        if (page + 1 < pages) menu.put(53, item(platform, lang, player, Material.ARROW, "market-next", null, "page", page + 2, "pages", pages),
+                viewer -> alerts(plugin, viewer, query, page + 1));
+        player.openInventory(menu.inventory);
+    }
+
+    static void roles(EstatesPlugin plugin, Player player, Plot plot, String name) {
+        if (!plugin.canManage(player, plot, Feature.ROLES)) return;
+        OfflinePlayer target = plugin.core().compat().platform().getOfflinePlayerIfCached(name);
+        Lang lang = plugin.lang();
+        if (target == null) { lang.send(player, "unknown-player", "player", name); return; }
+        var platform = plugin.core().compat().platform();
+        PlotMenu menu = open(plugin, player, 18, "qol-rights", "player", name, "name", plot.name);
+        int slot = 2;
+        for (Plot.Role role : Plot.Role.values()) {
+            String id = role.name().toLowerCase(java.util.Locale.ROOT);
+            boolean on = plot.roles.getOrDefault(target.getUniqueId(), java.util.Set.of()).contains(role);
+            menu.put(slot++, item(platform, lang, player, on ? Material.LIME_DYE : Material.GRAY_DYE, "qol-toggle", null,
+                    "label", lang.plain(player, "roles-" + id), "state", lang.plain(player, on ? "plots-yes" : "plots-no")), viewer -> {
+                if (!plugin.canManage(viewer, plot, Feature.ROLES)) return;
+                plugin.role(viewer, new String[]{"role", name, id, on ? "off" : "on", plot.name});
+                roles(plugin, viewer, plot, name);
+            });
+        }
+        menu.put(13, item(platform, lang, player, Material.ARROW, "plots-back", null), viewer -> detail(plugin, viewer, plot));
         player.openInventory(menu.inventory);
     }
 
@@ -220,36 +285,48 @@ final class PlotMenu implements InventoryHolder {
      * between 1 hour and 1 day, the book adds one (player picker on Core 0.71.0, else a typed name).
      */
     static void guestsChest(EstatesPlugin plugin, Player player, Plot plot, String duration) {
+        guestsChest(plugin, player, plot, duration, 0);
+    }
+
+    static void guestsChest(EstatesPlugin plugin, Player player, Plot plot, String duration, int requestedPage) {
         if (!EstatesPlugin.enabled(plugin, Feature.GUESTS)) { plugin.lang().send(player, "feature-off"); return; }
         if (!plugin.mayManageGuests(player, plot)) { overview(plugin, player); return; }
         var platform = plugin.core().compat().platform();
         Lang lang = plugin.lang();
-        String chosen = PlotPanel.duration(duration);
+        List<String> options = plugin.guestDurations();
+        String chosen = PlotPanel.duration(duration, options);
+        String label = PlotPanel.GUEST_DURATIONS.contains(chosen) ? lang.plain(player, "guest-duration-" + chosen) : chosen;
         PlotMenu menu = open(plugin, player, 54, "guests-title-plot", "name", plot.name);
         int slot = 0;
-        for (PlotPanel.Guest guest : PlotPanel.guestRows(plugin, plot, System.currentTimeMillis())) {
-            if (slot >= 45) break;
+        var rows = PlotPanel.guestRows(plugin, plot, System.currentTimeMillis());
+        int pages = Market.pages(rows.size(), 45), page = Math.clamp(requestedPage, 0, pages - 1);
+        for (PlotPanel.Guest guest : Market.page(rows, page, 45)) {
             UUID id = UUID.fromString(guest.key());
+            Long deadline = plot.guests.get(id);
             ItemStack head = item(platform, lang, player, Material.PLAYER_HEAD, "member-name", "guest-chest-lore", "player", guest.name(), "left", guest.left());
             platform.editMeta(head, SkullMeta.class, meta -> meta.setOwningPlayer(Bukkit.getOfflinePlayer(id)));
-            menu.put(slot++, head, viewer -> {
-                if (plugin.mayManageGuests(viewer, plot) && plot.guests.containsKey(id)) plugin.guestChange(viewer, plot, id, guest.name(), "off");
-                guestsChest(plugin, viewer, plot, chosen);
-            });
+            menu.put(slot++, head, viewer -> plugin.confirm(viewer, "guest-remove-title", "guest-remove-confirm", () -> {
+                if (plugin.mayManageGuests(viewer, plot) && deadline != null && deadline.equals(plot.guests.get(id))) plugin.guestChange(viewer, plot, id, guest.name(), "off");
+                guestsChest(plugin, viewer, plot, chosen, page);
+            }, "player", guest.name(), "name", plot.name));
         }
+        if (page > 0) menu.put(46, item(platform, lang, player, Material.ARROW, "market-prev", null, "page", page, "pages", pages),
+                viewer -> guestsChest(plugin, viewer, plot, chosen, page - 1));
+        if (page + 1 < pages) menu.put(53, item(platform, lang, player, Material.ARROW, "market-next", null, "page", page + 2, "pages", pages),
+                viewer -> guestsChest(plugin, viewer, plot, chosen, page + 1));
         if (slot == 0) menu.put(22, item(platform, lang, player, Material.PAPER, "guests-none", null), null);
-        String other = chosen.equals(PlotPanel.GUEST_DURATIONS.getFirst()) ? PlotPanel.GUEST_DURATIONS.get(1) : PlotPanel.GUEST_DURATIONS.getFirst();
+        String other = options.get((options.indexOf(chosen) + 1) % options.size());
         menu.put(47, item(platform, lang, player, Material.CLOCK, "guest-duration-chest", "guest-duration-chest-lore",
-                "duration", lang.plain(player, "guest-duration-" + chosen)), viewer -> guestsChest(plugin, viewer, plot, other));
+                "duration", label), viewer -> guestsChest(plugin, viewer, plot, other, page));
         menu.put(49, item(platform, lang, player, Material.WRITABLE_BOOK, "guest-add", "guest-add-lore",
-                "duration", lang.plain(player, "guest-duration-" + chosen)), viewer -> {
+                "duration", label), viewer -> {
             viewer.closeInventory();
             if (!plugin.mayManageGuests(viewer, plot)) { lang.send(viewer, "denied"); return; }
             if (Vystorm.vystorm_core.CoreApi.has("player-picker")) {
-                try { EstatesPicks.guest(plugin, viewer, plot, chosen); return; }
+                try { EstatesPicks.guest(plugin, viewer, plot, chosen, page); return; }
                 catch (LinkageError olderCore) { plugin.getLogger().fine("Player picker not available: " + olderCore); }
             }
-            plugin.promptGuest(viewer, plot, chosen);
+            plugin.promptGuest(viewer, plot, chosen, () -> guestsChest(plugin, viewer, plot, chosen, page));
         });
         menu.put(45, item(platform, lang, player, Material.ARROW, "plots-back", null), viewer -> detail(plugin, viewer, plot));
         player.openInventory(menu.inventory);
@@ -258,7 +335,7 @@ final class PlotMenu implements InventoryHolder {
     static Object[] placeholders(EstatesPlugin plugin, Player player, Plot plot) {
         Lang lang = plugin.lang();
         return new Object[] {"name", plot.name, "owner", plot.ownerName == null ? "-" : plot.ownerName, "price", plugin.money(plot.price),
-                "period", Durations.format(plot.period), "until", plot.until > 0 ? plugin.date(plot.until) : "-",
+                "period", Durations.format(plot.period), "until", plot.until > 0 ? plugin.deadline(player, plot.until) : "-",
                 "renew", lang.plain(player, plot.autoRenew ? "plots-yes" : "plots-no"), "members", Integer.toString(plot.members.size()),
                 "resale", plot.forResale() ? plugin.money(plot.resalePrice) : lang.plain(player, "plots-no"),
                 "refund", plugin.money(plugin.leaveRefund(plot)), "size", (plot.maxX - plot.minX + 1) + "×" + (plot.maxZ - plot.minZ + 1),
@@ -277,7 +354,7 @@ final class PlotMenu implements InventoryHolder {
             if (event.getClickedInventory() != event.getInventory() || !(event.getWhoClicked() instanceof Player player)) return;
             Consumer<Player> action = menu.actions.get(event.getSlot());
             // after the click event: actions open other inventories or dialogs
-            if (action != null) Bukkit.getScheduler().runTask(plugin, () -> { if (player.isOnline()) action.accept(player); });
+            if (action != null) Bukkit.getScheduler().runTask(plugin.owner(), () -> { if (player.isOnline()) action.accept(player); });
         }
 
         @EventHandler

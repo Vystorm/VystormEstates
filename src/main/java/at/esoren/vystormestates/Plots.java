@@ -26,6 +26,18 @@ public final class Plots {
     /** Invalid records must survive saves of unrelated, valid plots. */
     private final Map<String, Object> unreadable = new LinkedHashMap<>();
     private final Map<String, List<Plot>> byChunk = new HashMap<>();
+    final java.util.Set<Plot.SignAt> previouslyWaxed = new java.util.HashSet<>();
+    final java.util.Set<Plot.SignAt> retiredSigns = new java.util.LinkedHashSet<>();
+    private final Map<String, java.util.Set<Plot.SignAt>> signsByChunk = new HashMap<>();
+
+    Collection<Plot.SignAt> signsIn(String world, int x, int z) {
+        return List.copyOf(signsByChunk.getOrDefault(chunk(world, x, z), java.util.Set.of()));
+    }
+
+    private void indexSign(Plot.SignAt sign) {
+        signsByChunk.computeIfAbsent(chunk(sign.world(), sign.x() >> 4, sign.z() >> 4), unused -> new java.util.LinkedHashSet<>()).add(sign);
+    }
+
     private final Map<String, Plot> bySign = new HashMap<>();
     /** Name the unreadable estates.yml was moved to; while set nothing is saved (until the next restart). */
     private String broken;
@@ -35,10 +47,11 @@ public final class Plots {
     private YamlConfiguration pending;
     private boolean writing;
 
-    private final Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface files;
+    interface Writer { void write(java.nio.file.Path path, YamlConfiguration yaml) throws IOException; }
+    private final Writer files;
 
     /** @param files {@code api.data().files()} */
-    public Plots(File file, Logger logger, Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface files) {
+    public Plots(File file, Logger logger, Writer files) {
         this.file = file;
         this.logger = logger;
         this.files = files;
@@ -48,11 +61,11 @@ public final class Plots {
 
     public void load() {
         awaitWrites();
-        byName.clear();
-        unreadable.clear();
-        byChunk.clear();
-        bySign.clear();
-        if (!file.exists()) return;
+        if (!file.exists()) {
+            String[] backups = file.getAbsoluteFile().getParentFile().list((dir, name) -> name.startsWith(file.getName() + ".broken-"));
+            if (backups != null && backups.length > 0) broken = java.util.Arrays.stream(backups).max(String::compareTo).orElseThrow();
+            return;
+        }
         YamlConfiguration yaml = new YamlConfiguration();
         try { yaml.load(file); }
         catch (IOException | org.bukkit.configuration.InvalidConfigurationException failure) {
@@ -60,15 +73,43 @@ public final class Plots {
             String aside = file.getName() + ".broken-" + java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
             broken = file.renameTo(new File(file.getParentFile(), aside)) ? aside : file.getName();
             logger.severe("estates.yml could not be read (" + failure.getMessage() + "). It was kept as " + broken
-                    + " and plots are not saved until the next restart. Fix that file, rename it back to estates.yml and restart;"
-                    + " otherwise all plots are gone next time.");
+                    + ". Repair that file as estates.yml and use /estates reload to enable changes.");
             return;
         }
         ConfigurationSection section = yaml.getConfigurationSection("plots");
         if (section == null && yaml.contains("plots")) {
             broken = file.getName();
-            logger.severe("estates.yml: plots must be a section. The file is unchanged and saving is disabled until restart.");
+            logger.severe("estates.yml: plots must be a section. Repair it and use /estates reload.");
             return;
+        }
+        if (broken != null) {
+            if (section == null) return;
+            try {
+                var names = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+                for (String name : section.getKeys(false)) {
+                    if (!names.add(name)) throw new IllegalArgumentException("Duplicate plot name " + name);
+                    Plot.read(name, section.getConfigurationSection(name));
+                }
+            } catch (RuntimeException invalid) {
+                logger.warning("Repaired estates.yml still contains an invalid plot: " + invalid.getMessage());
+                return;
+            }
+        }
+        broken = null;
+        byName.clear();
+        unreadable.clear();
+        byChunk.clear();
+        bySign.clear();
+        signsByChunk.clear();
+        retiredSigns.clear();
+        previouslyWaxed.clear();
+        for (String value : yaml.getStringList("previously-waxed")) {
+            Plot.SignAt at = Plot.SignAt.parse(value);
+            if (at != null) previouslyWaxed.add(at);
+        }
+        for (String value : yaml.getStringList("retired-signs")) {
+            Plot.SignAt at = Plot.SignAt.parse(value);
+            if (at != null) { retiredSigns.add(at); indexSign(at); }
         }
         if (section == null) return;
         for (String name : section.getKeys(false)) {
@@ -97,6 +138,8 @@ public final class Plots {
         if (broken != null) return;
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().setHeader(List.of("Vystorm Estates – plots. Managed by the plugin; edit only while the server is stopped."));
+        if (!previouslyWaxed.isEmpty()) yaml.set("previously-waxed", previouslyWaxed.stream().map(Plot.SignAt::key).toList());
+        if (!retiredSigns.isEmpty()) yaml.set("retired-signs", retiredSigns.stream().map(Plot.SignAt::key).toList());
         unreadable.forEach((name, value) -> yaml.set("plots." + name, value));
         for (Plot plot : byName.values()) plot.write(yaml.createSection("plots." + plot.name));
         ExecutorService target;
@@ -118,6 +161,8 @@ public final class Plots {
         if (broken != null) throw new IOException("Plot storage is read-only after a load failure");
         awaitWrites();
         YamlConfiguration yaml = new YamlConfiguration();
+        if (!previouslyWaxed.isEmpty()) yaml.set("previously-waxed", previouslyWaxed.stream().map(Plot.SignAt::key).toList());
+        if (!retiredSigns.isEmpty()) yaml.set("retired-signs", retiredSigns.stream().map(Plot.SignAt::key).toList());
         unreadable.forEach((name, value) -> yaml.set("plots." + name, value));
         for (Plot plot : byName.values()) plot.write(yaml.createSection("plots." + plot.name));
         write(yaml);
@@ -186,28 +231,28 @@ public final class Plots {
         for (int cx = plot.minX >> 4; cx <= plot.maxX >> 4; cx++)
             for (int cz = plot.minZ >> 4; cz <= plot.maxZ >> 4; cz++)
                 byChunk.computeIfAbsent(chunk(plot.world, cx, cz), ignored -> new ArrayList<>()).add(plot);
-        for (Plot.SignAt sign : plot.signs) bySign.put(sign.key(), plot);
+        for (Plot.SignAt sign : plot.signs) { bySign.put(sign.key(), plot); indexSign(sign); }
     }
 
     public void remove(Plot plot) {
         byName.remove(plot.name.toLowerCase(Locale.ROOT));
         byChunk.values().forEach(list -> list.remove(plot));
-        bySign.values().removeIf(plot::equals);
+        for (Plot.SignAt sign : List.copyOf(plot.signs)) unlink(sign);
     }
 
-    /**
-     * Withdraws resale offers the owner may no longer make (rented plots after {@code resale.rented-plots} was turned
-     * off). Returns the plots that changed, so the caller can save and refresh their signs.
-     */
+    /** Explicit withdrawal retained for callers of the released storage API. */
     public List<Plot> withdrawResale(boolean rentedToo) {
-        List<Plot> withdrawn = new ArrayList<>();
-        for (Plot plot : byName.values()) {
-            if (plot.forResale() && !plot.mayResell(rentedToo)) {
-                plot.resalePrice = 0;
-                withdrawn.add(plot);
-            }
+        List<Plot> removed = new ArrayList<>();
+        for (Plot plot : byName.values()) if (plot.owned() && plot.resalePrice > 0 && !plot.mayResell(rentedToo)) {
+            plot.resalePrice = 0;
+            removed.add(plot);
         }
-        return withdrawn;
+        return removed;
+    }
+
+    /** The switch controls visibility. A saved price remains available when the switch is enabled again. */
+    void applyRentedResale(boolean enabled) {
+        for (Plot plot : byName.values()) plot.resaleSuspended = plot.mode == Plot.Mode.RENT && !enabled;
     }
 
     public Plot named(String name) { return name == null ? null : byName.get(name.toLowerCase(Locale.ROOT)); }
@@ -245,11 +290,19 @@ public final class Plots {
         if (previous != null) previous.signs.remove(sign);
         if (!plot.signs.contains(sign)) plot.signs.add(sign);
         bySign.put(sign.key(), plot);
+        retiredSigns.remove(sign);
+        indexSign(sign);
     }
 
     public void unlink(Plot.SignAt sign) {
         Plot plot = bySign.remove(sign.key());
         if (plot != null) plot.signs.remove(sign);
+        if (!retiredSigns.contains(sign)) {
+            previouslyWaxed.remove(sign);
+            String key = chunk(sign.world(), sign.x() >> 4, sign.z() >> 4);
+            var positions = signsByChunk.get(key);
+            if (positions != null && positions.remove(sign) && positions.isEmpty()) signsByChunk.remove(key);
+        }
     }
 
     public long ownedBy(UUID player) { return byName.values().stream().filter(plot -> player.equals(plot.owner)).count(); }

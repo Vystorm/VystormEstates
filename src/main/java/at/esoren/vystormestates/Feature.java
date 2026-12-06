@@ -57,6 +57,20 @@ enum Feature {
     REGIONS("regions.enabled"),
     /** The rankings estates:plots and estates:area in Core's placeholders (1.20.0; needs Core 0.67.0, otherwise nothing is offered). */
     RANKINGS("rankings.enabled"),
+    /** {@code /estates createbar}: the set-up hotbar for admins (1.24.0). */
+    SETUP_BAR("setup-bar.enabled"),
+    /** Bare {@code /estates} and {@code /estates hub}: map and list of the plots around, teleport (1.24.0). Off: bare /estates opens the plot menu as before. */
+    HUB("hub.enabled"),
+    /** {@code /estates admin}: all plots and their settings (1.24.0). */
+    ADMIN_MENU("admin-menu.enabled"),
+    /** {@code /estates auto}: plots in a grid with roads, like PlotSquared (1.24.0). */
+    AUTO_GRID("auto-grid.enabled"),
+    /** {@code /estates detect}: plot proposals read from the world (1.24.0). */
+    DETECTION("auto-detect.enabled"),
+    /** Coloured particles along the plot borders near players (1.24.0). */
+    EDGES("edges.enabled"),
+    /** Text displays with owner or "Free" at a plot corner (1.24.0). */
+    HOLOGRAMS("holograms.enabled"),
     /** Read once when the plugin starts. */
     TUTORIAL("tutorial.enabled");
 

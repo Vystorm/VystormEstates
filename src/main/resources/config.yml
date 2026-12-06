@@ -6,7 +6,7 @@
 # Payments go through Vault (any economy plugin). Without Vault only free plots (price 0) work.
 #
 # Every feature has an on/off switch (all on by default). They are listed in Vystorm Core's /vadmin features and
-# apply at once without a restart, except tutorial.enabled. A switched-off feature does nothing, its commands answer
+# apply at once without a restart. A switched-off feature does nothing, its commands answer
 # "This feature is switched off on this server." and its placeholders are empty. Plots, members, guests, roles, offers,
 # auctions, alerts and snapshots stay saved and are used again when the switch is turned back on.
 
@@ -195,6 +195,94 @@ alerts:
   # message – also later in the Vystorm Core inbox if they were offline. Stored in alerts.yml.
   enabled: true
 
-# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Needs a server restart to apply.
+# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Applied on reload.
 tutorial:
   enabled: true
+
+# ---------------------------------------------------------------- set-up and world view (1.24.0)
+
+# /estates createbar: your hotbar becomes the set-up tools (corner 1 and 2, price, sign point, rent or buy, settings,
+# undo, create, leave). Your inventory is stored and comes back when you leave, quit, die, on reload and restart.
+setup-bar:
+  enabled: true
+  # Terms a new draft starts with (period and renewal come from defaults: above).
+  mode: rent
+  price: 0
+  # Plots without a typed name are called <prefix>-1, <prefix>-2 …
+  name-prefix: plot
+  # Largest ground area of one plot in blocks.
+  max-area: 1000000
+
+# Bare /estates (and /estates hub): a map of the plots around you, the nearby plots with their state and teleport.
+# Off: bare /estates opens the plot menu as before.
+hub:
+  enabled: true
+  # Plots within this many blocks are shown.
+  radius: 192
+  # Time between two teleports from the hub or /estates tp (0 = none). Admins and vystormestates.bypass skip it.
+  teleport-cooldown: 30s
+
+# /estates admin: all plots with their settings.
+admin-menu:
+  enabled: true
+
+# /estates auto SIZE ROAD [road block] [border block]: plots in a grid with roads, like PlotSquared, over the area
+# selected with the set-up bar (or pos1/pos2). A particle preview first; /estates auto apply builds it,
+# /estates auto undo puts every block back and deletes the plots that still have no owner.
+auto-grid:
+  enabled: true
+  road-width: 5
+  road-block: STONE_BRICKS
+  # Placed on the road columns next to the plots; none = no border.
+  border-block: SMOOTH_STONE_SLAB
+  # Terms of the created plots when you are not in the set-up bar (in the bar, its terms are used).
+  mode: buy
+  price: 0
+  name-prefix: lot
+  max-columns: 262144
+  columns-per-tick: 1024
+
+# /estates detect: reads the world around you (or the selected area, loaded chunks only) and proposes plots around
+# existing buildings and on flat, dry ground, roads first. You accept or skip each proposal in a menu.
+auto-detect:
+  enabled: true
+  radius: 64
+  plot-size: 16
+  # Highest height difference inside a proposed empty plot.
+  max-slope: 3
+  # Free columns around a building.
+  margin: 3
+  building-min: 3
+  building-max: 48
+  limit: 40
+  road-blocks: [DIRT_PATH, GRAVEL, COBBLESTONE, STONE_BRICKS, SMOOTH_STONE, POLISHED_ANDESITE]
+  mode: buy
+  price: 0
+  name-prefix: lot
+  max-columns: 65536
+  columns-per-tick: 4096
+
+# Coloured particles three blocks high along plot borders, only for players nearby and only the near part of a border.
+edges:
+  enabled: true
+  radius: 24
+  # Border points closer than this to the player are left out, so standing inside a plot does not wall you in.
+  min-distance: 2.0
+  # Dust size; smaller reads sharper.
+  particle-size: 0.7
+  height: 3
+  # Particles per player and round at most; a round every interval-ticks (20 = one second).
+  max-particles: 450
+  interval-ticks: 20
+  colors:
+    free: "#5CFF7A"
+    for-sale: "#FFD34D"
+    rented: "#6FA0FF"
+    sold: "#FF5C5C"
+    owned: "#C98AFF"
+
+# A text display at one corner of every plot near a player: the owner's name when occupied, else "Available" and the price.
+# Never saved with the world; removed when nobody is near.
+holograms:
+  enabled: true
+  radius: 32

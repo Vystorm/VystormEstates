@@ -123,7 +123,7 @@ class EstatesTest {
         File file = folder.resolve("estates.yml").toFile();
         String content = "plots:\n  big: [ unclosed\n";
         java.nio.file.Files.writeString(file.toPath(), content);
-        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         plots.load();
         assertTrue(plots.broken() != null && plots.broken().startsWith("estates.yml.broken-"));
         assertEquals(content, java.nio.file.Files.readString(folder.resolve(plots.broken())), "the original is kept unchanged");
@@ -133,9 +133,22 @@ class EstatesTest {
     }
 
     @Test
+    void refundsFollowTheRemainingPortionOfEachPaidPeriod() {
+        Plot p = new Plot("Bay", "world", 0, 0, 0, 1, 1, 1, Plot.Mode.RENT, 100, 1000, 5000);
+        p.owner = UUID.randomUUID();
+        p.recordPayment(2000, 100);
+        p.recordPayment(3000, 40);
+        p.price = 600;
+        assertEquals(90, p.refund(1500, 1));
+        var row = new org.bukkit.configuration.file.YamlConfiguration();
+        p.write(row);
+        assertEquals(20, Plot.read("Bay", row).refund(2500, 1));
+    }
+
+    @Test
     void storeIndexesSavesAndLoads() throws Exception {
         File file = folder.resolve("estates.yml").toFile();
-        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         Plot big = plot("big", 0, 0, 40, 40);
         Plot small = plot("small", 30, 30, 35, 35);
         big.owner = UUID.randomUUID();
@@ -150,7 +163,7 @@ class EstatesTest {
         assertTrue(plots.overlapping(plot("x", 33, 33, 50, 50)) != null);
         assertNull(plots.overlapping(plot("y", 50, 50, 60, 60)));
         plots.save();
-        Plots loaded = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots loaded = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         loaded.load();
         Plot back = loaded.named("BIG");
         assertEquals("Alex", back.ownerName);
@@ -192,8 +205,8 @@ class EstatesTest {
     }
 
     @Test
-    void rentedOffersAreWithdrawnWhenRentedResaleIsOff() {
-        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+    void rentedOffersAreSuspendedAcrossSavesUntilReenabled() throws Exception {
+        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         Plot rented = plot("rented", 0, 0, 5, 5);
         rented.owner = UUID.randomUUID();
         rented.resalePrice = 100;
@@ -203,18 +216,22 @@ class EstatesTest {
         bought.resalePrice = 200;
         plots.add(rented);
         plots.add(bought);
-        assertTrue(plots.withdrawResale(true).isEmpty(), "allowed: nothing changes");
-        assertTrue(rented.forResale());
-        assertEquals(java.util.List.of(rented), plots.withdrawResale(false));
+        plots.applyRentedResale(false);
         assertFalse(rented.forResale());
-        assertTrue(bought.forResale(), "bought plots stay offered");
-        assertTrue(plots.withdrawResale(false).isEmpty(), "second run changes nothing");
+        assertTrue(bought.forResale());
+        plots.save();
+        plots.load();
+        plots.applyRentedResale(false);
+        assertFalse(plots.named("rented").forResale());
+        plots.applyRentedResale(true);
+        assertTrue(plots.named("rented").forResale());
+        assertEquals(100, plots.named("rented").resalePrice);
     }
 
     @Test
     void resalePriceIsSavedAndOldDataStillLoads() throws Exception {
         File file = folder.resolve("estates.yml").toFile();
-        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         Plot offered = plot("offered", 0, 0, 5, 5);
         offered.owner = UUID.randomUUID();
         offered.ownerName = "Alex";
@@ -222,7 +239,7 @@ class EstatesTest {
         plots.add(offered);
         plots.add(plot("plain", 10, 10, 15, 15));
         plots.save();
-        Plots loaded = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots loaded = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         loaded.load();
         assertEquals(250.5, loaded.named("offered").resalePrice, 1e-9);
         assertEquals(0, loaded.named("plain").resalePrice);
@@ -483,14 +500,14 @@ class EstatesTest {
     @Test
     void backgroundSavesKeepTheNewestStateAndFinishOnClose() throws Exception {
         File file = folder.resolve("estates.yml").toFile();
-        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         plots.backgroundWrites();
         for (int i = 0; i < 300; i++) {
             plots.add(plot("p" + i, i * 10, 0, i * 10 + 5, 5));
             plots.save(); // returns at once, saves that pile up are merged
         }
         plots.close();
-        Plots loaded = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots loaded = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         loaded.load();
         assertEquals(300, loaded.all().size(), "the newest state is on disk after close");
         plots.add(plot("late", 5000, 0, 5005, 5));
@@ -502,7 +519,7 @@ class EstatesTest {
     @Test
     void reloadWaitsForQueuedSaves() throws Exception {
         File file = folder.resolve("estates.yml").toFile();
-        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(file, Logger.getLogger("test"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         plots.backgroundWrites();
         for (int i = 0; i < 200; i++) {
             plots.add(plot("q" + i, i * 10, 0, i * 10 + 5, 5));

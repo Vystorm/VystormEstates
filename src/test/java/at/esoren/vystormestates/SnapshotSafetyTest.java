@@ -27,6 +27,16 @@ class SnapshotSafetyTest {
         return snapshots;
     }
 
+    @Test void versionTwoPreservesSignSidesAndPhysicalContainerPositions() throws Exception {
+        PlotSnapshot snapshots = new PlotSnapshot(folder, Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        var signs = java.util.Map.of(0, List.of("front", "", "", "", "back", "", "", ""));
+        var chests = java.util.Set.of(1);
+        snapshots.save("shop", new PlotSnapshot.Data(0, 0, 0, 2, 1, 1, List.of("sign", "chest"), new int[]{0, 1}, signs, chests));
+        var loaded = snapshots.load("shop");
+        assertEquals(signs, loaded.signs());
+        assertEquals(chests, loaded.containers());
+    }
+
     @Test void negativeDimensionsAreReportedAsUnreadable() throws Exception {
         PlotSnapshot snapshots = snapshot(-1, 1, 1, 1, 0);
         assertThrows(IOException.class, () -> snapshots.load("shop"));
@@ -69,6 +79,8 @@ class SnapshotSafetyTest {
                 return data;
             });
             org.bukkit.Chunk chunk = mock(org.bukkit.Chunk.class);
+            when(chunk.getTileEntities()).thenReturn(new org.bukkit.block.BlockState[0]);
+            when(chunk.getEntities()).thenReturn(new org.bukkit.entity.Entity[0]);
             when(chunk.getChunkSnapshot(false, false, false)).thenReturn(copy);
             return chunk;
         });

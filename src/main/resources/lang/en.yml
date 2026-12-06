@@ -301,6 +301,42 @@ commands:
     description: "Plots: rent, buy, sell and manage plots"
     aliases: []
     sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Map and list of the plots around you"
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleport to a plot"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Set-up hotbar to create plots (run again to leave)"
+        args:
+          action: "exit"
+      admin:
+        name: admin
+        aliases: []
+        description: "All plots and their settings"
+      auto:
+        name: auto
+        aliases: []
+        description: "Plots in a grid with roads: preview, apply, undo"
+        args:
+          size: "SIZE|apply|undo|cancel"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "Propose plots from the world around you"
+        args:
+          action: "list|accept|skip|all|cancel"
+          number: NUMBER
       menu:
         name: menu
         aliases: []
@@ -323,6 +359,12 @@ commands:
         description: "The plot market, or the page of one plot on offer"
         args:
           plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Toggle notices with /estates notices offers, greetings or auctions."
+        args:
+          kind: "offers/greetings/auctions"
       alerts:
         name: alerts
         aliases: []
@@ -475,6 +517,7 @@ commands:
         description: "Delete a plot and clear its signs"
         args:
           plot: PLOT
+          confirm: REPEAT-PLOT
       setprice:
         name: setprice
         aliases: []
@@ -488,18 +531,22 @@ commands:
         description: "Free a plot: owner and members are removed"
         args:
           plot: PLOT
+          confirm: REPEAT-PLOT
       snapshot:
         name: snapshot
         aliases: []
         description: "Save the blocks of a plot for a later restore"
         args:
           plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
       restore:
         name: restore
         aliases: []
         description: "Put the saved blocks of a plot back"
         args:
           plot: PLOT
+          confirm: REPEAT-PLOT
       reload:
         name: reload
         aliases: []
@@ -513,6 +560,14 @@ commands:
         aliases: []
         description: "Plot access roles"
     values:
+      exit: exit
+      apply: apply
+      undo: undo
+      cancel: cancel
+      list: list
+      accept: accept
+      skip: skip
+      all: all
       free: free
       mine: mine
       rent: rent
@@ -591,6 +646,13 @@ panel:
   buy-confirm: "Continue with {name} for {price}?"
 feature-off: "<red>This feature is switched off on this server."
 switches:
+  setup-bar: "Set-up hotbar for admins: corners, price, sign, rent or buy, undo (/estates createbar)"
+  hub: "Bare /estates opens a map and list of the plots around you with teleport"
+  admin-menu: "Admin menu with all plots and their settings (/estates admin)"
+  auto-grid: "Plots in a grid with roads over an area (/estates auto)"
+  detection: "Plot proposals read from the world (/estates detect)"
+  edges: "Coloured particles along plot borders near players"
+  holograms: "Owner or Available as floating text at a plot corner"
   plots: "The whole plugin: plots, signs, protection, menus and rent times"
   signs: "Rent and buy signs react to clicks"
   protection: "Plots protect blocks, containers, doors and entities"
@@ -624,7 +686,7 @@ switches:
   inactive: "Plots of inactive owners become free"
   regions: "Plots in Core's shared region register"
   rankings: "Rankings estates:plots and estates:area for boards and placeholders (needs Vystorm Core 0.67.0)"
-  tutorial: "Tutorial in the main menu (needs a restart)"
+  tutorial: "Tutorial"
 placeholder:
   plots_owned: "Plots the player owns"
   plots_limit: "Plots the player may own"
@@ -639,6 +701,13 @@ placeholder:
   plots_total: "All plots"
   plots_free: "Plots nobody owns"
 switch-names:
+  setup-bar: "Set-up bar"
+  hub: "Plot hub"
+  admin-menu: "Admin menu"
+  auto-grid: "Automatic grid"
+  detection: "Plot detection"
+  edges: "Border particles"
+  holograms: "Plot holograms"
   plots: "Plots"
   signs: "Rent and buy signs"
   protection: "Plot protection"
@@ -691,8 +760,8 @@ guest-duration-label: "Access for"
 guest-duration-1h: "1 hour"
 guest-duration-1d: "1 day"
 guest-add: "<green>Add guest"
-guest-add-hint: "Choose a player who may build here for {duration}."
-guest-add-lore: "<gray>Choose a player who may build here for {duration}."
+guest-add-hint: "Build, use doors and open private storage for {duration}."
+guest-add-lore: "<gray>Build, use doors and open private storage for {duration}."
 guests-list: "Active guests ({count})"
 guests-none: "No active guests"
 guest-left: "{left} left"
@@ -702,7 +771,7 @@ guest-chest-lore:
   - "<gray>{left} left"
   - "<red>Click to remove"
 guest-duration-chest: "<yellow>Access for: {duration}"
-guest-duration-chest-lore: "<gray>Click to switch between 1 hour and 1 day"
+guest-duration-chest-lore: "<gray>Change the access duration"
 guest-prompt-title: "Add guest"
 guest-prompt: "Name of the player who may build here for a while:"
 guest-pick-title: "Add a guest"
@@ -714,3 +783,241 @@ area-flag:
   plot-create-desc: "Denying this flag prevents admins from creating plots while standing here."
   plot-enter-messages: "Plot entry messages"
   plot-enter-messages-desc: "Denying this flag hides plot entry notices and the market offer button here."
+
+qol-release: "Release {name} for a refund of {refund}? Restore its blocks: {restore}."
+qol-resign: "Leave membership"
+qol-resign-confirm: "Leave {name} and lose member building access?"
+qol-transfer: "Transfer ownership"
+qol-transfer-confirm: "Give {name} to {player}? This clears members, guests, roles, auto-renew, the resale offer and the greeting."
+qol-self: "Choose a different owner."
+qol-player: "Choose a player"
+qol-hub: "Back to /vmenu"
+qol-rights: "{player} on {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Bid"
+qol-bid-confirm: "Hold {price} for your bid on {name}?"
+qol-auction: "Auction price {bid} · {time} left"
+qol-admin: "Review plot operation"
+qol-admin-preview: "{action} — {name}, world {world}, owner {owner}."
+qol-console: "Confirm with /estates {operation} {name} {name}"
+qol-create: "Create plot"
+qol-create-preview: "Create {name} in {world} from {bounds}? {mode}, price {price}."
+qol-preview: "Preview"
+qol-alerts: "Plot alerts"
+qol-search: "Search plot names"
+qol-ceiling: "Price ceiling: {price}"
+qol-clear: "Clear price ceiling"
+qol-transfer-usage: "/estates transfer PLAYER [plot]"
+qol-filters: "Market filters"
+
+storage-paused: "Plot storage is paused. Repair {file} as estates.yml and reload."
+auction-repair: "Suspended auction {name}. Repair auctions.yml and reload."
+auction-awaiting: "Closed, awaiting result"
+charge-failed: "Payment of {price} for {name} failed. Check your balance before retrying."
+seller-receipt: "{player} bought {name} for {price}. Tax {tax}, payout {share}."
+seller-receipt-inbox: "{player} bought {name} for {price}. Tax {tax}, payout {share}."
+auction-rented: "Your bid of {bid} rented {name} until {until}. Further rent is {price} per {period}."
+auction-rented-inbox: "Your bid of {bid} rented {name} until {until}. Further rent is {price} per {period}."
+scheduled-renewal: "{name} renews on {until}. Scheduled debit {price}."
+scheduled-renewal-inbox: "{name} renews on {until}. Scheduled debit {price}."
+renew-outage: "Payment service unavailable for {name} ({price}). We will retry. The plot is held through at least {until}."
+renew-outage-inbox: "Payment service unavailable for {name} ({price}). We will retry. The plot is held through at least {until}."
+renew-funds: "Add {price} to renew {name} before the hold ends on {until}."
+renew-funds-inbox: "Add {price} to renew {name} before the hold ends on {until}."
+renew-price: "Rent for {name} rose to {price}. Use /estates extend before {until} to accept."
+renew-price-inbox: "Rent for {name} rose to {price}. Use /estates extend before {until} to accept."
+inactive-policy: "{name} may be reclaimed after {period} of inactivity."
+inactive-warning: "Log in before {until} to keep {name}."
+inactive-warning-inbox: "Log in before {until} to keep {name}."
+inactive-receipt: "{name} was reclaimed for inactivity on {until}."
+inactive-receipt-inbox: "{name} was reclaimed for inactivity on {until}."
+prepay-limit: "Paid through {until}. You can buy another period on {next}."
+purchase-info: "{name} ({size}) · Purchase price {price} · Owner {owner} · Members {members}"
+sign-rent: "Pay {price} to rent {name} through {until}?"
+restore-finished: "Restore finished for {name}. Skipped states {skipped}."
+snapshot-queued: "Snapshot queued for {name}."
+baseline-needed: "Choose snapshot heights from {min} to {max} with /estates snapshot {name} minY maxY."
+no-landing: "No safe landing found near {name}."
+guest-shorten: "Shorten access for {player} on {name} from {old} to {next}?"
+guest-rights-preview: "Guests can build, use doors and open private storage."
+guest-rights: "You may build, use doors and open storage on {name} until {until}."
+guest-rights-inbox: "You may build, use doors and open storage on {name} until {until}."
+member-rights: "You may now build, use doors and open storage on {name}."
+member-rights-inbox: "You may now build, use doors and open storage on {name}."
+access-removed: "Your access to {name} was revoked."
+access-removed-inbox: "Your access to {name} was revoked."
+access-role: "Access on {name} changed. {role} = {state}."
+access-role-inbox: "Access on {name} changed. {role} = {state}."
+container-revoked: "Your storage access has ended. The inventory was closed."
+access-needed: "{name} requires {right}."
+vacant-locked: "Vacant plot {name} is protected."
+notices-usage: "Toggle notices with /estates notices offers, greetings or auctions."
+notices-muted: "Muted {kind} notices."
+notices-enabled: "Enabled {kind} notices."
+
+expired-inbox: "<red>Your rent of {name} has ended; the plot is free again."
+
+expires-soon-inbox: "<gold>Your rent of {name} ends at {until}. Click its sign or use /estates extend to keep it."
+
+snapshot-omissions: "Snapshot of {name} has {count} unsupported block states, decorations or stocked containers. Contents and decorations are omitted. Use this baseline?"
+restore-wait: "Rebuild of {name} is paused and will retry."
+remaining-days: "{n} d left"
+remaining-hours: "{n} h left"
+remaining-minutes: "{n} min left"
+remaining-seconds: "{n} s left"
+
+bid-rent-terms: "The winning bid covers one period of {period}. Further rent is {price} per period."
+bid-buy-terms: "The winning bid buys the plot outright."
+
+duration-fallback: "Invalid durations and active fallback values: {keys}"
+
+setup:
+  tool-corner-one: "<green>Corner 1"
+  tool-corner-two: "<aqua>Corner 2"
+  tool-price: "<gold>Price"
+  tool-info: "<yellow>Sign point"
+  tool-mode: "<yellow>Rent or buy"
+  tool-settings: "<white>Plot settings"
+  tool-undo: "<gray>Undo"
+  tool-confirm: "<green>Create plot"
+  tool-cancel: "<red>Leave set-up"
+  hint-corner-one: "<gray>Click a block: first corner"
+  hint-corner-two: "<gray>Click a block: opposite corner"
+  hint-price: "<gray>Click: type the price"
+  hint-info: "<gray>Right-click a sign or a spot for a new sign, left-click: remove"
+  hint-mode: "<gray>Right-click: rent or buy, sneak or left-click: rent period and renewal"
+  hint-settings: "<gray>Click: all settings, click a plot: its settings menu"
+  hint-undo: "<gray>Click: undo the last step"
+  hint-confirm: "<gray>Click: check and create the plot"
+  hint-cancel: "<gray>Click: leave, your inventory comes back"
+  entered: "<green>Set-up bar on. Your inventory is stored and comes back when you leave (/estates createbar again)."
+  left: "<gray>Set-up bar off, your inventory is back."
+  busy: "<red>Put the item on your cursor away and try again."
+  needs-core: "<red>The set-up bar needs a newer Vystorm Core."
+  look-at-block: "<red>Look at a block within 64 blocks."
+  corner-set: "<green>Corner {corner}: {x} {y} {z}"
+  price-set: "<green>Price: {price}"
+  mode-set: "<green>Mode: {mode}"
+  info-set: "<green>Sign point: {x} {y} {z}"
+  info-cleared: "<gray>Sign point removed."
+  terms-set: "<green>Rent period {period}, paying ahead up to {renewal}."
+  undone: "<gray>Undone."
+  nothing-to-undo: "<gray>Nothing to undo."
+  need-corners: "<red>Set both corners first (in the same world)."
+  too-large: "<red>The plot is larger than {max} blocks of ground."
+  bad-price: "<red>Type a number of 0 or more, for example 250 or 99.5."
+  bad-terms: "<red>Use durations like 7d or 12h; paying ahead must be at least one period."
+  overlaps: "<red>The area of {name} overlaps another plot."
+  changed: "<red>The draft changed in the meantime; check it and create again."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· sign:</gray> {sign}"
+  status-terms: " / {period} (ahead up to {renewal})"
+  status-auto-name: "automatic name"
+  status-no-area: "no area"
+  sign-set: "yes"
+  sign-none: "no"
+  created: "<green>Plot {name} created. Mark the next one or leave the bar."
+  undo-plot: "<gray>Plot {name} removed again."
+  undo-plot-kept: "<red>{name} now has an owner, an auction or a rebuild and stays."
+  sign-blocked: "<yellow>The sign point is not free. Place a sign there with [estate] and {name}."
+  price-title: "Plot price"
+  price-label: "Price (0 = free)"
+  terms-title: "Rent terms"
+  period-label: "Rent period, for example 7d"
+  renewal-label: "Pay ahead up to, for example 30d"
+  settings-title: "Plot settings"
+  name-label: "Name (empty = automatic)"
+  rent-label: "Rent (off = buy once)"
+  full-height-label: "From bedrock to sky"
+  save: "Save"
+  cancel: "Cancel"
+  saved: "<green>Saved."
+  confirm-title: "Create plot?"
+  confirm-text: "Create plot “{name}” ({size}) in world “{world}”, {mode} at {price}?"
+  menu-title: "Settings: {name}"
+  menu-where: "Area"
+  menu-owner: "Owner"
+  menu-owner-none: "nobody"
+  menu-mode: "Mode"
+  menu-terms: "Rent terms"
+  menu-until: "Paid until"
+  menu-signs: "Signs"
+  menu-section-terms: "Price and terms"
+  menu-section-owner: "Owner"
+  menu-section-flags: "Settings and tools"
+  btn-price: "Change price"
+  btn-mode: "Switch rent/buy"
+  btn-terms: "Rent terms"
+  btn-owner: "Set owner"
+  btn-free: "Free the plot"
+  btn-members: "Members"
+  btn-renew: "Auto-renew"
+  btn-greeting: "Remove greeting"
+  btn-resale: "Withdraw resale offer"
+  btn-delete: "Delete plot"
+  toggle-on: "<green>on"
+  toggle-off: "<red>off"
+  owner-title: "Set owner"
+  owner-label: "Player name"
+  owner-set: "<green>{player} now owns {name}."
+  owner-unknown: "<red>No player called {player} has played here."
+  owned-locked: "<red>Free the plot first to change its mode or rent terms."
+  state-free: "free"
+  state-for-sale: "for sale"
+  state-rented: "rented"
+  state-sold: "sold"
+  state-owned: "yours"
+  hub-title: "Estates"
+  hub-sub: "Plots within {radius} blocks"
+  hub-none: "No plots within {radius} blocks."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "My plots"
+  hub-teleport: "Teleport"
+  hub-offer: "Show offer"
+  hub-click-teleport: "<gray>Left-click: teleport"
+  hub-click-offer: "<gray>Right-click: show offer"
+  hub-cooldown: "<red>Wait {left} before the next teleport."
+  admin-title: "Estates admin"
+  admin-sub: "{count} plots"
+  admin-none: "No plots yet. Start with the set-up bar."
+  admin-settings: "Settings"
+  admin-createbar: "Set-up bar"
+  admin-auto: "Grid"
+  admin-detect: "Detect plots"
+  admin-click: "<gray>Left-click: settings, right-click: teleport"
+  auto-help: "<gray>Select an area with the set-up bar corners (or /estates pos1 and pos2), then /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]."
+  auto-need-area: "<red>Select the area first: set-up bar corners or /estates pos1 and pos2."
+  auto-too-large: "<red>The area has {area} columns; at most {max} are allowed."
+  auto-bad: "<red>Plot size 1 to 256 and road width 0 to 32."
+  auto-bad-block: "<red>{block} is not a block that can be placed."
+  auto-nothing: "<red>No full free plot fits into the area."
+  auto-preview: "<green>Preview: {count} plots of {size}×{size}, {roads} road columns. /estates auto apply builds it, /estates auto cancel drops it."
+  auto-skipped: "<yellow>{count} grid cells overlap existing plots and are left out."
+  auto-running: "<gray>Building the grid ({total} road columns) …"
+  auto-done: "<green>Grid built: {count} plots created, {blocks} blocks changed. /estates auto undo takes it back."
+  auto-undone: "<green>Grid taken back: {blocks} blocks restored, {count} plots deleted, {kept} kept (owner, auction or rebuild)."
+  auto-none: "<red>Nothing to apply or undo."
+  auto-cancelled: "<gray>Preview dropped."
+  auto-busy: "<red>A grid or a detection is running; wait until it is done."
+  detect-title: "Plot proposals"
+  detect-sub: "{count} proposals"
+  detect-scanning: "<gray>Reading the area … ({width}×{length})"
+  detect-found: "<green>{count} plot proposals, {buildings} of them around buildings."
+  detect-none: "<yellow>No sensible plots found here."
+  detect-empty: "<gray>Mark a bigger area with /estates pos1 and pos2, or go to open ground, and run /estates detect again."
+  detect-unloaded: "<yellow>{count} columns lie in unloaded chunks and were left out."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} at {x} {z} · score {score}"
+  detect-kind-building: "Building"
+  detect-kind-empty: "Free ground"
+  detect-accept: "Accept"
+  detect-skip: "Skip"
+  detect-all: "Accept all"
+  detect-all-confirm: "Create all {count} proposed plots?"
+  detect-click: "<gray>Left-click: accept, right-click: skip"
+  detect-accepted: "<green>Plot {name} created from proposal #{number}."
+  detect-skipped: "<gray>Proposal #{number} skipped."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>for sale: {price}"
+  hologram-free: "<green>Available"
+  hologram-rent: "For rent: {price} / {period}"
+  hologram-buy: "For sale: {price}"

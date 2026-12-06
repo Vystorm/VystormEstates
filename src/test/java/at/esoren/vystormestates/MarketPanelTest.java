@@ -91,6 +91,7 @@ class MarketPanelTest {
         when(world.getName()).thenReturn("world"); when(p.getLocation()).thenReturn(new org.bukkit.Location(world, 0, 64, 0));
         when(p.getUniqueId()).thenReturn(UUID.randomUUID()); when(p.hasPermission("vystormestates.use")).thenReturn(true);
         when(plugin.isEnabled()).thenReturn(true); when(plugin.marketDefaultSort()).thenReturn(Market.Sort.PRICE);
+        when(plugin.marketState(any())).thenAnswer(call -> new Market.State(Market.Sort.PRICE));
         when(plugin.marketSettings()).thenReturn(new Market.Settings(true, List.of(50.0, 100.0), 256, 1024, 45));
         when(plugin.money(anyDouble())).thenReturn("100"); when(plugin.economyReady()).thenReturn(true);
         var lang = mock(Vystorm.vystorm_core.lang.Lang.class); when(plugin.lang()).thenReturn(lang);

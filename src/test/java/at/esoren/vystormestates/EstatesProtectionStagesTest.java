@@ -86,9 +86,12 @@ class EstatesProtectionStagesTest {
             field.setAccessible(true);
             field.set(estates, entry.getValue());
         }
-        doReturn("VystormEstates").when(estates).getName();
+        TestCore.bindOwner(estates);
         doReturn(true).when(estates).isEnabled();
+        BugFixTest.field(estates, "closingInventories", new java.util.HashSet<>());
+        doNothing().when(estates).onServerThread(any());
         doNothing().when(estates).deny(any());
+        doNothing().when(estates).deny(any(), any(), any());
         when(player.getUniqueId()).thenReturn(UUID.randomUUID());
         when(world.getName()).thenReturn("world");
         block = block(0);
@@ -236,7 +239,7 @@ class EstatesProtectionStagesTest {
 
         assertTrue(stages.fire(new InventoryClickEvent(view, InventoryType.SlotType.CONTAINER, 0, ClickType.LEFT, InventoryAction.PICKUP_ALL)).isCancelled());
         assertEquals(List.of(), calls);
-        verify(estates).deny(player);
+        verify(estates.lang()).send(player, "container-revoked");
 
         // a menu of a plugin (any other holder) is none of the plot's business
         when(inventory.getHolder()).thenReturn(mock(org.bukkit.inventory.InventoryHolder.class));

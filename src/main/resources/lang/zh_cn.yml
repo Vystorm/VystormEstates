@@ -301,6 +301,42 @@ commands:
     description: "地产：租用、购买、出售和管理地块"
     aliases: [地产]
     sub:
+      hub:
+        name: 总览
+        aliases: []
+        description: "附近地块的地图和列表"
+      tp:
+        name: 传送
+        aliases: []
+        description: "传送到一个地块"
+        args:
+          plot: 地块
+      createbar:
+        name: 设置栏
+        aliases: []
+        description: "用于创建地块的设置快捷栏（再次输入即退出）"
+        args:
+          action: "退出"
+      admin:
+        name: 管理
+        aliases: []
+        description: "所有地块及其设置"
+      auto:
+        name: 网格
+        aliases: []
+        description: "带道路的网格地块：预览、应用、撤销"
+        args:
+          size: "大小|应用|撤销|取消"
+          road: 道路宽度
+          road-block: 方块
+          border-block: 方块
+      detect:
+        name: 识别
+        aliases: []
+        description: "根据你周围的世界推荐地块"
+        args:
+          action: "列表|接受|跳过|全部|取消"
+          number: 编号
       menu:
         name: 菜单
         aliases: []
@@ -323,6 +359,12 @@ commands:
         description: "地块市场，或某个出售中地块的页面"
         args:
           plot: 地块
+      notices:
+        name: notices
+        aliases: []
+        description: "使用 /estates notices 加 offers、greetings 或 auctions 切换通知。"
+        args:
+          kind: "通知类型"
       alerts:
         name: alerts
         aliases: []
@@ -475,6 +517,7 @@ commands:
         description: "删除地块并清空其告示牌"
         args:
           plot: 地块
+          confirm: 重复地块名称
       setprice:
         name: 定价
         aliases: []
@@ -488,18 +531,22 @@ commands:
         description: "释放地块：移除所有者和成员"
         args:
           plot: 地块
+          confirm: 重复地块名称
       snapshot:
         name: 快照
         aliases: []
         description: "保存地块的方块以便日后恢复"
         args:
           plot: 地块
+          min-y: "最低高度"
+          max-y: "最高高度"
       restore:
         name: 恢复
         aliases: []
         description: "放回地块保存的方块"
         args:
           plot: 地块
+          confirm: 重复地块名称
       reload:
         name: 重载
         aliases: []
@@ -513,6 +560,14 @@ commands:
         aliases: []
         description: "地块权限"
     values:
+      exit: 退出
+      apply: 应用
+      undo: 撤销
+      cancel: 取消
+      list: 列表
+      accept: 接受
+      skip: 跳过
+      all: 全部
       free: 空闲
       mine: 我的
       rent: 租赁
@@ -591,6 +646,13 @@ panel:
   buy-confirm: "继续以 {price} 获取 {name}？"
 feature-off: "<red>此功能在本服务器上已关闭。"
 switches:
+  setup-bar: "管理员设置快捷栏：角点、价格、告示牌、出租或出售、撤销（/estates createbar）"
+  hub: "直接输入 /estates 打开附近地块的地图和列表，可传送"
+  admin-menu: "包含所有地块及其设置的管理菜单（/estates admin）"
+  auto-grid: "在区域内按网格生成带道路的地块（/estates auto）"
+  detection: "从世界中读取并推荐地块（/estates detect）"
+  edges: "玩家附近地块边界的彩色粒子"
+  holograms: "地块角落的悬浮文字：主人或空闲"
   plots: "整个插件：地块、告示牌、保护、菜单和租期"
   signs: "租售告示牌响应点击"
   protection: "地块保护方块、容器、门和实体"
@@ -624,7 +686,7 @@ switches:
   inactive: "不活跃地主的地块被释放"
   regions: "Core 共享区域登记中的地块"
   rankings: "用于看板和占位符的排行榜 estates:plots 和 estates:area（需要 Vystorm Core 0.67.0）"
-  tutorial: "主菜单中的教程（需要重启）"
+  tutorial: "教程"
 placeholder:
   plots_owned: "玩家拥有的地块数"
   plots_limit: "玩家最多可拥有的地块数"
@@ -639,6 +701,13 @@ placeholder:
   plots_total: "全部地块"
   plots_free: "无主地块"
 switch-names:
+  setup-bar: "设置快捷栏"
+  hub: "地块总览"
+  admin-menu: "管理菜单"
+  auto-grid: "自动网格"
+  detection: "地块识别"
+  edges: "边界粒子"
+  holograms: "地块全息文字"
   plots: "地块"
   signs: "租售告示牌"
   protection: "地块保护"
@@ -691,8 +760,8 @@ guest-duration-label: "访问时长"
 guest-duration-1h: "1 小时"
 guest-duration-1d: "1 天"
 guest-add: "<green>添加访客"
-guest-add-hint: "选择一名玩家，他可以在这里建造 {duration}。"
-guest-add-lore: "<gray>选择一名玩家，他可以在这里建造 {duration}。"
+guest-add-hint: "可在 {duration} 内建造、使用门并打开私人储物箱。"
+guest-add-lore: "<gray>可在 {duration} 内建造、使用门并打开私人储物箱。"
 guests-list: "当前访客（{count}）"
 guests-none: "没有当前访客"
 guest-left: "剩余 {left}"
@@ -702,7 +771,7 @@ guest-chest-lore:
   - "<gray>剩余 {left}"
   - "<red>点击移除"
 guest-duration-chest: "<yellow>访问时长：{duration}"
-guest-duration-chest-lore: "<gray>点击在 1 小时和 1 天之间切换"
+guest-duration-chest-lore: "<gray>更改访问时长"
 guest-prompt-title: "添加访客"
 guest-prompt: "可以在这里暂时建造的玩家名称："
 guest-pick-title: "添加访客"
@@ -714,3 +783,241 @@ area-flag:
   plot-create-desc: "禁用后，站在此区域内的管理员无法创建地块。"
   plot-enter-messages: "地块进入提示"
   plot-enter-messages-desc: "禁用后，玩家在此处进入地块时不会看到提示消息和市场报价按钮。"
+
+qol-release: "放弃 {name} 并获得 {refund} 退款？恢复方块：{restore}。"
+qol-resign: "退出成员身份"
+qol-resign-confirm: "退出 {name} 并失去成员的建造权限？"
+qol-transfer: "转让所有权"
+qol-transfer-confirm: "将 {name} 转让给 {player}？成员、访客、角色、自动续租、转售和欢迎语将被清除。"
+qol-self: "请选择其他所有者。"
+qol-player: "选择玩家"
+qol-hub: "返回 /vmenu"
+qol-rights: "{player} 在 {name} 的权限"
+qol-toggle: "{label} 状态：{state}"
+qol-bid: "出价"
+qol-bid-confirm: "为 {name} 的出价冻结 {price}？"
+qol-auction: "拍卖价格 {bid} · 剩余 {time}"
+qol-admin: "确认地块操作"
+qol-admin-preview: "{action} — 地块 {name}，世界 {world}，所有者 {owner}。"
+qol-console: "输入 /estates {operation} {name} {name} 确认"
+qol-create: "创建地块"
+qol-create-preview: "在 {world} 创建 {name}，范围 {bounds}？类型 {mode}，价格 {price}。"
+qol-preview: "预览"
+qol-alerts: "地块提醒"
+qol-search: "搜索地块名称"
+qol-ceiling: "价格上限：{price}"
+qol-clear: "清除价格上限"
+qol-transfer-usage: "/estates transfer 玩家 [地块]"
+qol-filters: "市场筛选"
+
+storage-paused: "地皮存储已暂停。请修复 {file}，保存为 estates.yml 并重新加载。"
+auction-repair: "拍卖 {name} 已暂停。请修复 auctions.yml 后重新加载。"
+auction-awaiting: "已结束，等待结果"
+charge-failed: "地皮 {name} 的付款 {price} 失败。请在重试前检查余额。"
+seller-receipt: "{player} 以 {price} 购买了 {name}。税额 {tax}，实收 {share}。"
+seller-receipt-inbox: "{player} 以 {price} 购买了 {name}。税额 {tax}，实收 {share}。"
+auction-rented: "出价 {bid} 已支付 {name} 至 {until} 的租金。之后每 {period} 收费 {price}。"
+auction-rented-inbox: "出价 {bid} 已支付 {name} 至 {until} 的租金。之后每 {period} 收费 {price}。"
+scheduled-renewal: "{name} 将于 {until} 自动续租，预计扣款 {price}。"
+scheduled-renewal-inbox: "{name} 将于 {until} 自动续租，预计扣款 {price}。"
+renew-outage: "{name} 的支付服务暂不可用（{price}）。系统将重试，地皮至少保留至 {until}。"
+renew-outage-inbox: "{name} 的支付服务暂不可用（{price}）。系统将重试，地皮至少保留至 {until}。"
+renew-funds: "请在 {until} 前确保余额足够支付 {name} 的租金 {price}。"
+renew-funds-inbox: "请在 {until} 前确保余额足够支付 {name} 的租金 {price}。"
+renew-price: "{name} 的租金已涨至 {price}。请在 {until} 前使用 /estates extend 接受。"
+renew-price-inbox: "{name} 的租金已涨至 {price}。请在 {until} 前使用 /estates extend 接受。"
+inactive-policy: "{name} 可能在连续 {period} 无人上线后被收回。"
+inactive-warning: "请于 {until} 前上线以保留 {name}。"
+inactive-warning-inbox: "请于 {until} 前上线以保留 {name}。"
+inactive-receipt: "{name} 已于 {until} 因长期无人上线被收回。"
+inactive-receipt-inbox: "{name} 已于 {until} 因长期无人上线被收回。"
+prepay-limit: "已付至 {until}。下次可于 {next} 起预付。"
+purchase-info: "{name}（{size}）· 买断价 {price} · 所有者 {owner} · 成员 {members}"
+sign-rent: "支付 {price} 将 {name} 租至 {until}？"
+restore-finished: "{name} 的还原已完成。跳过了 {skipped} 个状态。"
+snapshot-queued: "{name} 的快照已排队。"
+baseline-needed: "使用 /estates snapshot {name} minY maxY，选择 {min} 至 {max} 范围内的快照高度。"
+no-landing: "在 {name} 附近未找到安全落脚点。"
+guest-shorten: "将 {player} 对 {name} 的访问期限从 {old} 缩短至 {next}？"
+guest-rights-preview: "访客可建造、使用门并打开私人储物箱。"
+guest-rights: "在 {until} 前，你可以在 {name} 建造、使用门和打开储物箱。"
+guest-rights-inbox: "在 {until} 前，你可以在 {name} 建造、使用门和打开储物箱。"
+member-rights: "你现在可以在 {name} 建造、使用门和打开储物箱。"
+member-rights-inbox: "你现在可以在 {name} 建造、使用门和打开储物箱。"
+access-removed: "你对 {name} 的访问权限已被撤销。"
+access-removed-inbox: "你对 {name} 的访问权限已被撤销。"
+access-role: "{name} 的权限已更改。{role} = {state}。"
+access-role-inbox: "{name} 的权限已更改。{role} = {state}。"
+container-revoked: "储物访问权限已结束，物品栏已关闭。"
+access-needed: "在 {name} 需要权限：{right}。"
+vacant-locked: "空置地皮 {name} 受到保护。"
+notices-usage: "使用 /estates notices 加 offers、greetings 或 auctions 切换通知。"
+notices-muted: "已关闭 {kind} 通知。"
+notices-enabled: "已开启 {kind} 通知。"
+
+expired-inbox: "<red>你对 {name} 的租期已结束，该地皮已重新空出。"
+
+expires-soon-inbox: "<gold>你对 {name} 的租期将于 {until} 结束。点击其告示牌或使用 /estates extend 以保留它。"
+
+snapshot-omissions: "{name} 的快照包含 {count} 个不受支持的方块状态、装饰或非空容器。物品与装饰将被省略。是否使用此快照？"
+restore-wait: "{name} 的还原已暂停，稍后将重试。"
+remaining-days: "{n} 天剩余"
+remaining-hours: "{n} 小时剩余"
+remaining-minutes: "{n} 分钟剩余"
+remaining-seconds: "{n} 秒剩余"
+
+bid-rent-terms: "中标金额支付一期 {period}，之后每期租金为 {price}。"
+bid-buy-terms: "中标者将一次性买下地皮。"
+
+duration-fallback: "无效时长与当前使用的备用值：{keys}"
+
+setup:
+  tool-corner-one: "<green>角点 1"
+  tool-corner-two: "<aqua>角点 2"
+  tool-price: "<gold>价格"
+  tool-info: "<yellow>告示牌位置"
+  tool-mode: "<yellow>出租或出售"
+  tool-settings: "<white>地块设置"
+  tool-undo: "<gray>撤销"
+  tool-confirm: "<green>创建地块"
+  tool-cancel: "<red>退出设置"
+  hint-corner-one: "<gray>点击方块：第一个角点"
+  hint-corner-two: "<gray>点击方块：对角的角点"
+  hint-price: "<gray>点击：输入价格"
+  hint-info: "<gray>右键告示牌或新告示牌的位置，左键：移除"
+  hint-mode: "<gray>右键：出租或出售，潜行或左键：租期和续租"
+  hint-settings: "<gray>点击：全部设置，点击地块：该地块的设置菜单"
+  hint-undo: "<gray>点击：撤销上一步"
+  hint-confirm: "<gray>点击：检查并创建地块"
+  hint-cancel: "<gray>点击：退出，物品栏会还给你"
+  entered: "<green>设置快捷栏已开启。你的物品栏已保存，退出时归还（再次输入 /estates createbar）。"
+  left: "<gray>设置快捷栏已关闭，物品栏已归还。"
+  busy: "<red>请先放下光标上的物品再试一次。"
+  needs-core: "<red>设置快捷栏需要更新版本的 Vystorm Core。"
+  look-at-block: "<red>请看向 64 格以内的方块。"
+  corner-set: "<green>角点 {corner}：{x} {y} {z}"
+  price-set: "<green>价格：{price}"
+  mode-set: "<green>方式：{mode}"
+  info-set: "<green>告示牌位置：{x} {y} {z}"
+  info-cleared: "<gray>告示牌位置已移除。"
+  terms-set: "<green>租期 {period}，最多可预付到 {renewal}。"
+  undone: "<gray>已撤销。"
+  nothing-to-undo: "<gray>没有可撤销的操作。"
+  need-corners: "<red>请先设置两个角点（在同一个世界）。"
+  too-large: "<red>该地块的地面面积超过 {max} 格。"
+  bad-price: "<red>请输入 0 或更大的数字，例如 250 或 99.5。"
+  bad-terms: "<red>请使用 7d 或 12h 这样的时长；预付时间至少为一个租期。"
+  overlaps: "<red>{name} 的区域与另一个地块重叠。"
+  changed: "<red>草稿在此期间已更改；请检查后再次创建。"
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· 告示牌：</gray> {sign}"
+  status-terms: " / {period}（最多预付 {renewal}）"
+  status-auto-name: "自动命名"
+  status-no-area: "未选区域"
+  sign-set: "有"
+  sign-none: "无"
+  created: "<green>地块 {name} 已创建。标记下一个地块或退出快捷栏。"
+  undo-plot: "<gray>地块 {name} 已再次移除。"
+  undo-plot-kept: "<red>{name} 现在有主人、拍卖或正在重建，因此保留。"
+  sign-blocked: "<yellow>告示牌位置被占用。请在那里放置写有 [estate] 和 {name} 的告示牌。"
+  price-title: "地块价格"
+  price-label: "价格（0 = 免费）"
+  terms-title: "租赁条件"
+  period-label: "租期，例如 7d"
+  renewal-label: "最多预付，例如 30d"
+  settings-title: "地块设置"
+  name-label: "名称（留空 = 自动）"
+  rent-label: "出租（关闭 = 一次性出售）"
+  full-height-label: "从基岩到天空"
+  save: "保存"
+  cancel: "取消"
+  saved: "<green>已保存。"
+  confirm-title: "创建地块？"
+  confirm-text: "在世界“{world}”创建地块“{name}”（{size}），{mode}，价格 {price}？"
+  menu-title: "设置：{name}"
+  menu-where: "区域"
+  menu-owner: "主人"
+  menu-owner-none: "无人"
+  menu-mode: "方式"
+  menu-terms: "租赁条件"
+  menu-until: "已付至"
+  menu-signs: "告示牌"
+  menu-section-terms: "价格和条件"
+  menu-section-owner: "主人"
+  menu-section-flags: "设置和工具"
+  btn-price: "修改价格"
+  btn-mode: "切换出租/出售"
+  btn-terms: "租赁条件"
+  btn-owner: "设置主人"
+  btn-free: "释放地块"
+  btn-members: "成员"
+  btn-renew: "自动续租"
+  btn-greeting: "移除欢迎语"
+  btn-resale: "撤回转售"
+  btn-delete: "删除地块"
+  toggle-on: "<green>开"
+  toggle-off: "<red>关"
+  owner-title: "设置主人"
+  owner-label: "玩家名称"
+  owner-set: "<green>{player} 现在拥有 {name}。"
+  owner-unknown: "<red>没有名为 {player} 的玩家在这里玩过。"
+  owned-locked: "<red>请先释放地块，才能修改方式或租赁条件。"
+  state-free: "空闲"
+  state-for-sale: "出售中"
+  state-rented: "已出租"
+  state-sold: "已售出"
+  state-owned: "你的"
+  hub-title: "地块"
+  hub-sub: "{radius} 格范围内的地块"
+  hub-none: "{radius} 格范围内没有地块。"
+  hub-row: "{state} · {distance} 米 · {info}"
+  hub-my: "我的地块"
+  hub-teleport: "传送"
+  hub-offer: "查看报价"
+  hub-click-teleport: "<gray>左键：传送"
+  hub-click-offer: "<gray>右键：查看报价"
+  hub-cooldown: "<red>请等待 {left} 后再传送。"
+  admin-title: "地块管理"
+  admin-sub: "{count} 个地块"
+  admin-none: "还没有地块。请先使用设置快捷栏。"
+  admin-settings: "设置"
+  admin-createbar: "设置快捷栏"
+  admin-auto: "网格"
+  admin-detect: "识别地块"
+  admin-click: "<gray>左键：设置，右键：传送"
+  auto-help: "<gray>用设置快捷栏的角点（或 /estates pos1 和 pos2）选择区域，然后输入 /estates auto 大小 [道路] [道路方块] [边界方块]。"
+  auto-need-area: "<red>请先选择区域：设置快捷栏的角点或 /estates pos1 和 pos2。"
+  auto-too-large: "<red>该区域有 {area} 列；最多允许 {max} 列。"
+  auto-bad: "<red>地块大小 1 到 256，道路宽度 0 到 32。"
+  auto-bad-block: "<red>{block} 不是可以放置的方块。"
+  auto-nothing: "<red>区域内放不下一个完整的空闲地块。"
+  auto-preview: "<green>预览：{count} 个 {size}×{size} 的地块，{roads} 列道路。/estates auto apply 建造，/estates auto cancel 放弃。"
+  auto-skipped: "<yellow>{count} 个网格与现有地块重叠，已跳过。"
+  auto-running: "<gray>正在建造网格（{total} 列道路）……"
+  auto-done: "<green>网格已建成：创建了 {count} 个地块，修改了 {blocks} 个方块。/estates auto undo 可撤回。"
+  auto-undone: "<green>网格已撤回：恢复了 {blocks} 个方块，删除了 {count} 个地块，保留了 {kept} 个（有主人、拍卖或重建）。"
+  auto-none: "<red>没有可应用或撤回的内容。"
+  auto-cancelled: "<gray>预览已放弃。"
+  auto-busy: "<red>网格或识别正在进行；请等待完成。"
+  detect-title: "地块推荐"
+  detect-sub: "{count} 个推荐"
+  detect-scanning: "<gray>正在读取区域…… ({width}×{length})"
+  detect-found: "<green>{count} 个地块推荐，其中 {buildings} 个围绕建筑。"
+  detect-none: "<yellow>这里没有找到合适的地块。"
+  detect-empty: "<gray>用 /estates pos1 和 pos2 标记更大的区域，或前往空旷地带，然后再次运行 /estates detect。"
+  detect-unloaded: "<yellow>{count} 列位于未加载的区块中，已跳过。"
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size}，位于 {x} {z} · 评分 {score}"
+  detect-kind-building: "建筑"
+  detect-kind-empty: "空地"
+  detect-accept: "接受"
+  detect-skip: "跳过"
+  detect-all: "全部接受"
+  detect-all-confirm: "创建全部 {count} 个推荐地块？"
+  detect-click: "<gray>左键：接受，右键：跳过"
+  detect-accepted: "<green>已根据推荐 #{number} 创建地块 {name}。"
+  detect-skipped: "<gray>已跳过推荐 #{number}。"
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>出售中：{price}"
+  hologram-free: "<green>可用"
+  hologram-rent: "出租: {price} / {period}"
+  hologram-buy: "出售: {price}"

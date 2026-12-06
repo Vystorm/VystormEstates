@@ -1,3 +1,36 @@
+## 1.24.0 — 2026-12-06
+
+- **Set-up bar** (`/estates createbar`, admins): your hotbar becomes the plot tools, like Arena's build mode. Corner 1 and corner 2 mark the plot (glass markers and an outline only you see), the price is typed in a dialog, the sign point marks an existing sign or a free spot where a sign is placed, and the selector switches between rent and buy (sneak or left-click for rent period and how far ahead tenants may pay). The settings tool opens all settings at once, or the settings menu of a plot you click. Create checks the area and asks first; undo takes back the last step, also a plot you just created while nobody owns it. Your inventory is stored and comes back when you leave, quit, die, on reload and after a restart.
+- **Plot settings menu** for admins: area, owner, mode, price, rent terms, members and signs at a glance; change the price, switch rent and buy or change rent terms (free plots), set or clear the owner, open the members, turn auto-renew on or off, remove a greeting, withdraw a resale offer, show the border, teleport or delete. Vystorm Screen with a chest menu where screens are not available.
+- **`/estates` hub**: bare `/estates` now opens a map of the plots around you (Core 0.76.0 or newer; older Cores show the list only) and the nearby plots with their state and distance, with teleport, the offer of a free plot, your plots and the market. `/estates tp PLOT` teleports directly. Teleports need `vystormestates.teleport` and wait `hub.teleport-cooldown` (30 seconds) between uses. With `hub.enabled: false`, bare `/estates` opens your plot menu as before.
+- **`/estates admin`**: every plot with its state, owner or price; open its settings, teleport, show the border, or start the set-up bar, grid or detection.
+- With Vystorm Core 0.81.0 or newer the set-up bar asks Core to hide its hub compass while you use it, so the Cancel barrier stays visible in slot 9 and your own hub item setting is never changed. Older Cores keep the previous workaround.
+- **Automatic grid** (`/estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]`): plots like PlotSquared over the selected area, with roads and a border next to the plots. A particle preview first; `apply` lays the roads a few columns per tick and creates the plots, `undo` puts every block back and deletes the plots that still have no owner. Cells that overlap existing plots are left out.
+- **Plot detection** (`/estates detect`): reads the loaded world around you (or the selected area) and proposes plots around existing buildings (with a margin, roads kept outside) and on flat, dry ground, plots next to roads first. Accept or skip each proposal in a menu, or accept all.
+- **Border particles**: plots near a player show particles three blocks high along their border, coloured by state: free, for sale, rented, sold and your own. Colours are set in `edges.colors`; only the near part of a border is drawn, with a per-player limit.
+- **Plot holograms**: a floating text at one plot corner shows the owner's name, or "Available" with "For sale" or "For rent" and the price. It is never saved with the world and disappears when nobody is near.
+- New switches, all on by default and listed in `/vadmin features`: `setup-bar.enabled`, `hub.enabled`, `admin-menu.enabled`, `auto-grid.enabled`, `auto-detect.enabled`, `edges.enabled`, `holograms.enabled`. Texts in all seven languages. Existing `config.yml` values and `estates.yml` are unchanged.
+
+## 1.23.2
+
+- Paid signs show a confirmation. Rent warnings and expiry notices reach offline tenants. Failed renewals hold the plot for recovery, and a rent increase needs acceptance. Refunds use the recorded payments.
+- Auctions reserve ownership slots, preserve unpaid refunds and show the actual time remaining. Admins can resolve active auctions after switching off new ones. Rental winners and resale sellers receive itemized receipts.
+- Rebuilds resume after a restart or world unload. Players can take a rebuilt plot after its availability notice. Snapshots can cover a chosen height and retain sign text. New baselines clear outgoing tenants’ container contents.
+- Players can keep market filters and mute offers, greetings or auction announcements. Plot visits check for a safe landing. Guest pickers respect duration limits and shortening an active visit shows both deadlines.
+- Repairing plot storage and reloading restores editing. Retired signs are cleared when their chunks load. Tutorial visibility updates on reload.
+
+## 1.23.1
+
+- Owners can review refunds and block restoration before giving up a plot. Transfers name the recipient and explain which access rights are cleared. Members can leave from My plots, and owners can change individual access roles and page through guests.
+- Anyone can browse the market. Players can bid on auctions, manage plot watches and price alerts, and return to the Core hub from either overview.
+- Admins can select corners and preview a new plot from the Estates entry in /vadmin. Delete, reset and restore show a preview. Console users repeat the plot name to confirm.
+- Owner command suggestions now show plots the player can manage, including rental-only suggestions for extend and auto-renew.
+
+## 1.23.0 — 2026-12-03
+
+- Estates now starts in Lite mode when Vystorm Core is missing, disabled or older than 0.65.0. To offer a free plot, an admin writes `[estate]`, a new plot name and `rent` or `buy` on the first three lines of a sign. The plot covers the sign's entire chunk, from the bottom of the world to the top.
+- Players right-click the sign to claim the plot or extend a seven-day rental, up to 30 days ahead. Owners keep their plots across restarts and when Core returns. Lite protects against other players placing, breaking and using blocks. Paid transactions, auctions, menus and the full set of protections need Core.
+
 ## 1.22.0 — 2026-11-29
 
 - In Vystorm Protect's **Plugins** menu, you can now block plot creation where the admin stands or silence plot entry messages and market buttons for players in an area. These controls need Vystorm Core 0.74.0 or newer and Vystorm Protect. Without them, Estates works as before and still supports Core 0.65.0.

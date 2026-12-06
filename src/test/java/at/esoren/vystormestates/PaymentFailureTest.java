@@ -21,7 +21,7 @@ class PaymentFailureTest {
         var constructor = Money.Vault.class.getDeclaredConstructor(Economy.class); constructor.setAccessible(true);
         EstatesPlugin plugin = mock(EstatesPlugin.class, CALLS_REAL_METHODS);
         BugFixTest.field(plugin, "plots", plots); BugFixTest.field(plugin, "economy", constructor.newInstance(economy));
-        BugFixTest.field(plugin, "lang", mock(Lang.class)); BugFixTest.field(plugin, "warned", new HashMap<>());
+        BugFixTest.field(plugin, "lang", mock(Lang.class));
         BugFixTest.field(plugin, "regionCache", new HashMap<>()); BugFixTest.field(plugin, "restoring", new HashMap<>());
         BugFixTest.field(plugin, "defaultLimit", 3); BugFixTest.field(plugin, "resaleEnabled", true);
         BugFixTest.field(plugin, "sellFraction", 0.5);
@@ -32,7 +32,7 @@ class PaymentFailureTest {
     @Test void failedRefundKeepsOwnershipAndAccessRights() throws Exception {
         Plot plot = new Plot("shop", "world", 0, 0, 0, 9, 9, 9, Plot.Mode.BUY, 100, 1000, 10000);
         plot.owner = UUID.randomUUID(); plot.members.add(UUID.randomUUID());
-        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT); plots.add(plot);
+        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write); plots.add(plot);
         Economy economy = mock(Economy.class); EstatesPlugin plugin = plugin(plots, economy);
         Player owner = mock(Player.class); when(owner.getUniqueId()).thenReturn(plot.owner);
         when(owner.hasPermission("vystormestates.use")).thenReturn(true);
@@ -40,7 +40,13 @@ class PaymentFailureTest {
         UUID id = plot.owner;
         try (var bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(() -> Bukkit.getOfflinePlayer(id)).thenReturn(owner);
+            var yes = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+            doNothing().when(plugin).confirm(eq(owner), eq("leave-confirm-title"), eq("qol-release"), yes.capture(), any(Object[].class));
             plugin.ownerAction(owner, "sell", "shop");
+            verify(economy, never()).depositPlayer(owner, 50);
+            assertEquals(id, plot.owner);
+            yes.getValue().run();
+            verify(economy).depositPlayer(owner, 50);
         }
         assertEquals(id, plot.owner); assertEquals(1, plot.members.size());
     }
@@ -49,7 +55,7 @@ class PaymentFailureTest {
         Plot plot = new Plot("shop", "world", 0, 0, 0, 9, 9, 9, Plot.Mode.BUY, 100, 1000, 10000);
         plot.owner = UUID.randomUUID(); plot.ownerName = "Seller"; plot.resalePrice = 50;
         UUID sellerId = plot.owner;
-        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT); plots.add(plot);
+        Plots plots = new Plots(folder.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write); plots.add(plot);
         Economy economy = mock(Economy.class); EstatesPlugin plugin = plugin(plots, economy);
         Player buyer = mock(Player.class); when(buyer.getUniqueId()).thenReturn(UUID.randomUUID());
         when(buyer.isOnline()).thenReturn(true); when(buyer.hasPermission("vystormestates.use")).thenReturn(true);

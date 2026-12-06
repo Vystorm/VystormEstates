@@ -1,12 +1,11 @@
 name: VystormEstates
 version: '${version}'
-main: at.esoren.vystormestates.EstatesPlugin
+main: at.esoren.vystormestates.EstatesBootstrap
 api-version: '1.20.6'
 author: Esoren
-depend: [vystorm_core]
-website: https://vystorm.net
+website: https://www.spigotmc.org/resources/vystorm-core.139848/
 description: Rent and sell plots with signs - built-in protection, no WorldGuard needed.
-softdepend: [Vault, VaultUnlocked]
+softdepend: [vystorm_core, Vault, VaultUnlocked]
 permissions:
   vystormestates.use:
     description: Rent, buy, extend and manage own plots.

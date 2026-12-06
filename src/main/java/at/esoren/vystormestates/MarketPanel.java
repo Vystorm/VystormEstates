@@ -28,7 +28,12 @@ final class MarketPanel {
     }
     record Overview(List<Row> rows, String selected, Offer offer, int count, int page, int pages,
                     String kind, String world, String price, String size, String sort,
-                    List<Option> worlds, List<Option> prices, boolean myPlots) {}
+                    List<Option> worlds, List<Option> prices, boolean myPlots, boolean alerts) {
+        Overview(List<Row> rows, String selected, Offer offer, int count, int page, int pages, String kind, String world, String price,
+                 String size, String sort, List<Option> worlds, List<Option> prices, boolean myPlots) {
+            this(rows, selected, offer, count, page, pages, kind, world, price, size, sort, worlds, prices, myPlots, false);
+        }
+    }
 
     private final EstatesPlugin plugin;
     private final Map<UUID, Market.State> states = new HashMap<>();
@@ -37,10 +42,11 @@ final class MarketPanel {
 
     MarketPanel(EstatesPlugin plugin) { this.plugin = plugin; }
     void target(Player p, Plot plot, Market.State state) {
-        states.put(p.getUniqueId(), state.copy());
+        states.put(p.getUniqueId(), state);
+        plugin.rememberMarket(p, state);
         if (plot != null) { targets.put(p.getUniqueId(), plot); selected.put(p.getUniqueId(), plot.name); }
     }
-    private Market.State state(Player p) { return states.computeIfAbsent(p.getUniqueId(), id -> new Market.State(plugin.marketDefaultSort())); }
+    private Market.State state(Player p) { return states.computeIfAbsent(p.getUniqueId(), id -> plugin.marketState(p)); }
     void forget(UUID id) { states.remove(id); selected.remove(id); targets.remove(id); }
     void clear() { states.clear(); selected.clear(); targets.clear(); }
     void fallback(Player p, boolean detail) {
@@ -48,7 +54,7 @@ final class MarketPanel {
         if (detail && plot != null) MarketMenu.detailChest(plugin, p, plot, state(p).copy());
         else MarketMenu.overviewChest(plugin, p, state(p).copy());
     }
-    private boolean access(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.MARKET) && p.hasPermission("vystormestates.use"); }
+    private boolean access(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.MARKET); }
     private boolean offered(Plot plot) {
         return plot != null && plugin.plotNamed(plot.name) == plot && Bukkit.getWorld(plot.world) != null
                 && Market.onOffer(plot, plugin.resaleEnabled());
@@ -72,7 +78,7 @@ final class MarketPanel {
         Plot chosen = slice.stream().filter(it -> it.name.equals(selected.get(p.getUniqueId()))).findFirst().orElse(slice.isEmpty() ? null : slice.getFirst());
         List<Row> rows = slice.stream().map(it -> new Row(PlotPanel.key(it.name), it.name,
                 it.owned() ? Material.GOLD_INGOT : it.mode == Plot.Mode.RENT ? Material.OAK_SIGN : Material.EMERALD,
-                plugin.money(Market.askedPrice(it)), ctx.text(it.owned() ? "market-type-resale" : it.mode == Plot.Mode.RENT ? "market-type-rent" : "market-type-buy"))).toList();
+                plugin.money(plugin.marketPrice(it)), ctx.text(plugin.marketAuction(it) != null ? "qol-bid" : it.owned() ? "market-type-resale" : it.mode == Plot.Mode.RENT ? "market-type-rent" : "market-type-buy"))).toList();
         List<Option> worldOptions = new java.util.ArrayList<>();
         worldOptions.add(new Option("all", ctx.text("market-world-all")));
         for (String world : worlds) worldOptions.add(new Option(PlotPanel.key(world), world));
@@ -80,7 +86,8 @@ final class MarketPanel {
         for (int i = 0; i < settings.priceRanges(); i++) priceOptions.add(new Option("p" + i, MarketMenu.priceLabel(plugin, p, settings, i)));
         Overview data = new Overview(rows, chosen == null ? null : PlotPanel.key(chosen.name), chosen == null ? null : offer(p, chosen),
                 all.size(), state.page, count, Market.key(state.kind), state.world == null ? "all" : PlotPanel.key(state.world),
-                "p" + state.price, Market.key(state.size), Market.key(state.sort), worldOptions, priceOptions, plugin.plotMenuEnabled());
+                "p" + state.price, Market.key(state.size), Market.key(state.sort), worldOptions, priceOptions, plugin.plotMenuEnabled() && p.hasPermission("vystormestates.use"),
+                EstatesPlugin.enabled(plugin, Feature.ALERTS) && p.hasPermission("vystormestates.use"));
         double price = chosen == null ? 0 : Market.askedPrice(chosen);
         UUID owner = chosen == null ? null : chosen.owner;
         return overview(ctx, data, (viewer, op, value) -> {
@@ -117,9 +124,10 @@ final class MarketPanel {
                     if (sort == null) return denied(viewer);
                     state.sort = sort;
                 }
-                case "reset" -> { state.kind = Market.Kind.ALL; state.world = null; state.price = 0; state.size = Market.SizeClass.ANY; }
+                case "reset" -> { state.sort = plugin.marketDefaultSort(); state.kind = Market.Kind.ALL; state.world = null; state.price = 0; state.size = Market.SizeClass.ANY; }
                 default -> { return act(viewer, chosen, price, owner, op); }
             }
+            plugin.rememberMarket(viewer, state);
             state.page = 0; selected.remove(viewer.getUniqueId()); return Result.ok();
         });
     }
@@ -144,22 +152,29 @@ final class MarketPanel {
         Market.Route route = Market.route(plot, p.getUniqueId(), plugin.resaleEnabled());
         boolean economy = Market.askedPrice(plot) <= 0 || plugin.economyReady();
         String buyKey = route == Market.Route.RESALE ? "market-buy-resale" : plot.mode == Plot.Mode.RENT ? "market-rent" : "market-buy";
-        return new Offer(plot.name, MarketMenu.describe(plugin, p, plot), plugin.money(Market.askedPrice(plot)), Long.toString(Market.area(plot)),
-                plot.ownerName == null ? "-" : plot.ownerName, buyKey, route != Market.Route.NONE && economy,
+        boolean use = p.hasPermission("vystormestates.use");
+        if (plugin.marketAuction(plot) != null) buyKey = "qol-bid";
+        return new Offer(plot.name, MarketMenu.describe(plugin, p, plot), plugin.money(plugin.marketPrice(plot)), Long.toString(Market.area(plot)),
+                plot.ownerName == null ? "-" : plot.ownerName, buyKey, use && route != Market.Route.NONE && (economy || buyKey.equals("qol-bid")),
                 p.hasPermission("vystormestates.teleport") && EstatesPlugin.enabled(plugin, Feature.TELEPORT),
-                economy ? "market-own" : "market-unavailable", EstatesPlugin.enabled(plugin, Feature.BORDER));
+                !use ? "market-no-permission" : economy ? "market-own" : "market-unavailable", EstatesPlugin.enabled(plugin, Feature.BORDER));
     }
 
     Result act(Player p, Plot plot, double price, UUID owner, String op) {
         if (!access(p) || !p.isOnline()) return denied(p);
+        if (op.equals("hub")) { p.performCommand("vmenu"); return Result.ok(); }
+        if (op.equals("alerts")) { PlotMenu.alerts(plugin, p, "", 0); return Result.ok(); }
         if (op.equals("back")) { MarketMenu.overview(plugin, p, state(p).copy()); return Result.ok(); }
         if (op.equals("plots")) {
-            if (!plugin.plotMenuEnabled()) return denied(p);
+            if (!p.hasPermission("vystormestates.use") || !plugin.plotMenuEnabled()) return denied(p);
             PlotMenu.overview(plugin, p); return Result.ok();
         }
+        if ((op.equals("buy") || op.equals("bid")) && !p.hasPermission("vystormestates.use")) return denied(p);
         if (!offered(plot)) return Result.error(plugin.lang().plain(p, "market-gone", "name", plot == null ? "" : plot.name));
         switch (op) {
+            case "bid" -> plugin.promptBid(p, plot);
             case "buy" -> {
+                if (plugin.marketAuction(plot) != null) return denied(p);
                 if (Market.askedPrice(plot) != price || !Objects.equals(plot.owner, owner)
                         || Market.route(plot, p.getUniqueId(), plugin.resaleEnabled()) == Market.Route.NONE)
                     return Result.error(plugin.lang().plain(p, "market-gone", "name", plot.name));
@@ -194,12 +209,14 @@ final class MarketPanel {
         list.grow(2);
         Ui.Box detail = d.offer() == null ? Ui.col().child(Ui.text(ctx.text("market-empty"))) : detail(ctx, d.offer(), actions);
         detail.grow(3);
-        Ui.Tabs tabs = Ui.tabs("kinds").select(d.kind()).onTab((a, value) -> PlotPanel.change(a, actions, "kind", value));
+        Ui.Tabs tabs = Ui.tabs("kinds").select(d.kind()).onTab((a, value) -> value.equals("hub") || value.equals("alerts") ? PlotPanel.handoff(a, actions, value, null) : PlotPanel.change(a, actions, "kind", value));
         for (Market.Kind kind : Market.Kind.values()) {
             String key = Market.key(kind);
             if (key.equals(d.kind())) tabs.tab(key, ctx.text("market-kind-" + key), Ui.row().gap(8).children(list, detail));
             else tabs.lazyTab(key, ctx.text("market-kind-" + key));
         }
+        tabs.lazyTab("hub", ctx.text("qol-hub"));
+        if (d.alerts()) tabs.lazyTab("alerts", ctx.text("qol-alerts"));
         Panel panel = Panel.page(ctx.text("market-title", "count", d.count(), "page", d.page() + 1, "pages", d.pages()))
                 .subtitle(ctx.text("vmenu-market-desc")).icon(Ui.item(Material.MAP)).size(Panel.Size.LARGE)
                 .children(Ui.row().gap(6).wrap().children(worlds, prices, sizes, sorts), tabs)
@@ -211,10 +228,11 @@ final class MarketPanel {
     }
 
     static Ui.Box detail(PanelContext ctx, Offer d, PlotPanel.Actions actions) {
-        Ui.Box box = Ui.col().gap(6).child(Ui.heading(ctx.text("market-detail-title", "name", d.name())).level(2));
+        Ui.Box box = Ui.col().gap(6).scrollY(150).child(Ui.heading(ctx.text("market-detail-title", "name", d.name())).level(2));
         box.child(Ui.kv().id("offer-stats").row(ctx.text("panel.price"), d.price()).row(ctx.text("panel.area"), d.area()));
         for (Component line : d.lines()) box.child(Ui.text(line));
-        if (d.canBuy()) box.child(PlotPanel.button(ctx, "buy", d.buyKey(), Material.EMERALD, actions, true).primary()
+        if (d.canBuy() && d.buyKey().equals("qol-bid")) box.child(PlotPanel.button(ctx, "bid", "qol-bid", Material.GOLD_INGOT, actions, true));
+        else if (d.canBuy()) box.child(PlotPanel.button(ctx, "buy", d.buyKey(), Material.EMERALD, actions, true).primary()
                 .label(ctx.text(d.buyKey(), "price", d.price(), "owner", d.owner()))
                 .confirm(ctx.text("market-detail-title", "name", d.name()), ctx.text("panel.buy-confirm", "name", d.name(), "price", d.price())));
         else box.child(Ui.badge(ctx.text(d.unavailable())).id("unavailable"));

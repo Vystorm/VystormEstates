@@ -20,7 +20,7 @@ final class EstatesPanels {
     /** @param panelsPart {@code api.gui().panels()} */
     EstatesPanels(EstatesPlugin plugin, PanelsInterface panelsPart) {
         this.plugin = plugin;
-        panels = panelsPart.of(plugin);
+        panels = panelsPart.of(plugin.owner());
         plots = new PlotPanel(plugin);
         market = new MarketPanel(plugin);
     }
@@ -30,26 +30,26 @@ final class EstatesPanels {
         panels.register("plots", PanelSpec.builder(lang.ref("vmenu-plots"))
                 .access(this::plotAccess).render(plots::renderOverview)
                 .menu(MenuCategory.ECONOMY, Material.OAK_DOOR, lang.ref("vmenu-plots-desc"))
-                .fallback(p -> PlotMenu.overviewChest(plugin, p)).build());
+                .dialogFallback(true).fallback(p -> PlotMenu.overviewChest(plugin, p)).build());
         panels.register("plot", PanelSpec.builder(lang.ref("vmenu-plots"))
                 .access(this::plotAccess).render(plots::renderDetail)
-                .fallback(p -> plots.fallback(p, false)).build());
+                .dialogFallback(true).fallback(p -> plots.fallback(p, false)).build());
         panels.register("members", PanelSpec.builder(lang.ref("member-prompt-title"))
                 .access(this::plotAccess).render(plots::renderMembers)
-                .fallback(p -> plots.fallback(p, true)).build());
+                .dialogFallback(true).fallback(p -> plots.fallback(p, true)).build());
         panels.register("guests", PanelSpec.builder(lang.ref("guests-title-menu"))
                 .access(this::plotAccess).render(plots::renderGuests)
-                .fallback(plots::fallbackGuests).build());
+                .dialogFallback(true).fallback(plots::fallbackGuests).build());
         panels.register("market", PanelSpec.builder(lang.ref("vmenu-market"))
                 .access(this::access).render(market::renderOverview)
                 .menu(MenuCategory.ECONOMY, Material.MAP, lang.ref("vmenu-market-desc"))
-                .fallback(p -> market.fallback(p, false)).build());
+                .dialogFallback(true).fallback(p -> market.fallback(p, false)).build());
         panels.register("market-detail", PanelSpec.builder(lang.ref("vmenu-market"))
                 .access(this::access).render(market::renderDetail)
-                .fallback(p -> market.fallback(p, true)).build());
+                .dialogFallback(true).fallback(p -> market.fallback(p, true)).build());
     }
 
-    private boolean access(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.MARKET) && p.hasPermission("vystormestates.use"); }
+    private boolean access(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.MARKET); }
     private boolean plotsOn(Player p) { return plugin.isEnabled() && EstatesPlugin.enabled(plugin, Feature.PLOTS) && p.hasPermission("vystormestates.use"); }
     private boolean plotAccess(Player p) { return plotsOn(p) && plugin.plotMenuEnabled(); }
 

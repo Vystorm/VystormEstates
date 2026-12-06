@@ -17,11 +17,12 @@ import org.junit.jupiter.api.Test;
 
 class EstateFlagsTest {
     private final EstatesPlugin plugin = mock(EstatesPlugin.class, CALLS_REAL_METHODS);
+    private final org.bukkit.plugin.java.JavaPlugin owner = TestCore.bindOwner(plugin);
     private final Player player = mock(Player.class);
     private final Location at = new Location(null, 10, 70, 20);
 
     @Test void absentCapabilityAllowsBothActionsWithoutCore() {
-        EstateFlags flags = EstateFlags.load(false, null, plugin, null);
+        EstateFlags flags = EstateFlags.load(false, null, owner, null);
         assertTrue(flags.create().test(player, at));
         assertTrue(flags.enterMessages().test(player, at));
     }
@@ -33,7 +34,7 @@ class EstateFlagsTest {
         when(lang.ref(anyString())).thenAnswer(call -> call.getArgument(0));
         var keys = new HashSet<String>();
         AreaFlag flag = mock(AreaFlag.class);
-        when(registry.register(eq(plugin), anyString(), eq(AreaFlag.Kind.PLAYER), anyString(), anyString()))
+        when(registry.register(eq(owner), anyString(), eq(AreaFlag.Kind.PLAYER), anyString(), anyString()))
                 .thenAnswer(call -> {
                     String id = call.getArgument(1);
                     for (String key : Set.of(id, id + "-desc")) keys.add(key);
@@ -41,7 +42,7 @@ class EstateFlagsTest {
                     assertEquals("area-flag." + id + "-desc", call.getArgument(4, String.class));
                     return flag;
                 });
-        EstateFlags flags = EstateFlags.load(true, core, plugin, lang);
+        EstateFlags flags = EstateFlags.load(true, core, owner, lang);
         flags.create().test(player, at);
         verify(flag).allowedOrTell(player, at);
         flags.enterMessages().test(player, at);
@@ -100,7 +101,7 @@ class EstateFlagsTest {
             bukkit.when(org.bukkit.Bukkit::getScheduler).thenReturn(scheduler);
             plugin.onEnter(event);
             var task = org.mockito.ArgumentCaptor.forClass(Runnable.class);
-            verify(scheduler).runTask(eq(plugin), task.capture());
+            verify(scheduler).runTask(eq(owner), task.capture());
             task.getValue().run();
         }
         verify(player, times(2)).getLocation();

@@ -229,7 +229,7 @@ market-line-own:
 market-line-click:
 - <yellow>Нажмите для деталей
 market-filter-lore:
-- '<gray>Left-click: next · right-click: back'
+- '<gray>Левая кнопка: далее · правая кнопка: назад'
 market-filter-kind: '<aqua>Тип: <white>{value}'
 market-filter-world: '<aqua>Мир: <white>{value}'
 market-filter-price: '<aqua>Цена: <white>{value}'
@@ -290,7 +290,7 @@ market-confirm-buy-title: Купить {name}?
 market-confirm-buy: Вы покупаете {name} ({size}, {world}) за {price}. Тогда он твой навсегда.
 market-gone: <red>{name} больше не предлагается.
 market-enter-chat: <gray>{name} предлагается за {price}.
-market-enter-button: <green>[Show offer]
+market-enter-button: <green>[Посмотреть предложение]
 market-enter-hover: <gray>Открыто {name} на рынке участков
 direction-n: север
 direction-ne: северо-восточный
@@ -305,6 +305,42 @@ commands:
     description: 'Участки: арендовать, покупать, продавать и управлять участками'
     aliases: []
     sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Карта и список участков вокруг вас"
+      tp:
+        name: tp
+        aliases: []
+        description: "Телепорт к участку"
+        args:
+          plot: УЧАСТОК
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Панель настройки для создания участков (ещё раз, чтобы выйти)"
+        args:
+          action: "выйти"
+      admin:
+        name: admin
+        aliases: []
+        description: "Все участки и их настройки"
+      auto:
+        name: auto
+        aliases: []
+        description: "Участки сеткой с дорогами: предпросмотр, применить, отменить"
+        args:
+          size: "РАЗМЕР|применить|отменить|сбросить"
+          road: ДОРОГА
+          road-block: БЛОК
+          border-block: БЛОК
+      detect:
+        name: detect
+        aliases: []
+        description: "Предложить участки по миру вокруг вас"
+        args:
+          action: "список|принять|пропустить|все|сбросить"
+          number: НОМЕР
       menu:
         name: menu
         aliases: []
@@ -327,6 +363,12 @@ commands:
         description: Рынок сюжета, или страница одного сюжета на предложение
         args:
           plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Используйте /estates notices с offers, greetings или auctions."
+        args:
+          kind: "offers/greetings/auctions"
       alerts:
         name: alerts
         aliases: []
@@ -479,6 +521,7 @@ commands:
         description: Удалить сюжет и очистить его признаки
         args:
           plot: PLOT
+          confirm: ПОВТОРИТЕ-УЧАСТОК
       setprice:
         name: setprice
         aliases: []
@@ -492,18 +535,22 @@ commands:
         description: 'Бесплатный участок: владелец и члены удалены'
         args:
           plot: PLOT
+          confirm: ПОВТОРИТЕ-УЧАСТОК
       snapshot:
         name: snapshot
         aliases: []
         description: Сохранить блоки участка для последующего восстановления
         args:
           plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
       restore:
         name: restore
         aliases: []
         description: Положите сохраненные блоки сюжета обратно
         args:
           plot: PLOT
+          confirm: ПОВТОРИТЕ-УЧАСТОК
       reload:
         name: reload
         aliases: []
@@ -517,6 +564,14 @@ commands:
         aliases: []
         description: "Права участка"
     values:
+      exit: выйти
+      apply: применить
+      undo: отменить
+      cancel: сбросить
+      list: список
+      accept: принять
+      skip: пропустить
+      all: все
       free: свободный
       mine: шахта
       rent: арендовать
@@ -593,6 +648,13 @@ panel:
   buy-confirm: "Продолжить с участком {name} за {price}?"
 feature-off: "<red>Эта функция выключена на этом сервере."
 switches:
+  setup-bar: "Панель настройки для админов: углы, цена, табличка, аренда или покупка, отмена (/estates createbar)"
+  hub: "Просто /estates открывает карту и список участков рядом с телепортом"
+  admin-menu: "Меню админа со всеми участками и их настройками (/estates admin)"
+  auto-grid: "Участки сеткой с дорогами на области (/estates auto)"
+  detection: "Предложения участков, прочитанные из мира (/estates detect)"
+  edges: "Цветные частицы по границам участков рядом с игроками"
+  holograms: "Владелец или Свободно парящим текстом в углу участка"
   plots: "Весь плагин: участки, таблички, защита, меню и аренда"
   signs: "Таблички аренды и продажи реагируют на клики"
   protection: "Участки защищают блоки, сундуки, двери и сущности"
@@ -626,7 +688,7 @@ switches:
   inactive: "Участки неактивных владельцев освобождаются"
   regions: "Участки в общем реестре регионов Core"
   rankings: "Рейтинги estates:plots и estates:area для досок и плейсхолдеров (нужен Vystorm Core 0.67.0)"
-  tutorial: "Обучение в главном меню (нужен перезапуск)"
+  tutorial: "Обучение"
 placeholder:
   plots_owned: "Участки игрока"
   plots_limit: "Сколько участков игрок может иметь"
@@ -641,6 +703,13 @@ placeholder:
   plots_total: "Все участки"
   plots_free: "Свободные участки"
 switch-names:
+  setup-bar: "Панель настройки"
+  hub: "Обзор участков"
+  admin-menu: "Меню админа"
+  auto-grid: "Автосетка"
+  detection: "Распознавание участков"
+  edges: "Частицы границ"
+  holograms: "Голограммы участков"
   plots: "Участки"
   signs: "Таблички аренды и покупки"
   protection: "Защита участков"
@@ -693,8 +762,8 @@ guest-duration-label: "Доступ на"
 guest-duration-1h: "1 час"
 guest-duration-1d: "1 день"
 guest-add: "<green>Добавить гостя"
-guest-add-hint: "Выбери игрока, который сможет строить здесь {duration}."
-guest-add-lore: "<gray>Выбери игрока, который сможет строить здесь {duration}."
+guest-add-hint: "Строить, использовать двери и частные хранилища в течение {duration}."
+guest-add-lore: "<gray>Строить, использовать двери и частные хранилища в течение {duration}."
 guests-list: "Активные гости ({count})"
 guests-none: "Активных гостей нет"
 guest-left: "осталось {left}"
@@ -704,7 +773,7 @@ guest-chest-lore:
   - "<gray>осталось {left}"
   - "<red>Нажми, чтобы удалить"
 guest-duration-chest: "<yellow>Доступ на: {duration}"
-guest-duration-chest-lore: "<gray>Нажми, чтобы переключить между 1 часом и 1 днём"
+guest-duration-chest-lore: "<gray>Изменить срок доступа"
 guest-prompt-title: "Добавить гостя"
 guest-prompt: "Имя игрока, который сможет какое-то время строить здесь:"
 guest-pick-title: "Добавить гостя"
@@ -716,3 +785,241 @@ area-flag:
   plot-create-desc: "При запрете администраторы не могут создавать участки, находясь здесь."
   plot-enter-messages: "Сообщения при входе на участок"
   plot-enter-messages-desc: "При запрете здесь скрываются сообщения при входе на участок и кнопка рыночного предложения."
+
+qol-release: "Освободить {name} с возвратом {refund}? Восстановление блоков: {restore}."
+qol-resign: "Покинуть участок"
+qol-resign-confirm: "Покинуть {name} и лишиться права участника на строительство?"
+qol-transfer: "Передать владение"
+qol-transfer-confirm: "Передать {name} игроку {player}? Список участников, гости, роли, автопродление, предложение продажи и приветствие будут сброшены."
+qol-self: "Выберите другого владельца."
+qol-player: "Выберите игрока"
+qol-hub: "Вернуться в /vmenu"
+qol-rights: "{player} на {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Сделать ставку"
+qol-bid-confirm: "Зарезервировать {price} для ставки на {name}?"
+qol-auction: "Цена аукциона {bid} · осталось {time}"
+qol-admin: "Проверить операцию"
+qol-admin-preview: "{action} — {name}, мир {world}, владелец {owner}."
+qol-console: "Подтвердите командой /estates {operation} {name} {name}"
+qol-create: "Создать участок"
+qol-create-preview: "Создать {name} в мире {world}, границы {bounds}? {mode}, цена {price}."
+qol-preview: "Предпросмотр"
+qol-alerts: "Уведомления об участках"
+qol-search: "Поиск по названию"
+qol-ceiling: "Предел цены: {price}"
+qol-clear: "Убрать предел цены"
+qol-transfer-usage: "/estates transfer ИГРОК [участок]"
+qol-filters: "Фильтры рынка"
+
+storage-paused: "Хранилище остановлено. Исправьте {file}, сохраните как estates.yml и перезагрузите."
+auction-repair: "Торги {name} приостановлены. Исправьте auctions.yml и перезагрузите."
+auction-awaiting: "Завершён, ожидается результат"
+charge-failed: "Не удалось списать {price} за {name}. Проверьте баланс перед повтором."
+seller-receipt: "{player} купил участок {name} за {price}. Налог {tax}, выплата {share}."
+seller-receipt-inbox: "{player} купил участок {name} за {price}. Налог {tax}, выплата {share}."
+auction-rented: "Ставка {bid} оплатила аренду {name} до {until}. Затем {price} за {period}."
+auction-rented-inbox: "Ставка {bid} оплатила аренду {name} до {until}. Затем {price} за {period}."
+scheduled-renewal: "Продление {name} в {until}. К списанию {price}."
+scheduled-renewal-inbox: "Продление {name} в {until}. К списанию {price}."
+renew-outage: "Платёж за {name} ({price}) недоступен. Повторим позже. Участок сохранён как минимум до {until}."
+renew-outage-inbox: "Платёж за {name} ({price}) недоступен. Повторим позже. Участок сохранён как минимум до {until}."
+renew-funds: "Для продления {name} нужно {price} до {until}."
+renew-funds-inbox: "Для продления {name} нужно {price} до {until}."
+renew-price: "Аренда {name} подорожала до {price}. Примите через /estates extend до {until}."
+renew-price-inbox: "Аренда {name} подорожала до {price}. Примите через /estates extend до {until}."
+inactive-policy: "Участок {name} может быть изъят после бездействия в течение {period}."
+inactive-warning: "Войдите до {until}, чтобы сохранить {name}."
+inactive-warning-inbox: "Войдите до {until}, чтобы сохранить {name}."
+inactive-receipt: "Участок {name} изъят за неактивность в {until}."
+inactive-receipt-inbox: "Участок {name} изъят за неактивность в {until}."
+prepay-limit: "Оплачено до {until}. Следующий платёж доступен с {next}."
+purchase-info: "{name} ({size}) · Цена покупки {price} · Владелец {owner} · Участники {members}"
+sign-rent: "Заплатить {price} за аренду {name} до {until}?"
+restore-finished: "Восстановление {name} завершено. Пропущено состояний {skipped}."
+snapshot-queued: "Снимок {name} поставлен в очередь."
+baseline-needed: "Выберите высоты от {min} до {max} через /estates snapshot {name} minY maxY."
+no-landing: "Рядом с {name} нет безопасного места для прибытия."
+guest-shorten: "Сократить доступ {player} к {name} с {old} до {next}?"
+guest-rights-preview: "Гости могут строить, пользоваться дверями и открывать частные хранилища."
+guest-rights: "До {until} вы можете строить, пользоваться дверями и хранилищами на {name}."
+guest-rights-inbox: "До {until} вы можете строить, пользоваться дверями и хранилищами на {name}."
+member-rights: "Теперь вы можете строить и использовать двери и хранилища на {name}."
+member-rights-inbox: "Теперь вы можете строить и использовать двери и хранилища на {name}."
+access-removed: "Ваш доступ к {name} отозван."
+access-removed-inbox: "Ваш доступ к {name} отозван."
+access-role: "Права на {name} изменены. {role} = {state}."
+access-role-inbox: "Права на {name} изменены. {role} = {state}."
+container-revoked: "Доступ к хранилищу прекращён. Инвентарь закрыт."
+access-needed: "Для {name} требуется {right}."
+vacant-locked: "Свободный участок {name} защищён."
+notices-usage: "Используйте /estates notices с offers, greetings или auctions."
+notices-muted: "Уведомления {kind} отключены."
+notices-enabled: "Уведомления {kind} включены."
+
+expired-inbox: <red>Ваша арендная плата {name} закончилась, участок снова бесплатный.
+
+expires-soon-inbox: <gold>Ваша арендная плата {name} заканчивается на {until}. Нажмите на его знак или используйте /estates extend
+
+snapshot-omissions: "На участке {name} обнаружено {count} неподдерживаемых состояний, украшений или заполненных контейнеров. Содержимое и украшения не сохранятся. Принять снимок?"
+restore-wait: "Восстановление {name} приостановлено и будет повторено."
+remaining-days: "{n} дн. осталось"
+remaining-hours: "{n} ч. осталось"
+remaining-minutes: "{n} мин. осталось"
+remaining-seconds: "{n} сек. осталось"
+
+bid-rent-terms: "Ставка оплачивает один период {period}. Следующие периоды стоят {price}."
+bid-buy-terms: "Победитель приобретает участок в собственность."
+
+duration-fallback: "Некорректные сроки и применённые значения: {keys}"
+
+setup:
+  tool-corner-one: "<green>Угол 1"
+  tool-corner-two: "<aqua>Угол 2"
+  tool-price: "<gold>Цена"
+  tool-info: "<yellow>Место таблички"
+  tool-mode: "<yellow>Аренда или покупка"
+  tool-settings: "<white>Настройки участка"
+  tool-undo: "<gray>Отменить"
+  tool-confirm: "<green>Создать участок"
+  tool-cancel: "<red>Выйти из настройки"
+  hint-corner-one: "<gray>Нажмите на блок: первый угол"
+  hint-corner-two: "<gray>Нажмите на блок: противоположный угол"
+  hint-price: "<gray>Нажатие: ввести цену"
+  hint-info: "<gray>ПКМ по табличке или месту для новой таблички, ЛКМ: убрать"
+  hint-mode: "<gray>ПКМ: аренда или покупка, присесть или ЛКМ: срок и продление"
+  hint-settings: "<gray>Нажатие: все настройки, нажатие по участку: его меню"
+  hint-undo: "<gray>Нажатие: отменить последний шаг"
+  hint-confirm: "<gray>Нажатие: проверить и создать участок"
+  hint-cancel: "<gray>Нажатие: выйти, инвентарь вернётся"
+  entered: "<green>Панель настройки включена. Ваш инвентарь сохранён и вернётся при выходе (снова /estates createbar)."
+  left: "<gray>Панель настройки выключена, инвентарь возвращён."
+  busy: "<red>Положите предмет с курсора и попробуйте снова."
+  needs-core: "<red>Для панели настройки нужен более новый Vystorm Core."
+  look-at-block: "<red>Посмотрите на блок не дальше 64 блоков."
+  corner-set: "<green>Угол {corner}: {x} {y} {z}"
+  price-set: "<green>Цена: {price}"
+  mode-set: "<green>Режим: {mode}"
+  info-set: "<green>Место таблички: {x} {y} {z}"
+  info-cleared: "<gray>Место таблички убрано."
+  terms-set: "<green>Срок аренды {period}, предоплата до {renewal}."
+  undone: "<gray>Отменено."
+  nothing-to-undo: "<gray>Нечего отменять."
+  need-corners: "<red>Сначала задайте оба угла (в одном мире)."
+  too-large: "<red>Участок больше {max} блоков площади."
+  bad-price: "<red>Введите число от 0, например 250 или 99.5."
+  bad-terms: "<red>Используйте сроки вроде 7d или 12h; предоплата не меньше одного срока."
+  overlaps: "<red>Область {name} пересекает другой участок."
+  changed: "<red>Черновик тем временем изменился; проверьте его и создайте снова."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· табличка:</gray> {sign}"
+  status-terms: " / {period} (вперёд до {renewal})"
+  status-auto-name: "автоматическое имя"
+  status-no-area: "нет области"
+  sign-set: "да"
+  sign-none: "нет"
+  created: "<green>Участок {name} создан. Отметьте следующий или выйдите из панели."
+  undo-plot: "<gray>Участок {name} снова удалён."
+  undo-plot-kept: "<red>У {name} теперь есть владелец, аукцион или восстановление, он остаётся."
+  sign-blocked: "<yellow>Место таблички занято. Поставьте там табличку с [estate] и {name}."
+  price-title: "Цена участка"
+  price-label: "Цена (0 = бесплатно)"
+  terms-title: "Условия аренды"
+  period-label: "Срок аренды, например 7d"
+  renewal-label: "Предоплата до, например 30d"
+  settings-title: "Настройки участка"
+  name-label: "Имя (пусто = автоматически)"
+  rent-label: "Аренда (выкл. = разовая покупка)"
+  full-height-label: "От бедрока до неба"
+  save: "Сохранить"
+  cancel: "Отмена"
+  saved: "<green>Сохранено."
+  confirm-title: "Создать участок?"
+  confirm-text: "Создать участок «{name}» ({size}) в мире «{world}»: {mode}, цена {price}?"
+  menu-title: "Настройки: {name}"
+  menu-where: "Область"
+  menu-owner: "Владелец"
+  menu-owner-none: "никто"
+  menu-mode: "Режим"
+  menu-terms: "Условия аренды"
+  menu-until: "Оплачено до"
+  menu-signs: "Таблички"
+  menu-section-terms: "Цена и условия"
+  menu-section-owner: "Владелец"
+  menu-section-flags: "Настройки и инструменты"
+  btn-price: "Изменить цену"
+  btn-mode: "Аренда/покупка"
+  btn-terms: "Условия аренды"
+  btn-owner: "Назначить владельца"
+  btn-free: "Освободить участок"
+  btn-members: "Участники"
+  btn-renew: "Автопродление"
+  btn-greeting: "Убрать приветствие"
+  btn-resale: "Снять предложение перепродажи"
+  btn-delete: "Удалить участок"
+  toggle-on: "<green>вкл."
+  toggle-off: "<red>выкл."
+  owner-title: "Назначить владельца"
+  owner-label: "Имя игрока"
+  owner-set: "<green>{player} теперь владеет {name}."
+  owner-unknown: "<red>Игрок с именем {player} здесь не играл."
+  owned-locked: "<red>Сначала освободите участок, чтобы менять режим или условия."
+  state-free: "свободен"
+  state-for-sale: "продаётся"
+  state-rented: "сдан"
+  state-sold: "продан"
+  state-owned: "ваш"
+  hub-title: "Участки"
+  hub-sub: "Участки в радиусе {radius} блоков"
+  hub-none: "Нет участков в радиусе {radius} блоков."
+  hub-row: "{state} · {distance} м · {info}"
+  hub-my: "Мои участки"
+  hub-teleport: "Телепорт"
+  hub-offer: "Показать предложение"
+  hub-click-teleport: "<gray>ЛКМ: телепорт"
+  hub-click-offer: "<gray>ПКМ: показать предложение"
+  hub-cooldown: "<red>Подождите {left} до следующего телепорта."
+  admin-title: "Управление участками"
+  admin-sub: "Участков: {count}"
+  admin-none: "Участков пока нет. Начните с панели настройки."
+  admin-settings: "Настройки"
+  admin-createbar: "Панель настройки"
+  admin-auto: "Сетка"
+  admin-detect: "Найти участки"
+  admin-click: "<gray>ЛКМ: настройки, ПКМ: телепорт"
+  auto-help: "<gray>Выберите область углами панели настройки (или /estates pos1 и pos2), затем /estates auto РАЗМЕР [ДОРОГА] [БЛОК-ДОРОГИ] [БЛОК-КРАЯ]."
+  auto-need-area: "<red>Сначала выберите область: углы панели настройки или /estates pos1 и pos2."
+  auto-too-large: "<red>В области {area} столбцов; разрешено не больше {max}."
+  auto-bad: "<red>Размер участка от 1 до 256 и ширина дороги от 0 до 32."
+  auto-bad-block: "<red>{block} нельзя поставить как блок."
+  auto-nothing: "<red>В область не помещается ни один целый свободный участок."
+  auto-preview: "<green>Предпросмотр: {count} участков {size}×{size}, {roads} столбцов дороги. /estates auto apply строит, /estates auto cancel отменяет."
+  auto-skipped: "<yellow>{count} ячеек сетки пересекают существующие участки и пропущены."
+  auto-running: "<gray>Сетка строится ({total} столбцов дороги) …"
+  auto-done: "<green>Сетка построена: создано участков {count}, изменено блоков {blocks}. /estates auto undo откатывает."
+  auto-undone: "<green>Сетка откачена: восстановлено блоков {blocks}, удалено участков {count}, оставлено {kept} (владелец, аукцион или восстановление)."
+  auto-none: "<red>Нечего применять или откатывать."
+  auto-cancelled: "<gray>Предпросмотр отменён."
+  auto-busy: "<red>Идёт построение сетки или распознавание; дождитесь окончания."
+  detect-title: "Предложения участков"
+  detect-sub: "Предложений: {count}"
+  detect-scanning: "<gray>Чтение области … ({width}×{length})"
+  detect-found: "<green>Предложений участков: {count}, из них вокруг построек: {buildings}."
+  detect-none: "<yellow>Подходящих участков здесь не найдено."
+  detect-empty: "<gray>Отметьте область побольше командами /estates pos1 и pos2 или выйдите на свободное место и снова выполните /estates detect."
+  detect-unloaded: "<yellow>{count} столбцов лежат в незагруженных чанках и пропущены."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} у {x} {z} · оценка {score}"
+  detect-kind-building: "Постройка"
+  detect-kind-empty: "Свободная земля"
+  detect-accept: "Принять"
+  detect-skip: "Пропустить"
+  detect-all: "Принять все"
+  detect-all-confirm: "Создать все предложенные участки ({count})?"
+  detect-click: "<gray>ЛКМ: принять, ПКМ: пропустить"
+  detect-accepted: "<green>Участок {name} создан по предложению #{number}."
+  detect-skipped: "<gray>Предложение #{number} пропущено."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>продаётся: {price}"
+  hologram-free: "<green>Доступно"
+  hologram-rent: "Аренда: {price} / {period}"
+  hologram-buy: "Продаётся: {price}"

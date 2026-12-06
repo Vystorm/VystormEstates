@@ -52,7 +52,7 @@ class ResignTest {
         UUID member = UUID.randomUUID(), other = UUID.randomUUID();
         Plot plot = plot(member);
         plot.members.add(other);
-        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         plots.add(plot);
         Lang lang = mock(Lang.class);
         Player player = player(member);

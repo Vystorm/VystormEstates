@@ -19,16 +19,31 @@ final class EstatesPicks {
         return plugin.core().gui().pickers().players(a, pick(plugin, plot, duration));
     }
 
-    /** "Add guest" in the chest: back to the guests panel, which shows the screen if it can open now, else the chest. */
-    static void guest(EstatesPlugin plugin, Player player, Plot plot, String duration) {
-        plugin.core().gui().pickers().players(plugin, player, pick(plugin, plot, duration),
-                PickReturn.to(viewer -> PlotMenu.guests(plugin, viewer, plot, duration)));
+    /** Keep the chest page and duration when the picker returns. */
+    static void guest(EstatesPlugin plugin, Player player, Plot plot, String duration, int page) {
+        plugin.core().gui().pickers().players(plugin.owner(), player, pick(plugin, plot, duration),
+                PickReturn.to(viewer -> PlotMenu.guestsChest(plugin, viewer, plot, duration, page)));
+    }
+
+    static void manager(EstatesPlugin plugin, Player player, Plot plot, String title, java.util.function.Consumer<String> selected) {
+        var chosenName = new java.util.concurrent.atomic.AtomicReference<String>();
+        var pick = PlayerPick.builder(plugin.lang().ref(title)).includeSelf(false)
+                .filter((viewer, candidate) -> !candidate.id().equals(plot.owner)).single()
+                .onPick((viewer, choices) -> {
+                    if (!choices.chosen().isEmpty()) chosenName.set(choices.chosen().getFirst().name());
+                    return Result.ok();
+                }).build();
+        plugin.core().gui().pickers().players(plugin.owner(), player, pick, PickReturn.to(viewer -> {
+            String name = chosenName.get();
+            if (name == null) PlotMenu.detail(plugin, viewer, plot);
+            else selected.accept(name);
+        }));
     }
 
     static PlayerPick pick(EstatesPlugin plugin, Plot plot, String duration) {
         var lang = plugin.lang();
         return PlayerPick.builder(lang.ref("guest-pick-title"))
-                .subtitle(lang.ref("guest-pick-subtitle-" + PlotPanel.duration(duration)))
+                .subtitle(lang.ref("guest-rights-preview"))
                 .includeSelf(false)
                 // owners and permanent members cannot be guests (the command refuses them too)
                 .filter((viewer, candidate) -> !candidate.id().equals(plot.owner) && !plot.members.contains(candidate.id()))
@@ -37,7 +52,7 @@ final class EstatesPicks {
                     if (picks.chosen().isEmpty()) return Result.ok();
                     if (!plugin.mayManageGuests(viewer, plot)) return Result.error(lang.plain(viewer, "not-owner"));
                     PickedPlayer chosen = picks.chosen().getFirst();
-                    plugin.guestChange(viewer, plot, chosen.id(), chosen.name(), PlotPanel.duration(duration));
+                    plugin.guestChange(viewer, plot, chosen.id(), chosen.name(), duration);
                     return Result.ok();
                 })
                 .build();

@@ -73,7 +73,7 @@ class GuestTest {
 
     @Test
     void deadlinesSurviveDiskRoundTripAndTimeOffline() throws Exception {
-        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         Plot plot = plot();
         UUID guest = UUID.randomUUID();
         plot.grantGuest(guest, 1000, 500, 1000, 1);
@@ -122,6 +122,7 @@ class GuestTest {
 
     private EstatesPlugin plugin(Plots plots, Lang lang) throws Exception {
         EstatesPlugin plugin = mock(EstatesPlugin.class, CALLS_REAL_METHODS);
+        doReturn(java.util.logging.Logger.getAnonymousLogger()).when(plugin).getLogger();
         for (var entry : Map.<String, Object>of("core", TestCore.api(), "plots", plots, "lang", lang, "guestMaxDuration", 86_400_000L,
                 "guestLimit", 1, "dateFormat", "yyyy-MM-dd HH:mm").entrySet()) {
             Field field = EstatesPlugin.class.getDeclaredField(entry.getKey());
@@ -141,7 +142,7 @@ class GuestTest {
     @Test
     void commandGrantsListsAndRevokesPersistedAccess() throws Exception {
         Plot plot = plot();
-        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         plots.add(plot);
         Lang lang = mock(Lang.class);
         EstatesPlugin plugin = plugin(plots, lang);
@@ -164,6 +165,30 @@ class GuestTest {
             assertFalse(plots.named("shop").mayBuild(id));
             verify(lang).send(owner, "guest-removed", "name", "shop", "player", "Guest");
         }
+    }
+
+    @Test
+    void shorteningAnActiveGuestRequiresTheCurrentDeadlineAndConfirmation() throws Exception {
+        Plot plot = plot();
+        UUID guest = UUID.randomUUID();
+        long old = System.currentTimeMillis() + 72_000_000L;
+        plot.guests.put(guest, old);
+        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(),
+                Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
+        plots.add(plot);
+        EstatesPlugin plugin = plugin(plots, mock(Lang.class));
+        Player owner = player(plot.owner);
+        doAnswer(call -> { call.<Runnable>getArgument(0).run(); return null; }).when(plugin).onServerThread(any());
+        var yes = org.mockito.ArgumentCaptor.forClass(Runnable.class);
+        doNothing().when(plugin).confirm(eq(owner), anyString(), eq("guest-shorten"), yes.capture(), any(Object[].class));
+        plugin.guestChange(owner, plot, guest, "Guest", "1h");
+        assertEquals(old, plot.guests.get(guest));
+        plot.guests.put(guest, old + 1);
+        yes.getValue().run();
+        assertEquals(old + 1, plot.guests.get(guest));
+        plugin.guestChange(owner, plot, guest, "Guest", "1h");
+        try (var bukkit = mockStatic(Bukkit.class)) { yes.getValue().run(); }
+        assertTrue(plot.guests.get(guest) < old);
     }
 
     @Test
@@ -196,7 +221,7 @@ class GuestTest {
     @Test
     void openContainersRejectClicksAndDragsAfterExpiryButKeepBypassAndPluginMenus() throws Exception {
         Plot plot = plot();
-        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots plots = new Plots(new File(directory, "estates.yml"), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         plots.add(plot);
         EstatesPlugin plugin = plugin(plots, mock(Lang.class));
         UUID id = UUID.randomUUID();
@@ -215,7 +240,7 @@ class GuestTest {
         var drag = mock(org.bukkit.event.inventory.InventoryDragEvent.class);
         when(drag.getWhoClicked()).thenReturn(guest);
         when(drag.getInventory()).thenReturn(inventory);
-        doReturn("VystormEstates").when(plugin).getName();
+        TestCore.bindOwner(plugin);
         doReturn(true).when(plugin).isEnabled();
         var stages = Vystorm.vystorm_core._coreMethods.eventRegulator.EventStageTesting.detached();
         plugin.handleSharedEvents(stages.stages());

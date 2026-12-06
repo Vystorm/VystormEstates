@@ -59,10 +59,11 @@ final class MarketMenu implements InventoryHolder {
 
     // ------------------------------------------------------------------ overview
 
-    static void open(EstatesPlugin plugin, Player player) { overview(plugin, player, new Market.State(plugin.marketDefaultSort())); }
+    static void open(EstatesPlugin plugin, Player player) { overview(plugin, player, plugin.marketState(player)); }
 
     static void overview(EstatesPlugin plugin, Player player, Market.State state) {
         if (!EstatesPlugin.enabled(plugin, Feature.MARKET)) { plugin.lang().send(player, "feature-off"); return; }
+        plugin.rememberMarket(player, state);
         if (plugin.openMarketPanel(player, null, state)) return;
         overviewChest(plugin, player, state);
     }
@@ -76,15 +77,17 @@ final class MarketMenu implements InventoryHolder {
         if (state.world != null && !worlds.contains(state.world)) state.world = null;
         if (state.price >= settings.priceRanges()) state.price = 0;
         List<Plot> offers = Market.offers(plugin.plotList(), settings, state, origin(player), MarketMenu::worldLoaded);
-        int pages = Market.pages(offers.size(), settings.pageSize());
+        int capacity = settings.pageSize();
+        boolean fullChest = capacity > 36;
+        int pages = Market.pages(offers.size(), capacity);
         state.page = Math.clamp(state.page, 0, pages - 1);
-        int rows = (settings.pageSize() + 8) / 9;
-        int size = rows * 9 + 9, bar = rows * 9;
+        int rows = (capacity + 8) / 9;
+        int size = rows * 9 + (fullChest ? 9 : 18), bar = rows * 9;
         MarketMenu menu = new MarketMenu();
         menu.inventory = platform.createInventory(menu, size, lang.component(player, "market-title", "count", Integer.toString(offers.size()),
                 "page", Integer.toString(state.page + 1), "pages", Integer.toString(pages)));
         int slot = 0;
-        for (Plot plot : Market.page(offers, state.page, settings.pageSize())) {
+        for (Plot plot : Market.page(offers, state.page, capacity)) {
             List<Component> lore = describe(plugin, player, plot);
             lore.addAll(lang.lines(player, "market-line-click"));
             menu.put(slot++, item(platform, icon(plot), name(lang, player, plot), lore), (viewer, click) -> detail(plugin, viewer, plot, state.copy()));
@@ -97,22 +100,37 @@ final class MarketMenu implements InventoryHolder {
                     (viewer, click) -> { state.page--; overview(plugin, viewer, state); });
         menu.put(bar + 1, item(platform, kindIcon(state.kind), lang.component(player, "market-filter-kind", "value", lang.plain(player, "market-kind-" + Market.key(state.kind))), cycleLore),
                 (viewer, click) -> { state.kind = Market.cycle(Market.Kind.values(), state.kind, click.isRightClick()); state.page = 0; overview(plugin, viewer, state); });
-        menu.put(bar + 2, item(platform, Material.COMPASS, lang.component(player, "market-filter-world", "value", state.world == null ? lang.plain(player, "market-world-all") : state.world), cycleLore),
+        MarketMenu filters = menu;
+        int filterStart = bar + 2;
+        if (fullChest) {
+            MarketMenu filterPage = new MarketMenu();
+            filterPage.inventory = platform.createInventory(filterPage, 18, lang.component(player, "qol-filters"));
+            filterPage.put(13, item(platform, Material.ARROW, lang.component(player, "plots-back"), null),
+                    (viewer, click) -> overview(plugin, viewer, state));
+            menu.put(bar + 2, item(platform, Material.HOPPER, lang.component(player, "qol-filters"), null),
+                    (viewer, click) -> viewer.openInventory(filterPage.inventory));
+            filters = filterPage;
+            filterStart = 2;
+        }
+        filters.put(filterStart, item(platform, Material.COMPASS, lang.component(player, "market-filter-world", "value", state.world == null ? lang.plain(player, "market-world-all") : state.world), cycleLore),
                 (viewer, click) -> { state.world = Market.cycleWorld(worlds, state.world, click.isRightClick()); state.page = 0; overview(plugin, viewer, state); });
-        menu.put(bar + 3, item(platform, Material.GOLD_NUGGET, lang.component(player, "market-filter-price", "value", priceLabel(plugin, player, settings, state.price)), cycleLore),
+        filters.put(filterStart + 1, item(platform, Material.GOLD_NUGGET, lang.component(player, "market-filter-price", "value", priceLabel(plugin, player, settings, state.price)), cycleLore),
                 (viewer, click) -> { state.price = Math.floorMod(state.price + (click.isRightClick() ? -1 : 1), settings.priceRanges()); state.page = 0; overview(plugin, viewer, state); });
         List<Component> sizeLore = new ArrayList<>(lang.lines(player, "market-filter-size-lore", "small", Long.toString(settings.smallArea()), "large", Long.toString(settings.largeArea())));
         sizeLore.addAll(cycleLore);
-        menu.put(bar + 4, item(platform, Material.OAK_FENCE, lang.component(player, "market-filter-size", "value", lang.plain(player, "market-size-" + Market.key(state.size))), sizeLore),
+        filters.put(filterStart + 2, item(platform, Material.OAK_FENCE, lang.component(player, "market-filter-size", "value", lang.plain(player, "market-size-" + Market.key(state.size))), sizeLore),
                 (viewer, click) -> { state.size = Market.cycle(Market.SizeClass.values(), state.size, click.isRightClick()); state.page = 0; overview(plugin, viewer, state); });
-        menu.put(bar + 5, item(platform, Material.HOPPER, lang.component(player, "market-filter-sort", "value", lang.plain(player, "market-sort-" + Market.key(state.sort))), cycleLore),
+        filters.put(filterStart + 3, item(platform, Material.HOPPER, lang.component(player, "market-filter-sort", "value", lang.plain(player, "market-sort-" + Market.key(state.sort))), cycleLore),
                 (viewer, click) -> { state.sort = Market.cycle(Market.Sort.values(), state.sort, click.isRightClick()); state.page = 0; overview(plugin, viewer, state); });
-        boolean filtered = state.kind != Market.Kind.ALL || state.world != null || state.price != 0 || state.size != Market.SizeClass.ANY;
+        boolean filtered = state.sort != plugin.marketDefaultSort() || state.kind != Market.Kind.ALL || state.world != null || state.price != 0 || state.size != Market.SizeClass.ANY;
         if (filtered)
             menu.put(bar + 6, item(platform, Material.BARRIER, lang.component(player, "market-reset"), null),
-                    (viewer, click) -> overview(plugin, viewer, new Market.State(state.sort)));
+                    (viewer, click) -> overview(plugin, viewer, new Market.State(plugin.marketDefaultSort())));
         if (plugin.plotMenuEnabled() && player.hasPermission("vystormestates.use"))
             menu.put(bar + 7, item(platform, Material.OAK_DOOR, lang.component(player, "market-my-plots"), null), (viewer, click) -> PlotMenu.overview(plugin, viewer));
+        menu.put(bar + (fullChest ? 3 : 9), item(platform, Material.COMPASS, lang.component(player, "qol-hub"), null), (viewer, click) -> viewer.performCommand("vmenu"));
+        if (EstatesPlugin.enabled(plugin, Feature.ALERTS) && player.hasPermission("vystormestates.use"))
+            menu.put(bar + (fullChest ? 4 : 13), item(platform, Material.BELL, lang.component(player, "qol-alerts"), null), (viewer, click) -> PlotMenu.alerts(plugin, viewer, "", 0));
         if (state.page < pages - 1)
             menu.put(bar + 8, item(platform, Material.ARROW, lang.component(player, "market-next", "page", Integer.toString(state.page + 2), "pages", Integer.toString(pages)), null),
                     (viewer, click) -> { state.page++; overview(plugin, viewer, state); });
@@ -150,11 +168,15 @@ final class MarketMenu implements InventoryHolder {
         Lang lang = plugin.lang();
         List<Component> lore = new ArrayList<>();
         String price = plugin.money(Market.askedPrice(plot)), period = Durations.format(plot.period);
-        if (plot.owned()) {
+        Auctions.Auction auction = plugin.marketAuction(plot);
+        if (auction != null) {
+            lore.add(lang.component(player, "qol-auction", "bid", plugin.money(auction.hasBid() ? auction.bid() : auction.minimum()),
+                    "time", plugin.left(player, auction.end() - System.currentTimeMillis())));
+        } else if (plot.owned()) {
             String owner = plot.ownerName == null ? "?" : plot.ownerName;
             if (plot.mode == Plot.Mode.RENT) {
                 lore.addAll(lang.lines(player, "market-line-resale-rent", "owner", owner, "price", price));
-                lore.addAll(lang.lines(player, "market-line-resale-until", "until", plot.until > 0 ? plugin.date(plot.until) : "-",
+                lore.addAll(lang.lines(player, "market-line-resale-until", "until", plot.until > 0 ? plugin.deadline(player, plot.until) : "-",
                         "rent", plugin.money(plot.price), "period", period, "ahead", Durations.format(plot.maxAhead)));
             } else lore.addAll(lang.lines(player, "market-line-resale-buy", "owner", owner, "price", price));
             double tax = plugin.resaleTax();
@@ -212,6 +234,9 @@ final class MarketMenu implements InventoryHolder {
         Market.Route route = Market.route(plot, player.getUniqueId(), plugin.resaleEnabled());
         if (!player.hasPermission("vystormestates.use")) {
             menu.put(20, item(platform, Material.BARRIER, lang.component(player, "market-no-permission"), null), null);
+        } else if (plugin.marketAuction(plot) != null) {
+            menu.put(20, item(platform, Material.GOLD_INGOT, lang.component(player, "qol-bid"), null),
+                    (viewer, click) -> plugin.promptBid(viewer, plot));
         } else if (Market.askedPrice(plot) > 0 && !plugin.economyReady()) {
             menu.put(20, item(platform, Material.BARRIER, lang.component(player, "market-unavailable"), lang.lines(player, "market-unavailable-lore")), null);
         } else if (route == Market.Route.NONE) {
@@ -238,33 +263,56 @@ final class MarketMenu implements InventoryHolder {
 
     static void teleport(EstatesPlugin plugin, Player player, Plot plot) {
         if (!EstatesPlugin.enabled(plugin, Feature.TELEPORT)) { plugin.lang().send(player, "feature-off"); return; }
-        Location target = destination(plot);
-        if (target != null && player.hasPermission("vystormestates.teleport")) {
-            plugin.core().compat().platform().teleportAsync(player, target);
-            plugin.lang().send(player, "market-teleport", "name", plot.name);
-        } else {
-            plugin.lang().send(player, "market-where", "name", plot.name, "world", plot.world, "where", (plot.minX + plot.maxX) / 2 + " " + (plot.minZ + plot.maxZ) / 2);
-        }
+        if (!player.hasPermission("vystormestates.teleport")) { plugin.lang().send(player, "denied"); return; }
+        Landing landing = landing(plot);
+        if (landing == null) { plugin.lang().send(player, "no-landing", "name", plot.name); return; }
+        plugin.core().compat().platform().teleportAsync(player, landing.location()).whenComplete((ok, failure) ->
+                plugin.onServerThread(() -> {
+                    if (!player.isOnline()) return;
+                    plugin.lang().send(player, failure != null || !Boolean.TRUE.equals(ok) ? "failed"
+                            : landing.sign() && !plot.owned() ? "market-teleport" : "plot-teleported", "name", plot.name);
+                }));
     }
 
-    /** The first sign of the plot (standing in front of it), else the plot centre on the highest block. */
-    static Location destination(Plot plot) {
+    record Landing(Location location, boolean sign) {}
+
+    static Landing landing(Plot plot) {
         World world = Bukkit.getWorld(plot.world);
         if (world == null) return null;
-        if (!plot.signs.isEmpty()) {
-            Plot.SignAt sign = plot.signs.getFirst();
-            World signWorld = Bukkit.getWorld(sign.world());
-            if (signWorld != null) {
-                var block = signWorld.getBlockAt(sign.x(), sign.y(), sign.z());
-                var facing = block.getBlockData() instanceof org.bukkit.block.data.Directional directional ? directional.getFacing()
-                        : block.getBlockData() instanceof org.bukkit.block.data.Rotatable rotatable ? rotatable.getRotation() : org.bukkit.block.BlockFace.SOUTH;
-                Location at = block.getRelative(facing).getLocation().add(0.5, 0, 0.5);
-                at.setDirection(block.getLocation().add(0.5, 0.5, 0.5).toVector().subtract(at.toVector()));
-                return at;
+        for (Plot.SignAt sign : plot.signs) {
+            World sw = Bukkit.getWorld(sign.world());
+            if (sw == null || !(sw.getBlockAt(sign.x(), sign.y(), sign.z()).getState() instanceof org.bukkit.block.Sign)) continue;
+            for (var face : List.of(org.bukkit.block.BlockFace.NORTH, org.bukkit.block.BlockFace.SOUTH,
+                    org.bukkit.block.BlockFace.WEST, org.bukkit.block.BlockFace.EAST)) {
+                for (int dy : new int[]{0, -1, 1}) {
+                    Location at = safe(sw, sign.x() + face.getModX(), sign.y() + dy, sign.z() + face.getModZ());
+                    if (at != null) {
+                        at.setDirection(new org.bukkit.util.Vector(-face.getModX(), 0, -face.getModZ()));
+                        return new Landing(at, true);
+                    }
+                }
             }
         }
-        int x = (plot.minX + plot.maxX) / 2, z = (plot.minZ + plot.maxZ) / 2;
-        return new Location(world, x + 0.5, world.getHighestBlockYAt(x, z) + 1, z + 0.5);
+        int cx = (int) (((long) plot.minX + plot.maxX) >> 1), cz = (int) (((long) plot.minZ + plot.maxZ) >> 1);
+        int bottom = Math.max(plot.minY, world.getMinHeight() + 1);
+        for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            int x = cx + dx, z = cz + dz;
+            if (x < plot.minX || x > plot.maxX || z < plot.minZ || z > plot.maxZ) continue;
+            int top = Math.min(Math.min(plot.maxY - 1, world.getMaxHeight() - 2), world.getHighestBlockYAt(x, z) + 1);
+            for (int y = top; y >= bottom; y--) {
+                Location at = safe(world, x, y, z);
+                if (at != null) return new Landing(at, false);
+            }
+        }
+        return null;
+    }
+
+    private static Location safe(World world, int x, int y, int z) {
+        if (y <= world.getMinHeight() || y + 1 >= world.getMaxHeight()) return null;
+        var floor = world.getBlockAt(x, y - 1, z);
+        if (!floor.getBlockData().isFaceSturdy(org.bukkit.block.BlockFace.UP, org.bukkit.block.BlockSupport.FULL) || floor.getType() == Material.MAGMA_BLOCK
+                || !world.getBlockAt(x, y, z).isEmpty() || !world.getBlockAt(x, y + 1, z).isEmpty()) return null;
+        return new Location(world, x + 0.5, y, z + 0.5);
     }
 
     static final class Clicks implements Listener {
@@ -280,7 +328,7 @@ final class MarketMenu implements InventoryHolder {
             BiConsumer<Player, ClickType> action = menu.actions.get(event.getSlot());
             ClickType click = event.getClick();
             // after the click event: actions open other inventories or dialogs
-            if (action != null) Bukkit.getScheduler().runTask(plugin, () -> { if (player.isOnline()) action.accept(player, click); });
+            if (action != null) Bukkit.getScheduler().runTask(plugin.owner(), () -> { if (player.isOnline()) action.accept(player, click); });
         }
 
         @EventHandler

@@ -28,14 +28,15 @@ class PlotPanelTest {
         assertTrue(doc.toString().contains("Harbour") && doc.toString().contains("Paid until tomorrow"));
         assertEquals("harbour", PanelTesting.find(doc, "plots-list").get("selected").getAsString());
         assertTrue(PanelTesting.find(doc, "extend").has("confirm"));
-        assertTrue(PanelTesting.find(doc, "leave").has("confirm"));
+        assertFalse(PanelTesting.find(doc, "leave").has("confirm"), "Leave opens the shared command dialog");
+        assertTrue(PanelTesting.ids(doc).contains("transfer"));
         assertFalse(PanelTesting.find(doc, "plots-next").get("disabled").getAsBoolean());
     }
     @Test void givenMemberWithoutTeleport_whenRendered_thenOnlyReadActionsAreOffered() throws Exception {
         var ctx = PanelTestSupport.context(null, "en");
         var doc = PanelTesting.render(Panel.page("test").child(PlotPanel.detail(ctx, detail(false, false, false), actions)));
         var ids = PanelTesting.ids(doc);
-        assertTrue(ids.contains("show"));
+        assertTrue(ids.containsAll(List.of("show", "resign")));
         for (String id : List.of("extend", "renew", "members", "roles", "resale", "leave", "teleport")) assertFalse(ids.contains(id), id);
     }
     @Test void givenMembers_whenRendered_thenRemovalIsConfirmedAndUnknownNamesAreDisabled() throws Exception {

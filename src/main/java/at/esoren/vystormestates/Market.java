@@ -69,7 +69,7 @@ final class Market {
     // ------------------------------------------------------------------ offers
 
     /** A free plot, or (with resale on) a plot its owner offers to other players. */
-    static boolean onOffer(Plot plot, boolean resale) { return !plot.owned() || resale && plot.forResale(); }
+    static boolean onOffer(Plot plot, boolean resale) { return !plot.pendingRestore && (!plot.owned() || resale && plot.forResale()); }
 
     /** What a buyer pays: the resale price for player offers, else the plot price. */
     static double askedPrice(Plot plot) { return plot.forResale() ? plot.resalePrice : plot.price; }
@@ -186,6 +186,7 @@ final class Market {
 
     /** The same decision as a right-click on the plot sign: free → rent/buy, someone else's offer → resale. */
     static Route route(Plot plot, UUID viewer, boolean resale) {
+        if (plot.pendingRestore) return Route.NONE;
         if (!plot.owned()) return Route.TAKE;
         if (resale && plot.forResale() && !viewer.equals(plot.owner)) return Route.RESALE;
         return Route.NONE;

@@ -133,7 +133,7 @@ class SwitchesTest {
     private Plot plot() { return new Plot("shop", "world", 0, 0, 0, 9, 9, 9, Plot.Mode.RENT, 100, 1000, 10000); }
 
     private Plots store(Plot... plots) {
-        Plots store = new Plots(dir.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Plots store = new Plots(dir.resolve("estates.yml").toFile(), Logger.getAnonymousLogger(), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT::write);
         for (Plot plot : plots) store.add(plot);
         return store;
     }
@@ -144,7 +144,6 @@ class SwitchesTest {
         field(plugin, "lang", mock(Lang.class));
         field(plugin, "core", TestCore.api());
         field(plugin, "economy", mock(Money.class));
-        field(plugin, "warned", new HashMap<>());
         field(plugin, "regionCache", new HashMap<>());
         field(plugin, "restores", new LinkedList<>());
         field(plugin, "restoring", new HashMap<>());
@@ -155,7 +154,7 @@ class SwitchesTest {
         field(plugin, "switches", Feature.Switches.without(off));
         doReturn(Logger.getAnonymousLogger()).when(plugin).getLogger();
         doReturn(new YamlConfiguration()).when(plugin).getConfig();
-        doReturn("VystormEstates").when(plugin).getName();
+        TestCore.bindOwner(plugin);
         doReturn(true).when(plugin).isEnabled();
         return plugin;
     }
@@ -355,7 +354,8 @@ class SwitchesTest {
                 call(plugin, "syncRegions", new Class<?>[0]);
             }
             @SuppressWarnings("unchecked") var captor = org.mockito.ArgumentCaptor.forClass(List.class);
-            verify(regions).sync(eq(plugin), eq("estate"), captor.capture());
+            var owner = plugin.owner();
+            verify(regions).sync(eq(owner), eq("estate"), captor.capture());
             assertEquals(on ? 1 : 0, captor.getValue().size());
         }
     }
@@ -390,14 +390,16 @@ class SwitchesTest {
     @Test void givenTutorialOff_whenThePluginStarts_thenNoTutorialIsRegistered() throws Exception {
         for (boolean enabled : List.of(true, false)) {
             EstatesPlugin plugin = mock(EstatesPlugin.class);
-            API core = mock(API.class);
+            API core = mock(API.class, RETURNS_DEEP_STUBS);
             field(plugin, "core", core);
             YamlConfiguration config = new YamlConfiguration();
             config.set("tutorial.enabled", enabled);
             when(plugin.getConfig()).thenReturn(config);
             doCallRealMethod().when(plugin).registerTutorial();
             plugin.registerTutorial();
-            verify(core, times(enabled ? 1 : 0)).registerTutorial(plugin);
+            var owner = plugin.owner();
+            verify(core, times(enabled ? 1 : 0)).registerTutorial(owner);
+            if (!enabled) verify(core.gui()).unregisterMenu(owner, "tutorial");
         }
     }
 
