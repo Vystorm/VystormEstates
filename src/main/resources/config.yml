@@ -10,6 +10,9 @@
 # "This feature is switched off on this server." and its placeholders are empty. Plots, members, guests, roles, offers,
 # auctions, alerts and snapshots stay saved and are used again when the switch is turned back on.
 
+# Do not change: used to migrate this file in later versions.
+config-version: 2
+
 # The whole plugin. Off: plots protect nothing, signs and menus do not react, rents do not run out, auctions do not
 # end, plots are withdrawn from Core's region register, and every /estates command except reload is switched off.
 # Time keeps running: a rent that ended while this was off ends at the next check after it is turned back on.
@@ -186,8 +189,8 @@ auctions:
   min-increment: 10
   # A bid this close to the end (minutes) moves the end this far after the bid (0 = never).
   extend-minutes: 2
-  # Tell online players when an auction starts.
-  announce: true
+  # Also tell every online player in chat when an auction starts. Off by default: the market (/estates market) shows it.
+  announce: false
 
 alerts:
   # Plot alerts: players watch plots (/estates alerts watch [plot]) or set a price limit (/estates alerts price 500).

@@ -47,11 +47,11 @@ class SwitchesTest {
 
     // ------------------------------------------------------------------ config, descriptions, old configs
 
-    @Test void givenPackagedConfig_whenRead_thenEverySwitchIsOnAndExplained() {
+    @Test void givenPackagedConfig_whenRead_thenEverySwitchHasItsDefaultAndIsExplained() {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml"));
         for (Feature feature : Feature.values()) {
             assertTrue(config.isBoolean(feature.path), feature.path);
-            assertTrue(config.getBoolean(feature.path), feature.path);
+            assertEquals(feature.defaultOn, config.getBoolean(feature.path), feature.path);
             String parent = feature.path.contains(".") ? feature.path.substring(0, feature.path.lastIndexOf('.')) : feature.path;
             assertFalse(config.getComments(feature.path).isEmpty() && config.getComments(parent).isEmpty(), "comment for " + feature.path);
         }

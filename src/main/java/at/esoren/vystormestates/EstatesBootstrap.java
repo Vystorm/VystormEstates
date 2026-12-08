@@ -1,43 +1,27 @@
 package at.esoren.vystormestates;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.bukkit.plugin.Plugin;
+import Vystorm.vystorm_core.CoreApi;
 import org.bukkit.plugin.java.JavaPlugin;
 
+/** The plugin.yml main class: checks the Vystorm Core version, then starts {@link EstatesPlugin}. */
 public final class EstatesBootstrap extends JavaPlugin {
-    private static final Pattern VERSION = Pattern.compile("(\\d+)\\.(\\d+)(?:\\.\\d+)?(?:[-+].+)?");
     private Object delegate;
     private Runnable shutdown;
 
-    /** Returns the Core-backed implementation, or null in Lite mode or after shutdown. */
+    /** Returns the running implementation for optional integrations, or null before start and after shutdown. */
     public Object fullPlugin() {
         return delegate;
     }
 
     @Override public void onEnable() {
-        shutdown = start(this);
-    }
-
-    private Runnable start(JavaPlugin plugin) {
-        Plugin core = plugin.getServer().getPluginManager().getPlugin("vystorm_core");
-        if (core != null && core.isEnabled() && supported(core.getDescription().getVersion())) {
-            EstatesPlugin full = EstatesPlugin.start(plugin);
-            delegate = full;
-            return full::onDisable;
+        if (!CoreApi.atLeast(EstatesPlugin.MIN_CORE)) {
+            getLogger().severe("Vystorm Core " + EstatesPlugin.MIN_CORE + " or newer is required; please update Core first.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
         }
-        LiteMode.enable(plugin);
-        return () -> {};
-    }
-
-    static boolean supported(String version) {
-        Matcher match = VERSION.matcher(version);
-        if (!match.matches()) return false;
-        try {
-            return Integer.parseInt(match.group(1)) > 0 || Integer.parseInt(match.group(2)) >= 65;
-        } catch (NumberFormatException invalid) {
-            return false;
-        }
+        EstatesPlugin full = EstatesPlugin.start(this);
+        delegate = full;
+        shutdown = full::onDisable;
     }
 
     @Override public void onDisable() {

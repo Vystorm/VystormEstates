@@ -1,6 +1,6 @@
 plugins { id 'java' }
 group = 'at.esoren'
-version = '1.24.0'
+version = '1.24.1'
 repositories {
     mavenCentral()
     maven { url = 'https://repo.papermc.io/repository/maven-public/' }
@@ -46,20 +46,6 @@ def test1206 = tasks.register('test1206', Test) {
     systemProperty 'estates.legacyTest', 'true'
 }
 check { dependsOn test1206 }
-def liteStartupTest = tasks.register('liteStartupTest', Test) {
-    description = 'Starts Lite mode without Core or Vault on the runtime classpath.'
-    dependsOn testClasses
-    testClassesDirs = sourceSets.test.output.classesDirs
-    def coreJar = file(providers.gradleProperty('vystormCoreJar').getOrElse('libs/Vystorm_Core.jar'))
-    classpath = files(sourceSets.test.output, sourceSets.main.output, paper1206Libraries,
-            configurations.testRuntimeClasspath.filter { it != coreJar && !it.name.startsWith('paper-api-') && !it.name.startsWith('VaultAPI-') })
-    useJUnitPlatform()
-    filter { includeTestsMatching 'at.esoren.vystormestates.LiteStartupTest' }
-}
-check { dependsOn liteStartupTest }
-test {
-    useJUnitPlatform()
-    exclude '**/LiteStartupTest.class'
-}
+test { useJUnitPlatform() }
 processResources { inputs.property('version', project.version); filesMatching('plugin.yml') { expand(version: project.version) } }
 jar { archiveFileName = "VystormEstates-${project.version}.jar"; from('LICENSE'); from('PROVENANCE.md') }

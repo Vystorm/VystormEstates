@@ -1,3 +1,8 @@
+## 1.24.1 — 2026-12-07
+
+- Requires Vystorm Core again (the no-Core Lite mode was removed).
+- Event announcements now show in the world instead of chat. Existing servers are switched once on update; set `auctions.announce: true` to get the chat line for new auctions back.
+
 ## 1.24.0 — 2026-12-06
 
 - **Set-up bar** (`/estates createbar`, admins): your hotbar becomes the plot tools, like Arena's build mode. Corner 1 and corner 2 mark the plot (glass markers and an outline only you see), the price is typed in a dialog, the sign point marks an existing sign or a free spot where a sign is placed, and the selector switches between rent and buy (sneak or left-click for rent period and how far ahead tenants may pay). The settings tool opens all settings at once, or the settings menu of a plot you click. Create checks the area and asks first; undo takes back the last step, also a plot you just created while nobody owns it. Your inventory is stored and comes back when you leave, quit, die, on reload and after a restart.

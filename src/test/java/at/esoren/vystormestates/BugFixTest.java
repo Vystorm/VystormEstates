@@ -201,7 +201,7 @@ class BugFixTest {
         verify(plugin.lang()).plain(viewer, "auction-awaiting");
     }
 
-    @Test void sameNameCannotInheritAnAuctionAndPendingRebuildBlocksLite() throws Exception {
+    @Test void sameNameCannotInheritAnAuctionAndPendingRebuildBlocksSales() throws Exception {
         Plot plot = plot();
         Plots plots = store(plot);
         plot.pendingRestore = true;
@@ -211,7 +211,6 @@ class BugFixTest {
         assertTrue(reloaded.pendingRestore);
         assertFalse(Market.onOffer(reloaded, true));
         assertEquals(Market.Route.NONE, Market.route(reloaded, UUID.randomUUID(), true));
-        assertEquals("Plot restoration is pending.", LiteMode.take(reloaded, UUID.randomUUID(), "Buyer", 1000));
         Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
         auctions.start(plot.name, plot.id, 1000, 1);
         var held = auctions.of(plot.name).orElseThrow();

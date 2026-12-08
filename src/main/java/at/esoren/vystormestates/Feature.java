@@ -7,7 +7,7 @@ import java.util.Set;
 import org.bukkit.configuration.ConfigurationSection;
 
 /**
- * Every feature of the plugin with its on/off key in config.yml. All are on by default, so a config written before a
+ * Every feature of the plugin with its on/off key in config.yml. All but the auction chat line are on by default, so a config written before a
  * key existed behaves as before. The description shown in {@code /vadmin features} is the language key
  * {@code switches.<id>} (see {@link #description()}). Keys that existed before 1.19.0 keep their names.
  */
@@ -48,7 +48,8 @@ enum Feature {
     TELEPORT("teleport.enabled"),
     AUCTIONS("auctions.enabled"),
     /** Older key that keeps its name; declared as a feature. */
-    AUCTION_ANNOUNCE("auctions.announce"),
+    /** Chat line to every other player when an auction starts; off by default (events explain themselves, no chat). */
+    AUCTION_ANNOUNCE("auctions.announce", false),
     ALERTS("alerts.enabled"),
     SNAPSHOTS("snapshots.enabled"),
     /** Older key that keeps its name; declared as a feature. */
@@ -76,7 +77,12 @@ enum Feature {
 
     final String path;
 
-    Feature(String path) { this.path = path; }
+    /** Value when the key is missing; only chat announcements ship off. */
+    final boolean defaultOn;
+
+    Feature(String path) { this(path, true); }
+
+    Feature(String path, boolean defaultOn) { this.path = path; this.defaultOn = defaultOn; }
 
     /** Language key of the one-line description. */
     String description() { return "switches." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
@@ -93,13 +99,14 @@ enum Feature {
 
         static Switches read(ConfigurationSection config) {
             Switches switches = new Switches();
-            if (config != null) for (Feature feature : values()) if (!config.getBoolean(feature.path, true)) switches.off.add(feature);
+            if (config != null) for (Feature feature : values()) if (!config.getBoolean(feature.path, feature.defaultOn)) switches.off.add(feature);
             return switches;
         }
 
-        /** Everything on, except the given features. */
+        /** The defaults (everything on except the features that ship off), minus the given features. */
         static Switches without(Feature... off) {
             Switches switches = new Switches();
+            for (Feature feature : values()) if (!feature.defaultOn) switches.off.add(feature);
             switches.off.addAll(List.of(off));
             return switches;
         }

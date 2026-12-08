@@ -175,12 +175,31 @@ public final class EstatesPlugin implements Listener {
         }
     }
 
+    /**
+     * One-time upgrades of an existing config.yml ({@link EstatesConfigMigration}); only the marker and the touched keys
+     * are written, never the jar defaults. Runs once in onEnable before the settings are read; a reload sees the marker.
+     */
+    private void migrateConfig() {
+        try {
+            File file = new File(getDataFolder(), "config.yml");
+            // A config.yml with a YAML error loads empty: never save over it (readConfig reports the error).
+            if (file.exists() && YamlCheck.problem(file) != null) return;
+            org.bukkit.configuration.file.FileConfiguration config = getConfig();
+            if (file.exists() && config.getKeys(false).isEmpty()) return;
+            int from = EstatesConfigMigration.migrator(getLogger()::info).migrate(config);
+            if (from < EstatesConfigMigration.CURRENT) owner().saveConfig();
+        } catch (RuntimeException failure) {
+            getLogger().warning("config.yml could not be migrated: " + failure.getClass().getSimpleName() + ": " + failure.getMessage());
+        }
+    }
+
     public void onEnable() {
         core = CoreApi.api().orElseThrow();
         supportsAreaFlags = CoreApi.has("area-flags");
 
         core.admin().updates().spigot(owner(), 140053);
         owner().saveDefaultConfig();
+        migrateConfig();
         lang = core.lang().register(owner());
         plots = new Plots(new File(getDataFolder(), "estates.yml"), getLogger(), core.data().files()::write);
         auctions = new Auctions(getDataFolder().toPath().resolve("auctions.yml"), core.data().files(), getLogger());
@@ -205,6 +224,7 @@ public final class EstatesPlugin implements Listener {
         }
         core.settings().config().register(owner(), "config.yml", this::load);
         declareSwitches(core.settings().config(), owner(), lang);
+        core.settings().config().hidden(owner(), "config-version");
         try { registerPlaceholders(core.placeholders()); }
         catch (RuntimeException failure) { getLogger().log(Level.WARNING, "Placeholders not registered", failure); }
         rankingsReady = true;

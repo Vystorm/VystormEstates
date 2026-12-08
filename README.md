@@ -32,16 +32,10 @@
 - **Automatic grid (1.24.0):** select an area (set-up bar corners or pos1/pos2) and run `/estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]` for plots like PlotSquared with roads between. Particle preview first, then `/estates auto apply`; `/estates auto undo` restores every block and deletes the plots nobody owns yet.
 - **Plot detection (1.24.0):** `/estates detect` reads the loaded world around you (or the selection) and proposes plots around existing buildings and on flat, dry ground near roads. Accept or skip each proposal in the menu (`/estates detect list`), or accept all.
 - Texts in seven languages (`lang/en.yml`, `de`, `fr`, `it`, `pt_br`, `ru` and `zh_cn`) through the Vystorm Core language system (player language, `/vadmin language audit`); `config.yml` is editable in game with `/vadmin config`.
-- Full mode needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.65.0 or newer (free); Vault optional. What the build checks: Java 21 bytecode (`--release 21`), compiled against the Paper API 1.21.11 and, in `compat1206` and `test1206`, against Paper 1.20.6. Use the Java version your server needs.
+- Needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.65.0 or newer (free); Vault optional. What the build checks: Java 21 bytecode (`--release 21`), compiled against the Paper API 1.21.11 and, in `compat1206` and `test1206`, against Paper 1.20.6. Use the Java version your server needs.
 - Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.
 
 On servers without Paper Dialogs, confirmations and member/resale text prompts use Core's chat fallback. Plot and market chest menus, protection and transactions remain available. Snapshot restoration skips block types or states that the running server does not recognize. On dialog-capable servers, native dialogs remain unchanged; Core selects the implementation by available API classes.
-
-## Lite mode
-
-When Core is missing, disabled or older than 0.65.0, admins can offer a free, full-height chunk by writing `[estate]`, a new plot name and `rent` or `buy` on the first three lines of a sign. Right-click the sign to take the plot. For rentals each click adds seven days, up to 30 days ahead. Lite uses the same plot file as full mode and honors existing sign links and plot boundaries. To replace a sign, write `[estate]` and the existing plot name, leaving the third line blank. Paid offers, resales, auto-renewals and auctions wait for Core.
-
-Lite limits who can place, break or right-click blocks on a plot. The additional protections listed above, including explosions, fluids and pistons, require full mode. The console and joining operators receive the Core download link.
 
 ## Plot alerts (1.14.0)
 
