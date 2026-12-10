@@ -731,7 +731,7 @@ switch-names:
   resale-rented: "Weiterverkauf gemieteter Grundstücke"
   market: "Grundstücksmarkt"
   market-distance: "Entfernung im Markt"
-  enter-button: "Angebotsknopf beim Betreten"
+  enter-button: "Chatzeile mit Angebotsknopf beim Betreten"
   teleport: "Teleport zum Grundstück"
   auctions: "Auktionen"
   auction-announce: "Auktionsansage"

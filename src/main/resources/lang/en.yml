@@ -731,7 +731,7 @@ switch-names:
   resale-rented: "Resale of rented plots"
   market: "Plot market"
   market-distance: "Distance in the market"
-  enter-button: "Offer button on entering"
+  enter-button: "Chat line with offer button when entering a plot"
   teleport: "Teleport to a plot"
   auctions: "Auctions"
   auction-announce: "Auction announcement"

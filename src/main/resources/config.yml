@@ -167,8 +167,9 @@ market:
   # Size filter by ground area (width × length): small up to size-small, large from size-large, medium in between.
   size-small: 256
   size-large: 1024
-  # Chat line with a [Show offer] button when a player walks into a free plot or a player offer.
-  enter-button: true
+  # Chat line with a [Show offer] button when a player walks into a free plot or a player offer. Off by default
+  # (chat lines on every walk annoy many players); the offers are always in /estates market.
+  enter-button: false
 
 # Temporary building and container access: /estates guest PLAYER DURATION|off [plot].
 # Existing deadlines are preserved when limits change; 0 guests prevents new entries.

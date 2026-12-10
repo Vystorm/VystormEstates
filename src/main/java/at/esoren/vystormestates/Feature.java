@@ -7,7 +7,7 @@ import java.util.Set;
 import org.bukkit.configuration.ConfigurationSection;
 
 /**
- * Every feature of the plugin with its on/off key in config.yml. All but the auction chat line are on by default, so a config written before a
+ * Every feature of the plugin with its on/off key in config.yml. All but the two chat lines (auction start, offer button on entering) are on by default, so a config written before a
  * key existed behaves as before. The description shown in {@code /vadmin features} is the language key
  * {@code switches.<id>} (see {@link #description()}). Keys that existed before 1.19.0 keep their names.
  */
@@ -44,7 +44,8 @@ enum Feature {
     /** Older key that keeps its name; declared as a feature. */
     MARKET_DISTANCE("market.show-distance"),
     /** Older key that keeps its name; declared as a feature. */
-    ENTER_BUTTON("market.enter-button"),
+    /** Off by default since 1.24.2: a chat line every time a player walks into a plot on offer. */
+    ENTER_BUTTON("market.enter-button", false),
     TELEPORT("teleport.enabled"),
     AUCTIONS("auctions.enabled"),
     /** Older key that keeps its name; declared as a feature. */

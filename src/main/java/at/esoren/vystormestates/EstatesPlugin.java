@@ -117,7 +117,7 @@ public final class EstatesPlugin implements Listener {
     private double resaleTax, resaleMaxPrice;
     private Market.Settings marketSettings = new Market.Settings(true, List.of(100.0, 1000.0, 10000.0), 256, 1024, 45);
     private Market.Sort marketSort = Market.Sort.PRICE;
-    private boolean marketDistance = true, marketEnterButton = true;
+    private boolean marketDistance = true, marketEnterButton = false;
     /** Player → plot they last got the market chat button for, and when (no repeat for 10 minutes). */
     private final Map<UUID, Map<String, Long>> enterButtons = new HashMap<>();
 
