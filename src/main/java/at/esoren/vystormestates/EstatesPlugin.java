@@ -2801,6 +2801,14 @@ public final class EstatesPlugin implements Listener {
             case "add", "remove" -> {
                 OfflinePlayer other = core.compat().platform().getOfflinePlayerIfCached(args[1]);
                 if (other == null) { lang.send(player, "unknown-player", "player", args[1]); return; }
+                UUID otherId = other.getUniqueId();
+                String shown = other.getName() == null ? args[1] : other.getName();
+                // the owner is no member of their own plot; removing someone without access must not message them
+                if (sub.equals("add") && otherId.equals(plot.owner)) { lang.send(player, "member-owner", "player", shown, "name", plot.name); return; }
+                if (sub.equals("remove") && !plot.members.contains(otherId) && !plot.guests.containsKey(otherId) && !plot.roles.containsKey(otherId)) {
+                    lang.send(player, "member-none", "player", shown, "name", plot.name);
+                    return;
+                }
                 if (sub.equals("add")) plot.members.add(other.getUniqueId());
                 else plot.members.remove(other.getUniqueId());
                 plot.guests.remove(other.getUniqueId());

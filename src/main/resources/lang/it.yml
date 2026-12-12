@@ -33,6 +33,8 @@ not-rent: <red>I lotti acquistati non hanno bisogno di estendere.
 unknown-player: '<red>Giocatore sconosciuto: {player} <gray>Controlla l’ortografia: il giocatore deve essere già entrato nel server.'
 member-added: <green>{player} può ora costruire su {name}.
 member-removed: <gray>{player} non può più costruire su {name}.
+member-none: "<gray>{player} non ha accesso a {name}."
+member-owner: "<gray>{player} possiede già {name}."
 left: <gray>Hai rinunciato a {name} e hai riavuto {refund}.
 corner-set: <green>Angolo {corner} impostato a {x} {y} {z}.
 select-first: '<red>Impostare prima entrambi gli angoli: /estates pos1 e /estates pos2 (same world).'

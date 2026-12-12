@@ -34,6 +34,8 @@ not-rent: <red>Купленные участки не нуждаются в ра
 unknown-player: '<red>Неизвестный игрок: {player} <gray>Проверьте написание – игрок должен хотя бы раз заходить на сервер.'
 member-added: <green>{player} теперь может строиться на {name}.
 member-removed: <gray>{player} больше не может строиться на {name}.
+member-none: "<gray>У {player} нет доступа к {name}."
+member-owner: "<gray>{player} уже владеет {name}."
 left: <gray>Вы отказались от {name} и получили {refund}.
 corner-set: <green>Угол {corner} установлен на {x} {y} {z}.
 select-first: '<red>Установите оба угла первыми: /estates pos1 и /estates pos2 (same world).'

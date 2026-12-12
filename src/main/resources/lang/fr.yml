@@ -34,6 +34,8 @@ not-rent: <red>Les parcelles achetées n'ont pas besoin d'être agrandies.
 unknown-player: '<red>Joueur inconnu: {player} <gray>Vérifiez l’orthographe – le joueur doit déjà être venu sur ce serveur.'
 member-added: <green>{player} peut maintenant construire sur {name}.
 member-removed: <gray>{player} ne peut plus construire sur {name}.
+member-none: "<gray>{player} n’a aucun accès à {name}."
+member-owner: "<gray>{player} possède déjà {name}."
 left: <gray>Vous avez abandonné {name} et récupéré {refund}.
 corner-set: <green>Coin {corner} fixé à {x} {y} {z}.
 select-first: '<red>Réglez les deux coins en premier: /estates pos1 et /estates pos2 (same world).'

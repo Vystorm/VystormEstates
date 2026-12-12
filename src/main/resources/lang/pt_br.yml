@@ -32,7 +32,9 @@ not-owner: <red>Este não é o seu enredo.
 not-rent: <red>Comprado parcelas não precisam estender.
 unknown-player: '<red>Jogador desconhecido: {player} <gray>Verifique a grafia – o jogador precisa já ter entrado no servidor.'
 member-added: <green>{player} podem agora construir em {name}.
-member-removed: <gray>{player} não podem mais construir em {name}.
+member-removed: <gray>{player} não pode mais construir em {name}.
+member-none: "<gray>{player} não tem acesso a {name}."
+member-owner: "<gray>{player} já é dono de {name}."
 left: <gray>Você desistiu de {name} e conseguiu {refund} de volta.
 corner-set: <green>Canto {corner} ajustado para {x} {y} {z}.
 select-first: '<red>Defina os dois cantos primeiro: /estates pos1 e /estates pos2 (same world).'

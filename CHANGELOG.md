@@ -1,3 +1,9 @@
+## 1.24.3 — 2026-12-12
+
+- `/estates remove PLAYER` on someone who has no access to the plot now says so, instead of claiming they were removed and sending them an "access revoked" note.
+- `/estates add` on the plot's own owner is refused with a short hint, so the owner no longer shows up in their own member list.
+- Fixed a grammar mistake in the Brazilian Portuguese "may no longer build" message.
+
 ## 1.24.2 — 2026-12-10
 
 - Everything is on by default again (with Vystorm Core 0.85.0 or newer): a new install starts with all features on, exactly as shipped, and there is no "click to set it up" line any more. Switch off what you do not want in `/vadmin features VystormEstates` or in the setup wizard (`/vadmin setup VystormEstates`), which is now optional. Noisy chat messages are off by default. A server that installed this plugin with Core 0.84.0 and never changed it gets its features switched on once when Core 0.85.0 starts; anything you chose yourself stays as it is.

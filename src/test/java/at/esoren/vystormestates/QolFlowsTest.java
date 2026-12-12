@@ -56,6 +56,24 @@ class QolFlowsTest {
         assertTrue(plot.members.isEmpty());
     }
 
+    @Test void removingSomeoneWithoutAccessSaysSoAndAddingTheOwnerIsRefused() {
+        var target = mock(OfflinePlayer.class);
+        UUID stranger = UUID.randomUUID();
+        when(core.compat().platform().getOfflinePlayerIfCached("Alex")).thenReturn(target);
+        when(target.getUniqueId()).thenReturn(stranger);
+        when(target.getName()).thenReturn("Alex");
+        plugin.ownerCommand(player, "remove", new String[]{"remove", "Alex", "shop"});
+        verify(lang).send(player, "member-none", "player", "Alex", "name", "shop");
+        verify(lang, never()).send(eq(player), eq("member-removed"), any(Object[].class));
+        verify(plugin, never()).save();
+
+        when(target.getUniqueId()).thenReturn(plot.owner);
+        plugin.ownerCommand(player, "add", new String[]{"add", "Alex", "shop"});
+        verify(lang).send(player, "member-owner", "player", "Alex", "name", "shop");
+        assertFalse(plot.members.contains(plot.owner));
+        verify(plugin, never()).save();
+    }
+
     @Test void destructivePreviewsRejectChangedOwnerAndConsoleActsImmediately() {
         for (String op : List.of("delete", "reset")) {
             plugin.adminCommand(player, op, new String[]{op, "shop"});
