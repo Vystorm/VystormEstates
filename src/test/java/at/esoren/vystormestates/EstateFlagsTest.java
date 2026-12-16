@@ -96,13 +96,9 @@ class EstateFlagsTest {
         Location outside = new Location(world, 9, 70, 20);
         when(player.getLocation()).thenReturn(outside, at);
         when(player.isOnline()).thenReturn(true);
-        var scheduler = mock(org.bukkit.scheduler.BukkitScheduler.class);
+        // without Core tasks (this test) the next-tick check runs right away
         try (var bukkit = mockStatic(org.bukkit.Bukkit.class)) {
-            bukkit.when(org.bukkit.Bukkit::getScheduler).thenReturn(scheduler);
             plugin.onEnter(event);
-            var task = org.mockito.ArgumentCaptor.forClass(Runnable.class);
-            verify(scheduler).runTask(eq(owner), task.capture());
-            task.getValue().run();
         }
         verify(player, times(2)).getLocation();
         verify(player, never()).hasPermission(anyString());

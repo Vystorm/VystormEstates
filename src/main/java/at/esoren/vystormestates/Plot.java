@@ -15,7 +15,8 @@ public final class Plot {
     public enum Mode { RENT, BUY }
     /** Independent additional rights; existing permanent members and temporary builders retain all rights. */
     public enum Role { VISITOR, CONTAINER, BUILD }
-    public final Map<UUID, Set<Role>> roles = new LinkedHashMap<>();
+    // changed by the owner's commands, read by protection on every region thread (Folia): synchronized
+    public final Map<UUID, Set<Role>> roles = java.util.Collections.synchronizedMap(new LinkedHashMap<>());
 
     /** A sign position selling this plot. */
     public record SignAt(String world, int x, int y, int z) {
@@ -41,6 +42,14 @@ public final class Plot {
     public String ownerName;
     public long until;
     long warningDeadline, recoveryUntil, inactivityWarning;
+    /**
+     * Backup of who held the plot when it was freed for inactivity (1.25.0), so an admin can give it back from
+     * /estates admin. Kept only while nobody else owns the plot.
+     */
+    UUID formerOwner;
+    String formerOwnerName;
+    long freedAt;
+    final Set<UUID> formerMembers = new LinkedHashSet<>();
     String lastAuctionAward, recoveryReason;
     boolean pendingRestore, announceAfterRestore;
     double legacyRent = Double.NaN;
@@ -65,9 +74,9 @@ public final class Plot {
     /** Owner's welcome line shown to players walking in; null = none. Cleared when the plot changes hands. */
     public String greeting;
     /** Temporary builders: player UUID to absolute expiry time, also while offline. */
-    public final Map<UUID, Long> guests = new LinkedHashMap<>();
-    public final Set<UUID> members = new LinkedHashSet<>();
-    public final List<SignAt> signs = new ArrayList<>();
+    public final Map<UUID, Long> guests = java.util.Collections.synchronizedMap(new LinkedHashMap<>());
+    public final Set<UUID> members = java.util.Collections.synchronizedSet(new LinkedHashSet<>());
+    public final List<SignAt> signs = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     public Plot(String name, String world, int x1, int y1, int z1, int x2, int y2, int z2, Mode mode, double price, long period, long maxAhead) {
         this.name = name;
@@ -206,6 +215,46 @@ public final class Plot {
         if (text.isEmpty() || max <= 0) return null;
         return text.length() > max ? text.substring(0, max).strip() : text;
     }
+    /** Remembers owner and members, then frees the plot (inactive owners). */
+    void freeForInactivity(long now) {
+        UUID previous = owner;
+        String previousName = ownerName;
+        Set<UUID> previousMembers = new LinkedHashSet<>(members);
+        clearOwner();
+        remember(previous, previousName, previousMembers, now);
+    }
+
+    void remember(UUID previous, String previousName, java.util.Collection<UUID> previousMembers, long now) {
+        if (previous == null || owner != null) return;
+        formerOwner = previous;
+        formerOwnerName = previousName;
+        formerMembers.clear();
+        formerMembers.addAll(previousMembers);
+        freedAt = now;
+    }
+
+    /** Freed for inactivity and not taken by anybody since. */
+    boolean mayGiveBack() { return owner == null && formerOwner != null; }
+
+    /** Hands the plot back to the remembered owner and members; a rented plot gets one paid period from now, free of charge. */
+    boolean giveBack(long now) {
+        if (!mayGiveBack()) return false;
+        owner = formerOwner;
+        ownerName = formerOwnerName;
+        members.addAll(formerMembers);
+        acceptedRent = price;
+        recordPayment(mode == Mode.RENT ? now + period : 0, 0);
+        forgetFormer();
+        return true;
+    }
+
+    void forgetFormer() {
+        formerOwner = null;
+        formerOwnerName = null;
+        formerMembers.clear();
+        freedAt = 0;
+    }
+
     public void clearOwner() {
         payments.clear();
         paidPurchase = acceptedRent = legacyRent = Double.NaN;
@@ -228,6 +277,11 @@ public final class Plot {
         c.set("recovery-reason", recoveryUntil == 0 ? null : recoveryReason);
         c.set("recovery", recoveryUntil == 0 ? null : recoveryUntil);
         c.set("inactive-warning", inactivityWarning == 0 ? null : inactivityWarning);
+        boolean former = mayGiveBack();
+        c.set("former-owner", former ? formerOwner.toString() : null);
+        c.set("former-owner-name", former ? formerOwnerName : null);
+        c.set("former-members", former && !formerMembers.isEmpty() ? formerMembers.stream().map(UUID::toString).toList() : null);
+        c.set("freed-at", former ? freedAt : null);
         c.set("restore-pending", pendingRestore ? true : null);
         c.set("announce-restored", announceAfterRestore ? true : null);
         c.set("legacy-rent", Double.isNaN(legacyRent) ? null : legacyRent);
@@ -253,7 +307,7 @@ public final class Plot {
         c.set("greeting", owner == null ? null : greeting);
         c.set("guests", null);
         if (owned()) guests.forEach((id, end) -> c.set("guests." + id, end));
-        c.set("members", members.stream().map(UUID::toString).toList());
+        c.set("members", List.copyOf(members).stream().map(UUID::toString).toList());
         c.set("roles", null);
         if (owned()) roles.forEach((id, values) -> c.set("roles." + id, values.stream().map(Enum::name).sorted().toList()));
         c.set("signs", signs.stream().map(SignAt::key).toList());
@@ -274,6 +328,17 @@ public final class Plot {
         plot.lastAuctionAward = c.getString("last-auction-award");
         plot.pendingRestore = c.getBoolean("restore-pending");
         plot.announceAfterRestore = c.getBoolean("announce-restored");
+        String former = c.getString("former-owner");
+        if (former != null && c.getString("owner") == null) {
+            try {
+                plot.formerOwner = UUID.fromString(former);
+                plot.formerOwnerName = c.getString("former-owner-name", "?");
+                plot.freedAt = c.getLong("freed-at");
+                for (String member : c.getStringList("former-members")) {
+                    try { plot.formerMembers.add(UUID.fromString(member)); } catch (IllegalArgumentException ignored) { }
+                }
+            } catch (IllegalArgumentException broken) { plot.forgetFormer(); }
+        }
         String owner = c.getString("owner");
         if (owner != null) {
             plot.owner = UUID.fromString(owner);

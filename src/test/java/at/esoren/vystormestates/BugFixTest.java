@@ -55,7 +55,7 @@ class BugFixTest {
         field(plugin, "core", TestCore.api());
         field(plugin, "economy", mock(Money.class));
         field(plugin, "regionCache", new HashMap<>());
-        field(plugin, "restores", new LinkedList<>());
+        field(plugin, "restores", new java.util.concurrent.ConcurrentLinkedDeque<>());
         field(plugin, "restoring", new HashMap<>());
         field(plugin, "defaultLimit", 3);
         field(plugin, "protectFluids", true);
@@ -407,7 +407,7 @@ class BugFixTest {
         var tasks = mock(Vystorm.vystorm_core.schedule.TaskGroup.class);
         field(plugin, "tasks", tasks);
         var prior = mock(org.bukkit.scheduler.BukkitTask.class);
-        when(tasks.timer(anyLong(), anyLong(), any())).thenReturn(prior, mock(org.bukkit.scheduler.BukkitTask.class));
+        when(tasks.entityTimer(any(), anyLong(), anyLong(), any())).thenReturn(prior, mock(org.bukkit.scheduler.BukkitTask.class));
         plugin.showBorder(viewer, plot);
         plugin.showBorder(viewer, plot);
         verify(prior).cancel();

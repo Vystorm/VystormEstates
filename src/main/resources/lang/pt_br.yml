@@ -649,6 +649,8 @@ panel:
   buy-confirm: "Continuar com {name} por {price}?"
 feature-off: "<red>Este recurso está desligado neste servidor."
 switches:
+  hoppers: "Funis fora de um terreno não esvaziam seus baús"
+  mob-grief: "Endermen, withers e devastadores não mexem nos blocos dos terrenos"
   setup-bar: "Barra de configuração para admins: cantos, preço, placa, aluguel ou compra, desfazer (/estates createbar)"
   hub: "Só /estates abre um mapa e uma lista dos terrenos próximos com teleporte"
   admin-menu: "Menu de admin com todos os terrenos e suas configurações (/estates admin)"
@@ -704,6 +706,8 @@ placeholder:
   plots_total: "Todos os terrenos"
   plots_free: "Terrenos livres"
 switch-names:
+  hoppers: "Proteção contra funis"
+  mob-grief: "Proteção contra danos de mobs"
   setup-bar: "Barra de configuração"
   hub: "Visão dos terrenos"
   admin-menu: "Menu de admin"
@@ -875,6 +879,11 @@ bid-buy-terms: "O lance vencedor compra o terreno em definitivo."
 duration-fallback: "Durações inválidas e valores alternativos ativos: {keys}"
 
 setup:
+  menu-frees: "Liberado por inatividade em"
+  menu-freed: "Liberado por inatividade"
+  menu-freed-value: "{date}, dono era {player}"
+  btn-give-back: "Devolver"
+  given-back: "<green>{name} pertence de novo a {player}, com os membros de antes."
   tool-corner-one: "<green>Canto 1"
   tool-corner-two: "<aqua>Canto 2"
   tool-price: "<gold>Preço"

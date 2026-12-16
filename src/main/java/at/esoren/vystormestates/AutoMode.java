@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.HeightMap;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -37,21 +38,59 @@ final class AutoMode {
     record Detection(String world, List<PlotDetector.Proposal> proposals, Terms terms) {}
 
     private final EstatesPlugin plugin;
-    private final Map<UUID, Preview> previews = new HashMap<>();
-    private final Map<UUID, Applied> applied = new HashMap<>();
-    private final Map<UUID, Detection> detections = new HashMap<>();
-    private final Map<UUID, BukkitTask> outlines = new HashMap<>();
-    private BukkitTask job;
+    // players' commands run on their own threads (Folia): concurrent
+    private final Map<UUID, Preview> previews = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Applied> applied = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Detection> detections = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, BukkitTask> outlines = new java.util.concurrent.ConcurrentHashMap<>();
+    private volatile BukkitTask job;
 
     AutoMode(EstatesPlugin plugin) { this.plugin = plugin; }
 
     boolean busy() { return job != null; }
 
     void stop() {
-        if (job != null) job.cancel();
+        BukkitTask running = job;
+        if (running != null) running.cancel();
         job = null;
         outlines.values().forEach(BukkitTask::cancel);
         outlines.clear();
+    }
+
+    /** One step of a long block job; {@code owned} says which blocks this thread may touch. True when the job is done. */
+    interface Step { boolean run(java.util.function.Predicate<Location> owned); }
+
+    /**
+     * Runs a long block job a step per tick: on Paper on the server thread; on Folia each step on the thread of the
+     * region where the job goes on ({@code next}), one step at a time, every step stopping at the first block of
+     * another region. {@code done} runs once afterwards (on Folia on the global thread).
+     */
+    private void start(java.util.function.Supplier<Location> next, Step step, Runnable done) {
+        var tasks = plugin.tasks();
+        boolean folia = Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded();
+        java.util.concurrent.atomic.AtomicBoolean busy = new java.util.concurrent.atomic.AtomicBoolean(), finished = new java.util.concurrent.atomic.AtomicBoolean();
+        BukkitTask[] handle = new BukkitTask[1];
+        Runnable finish = () -> {
+            if (!finished.compareAndSet(false, true)) return;
+            handle[0].cancel();
+            job = null;
+            if (folia) tasks.now(done); else done.run();
+        };
+        handle[0] = tasks.timer(1L, 1L, () -> {
+            if (finished.get()) return;
+            if (!folia) { if (step.run(at -> true)) finish.run(); return; }
+            if (!busy.compareAndSet(false, true)) return;
+            Location at = next.get();
+            if (at == null) { busy.set(false); finish.run(); return; }
+            tasks.region(at, () -> {
+                boolean over;
+                try { over = step.run(EstatesPlugin::owns); }
+                catch (RuntimeException failure) { plugin.getLogger().log(java.util.logging.Level.WARNING, "Estates block job stopped", failure); over = true; }
+                busy.set(false);
+                if (over) finish.run();
+            });
+        });
+        job = handle[0];
     }
 
     void forget(UUID player) {
@@ -117,7 +156,7 @@ final class AutoMode {
         List<AutoGrid.Rect> free = new ArrayList<>();
         int skipped = 0;
         for (AutoGrid.Rect rect : grid.plots()) {
-            if (plugin.overlapping(plot("probe", world, rect, terms)) != null) skipped++;
+            if (plugin.overlapping(plot("probe", world, rect, terms, null)) != null) skipped++;
             else free.add(rect);
         }
         if (free.isEmpty()) { plugin.lang().send(player, "setup.auto-nothing"); return; }
@@ -135,15 +174,21 @@ final class AutoMode {
         return material != null && material.isBlock() && !material.isAir() ? material : null;
     }
 
-    private Plot plot(String name, World world, AutoGrid.Rect rect, Terms terms) {
+    /** {@code grounds}: ground heights read earlier by column key (null: read here when this thread may, else 64). */
+    private Plot plot(String name, World world, AutoGrid.Rect rect, Terms terms, Map<Long, Integer> grounds) {
         int y1 = terms.fullHeight() ? world.getMinHeight() : 0, y2 = terms.fullHeight() ? world.getMaxHeight() - 1 : 0;
         if (!terms.fullHeight()) {
-            int ground = world.isChunkLoaded(rect.minX() >> 4, rect.minZ() >> 4) ? world.getHighestBlockYAt(rect.minX(), rect.minZ()) : 64;
+            Integer known = grounds == null ? null : grounds.get(column(rect.minX(), rect.minZ()));
+            int ground = known != null ? known
+                    : world.isChunkLoaded(rect.minX() >> 4, rect.minZ() >> 4) && EstatesPlugin.owns(new Location(world, rect.minX(), 0, rect.minZ()))
+                    ? world.getHighestBlockYAt(rect.minX(), rect.minZ()) : 64;
             y1 = Math.max(world.getMinHeight(), ground - 16);
             y2 = Math.min(world.getMaxHeight() - 1, ground + 48);
         }
         return new Plot(name, world.getName(), rect.minX(), y1, rect.minZ(), rect.maxX(), y2, rect.maxZ(), terms.mode(), terms.price(), terms.period(), terms.maxAhead());
     }
+
+    private static long column(int x, int z) { return ((long) x << 32) ^ (z & 0xFFFFFFFFL); }
 
     private void apply(Player player) {
         Preview preview = previews.get(player.getUniqueId());
@@ -166,10 +211,19 @@ final class AutoMode {
         BlockData border = preview.border().isAir() ? null : preview.border().createBlockData();
         int[] next = {0};
         plugin.lang().send(player, "setup.auto-running", "total", columns.size());
-        job = Bukkit.getScheduler().runTaskTimer(plugin.owner(), () -> {
+        // the ground of each new plot is read on the way (kind 2), on the thread that owns it
+        Map<Long, Integer> grounds = new java.util.concurrent.ConcurrentHashMap<>();
+        if (!preview.terms().fullHeight()) for (AutoGrid.Rect rect : preview.plots()) columns.add(new long[] {rect.minX(), rect.minZ(), 2});
+        start(() -> next[0] < columns.size() ? new Location(world, columns.get(next[0])[0], 0, columns.get(next[0])[1]) : null, owned -> {
             int end = Math.min(columns.size(), next[0] + perTick);
             for (; next[0] < end; next[0]++) {
                 long[] column = columns.get(next[0]);
+                if (!owned.test(new Location(world, column[0], 0, column[1]))) return false;
+                if (column[2] == 2) {
+                    int x = (int) column[0], z = (int) column[1];
+                    if (world.isChunkLoaded(x >> 4, z >> 4)) grounds.put(column(x, z), world.getHighestBlockYAt(x, z));
+                    continue;
+                }
                 Block top = world.getHighestBlockAt((int) column[0], (int) column[1], HeightMap.MOTION_BLOCKING_NO_LEAVES);
                 if (!top.getType().isAir()) set(changes, top, road);
                 if (column[2] == 1 && border != null) {
@@ -177,20 +231,19 @@ final class AutoMode {
                     if (above.getType().isAir() || above.isPassable()) set(changes, above, border);
                 }
             }
-            if (next[0] < columns.size()) return;
-            job.cancel();
-            job = null;
+            return next[0] >= columns.size();
+        }, () -> {
             List<Plot> created = new ArrayList<>();
             String prefix = plugin.getConfig().getString("auto-grid.name-prefix", "lot");
             for (AutoGrid.Rect rect : preview.plots()) {
-                Plot plot = plot(PlotDraft.nextName(prefix, plugin::nameInUse), world, rect, preview.terms());
+                Plot plot = plot(PlotDraft.nextName(prefix, plugin::nameInUse), world, rect, preview.terms(), grounds);
                 if (plugin.overlapping(plot) != null) continue;
                 if (plugin.addPlot(plot, false) == null) created.add(plot);
             }
             plugin.save();
             applied.put(player.getUniqueId(), new Applied(world.getName(), changes, created));
             if (player.isOnline()) plugin.lang().send(player, "setup.auto-done", "count", created.size(), "blocks", changes.size());
-        }, 1L, 1L);
+        });
     }
 
     private static void set(List<Change> changes, Block block, BlockData data) {
@@ -212,17 +265,17 @@ final class AutoMode {
         List<Change> changes = last.changes();
         int[] next = {changes.size() - 1};
         int deletedPlots = deleted, keptPlots = kept;
-        job = Bukkit.getScheduler().runTaskTimer(plugin.owner(), () -> {
+        start(() -> next[0] >= 0 ? new Location(world, changes.get(next[0]).x(), changes.get(next[0]).y(), changes.get(next[0]).z()) : null, owned -> {
             int stop = Math.max(-1, next[0] - perTick);
             for (; next[0] > stop; next[0]--) {
                 Change change = changes.get(next[0]);
+                if (!owned.test(new Location(world, change.x(), change.y(), change.z()))) return false;
                 world.getBlockAt(change.x(), change.y(), change.z()).setBlockData(change.before(), false);
             }
-            if (next[0] >= 0) return;
-            job.cancel();
-            job = null;
+            return next[0] < 0;
+        }, () -> {
             if (player.isOnline()) plugin.lang().send(player, "setup.auto-undone", "blocks", changes.size(), "count", deletedPlots, "kept", keptPlots);
-        }, 1L, 1L);
+        });
     }
 
     // ------------------------------------------------------------------ detection
@@ -274,32 +327,35 @@ final class AutoMode {
         int[] next = {0}, unloaded = {0};
         String worldName = area.world();
         plugin.lang().send(player, "setup.detect-scanning", "width", width, "length", length);
-        job = Bukkit.getScheduler().runTaskTimer(plugin.owner(), () -> {
+        start(() -> next[0] < heights.length ? new Location(world, minX + next[0] % width, 0, minZ + next[0] / width) : null, owned -> {
             int end = Math.min(heights.length, next[0] + perTick);
             for (; next[0] < end; next[0]++) {
                 int x = minX + next[0] % width, z = minZ + next[0] / width;
                 if (!world.isChunkLoaded(x >> 4, z >> 4)) { surfaces[next[0]] = PlotDetector.Surface.UNKNOWN; unloaded[0]++; continue; }
+                if (!owned.test(new Location(world, x, 0, z))) return false;
                 Block top = world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING);
                 heights[next[0]] = top.getY();
                 surfaces[next[0]] = PlotDetector.surface(top.getType().name(), roads);
             }
-            if (next[0] < heights.length) return;
-            job.cancel();
-            job = null;
+            return next[0] >= heights.length;
+        }, () -> {
             if (!player.isOnline()) return;
+            Map<Long, Integer> grounds = new HashMap<>();
+            for (int i = 0; i < heights.length; i++)
+                if (surfaces[i] != PlotDetector.Surface.UNKNOWN) grounds.put(column(minX + i % width, minZ + i / width), heights[i]);
             PlotDetector.Terrain terrain = new PlotDetector.Terrain(minX, minZ, width, length, heights, surfaces);
             PlotDetector.liftRaisedRoads(terrain);
             List<PlotDetector.Proposal> found = new ArrayList<>();
             for (PlotDetector.Proposal proposal : PlotDetector.detect(terrain, settings))
-                if (plugin.overlapping(plot("probe", world, proposal.rect(), terms)) == null) found.add(proposal);
+                if (plugin.overlapping(plot("probe", world, proposal.rect(), terms, grounds)) == null) found.add(proposal);
             if (unloaded[0] > 0) plugin.lang().send(player, "setup.detect-unloaded", "count", unloaded[0]);
             if (found.isEmpty()) { detections.remove(player.getUniqueId()); plugin.lang().send(player, "setup.detect-none"); return; }
             detections.put(player.getUniqueId(), new Detection(worldName, found, terms));
             long buildings = found.stream().filter(p -> p.kind() == PlotDetector.Kind.BUILDING).count();
             plugin.lang().send(player, "setup.detect-found", "count", found.size(), "buildings", buildings);
             showAll(player);
-            plugin.setupMenus().openProposals(player);
-        }, 1L, 1L);
+            EstatesPlugin.nextTick(plugin, player, () -> { if (player.isOnline()) plugin.setupMenus().openProposals(player); });
+        });
     }
 
     List<PlotDetector.Proposal> proposals(Player player) {
@@ -313,7 +369,7 @@ final class AutoMode {
         World world = Bukkit.getWorld(d.world());
         if (world == null) return;
         PlotDetector.Proposal proposal = d.proposals().get(index);
-        Plot plot = plot(PlotDraft.nextName(plugin.getConfig().getString("auto-detect.name-prefix", "lot"), plugin::nameInUse), world, proposal.rect(), d.terms());
+        Plot plot = plot(PlotDraft.nextName(plugin.getConfig().getString("auto-detect.name-prefix", "lot"), plugin::nameInUse), world, proposal.rect(), d.terms(), null);
         Plot overlap = plugin.overlapping(plot);
         if (overlap != null) { plugin.lang().send(player, "overlap", "name", overlap.name); return; }
         String error = plugin.addPlot(plot, true);
@@ -359,7 +415,7 @@ final class AutoMode {
         org.bukkit.Particle.DustOptions dust = new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(rgb), 1.2f);
         int[] runs = {0};
         BukkitTask[] handle = new BukkitTask[1];
-        handle[0] = Bukkit.getScheduler().runTaskTimer(plugin.owner(), () -> {
+        handle[0] = plugin.tasks().entityTimer(player, 0L, 10L, () -> {
             if (!player.isOnline() || runs[0]++ >= seconds * 2 || !player.getWorld().getName().equals(worldName)) {
                 handle[0].cancel();
                 outlines.remove(player.getUniqueId(), handle[0]);
@@ -377,7 +433,7 @@ final class AutoMode {
             if (points.isEmpty()) return;
             try { plugin.core().particle().visuals().particles(player, org.bukkit.Particle.DUST, points, dust); }
             catch (RuntimeException | LinkageError unsupported) { handle[0].cancel(); }
-        }, 0L, 10L);
+        });
         outlines.put(player.getUniqueId(), handle[0]);
     }
 }

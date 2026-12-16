@@ -106,10 +106,10 @@ final class PlotMenu implements InventoryHolder {
             });
             menu.put(slot++, item, viewer -> detail(plugin, viewer, plot));
         }
-        menu.put(size - 4, item(platform, lang, player, Material.COMPASS, "qol-hub", null), viewer -> viewer.performCommand("vmenu"));
+        menu.put(size - 4, item(platform, lang, player, Material.COMPASS, "qol-hub", null), viewer -> EstatesPlugin.command(plugin, viewer, "vmenu"));
         if (mine.isEmpty()) menu.put(4, item(platform, lang, player, Material.PAPER, "plots-none", "plots-none-lore"), null);
         if (EstatesPlugin.enabled(plugin, Feature.MARKET))
-            menu.put(size - 5, item(platform, lang, player, Material.MAP, "plots-market", "plots-market-lore"), viewer -> viewer.performCommand("estates market"));
+            menu.put(size - 5, item(platform, lang, player, Material.MAP, "plots-market", "plots-market-lore"), viewer -> EstatesPlugin.command(plugin, viewer, "estates market"));
         if (page > 0) menu.put(size - 9, item(platform, lang, player, Material.ARROW, "market-prev", null,
                 "page", Integer.toString(page), "pages", Integer.toString(pages)), viewer -> overview(plugin, viewer, page - 1));
         if (page + 1 < pages) menu.put(size - 1, item(platform, lang, player, Material.ARROW, "market-next", null,
@@ -354,7 +354,7 @@ final class PlotMenu implements InventoryHolder {
             if (event.getClickedInventory() != event.getInventory() || !(event.getWhoClicked() instanceof Player player)) return;
             Consumer<Player> action = menu.actions.get(event.getSlot());
             // after the click event: actions open other inventories or dialogs
-            if (action != null) Bukkit.getScheduler().runTask(plugin.owner(), () -> { if (player.isOnline()) action.accept(player); });
+            if (action != null) EstatesPlugin.nextTick(plugin, player, () -> { if (player.isOnline()) action.accept(player); });
         }
 
         @EventHandler

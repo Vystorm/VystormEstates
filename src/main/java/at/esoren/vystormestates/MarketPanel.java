@@ -36,9 +36,9 @@ final class MarketPanel {
     }
 
     private final EstatesPlugin plugin;
-    private final Map<UUID, Market.State> states = new HashMap<>();
-    private final Map<UUID, String> selected = new HashMap<>();
-    private final Map<UUID, Plot> targets = new HashMap<>();
+    private final Map<UUID, Market.State> states = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, String> selected = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, Plot> targets = java.util.Collections.synchronizedMap(new HashMap<>());
 
     MarketPanel(EstatesPlugin plugin) { this.plugin = plugin; }
     void target(Player p, Plot plot, Market.State state) {
@@ -162,7 +162,7 @@ final class MarketPanel {
 
     Result act(Player p, Plot plot, double price, UUID owner, String op) {
         if (!access(p) || !p.isOnline()) return denied(p);
-        if (op.equals("hub")) { p.performCommand("vmenu"); return Result.ok(); }
+        if (op.equals("hub")) { EstatesPlugin.command(plugin, p, "vmenu"); return Result.ok(); }
         if (op.equals("alerts")) { PlotMenu.alerts(plugin, p, "", 0); return Result.ok(); }
         if (op.equals("back")) { MarketMenu.overview(plugin, p, state(p).copy()); return Result.ok(); }
         if (op.equals("plots")) {

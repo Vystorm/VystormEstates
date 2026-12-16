@@ -122,6 +122,9 @@ final class PlotSnapshot {
         /** Whether every chunk was copied (server thread). */
         boolean copied() { return nextChunk >= chunkX.length; }
 
+        /** The chunk {@link #copy} reads next ({x, z}), null when all are copied; on Folia it is copied on that chunk's thread. */
+        int[] nextChunk() { return copied() ? null : new int[] {chunkX[nextChunk], chunkZ[nextChunk]}; }
+
         /** Puts the blocks of one copied chunk into the box; one thread at a time, in copy order. */
         void read(ChunkSnapshot chunk) {
             int baseX = chunk.getX() << 4, baseZ = chunk.getZ() << 4;
@@ -248,7 +251,21 @@ final class PlotSnapshot {
         int skipped;
         boolean worldAvailable() { return Bukkit.getWorld(world.getName()) == world; }
 
-        boolean step(int budget) {
+        boolean step(int budget) { return step(budget, at -> true); }
+
+        /** Where the next block of the rebuild is (Folia: its region's thread runs the next step), null when done. */
+        org.bukkit.Location nextLocation() {
+            if (next >= data.blocks().length) return null;
+            int layer = data.sizeX() * data.sizeZ();
+            int y = next / layer, rest = next % layer, z = rest / data.sizeX(), x = rest % data.sizeX();
+            return new org.bukkit.Location(world, data.minX() + x, data.minY() + y, data.minZ() + z);
+        }
+
+        /**
+         * Puts back up to {@code budget} blocks; stops early (not done) at the first block this thread may not touch
+         * ({@code owned} false: on Folia another region's), which the next step continues on that region's thread.
+         */
+        boolean step(int budget, java.util.function.Predicate<org.bukkit.Location> owned) {
             if (Bukkit.getWorld(world.getName()) != world) return true;
             int end = Math.min(data.blocks().length, next + budget);
             int layer = data.sizeX() * data.sizeZ();
@@ -257,6 +274,7 @@ final class PlotSnapshot {
                 if (wanted == null) { skipped++; continue; }
                 int y = next / layer, rest = next % layer, z = rest / data.sizeX(), x = rest % data.sizeX();
                 if (data.minY() + y < world.getMinHeight() || data.minY() + y >= world.getMaxHeight()) continue;
+                if (!owned.test(new org.bukkit.Location(world, data.minX() + x, data.minY() + y, data.minZ() + z))) return false;
                 var block = world.getBlockAt(data.minX() + x, data.minY() + y, data.minZ() + z);
                 if (!allowed.test(block)) continue;
                 if (!block.getBlockData().equals(wanted)) block.setBlockData(wanted, false);

@@ -72,7 +72,7 @@ final class SetupChest implements InventoryHolder {
             if (event.getClickedInventory() != event.getInventory() || !(event.getWhoClicked() instanceof Player player) || player != chest.viewer) return;
             boolean rightClick = event.getClick() == ClickType.RIGHT || event.getClick() == ClickType.SHIFT_RIGHT;
             Consumer<Player> action = rightClick && chest.right.containsKey(event.getSlot()) ? chest.right.get(event.getSlot()) : chest.left.get(event.getSlot());
-            if (action != null) Bukkit.getScheduler().runTask(plugin.owner(), () -> { if (player.isOnline()) action.accept(player); });
+            if (action != null) EstatesPlugin.nextTick(plugin, player, () -> { if (player.isOnline()) action.accept(player); });
         }
 
         @EventHandler

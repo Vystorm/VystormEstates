@@ -22,6 +22,10 @@ enum Feature {
     EXPLOSIONS("protection.explosions"),
     /** Older key that keeps its name; declared as a feature. */
     FLUIDS("protection.fluids-and-pistons"),
+    /** Hoppers and hopper minecarts outside a plot cannot pull items out of it (1.25.0). */
+    HOPPERS("protection.hoppers"),
+    /** Endermen, withers, ravagers and door-breaking zombies change no blocks inside plots (1.25.0). */
+    MOB_GRIEF("protection.mob-grief"),
     MEMBERS("members.enabled"),
     GUESTS("guests.enabled"),
     ROLES("roles.enabled"),

@@ -22,10 +22,10 @@ final class PlotAlerts {
     private final Map<UUID, Alerts> players = new HashMap<>();
     private boolean dirty;
 
-    Alerts of(UUID player) { return players.getOrDefault(player, new Alerts()); }
+    synchronized Alerts of(UUID player) { return players.getOrDefault(player, new Alerts()); }
 
     /** Toggles watching a plot; returns {@code on}, {@code off} or {@code full}. */
-    String toggle(UUID player, String plot) {
+    synchronized String toggle(UUID player, String plot) {
         String key = plot.toLowerCase(Locale.ROOT);
         Alerts a = players.computeIfAbsent(player, p -> new Alerts());
         String result;
@@ -38,7 +38,7 @@ final class PlotAlerts {
     }
 
     /** Sets the price alert (0 or less removes it). */
-    void maxPrice(UUID player, double price) {
+    synchronized void maxPrice(UUID player, double price) {
         Alerts a = players.computeIfAbsent(player, p -> new Alerts());
         a.maxPrice = Math.max(0, price);
         if (a.empty()) players.remove(player);
@@ -46,7 +46,7 @@ final class PlotAlerts {
     }
 
     /** Forgets a deleted or renamed plot everywhere. */
-    void forget(String plot) {
+    synchronized void forget(String plot) {
         String key = plot.toLowerCase(Locale.ROOT);
         for (Iterator<Map.Entry<UUID, Alerts>> it = players.entrySet().iterator(); it.hasNext(); ) {
             Alerts a = it.next().getValue();
@@ -59,7 +59,7 @@ final class PlotAlerts {
      * Players to tell that {@code plot} is available for {@code price} (in {@code world}); never {@code exclude}
      * (e.g. the seller). Watchers of the plot always; price alerts when the price is within their limit.
      */
-    List<UUID> matches(String plot, double price, UUID exclude) {
+    synchronized List<UUID> matches(String plot, double price, UUID exclude) {
         String key = plot.toLowerCase(Locale.ROOT);
         List<UUID> out = new ArrayList<>();
         players.forEach((player, a) -> {
@@ -69,9 +69,9 @@ final class PlotAlerts {
         return out;
     }
 
-    boolean dirty() { return dirty; }
+    synchronized boolean dirty() { return dirty; }
 
-    void load(YamlConfiguration yaml) {
+    synchronized void load(YamlConfiguration yaml) {
         players.clear();
         ConfigurationSection all = yaml.getConfigurationSection("players");
         if (all != null) for (String id : all.getKeys(false)) {
@@ -86,7 +86,7 @@ final class PlotAlerts {
         dirty = false;
     }
 
-    YamlConfiguration save() {
+    synchronized YamlConfiguration save() {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().setHeader(List.of("Plot alerts (/estates alerts). Written by VystormEstates."));
         players.forEach((player, a) -> {

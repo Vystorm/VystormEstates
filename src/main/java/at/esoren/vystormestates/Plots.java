@@ -22,23 +22,28 @@ import org.bukkit.configuration.file.YamlConfiguration;
 public final class Plots {
     private final File file;
     private final Logger logger;
-    private final Map<String, Plot> byName = new LinkedHashMap<>();
+    // Read by protection on every region thread and changed by commands on any of them (Folia): writes are
+    // synchronized on this object, lookups use thread-safe maps, lists handed out are copies.
+    private final Map<String, Plot> byName = java.util.Collections.synchronizedMap(new LinkedHashMap<>());
     /** Invalid records must survive saves of unrelated, valid plots. */
-    private final Map<String, Object> unreadable = new LinkedHashMap<>();
-    private final Map<String, List<Plot>> byChunk = new HashMap<>();
-    final java.util.Set<Plot.SignAt> previouslyWaxed = new java.util.HashSet<>();
-    final java.util.Set<Plot.SignAt> retiredSigns = new java.util.LinkedHashSet<>();
-    private final Map<String, java.util.Set<Plot.SignAt>> signsByChunk = new HashMap<>();
+    private final Map<String, Object> unreadable = java.util.Collections.synchronizedMap(new LinkedHashMap<>());
+    private final Map<String, List<Plot>> byChunk = new java.util.concurrent.ConcurrentHashMap<>();
+    final java.util.Set<Plot.SignAt> previouslyWaxed = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+    final java.util.Set<Plot.SignAt> retiredSigns = java.util.Collections.synchronizedSet(new java.util.LinkedHashSet<>());
+    private final Map<String, java.util.Set<Plot.SignAt>> signsByChunk = new java.util.concurrent.ConcurrentHashMap<>();
 
     Collection<Plot.SignAt> signsIn(String world, int x, int z) {
         return List.copyOf(signsByChunk.getOrDefault(chunk(world, x, z), java.util.Set.of()));
     }
 
     private void indexSign(Plot.SignAt sign) {
-        signsByChunk.computeIfAbsent(chunk(sign.world(), sign.x() >> 4, sign.z() >> 4), unused -> new java.util.LinkedHashSet<>()).add(sign);
+        signsByChunk.computeIfAbsent(chunk(sign.world(), sign.x() >> 4, sign.z() >> 4), unused -> java.util.Collections.synchronizedSet(new java.util.LinkedHashSet<>())).add(sign);
     }
 
-    private final Map<String, Plot> bySign = new HashMap<>();
+    private final Map<String, Plot> bySign = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** A copy of every plot, in their order (safe to walk while another thread changes the plots). */
+    private List<Plot> values() { synchronized (byName) { return List.copyOf(byName.values()); } }
     /** Name the unreadable estates.yml was moved to; while set nothing is saved (until the next restart). */
     private String broken;
     /** Background saving: guards writer, pending and writing. */
@@ -59,7 +64,7 @@ public final class Plots {
 
     private static String chunk(String world, int cx, int cz) { return world + ";" + cx + ";" + cz; }
 
-    public void load() {
+    public synchronized void load() {
         awaitWrites();
         if (!file.exists()) {
             String[] backups = file.getAbsoluteFile().getParentFile().list((dir, name) -> name.startsWith(file.getName() + ".broken-"));
@@ -138,10 +143,10 @@ public final class Plots {
         if (broken != null) return;
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().setHeader(List.of("Vystorm Estates – plots. Managed by the plugin; edit only while the server is stopped."));
-        if (!previouslyWaxed.isEmpty()) yaml.set("previously-waxed", previouslyWaxed.stream().map(Plot.SignAt::key).toList());
-        if (!retiredSigns.isEmpty()) yaml.set("retired-signs", retiredSigns.stream().map(Plot.SignAt::key).toList());
+        if (!previouslyWaxed.isEmpty()) yaml.set("previously-waxed", List.copyOf(previouslyWaxed).stream().map(Plot.SignAt::key).toList());
+        if (!retiredSigns.isEmpty()) yaml.set("retired-signs", List.copyOf(retiredSigns).stream().map(Plot.SignAt::key).toList());
         unreadable.forEach((name, value) -> yaml.set("plots." + name, value));
-        for (Plot plot : byName.values()) plot.write(yaml.createSection("plots." + plot.name));
+        for (Plot plot : values()) plot.write(yaml.createSection("plots." + plot.name));
         ExecutorService target;
         synchronized (writes) {
             target = writer;
@@ -161,10 +166,10 @@ public final class Plots {
         if (broken != null) throw new IOException("Plot storage is read-only after a load failure");
         awaitWrites();
         YamlConfiguration yaml = new YamlConfiguration();
-        if (!previouslyWaxed.isEmpty()) yaml.set("previously-waxed", previouslyWaxed.stream().map(Plot.SignAt::key).toList());
-        if (!retiredSigns.isEmpty()) yaml.set("retired-signs", retiredSigns.stream().map(Plot.SignAt::key).toList());
+        if (!previouslyWaxed.isEmpty()) yaml.set("previously-waxed", List.copyOf(previouslyWaxed).stream().map(Plot.SignAt::key).toList());
+        if (!retiredSigns.isEmpty()) yaml.set("retired-signs", List.copyOf(retiredSigns).stream().map(Plot.SignAt::key).toList());
         unreadable.forEach((name, value) -> yaml.set("plots." + name, value));
-        for (Plot plot : byName.values()) plot.write(yaml.createSection("plots." + plot.name));
+        for (Plot plot : values()) plot.write(yaml.createSection("plots." + plot.name));
         write(yaml);
     }
 
@@ -223,18 +228,18 @@ public final class Plots {
     /** The file name the unreadable estates.yml was moved to, or null when it loaded fine. */
     public String broken() { return broken; }
 
-    public void add(Plot plot) {
+    public synchronized void add(Plot plot) {
         if (named(plot.name) != null) throw new IllegalArgumentException("Duplicate plot name: " + plot.name);
-        if (unreadable.keySet().stream().anyMatch(name -> name.equalsIgnoreCase(plot.name)))
+        if (List.copyOf(unreadable.keySet()).stream().anyMatch(name -> name.equalsIgnoreCase(plot.name)))
             throw new IllegalArgumentException("Plot name belongs to an unreadable record: " + plot.name);
         byName.put(plot.name.toLowerCase(Locale.ROOT), plot);
         for (int cx = plot.minX >> 4; cx <= plot.maxX >> 4; cx++)
             for (int cz = plot.minZ >> 4; cz <= plot.maxZ >> 4; cz++)
-                byChunk.computeIfAbsent(chunk(plot.world, cx, cz), ignored -> new ArrayList<>()).add(plot);
+                byChunk.computeIfAbsent(chunk(plot.world, cx, cz), ignored -> new java.util.concurrent.CopyOnWriteArrayList<>()).add(plot);
         for (Plot.SignAt sign : plot.signs) { bySign.put(sign.key(), plot); indexSign(sign); }
     }
 
-    public void remove(Plot plot) {
+    public synchronized void remove(Plot plot) {
         byName.remove(plot.name.toLowerCase(Locale.ROOT));
         byChunk.values().forEach(list -> list.remove(plot));
         for (Plot.SignAt sign : List.copyOf(plot.signs)) unlink(sign);
@@ -243,7 +248,7 @@ public final class Plots {
     /** Explicit withdrawal retained for callers of the released storage API. */
     public List<Plot> withdrawResale(boolean rentedToo) {
         List<Plot> removed = new ArrayList<>();
-        for (Plot plot : byName.values()) if (plot.owned() && plot.resalePrice > 0 && !plot.mayResell(rentedToo)) {
+        for (Plot plot : values()) if (plot.owned() && plot.resalePrice > 0 && !plot.mayResell(rentedToo)) {
             plot.resalePrice = 0;
             removed.add(plot);
         }
@@ -252,16 +257,16 @@ public final class Plots {
 
     /** The switch controls visibility. A saved price remains available when the switch is enabled again. */
     void applyRentedResale(boolean enabled) {
-        for (Plot plot : byName.values()) plot.resaleSuspended = plot.mode == Plot.Mode.RENT && !enabled;
+        for (Plot plot : values()) plot.resaleSuspended = plot.mode == Plot.Mode.RENT && !enabled;
     }
 
     public Plot named(String name) { return name == null ? null : byName.get(name.toLowerCase(Locale.ROOT)); }
 
     boolean nameInUse(String name) {
-        return named(name) != null || unreadable.keySet().stream().anyMatch(saved -> saved.equalsIgnoreCase(name));
+        return named(name) != null || List.copyOf(unreadable.keySet()).stream().anyMatch(saved -> saved.equalsIgnoreCase(name));
     }
 
-    public Collection<Plot> all() { return byName.values(); }
+    public Collection<Plot> all() { return values(); }
 
     /** The plot containing the block, smallest first when plots are nested. */
     public Plot at(String world, int x, int y, int z) {
@@ -273,7 +278,7 @@ public final class Plots {
     }
 
     public Plot overlapping(Plot candidate) {
-        for (Plot plot : byName.values()) if (plot != candidate && plot.overlaps(candidate)) {
+        for (Plot plot : values()) if (plot != candidate && plot.overlaps(candidate)) {
             boolean contains = plot.contains(candidate.world, candidate.minX, candidate.minY, candidate.minZ)
                     && plot.contains(candidate.world, candidate.maxX, candidate.maxY, candidate.maxZ);
             boolean contained = candidate.contains(plot.world, plot.minX, plot.minY, plot.minZ)
@@ -285,7 +290,7 @@ public final class Plots {
 
     public Plot bySign(Plot.SignAt sign) { return bySign.get(sign.key()); }
 
-    public void link(Plot plot, Plot.SignAt sign) {
+    public synchronized void link(Plot plot, Plot.SignAt sign) {
         Plot previous = bySign.get(sign.key());
         if (previous != null) previous.signs.remove(sign);
         if (!plot.signs.contains(sign)) plot.signs.add(sign);
@@ -294,7 +299,7 @@ public final class Plots {
         indexSign(sign);
     }
 
-    public void unlink(Plot.SignAt sign) {
+    public synchronized void unlink(Plot.SignAt sign) {
         Plot plot = bySign.remove(sign.key());
         if (plot != null) plot.signs.remove(sign);
         if (!retiredSigns.contains(sign)) {
@@ -305,5 +310,5 @@ public final class Plots {
         }
     }
 
-    public long ownedBy(UUID player) { return byName.values().stream().filter(plot -> player.equals(plot.owner)).count(); }
+    public long ownedBy(UUID player) { return values().stream().filter(plot -> player.equals(plot.owner)).count(); }
 }

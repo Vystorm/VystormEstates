@@ -74,9 +74,9 @@ final class SetupBar {
 
     private final EstatesPlugin plugin;
     private final NamespacedKey backup, held, tool, hubPref;
-    private final Map<UUID, Session> sessions = new HashMap<>();
+    private final Map<UUID, Session> sessions = new java.util.concurrent.ConcurrentHashMap<>();
     /** Per player: until when a click still belongs to a screen that has just closed (the press that closed it also swings the tool). */
-    private final Map<UUID, Long> screenQuiet = new HashMap<>();
+    private final Map<UUID, Long> screenQuiet = new java.util.concurrent.ConcurrentHashMap<>();
     static final long SCREEN_QUIET_MILLIS = 700;
 
     SetupBar(EstatesPlugin plugin) {
@@ -126,7 +126,7 @@ final class SetupBar {
         stages.handle(owner, PlayerRespawnEvent.class, EventStage.OBSERVE, e -> restoreSafely(e.getPlayer()));
         stages.handle(owner, PlayerQuitEvent.class, EventStage.OBSERVE, e -> restoreSafely(e.getPlayer()));
         stages.handle(owner, PlayerJoinEvent.class, EventStage.PREPARE, e -> restoreSafely(e.getPlayer()));
-        for (Player online : Bukkit.getOnlinePlayers()) restoreSafely(online); // a reload while someone was in the bar
+        EstatesPlugin.eachPlayer(plugin, this::restoreSafely); // a reload while someone was in the bar
     }
 
     /** The player's own inventory screen (its top part is the 2 x 2 crafting grid). */
@@ -154,8 +154,12 @@ final class SetupBar {
             Player player = Bukkit.getPlayer(id);
             Session s = sessions.get(id);
             if (player == null || s == null) { sessions.remove(id); continue; }
-            if (!allowed(player)) { restoreSafely(player); continue; }
-            show(player, s);
+            // each builder on his own thread (Folia)
+            EstatesPlugin.onThread(plugin, player, () -> {
+                if (sessions.get(id) != s) return;
+                if (!allowed(player)) { restoreSafely(player); return; }
+                show(player, s);
+            });
         }
     }
 
@@ -288,7 +292,9 @@ final class SetupBar {
     void restoreAll() {
         for (UUID id : List.copyOf(sessions.keySet())) {
             Player player = Bukkit.getPlayer(id);
-            if (player != null) restoreSafely(player);
+            // Folia: a player of another region keeps the stored inventory; it comes back when he joins again
+            if (player != null && (!Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded() || Vystorm.vystorm_core.schedule.TaskGroup.owns(player)))
+                restoreSafely(player);
         }
         sessions.clear();
     }
@@ -510,17 +516,21 @@ final class SetupBar {
         if (draft.info() == null) return;
         World world = Bukkit.getWorld(draft.infoWorld());
         if (world == null) return;
-        Block block = world.getBlockAt(draft.info().x(), draft.info().y(), draft.info().z());
-        var platform = plugin.core().compat().platform();
-        if (!EstatesPlugin.isSign(platform, block)) {
-            if (!block.getType().isAir()) { plugin.lang().send(player, "setup.sign-blocked", "name", plot.name); return; }
-            block.setType(Material.OAK_SIGN, false);
-            if (block.getBlockData() instanceof org.bukkit.block.data.Rotatable rotatable) {
-                rotatable.setRotation(facing(player.getLocation().getYaw()));
-                block.setBlockData(rotatable, false);
+        float yaw = player.getLocation().getYaw();
+        // on the thread of the sign's place (Folia); on Paper right here
+        EstatesPlugin.atPlace(plugin, new org.bukkit.Location(world, draft.info().x(), draft.info().y(), draft.info().z()), () -> {
+            Block block = world.getBlockAt(draft.info().x(), draft.info().y(), draft.info().z());
+            var platform = plugin.core().compat().platform();
+            if (!EstatesPlugin.isSign(platform, block)) {
+                if (!block.getType().isAir()) { plugin.lang().send(player, "setup.sign-blocked", "name", plot.name); return; }
+                block.setType(Material.OAK_SIGN, false);
+                if (block.getBlockData() instanceof org.bukkit.block.data.Rotatable rotatable) {
+                    rotatable.setRotation(facing(yaw));
+                    block.setBlockData(rotatable, false);
+                }
             }
-        }
-        plugin.linkSign(plot, block);
+            plugin.linkSign(plot, block);
+        });
     }
 
     /** The sign faces back towards the builder. */
@@ -543,7 +553,7 @@ final class SetupBar {
         }
         if (d.info() != null && world.getName().equals(d.infoWorld())) {
             Location at = new Location(world, d.info().x(), d.info().y(), d.info().z());
-            if (world.isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4) && at.getBlock().getType().isAir())
+            if (world.isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4) && EstatesPlugin.owns(at) && at.getBlock().getType().isAir())
                 wanted.put(at, Material.OAK_SIGN.createBlockData());
         }
         for (var entry : List.copyOf(s.markers.entrySet()))

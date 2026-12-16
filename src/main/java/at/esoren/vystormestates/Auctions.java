@@ -86,23 +86,23 @@ final class Auctions {
 
     static String key(String plot) { return plot.toLowerCase(Locale.ROOT); }
 
-    Optional<Auction> of(String plot) { return Optional.ofNullable(auctions.get(key(plot))); }
-    boolean running(String plot) { return damaged.containsKey(plot) || auctions.containsKey(key(plot)); }
-    List<Auction> all() { return auctions.values().stream().sorted(Comparator.comparingLong(Auction::end)).toList(); }
-    List<Auction> due(long now) { return auctions.values().stream().filter(a -> a.end() <= now).toList(); }
+    synchronized Optional<Auction> of(String plot) { return Optional.ofNullable(auctions.get(key(plot))); }
+    synchronized boolean running(String plot) { return damaged.containsKey(plot) || auctions.containsKey(key(plot)); }
+    synchronized List<Auction> all() { return auctions.values().stream().sorted(Comparator.comparingLong(Auction::end)).toList(); }
+    synchronized List<Auction> due(long now) { return auctions.values().stream().filter(a -> a.end() <= now).toList(); }
 
-    boolean start(String plot, long end, double minimum) throws IOException {
+    synchronized boolean start(String plot, long end, double minimum) throws IOException {
         return start(plot, null, end, minimum);
     }
 
-    boolean start(String plot, UUID plotId, long end, double minimum) throws IOException {
+    synchronized boolean start(String plot, UUID plotId, long end, double minimum) throws IOException {
         if (running(plot)) return false;
         auctions.put(key(plot), new Auction(plot, end, Math.max(0, minimum), null, "", 0, 0, plotId));
         try { save(); } catch (IOException failure) { auctions.remove(key(plot)); throw failure; }
         return true;
     }
 
-    BidResult bid(String plot, UUID bidder, String name, double amount, long now, double increment, long extendWithin, long extendBy) throws IOException {
+    synchronized BidResult bid(String plot, UUID bidder, String name, double amount, long now, double increment, long extendWithin, long extendBy) throws IOException {
         Auction a = auctions.get(key(plot));
         if (a == null) return new BidResult("unknown", null, null);
         if (a.end() <= now) return new BidResult("closed", a, null);
@@ -120,11 +120,11 @@ final class Auctions {
         return new BidResult("ok", next, a.hasBid() ? a : null);
     }
 
-    Auction remove(String plot) throws IOException {
+    synchronized Auction remove(String plot) throws IOException {
         return remove(plot, false);
     }
 
-    Auction remove(String plot, boolean refundBid) throws IOException {
+    synchronized Auction remove(String plot, boolean refundBid) throws IOException {
         Auction a = auctions.remove(key(plot));
         if (a == null) return null;
         UUID receipt = refundBid ? queueRefund(a, 0) : null;
@@ -144,7 +144,7 @@ final class Auctions {
     }
 
     // Vault has no transaction identifiers. Persist the in-flight marker before contacting it.
-    void payRefunds(java.util.function.Predicate<Refund> deposit, java.util.function.Consumer<Refund> receipt) throws IOException {
+    synchronized void payRefunds(java.util.function.Predicate<Refund> deposit, java.util.function.Consumer<Refund> receipt) throws IOException {
         for (var entry : Map.copyOf(refunds).entrySet()) {
             UUID id = entry.getKey();
             Refund r = entry.getValue();
@@ -164,9 +164,9 @@ final class Auctions {
         }
     }
 
-    Collection<String> damagedNames() { return List.copyOf(damaged.keySet()); }
+    synchronized Collection<String> damagedNames() { return List.copyOf(damaged.keySet()); }
 
-    long leading(UUID player) { return auctions.values().stream().filter(a -> player.equals(a.bidder())).count(); }
+    synchronized long leading(UUID player) { return auctions.values().stream().filter(a -> player.equals(a.bidder())).count(); }
 
     private void save() throws IOException {
         YamlConfiguration y = new YamlConfiguration();

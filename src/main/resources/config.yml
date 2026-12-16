@@ -75,6 +75,10 @@ protection:
   explosions: true
   # Water, lava and pistons cannot cross plot borders.
   fluids-and-pistons: true
+  # Hoppers and hopper minecarts outside a plot (or in another plot) cannot pull items out of chests inside it.
+  hoppers: true
+  # Endermen, withers, ravagers and zombies breaking doors change no blocks inside plots.
+  mob-grief: true
 
 # Permanent members: /estates add|remove PLAYER, /estates resign, the members button and the Core player menu entry.
 # Off: members have no access and the commands and buttons are switched off; the member lists are kept.

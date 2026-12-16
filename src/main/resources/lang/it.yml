@@ -650,6 +650,8 @@ panel:
   buy-confirm: "Continuare con {name} per {price}?"
 feature-off: "<red>Questa funzione è disattivata su questo server."
 switches:
+  hoppers: "Le tramogge fuori da un terreno non svuotano i suoi bauli"
+  mob-grief: "Enderman, wither e devastatori non toccano i blocchi dei terreni"
   setup-bar: "Barra di configurazione per admin: angoli, prezzo, cartello, affitto o acquisto, annulla (/estates createbar)"
   hub: "Solo /estates apre una mappa e un elenco dei lotti vicini con teletrasporto"
   admin-menu: "Menu admin con tutti i lotti e le loro impostazioni (/estates admin)"
@@ -705,6 +707,8 @@ placeholder:
   plots_total: "Tutti i lotti"
   plots_free: "Lotti liberi"
 switch-names:
+  hoppers: "Protezione dalle tramogge"
+  mob-grief: "Protezione dai danni dei mob"
   setup-bar: "Barra di configurazione"
   hub: "Panoramica lotti"
   admin-menu: "Menu admin"
@@ -876,6 +880,11 @@ bid-buy-terms: "L’offerta vincente acquista il lotto a titolo definitivo."
 duration-fallback: "Durate non valide e valori sostitutivi attivi: {keys}"
 
 setup:
+  menu-frees: "Liberato per inattività il"
+  menu-freed: "Liberato per inattività"
+  menu-freed-value: "{date}, proprietario: {player}"
+  btn-give-back: "Restituisci"
+  given-back: "<green>{name} appartiene di nuovo a {player}, con i membri di prima."
   tool-corner-one: "<green>Angolo 1"
   tool-corner-two: "<aqua>Angolo 2"
   tool-price: "<gold>Prezzo"

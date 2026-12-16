@@ -145,7 +145,7 @@ class SwitchesTest {
         field(plugin, "core", TestCore.api());
         field(plugin, "economy", mock(Money.class));
         field(plugin, "regionCache", new HashMap<>());
-        field(plugin, "restores", new LinkedList<>());
+        field(plugin, "restores", new java.util.concurrent.ConcurrentLinkedDeque<>());
         field(plugin, "restoring", new HashMap<>());
         field(plugin, "selections", new HashMap<>());
         field(plugin, "alerts", new PlotAlerts());

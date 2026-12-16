@@ -1,3 +1,12 @@
+## 1.25.0 — 2026-12-16
+
+- Hoppers and hopper minecarts outside a plot (or in another plot) can no longer pull items out of chests inside it; a hopper inside the plot may still push items out. Switch: `protection.hoppers` (on).
+- Endermen, withers, ravagers, the ender dragon and zombies breaking doors change no blocks inside plots, and a stranger's arrow breaks no decorated pot or chorus flower there. Sheep and rabbits keep eating as usual. Switch: `protection.mob-grief` (on).
+- A fishing rod can no longer pull animals, armour stands or minecarts out of someone else's plot, and blasts (creepers, TNT, beds, respawn anchors) leave armour stands, item frames and paintings in plots alone when `protection.explosions` is on.
+- Inactive owners: when a plot is freed for inactivity, its owner and members are remembered. `/estates admin` shows when an owned plot will be freed and, for a freed plot, who had it; the new **Give back** button returns it to them (a rented plot gets one period free). The backup is dropped as soon as somebody else takes the plot.
+- Runs on Folia: protection, signs, holograms, plot edges, snapshots and rebuilds, the set-up bar and the automatic grid and detection work there; block work is done by the part of the world it belongs to.
+- Requires Vystorm Core 0.88.0 or newer.
+
 ## 1.24.3 — 2026-12-12
 
 - `/estates remove PLAYER` on someone who has no access to the plot now says so, instead of claiming they were removed and sending them an "access revoked" note.

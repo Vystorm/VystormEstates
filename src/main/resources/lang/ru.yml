@@ -650,6 +650,8 @@ panel:
   buy-confirm: "Продолжить с участком {name} за {price}?"
 feature-off: "<red>Эта функция выключена на этом сервере."
 switches:
+  hoppers: "Воронки за пределами участка не опустошают его сундуки"
+  mob-grief: "Эндермены, иссушители и разорители не трогают блоки участков"
   setup-bar: "Панель настройки для админов: углы, цена, табличка, аренда или покупка, отмена (/estates createbar)"
   hub: "Просто /estates открывает карту и список участков рядом с телепортом"
   admin-menu: "Меню админа со всеми участками и их настройками (/estates admin)"
@@ -705,6 +707,8 @@ placeholder:
   plots_total: "Все участки"
   plots_free: "Свободные участки"
 switch-names:
+  hoppers: "Защита от воронок"
+  mob-grief: "Защита от вреда мобов"
   setup-bar: "Панель настройки"
   hub: "Обзор участков"
   admin-menu: "Меню админа"
@@ -876,6 +880,11 @@ bid-buy-terms: "Победитель приобретает участок в с
 duration-fallback: "Некорректные сроки и применённые значения: {keys}"
 
 setup:
+  menu-frees: "Освободится за неактивность"
+  menu-freed: "Освобождён за неактивность"
+  menu-freed-value: "{date}, владелец: {player}"
+  btn-give-back: "Вернуть"
+  given-back: "<green>{name} снова принадлежит {player}, вместе с прежними участниками."
   tool-corner-one: "<green>Угол 1"
   tool-corner-two: "<aqua>Угол 2"
   tool-price: "<gold>Цена"

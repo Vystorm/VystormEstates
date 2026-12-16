@@ -128,7 +128,7 @@ final class MarketMenu implements InventoryHolder {
                     (viewer, click) -> overview(plugin, viewer, new Market.State(plugin.marketDefaultSort())));
         if (plugin.plotMenuEnabled() && player.hasPermission("vystormestates.use"))
             menu.put(bar + 7, item(platform, Material.OAK_DOOR, lang.component(player, "market-my-plots"), null), (viewer, click) -> PlotMenu.overview(plugin, viewer));
-        menu.put(bar + (fullChest ? 3 : 9), item(platform, Material.COMPASS, lang.component(player, "qol-hub"), null), (viewer, click) -> viewer.performCommand("vmenu"));
+        menu.put(bar + (fullChest ? 3 : 9), item(platform, Material.COMPASS, lang.component(player, "qol-hub"), null), (viewer, click) -> EstatesPlugin.command(plugin, viewer, "vmenu"));
         if (EstatesPlugin.enabled(plugin, Feature.ALERTS) && player.hasPermission("vystormestates.use"))
             menu.put(bar + (fullChest ? 4 : 13), item(platform, Material.BELL, lang.component(player, "qol-alerts"), null), (viewer, click) -> PlotMenu.alerts(plugin, viewer, "", 0));
         if (state.page < pages - 1)
@@ -264,14 +264,24 @@ final class MarketMenu implements InventoryHolder {
     static void teleport(EstatesPlugin plugin, Player player, Plot plot) {
         if (!EstatesPlugin.enabled(plugin, Feature.TELEPORT)) { plugin.lang().send(player, "feature-off"); return; }
         if (!player.hasPermission("vystormestates.teleport")) { plugin.lang().send(player, "denied"); return; }
-        Landing landing = landing(plot);
-        if (landing == null) { plugin.lang().send(player, "no-landing", "name", plot.name); return; }
-        plugin.core().compat().platform().teleportAsync(player, landing.location()).whenComplete((ok, failure) ->
-                plugin.onServerThread(() -> {
-                    if (!player.isOnline()) return;
-                    plugin.lang().send(player, failure != null || !Boolean.TRUE.equals(ok) ? "failed"
-                            : landing.sign() && !plot.owned() ? "market-teleport" : "plot-teleported", "name", plot.name);
-                }));
+        // the landing is looked up on the thread of the plot's place (Folia), the reply comes on the player's thread
+        EstatesPlugin.atPlace(plugin, middle(plot), () -> {
+            Landing landing = landing(plot);
+            if (landing == null) { plugin.lang().send(player, "no-landing", "name", plot.name); return; }
+            plugin.core().compat().platform().teleportAsync(player, landing.location()).whenComplete((ok, failure) ->
+                    EstatesPlugin.nextTick(plugin, player, () -> {
+                        if (!player.isOnline()) return;
+                        plugin.lang().send(player, failure != null || !Boolean.TRUE.equals(ok) ? "failed"
+                                : landing.sign() && !plot.owned() ? "market-teleport" : "plot-teleported", "name", plot.name);
+                    }));
+        });
+    }
+
+    /** The middle of a plot's ground (null when its world is not loaded): the place whose thread finds the landing. */
+    static Location middle(Plot plot) {
+        World world = Bukkit.getWorld(plot.world);
+        if (world == null) return null;
+        return new Location(world, ((long) plot.minX + plot.maxX) >> 1, plot.minY, ((long) plot.minZ + plot.maxZ) >> 1);
     }
 
     record Landing(Location location, boolean sign) {}
@@ -281,10 +291,12 @@ final class MarketMenu implements InventoryHolder {
         if (world == null) return null;
         for (Plot.SignAt sign : plot.signs) {
             World sw = Bukkit.getWorld(sign.world());
-            if (sw == null || !(sw.getBlockAt(sign.x(), sign.y(), sign.z()).getState() instanceof org.bukkit.block.Sign)) continue;
+            if (sw == null || !EstatesPlugin.owns(new Location(sw, sign.x(), sign.y(), sign.z()))) continue; // Folia: a sign in another region is not read
+            if (!(sw.getBlockAt(sign.x(), sign.y(), sign.z()).getState() instanceof org.bukkit.block.Sign)) continue;
             for (var face : List.of(org.bukkit.block.BlockFace.NORTH, org.bukkit.block.BlockFace.SOUTH,
                     org.bukkit.block.BlockFace.WEST, org.bukkit.block.BlockFace.EAST)) {
                 for (int dy : new int[]{0, -1, 1}) {
+                    if (!EstatesPlugin.owns(new Location(sw, sign.x() + face.getModX(), sign.y(), sign.z() + face.getModZ()))) continue;
                     Location at = safe(sw, sign.x() + face.getModX(), sign.y() + dy, sign.z() + face.getModZ());
                     if (at != null) {
                         at.setDirection(new org.bukkit.util.Vector(-face.getModX(), 0, -face.getModZ()));
@@ -298,6 +310,7 @@ final class MarketMenu implements InventoryHolder {
         for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
             int x = cx + dx, z = cz + dz;
             if (x < plot.minX || x > plot.maxX || z < plot.minZ || z > plot.maxZ) continue;
+            if (!EstatesPlugin.owns(new Location(world, x, bottom, z))) continue;
             int top = Math.min(Math.min(plot.maxY - 1, world.getMaxHeight() - 2), world.getHighestBlockYAt(x, z) + 1);
             for (int y = top; y >= bottom; y--) {
                 Location at = safe(world, x, y, z);
@@ -328,7 +341,7 @@ final class MarketMenu implements InventoryHolder {
             BiConsumer<Player, ClickType> action = menu.actions.get(event.getSlot());
             ClickType click = event.getClick();
             // after the click event: actions open other inventories or dialogs
-            if (action != null) Bukkit.getScheduler().runTask(plugin.owner(), () -> { if (player.isOnline()) action.accept(player, click); });
+            if (action != null) EstatesPlugin.nextTick(plugin, player, () -> { if (player.isOnline()) action.accept(player, click); });
         }
 
         @EventHandler

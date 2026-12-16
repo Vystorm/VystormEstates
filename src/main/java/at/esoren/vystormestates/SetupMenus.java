@@ -36,7 +36,12 @@ final class SetupMenus {
 
     record Stat(String label, String value) {}
     record Settings(String name, List<Stat> stats, boolean owned, boolean rent, boolean renew, boolean greeting, boolean offered,
-                    boolean members, boolean border, boolean teleport, boolean renewOn) {}
+                    boolean members, boolean border, boolean teleport, boolean renewOn, boolean giveBack) {
+        Settings(String name, List<Stat> stats, boolean owned, boolean rent, boolean renew, boolean greeting, boolean offered,
+                 boolean members, boolean border, boolean teleport, boolean renewOn) {
+            this(name, stats, owned, rent, renew, greeting, offered, members, border, teleport, renewOn, false);
+        }
+    }
     record HubRow(String key, String name, PlotLooks.State state, String line, boolean offer) {}
     record Hub(List<HubRow> rows, String selected, Object map, boolean teleport, boolean market, boolean mine, int radius) {}
     record AdminRow(String key, String name, PlotLooks.State state, String line) {}
@@ -46,9 +51,9 @@ final class SetupMenus {
 
     private final EstatesPlugin plugin;
     private Panels panels;
-    private final Map<UUID, Plot> settingsTarget = new HashMap<>();
-    private final Map<UUID, String> hubSelected = new HashMap<>(), adminSelected = new HashMap<>(), proposalSelected = new HashMap<>();
-    private final Map<UUID, Integer> adminPages = new HashMap<>();
+    private final Map<UUID, Plot> settingsTarget = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, String> hubSelected = java.util.Collections.synchronizedMap(new HashMap<>()), adminSelected = java.util.Collections.synchronizedMap(new HashMap<>()), proposalSelected = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, Integer> adminPages = java.util.Collections.synchronizedMap(new HashMap<>());
 
     SetupMenus(EstatesPlugin plugin) { this.plugin = plugin; }
 
@@ -118,9 +123,14 @@ final class SetupMenus {
         }
         stats.add(new Stat(text(p, "panel.members"), Integer.toString(plot.members.size())));
         stats.add(new Stat(text(p, "setup.menu-signs"), Integer.toString(plot.signs.size())));
+        long frees = plugin.freesAt(plot);
+        if (frees > 0) stats.add(new Stat(text(p, "setup.menu-frees"), plugin.deadline(p, frees)));
+        if (plot.mayGiveBack())
+            stats.add(new Stat(text(p, "setup.menu-freed"), text(p, "setup.menu-freed-value", "player", plot.formerOwnerName, "date", plugin.date(plot.freedAt))));
         return new Settings(plot.name, stats, plot.owned(), plot.mode == Plot.Mode.RENT, plot.autoRenew, plot.greeting != null, plot.resalePrice > 0,
                 EstatesPlugin.enabled(plugin, Feature.MEMBERS), EstatesPlugin.enabled(plugin, Feature.BORDER),
-                EstatesPlugin.enabled(plugin, Feature.TELEPORT) && p.hasPermission("vystormestates.teleport"), EstatesPlugin.enabled(plugin, Feature.AUTO_RENEW));
+                EstatesPlugin.enabled(plugin, Feature.TELEPORT) && p.hasPermission("vystormestates.teleport"), EstatesPlugin.enabled(plugin, Feature.AUTO_RENEW),
+                plot.mayGiveBack());
     }
 
     Panel renderSettings(PanelContext ctx) {
@@ -140,6 +150,7 @@ final class SetupMenus {
                 PlotPanel.button(ctx, "terms", "setup.btn-terms", Material.CLOCK, actions, true).disabled(s.owned() || !s.rent())));
         Ui.Section owner = Ui.section(ctx.text("setup.menu-section-owner"));
         Ui.Box ownerButtons = Ui.row().gap(4).wrap().child(PlotPanel.button(ctx, "owner", "setup.btn-owner", Material.NAME_TAG, actions, true));
+        if (s.giveBack()) ownerButtons.child(PlotPanel.button(ctx, "giveback", "setup.btn-give-back", Material.TOTEM_OF_UNDYING, actions, true).primary());
         if (s.owned()) {
             ownerButtons.child(PlotPanel.button(ctx, "free", "setup.btn-free", Material.BARRIER, actions, true).danger());
             if (s.members()) ownerButtons.child(PlotPanel.button(ctx, "members", "setup.btn-members", Material.PLAYER_HEAD, actions, true));
@@ -175,6 +186,7 @@ final class SetupMenus {
                 termsDialog(p, plot);
             }
             case "owner" -> ownerDialog(p, plot);
+            case "giveback" -> { if (!plugin.giveBack(p, plot)) return Result.error(text(p, "denied")); }
             case "free" -> plugin.adminCommand(p, "reset", new String[] {"reset", plot.name});
             case "members" -> { if (!plot.owned() || !plugin.openPlotPanel(p, plot, true)) PlotMenu.members(plugin, p, plot); }
             case "renew" -> {
@@ -245,6 +257,7 @@ final class SetupMenus {
                 x -> { run.accept("mode"); settingsChest(p, plot); });
         if (!s.owned() && s.rent()) chest.set(12, Material.REPEATER, component(p, "setup.btn-terms"), List.of(), x -> run.accept("terms"));
         chest.set(14, Material.NAME_TAG, component(p, "setup.btn-owner"), List.of(), x -> run.accept("owner"));
+        if (s.giveBack()) chest.set(13, Material.TOTEM_OF_UNDYING, component(p, "setup.btn-give-back"), List.of(), x -> { run.accept("giveback"); settingsChest(p, plot); });
         if (s.owned()) chest.set(15, Material.BARRIER, component(p, "setup.btn-free"), List.of(), x -> run.accept("free"));
         if (s.owned() && s.members()) chest.set(16, Material.PLAYER_HEAD, component(p, "setup.btn-members"), List.of(), x -> run.accept("members"));
         if (s.owned() && s.rent() && s.renewOn())

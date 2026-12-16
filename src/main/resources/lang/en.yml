@@ -648,6 +648,8 @@ panel:
   buy-confirm: "Continue with {name} for {price}?"
 feature-off: "<red>This feature is switched off on this server."
 switches:
+  hoppers: "Hoppers outside a plot cannot empty its chests"
+  mob-grief: "Endermen, withers and ravagers leave plot blocks alone"
   setup-bar: "Set-up hotbar for admins: corners, price, sign, rent or buy, undo (/estates createbar)"
   hub: "Bare /estates opens a map and list of the plots around you with teleport"
   admin-menu: "Admin menu with all plots and their settings (/estates admin)"
@@ -703,6 +705,8 @@ placeholder:
   plots_total: "All plots"
   plots_free: "Plots nobody owns"
 switch-names:
+  hoppers: "Hopper protection"
+  mob-grief: "Mob griefing protection"
   setup-bar: "Set-up bar"
   hub: "Plot hub"
   admin-menu: "Admin menu"
@@ -874,6 +878,11 @@ bid-buy-terms: "The winning bid buys the plot outright."
 duration-fallback: "Invalid durations and active fallback values: {keys}"
 
 setup:
+  menu-frees: "Freed for inactivity on"
+  menu-freed: "Freed for inactivity"
+  menu-freed-value: "{date}, owner was {player}"
+  btn-give-back: "Give back"
+  given-back: "<green>{name} belongs to {player} again, with the former members."
   tool-corner-one: "<green>Corner 1"
   tool-corner-two: "<aqua>Corner 2"
   tool-price: "<gold>Price"

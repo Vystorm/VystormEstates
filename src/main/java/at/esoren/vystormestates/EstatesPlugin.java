@@ -96,17 +96,63 @@ public final class EstatesPlugin implements Listener {
     private Plots plots;
     private Auctions auctions;
     private Money economy;
-    private final Map<UUID, Corner[]> selections = new HashMap<>();
+    private final Map<UUID, Corner[]> selections = java.util.Collections.synchronizedMap(new HashMap<>());
     private long freeInactiveAfter;
-    private boolean protectUnowned = true, protectExplosions = true, protectFluids = true;
+    private boolean protectUnowned = true, protectExplosions = true, protectFluids = true, protectHoppers = true, protectMobGrief = true;
     private double refundFraction = 0.5, sellFraction = 0.5;
     private int defaultLimit = 3;
     private long warnBefore = 86_400_000L;
     private String dateFormat = "dd.MM. HH:mm";
     private PlotSnapshot snapshots;
-    private final java.util.LinkedList<PlotSnapshot.Restore> restores = new java.util.LinkedList<>();
-    private final Map<String, PlotSnapshot.Restore> restoring = new HashMap<>();
+    // started from commands on any thread, stepped by the global clock (Folia): concurrent
+    private final java.util.concurrent.ConcurrentLinkedDeque<PlotSnapshot.Restore> restores = new java.util.concurrent.ConcurrentLinkedDeque<>();
+    private final Map<String, PlotSnapshot.Restore> restoring = new java.util.concurrent.ConcurrentHashMap<>();
     private Vystorm.vystorm_core.schedule.TaskGroup tasks;
+
+    Vystorm.vystorm_core.schedule.TaskGroup tasks() { return tasks; }
+
+    // ------------------------------------------------------------------ threads (Folia: one thread per region)
+
+    /** Work about a player or entity on its thread: inline when already there (always on Paper); inline without tasks (tests). */
+    static boolean onThread(EstatesPlugin plugin, Entity entity, Runnable work) {
+        var group = plugin == null ? null : plugin.tasks;
+        if (group == null) { work.run(); return true; }
+        return group.runFor(entity, work);
+    }
+
+    /** Work for a player one tick later on his thread (menus open after the click event); inline without tasks (tests). */
+    static void nextTick(EstatesPlugin plugin, Player player, Runnable work) {
+        var group = plugin == null ? null : plugin.tasks;
+        if (group == null) { work.run(); return; }
+        group.entity(player, work);
+    }
+
+    /** Whether this thread may touch the place: always on Paper, on Folia only the thread of its region. */
+    static boolean owns(Location at) { return !Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded() || Vystorm.vystorm_core.schedule.TaskGroup.owns(at); }
+
+    /** Work about a place on the thread that owns it (Folia), else right here. */
+    static void atPlace(EstatesPlugin plugin, Location at, Runnable work) {
+        var group = plugin == null ? null : plugin.tasks;
+        if (group == null || at == null || owns(at)) work.run();
+        else group.region(at, work);
+    }
+
+    /** Every online player, on Folia each on his own thread (not while disabling: players cannot be touched then). */
+    static void eachPlayer(EstatesPlugin plugin, java.util.function.Consumer<Player> work) {
+        var group = plugin == null ? null : plugin.tasks;
+        if (group != null && Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded()) {
+            if (plugin.isEnabled()) group.eachPlayer(work);
+            return;
+        }
+        for (Player player : List.copyOf(Bukkit.getOnlinePlayers())) work.accept(player);
+    }
+
+    /** A player's command from a menu button, through Core (on his own thread on Folia). */
+    static void command(EstatesPlugin plugin, Player player, String command) {
+        var group = plugin == null ? null : plugin.tasks;
+        if (group == null) player.performCommand(command);
+        else group.command(player, command);
+    }
     private boolean restoreOnFree = true, enterMessages = true, greetingsOn = true;
     private int greetingMax = 64;
     private long guestMaxDuration = 604_800_000L;
@@ -119,7 +165,7 @@ public final class EstatesPlugin implements Listener {
     private Market.Sort marketSort = Market.Sort.PRICE;
     private boolean marketDistance = true, marketEnterButton = false;
     /** Player → plot they last got the market chat button for, and when (no repeat for 10 minutes). */
-    private final Map<UUID, Map<String, Long>> enterButtons = new HashMap<>();
+    private final Map<UUID, Map<String, Long>> enterButtons = new java.util.concurrent.ConcurrentHashMap<>();
 
     public void onDisable() {
         if (setupBar != null) setupBar.restoreAll(); // every builder gets the real inventory back first
@@ -136,7 +182,7 @@ public final class EstatesPlugin implements Listener {
     }
 
     /** Minimum Vystorm Core: placeholders through api.placeholders(). */
-    static final String MIN_CORE = "0.65.0";
+    static final String MIN_CORE = "0.88.0";
     /** Every feature switch as read in load(); null (= all on) until the first load and in tests that build the plugin by hand. */
     private Feature.Switches switches;
 
@@ -353,6 +399,8 @@ public final class EstatesPlugin implements Listener {
         protectUnowned = enabled(this, Feature.UNOWNED);
         protectExplosions = enabled(this, Feature.EXPLOSIONS);
         protectFluids = enabled(this, Feature.FLUIDS);
+        protectHoppers = enabled(this, Feature.HOPPERS);
+        protectMobGrief = enabled(this, Feature.MOB_GRIEF);
         refundFraction = Math.clamp(finiteConfig("refund.leave-rent", 0.5), 0, 1);
         sellFraction = Math.clamp(finiteConfig("refund.sell-bought", 0.5), 0, 1);
         defaultLimit = Math.max(0, getConfig().getInt("plots-per-player", 3));
@@ -708,7 +756,7 @@ public final class EstatesPlugin implements Listener {
     private record CachedRegion(RegionKey key, Vystorm.vystorm_core.region.Region region) {}
 
     /** Plot name (lower case) → its last built region; building thousands of regions on every save was slow. */
-    private final Map<String, CachedRegion> regionCache = new HashMap<>();
+    private final Map<String, CachedRegion> regionCache = new java.util.concurrent.ConcurrentHashMap<>();
 
     private void syncRegions() {
         if (!enabled(this, Feature.REGIONS)) {
@@ -864,7 +912,12 @@ public final class EstatesPlugin implements Listener {
     }
 
     private void updateSigns(Plot plot) {
-        for (Plot.SignAt at : List.copyOf(plot.signs)) updateSign(plot, at);
+        // each sign on the thread of its place (Folia); on Paper right here
+        for (Plot.SignAt at : List.copyOf(plot.signs)) {
+            World world = Bukkit.getWorld(at.world());
+            if (world == null) continue;
+            atPlace(this, new Location(world, at.x(), at.y(), at.z()), () -> updateSign(plot, at));
+        }
     }
 
     private void updateSign(Plot plot, Plot.SignAt at) {
@@ -906,7 +959,7 @@ public final class EstatesPlugin implements Listener {
             plots.previouslyWaxed.add(at);
         plots.link(plot, at);
         save();
-        Bukkit.getScheduler().runTask(owner(), () -> updateSigns(plot));
+        nextTick(this, player, () -> updateSigns(plot));
         lang.send(player, "sign-linked", "name", plot.name);
     }
 
@@ -938,7 +991,7 @@ public final class EstatesPlugin implements Listener {
 
     // ------------------------------------------------------------------ market
 
-    private final Map<UUID, Object> signDialogs = new HashMap<>();
+    private final Map<UUID, Object> signDialogs = java.util.Collections.synchronizedMap(new HashMap<>());
 
     private void confirmSign(Player player, Plot plot, boolean extending) {
         UUID viewer = player.getUniqueId();
@@ -1328,7 +1381,7 @@ public final class EstatesPlugin implements Listener {
 
     private void info(CommandSender to, Plot plot) {
         List<String> names = new ArrayList<>();
-        for (UUID member : plot.members) {
+        for (UUID member : List.copyOf(plot.members)) {
             String name = Bukkit.getOfflinePlayer(member).getName();
             names.add(name == null ? member.toString().substring(0, 8) : name);
         }
@@ -1353,6 +1406,7 @@ public final class EstatesPlugin implements Listener {
         settleAuctions(now);
         boolean changed = false;
         for (Plot plot : plots.all()) {
+            if (plot.owned() && plot.formerOwner != null) { plot.forgetFormer(); changed = true; }
             if (plot.pendingRestore && enabled(this, Feature.SNAPSHOTS) && !restoring.containsKey(plot.name.toLowerCase(Locale.ROOT))) restore(plot, null);
             if (plot.expireGuests(now)) changed = true;
             if (plot.expired(now)) {
@@ -1394,8 +1448,12 @@ public final class EstatesPlugin implements Listener {
                 if (now < plot.inactivityWarning) continue;
                 tell(plot.owner, "inactive-receipt", "name", plot.name, "until", date(now));
                 getLogger().info("Plot " + plot.name + " of " + plot.ownerName + " is free again: nobody of owner and members was online for "
-                        + Durations.format(freeInactiveAfter) + ".");
+                        + Durations.format(freeInactiveAfter) + ". An admin can give it back in /estates admin.");
+                UUID formerOwner = plot.owner;
+                String formerName = plot.ownerName;
+                List<UUID> formerMembers = new ArrayList<>(plot.members);
                 free(plot);
+                plot.remember(formerOwner, formerName, formerMembers, now);
                 changed = true;
             } else if (plot.inactivityWarning != 0) {
                 plot.inactivityWarning = 0;
@@ -1411,8 +1469,30 @@ public final class EstatesPlugin implements Listener {
         if (changed) save();
     }
 
+    /** When an inactive owner's plot is freed, 0 when it is not (off, unknown, online); for the admin menu. */
+    long freesAt(Plot plot) {
+        if (!plot.owned() || freeInactiveAfter <= 0 || !enabled(this, Feature.INACTIVE)) return 0;
+        long seen = lastSeen(plot);
+        return seen <= 0 ? 0 : Math.max(seen + freeInactiveAfter, plot.inactivityWarning);
+    }
+
+    /** Admin button: the plot freed for inactivity goes back to its former owner and members. */
+    boolean giveBack(CommandSender admin, Plot plot) {
+        if (!admin.hasPermission("vystormestates.admin") || plots.named(plot.name) != plot || !plot.mayGiveBack()) { lang.send(admin, "denied"); return false; }
+        if (plot.pendingRestore || restoring.containsKey(plot.name.toLowerCase(Locale.ROOT)) || auctions != null && auctions.running(plot.name)) {
+            lang.send(admin, "restoring", "name", plot.name);
+            return false;
+        }
+        String former = plot.formerOwnerName;
+        plot.giveBack(System.currentTimeMillis());
+        plotChanged(plot);
+        lang.send(admin, "setup.given-back", "player", former, "name", plot.name);
+        getLogger().info("Plot " + plot.name + " was given back to " + former + " by " + admin.getName() + ".");
+        return true;
+    }
+
     /** Latest time the owner or a member was online (now when one of them is), 0 when unknown. */
-    private long lastSeen(Plot plot) {
+    long lastSeen(Plot plot) {
         if (freeInactiveAfter <= 0) return 0;
         long latest = 0;
         List<UUID> people = new ArrayList<>(plot.members);
@@ -1462,7 +1542,7 @@ public final class EstatesPlugin implements Listener {
         updateSigns(plot);
     }
 
-    private final Map<String, CommandSender> restoreReports = new HashMap<>();
+    private final Map<String, CommandSender> restoreReports = new java.util.concurrent.ConcurrentHashMap<>();
 
     private void restore(Plot plot, CommandSender report) {
         if (!plot.pendingRestore) {
@@ -1516,18 +1596,37 @@ public final class EstatesPlugin implements Listener {
         java.util.concurrent.ExecutorService writer = snapshotWriter;
         boolean[] failed = {false};
         org.bukkit.scheduler.BukkitTask[] task = new org.bukkit.scheduler.BukkitTask[1];
+        // Folia: the global clock hands one chunk at a time to the thread of its region; on Paper several per tick here
+        boolean folia = Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded();
+        java.util.concurrent.atomic.AtomicLong busySince = new java.util.concurrent.atomic.AtomicLong();
         task[0] = tasks.timer(1L, 1L, () -> {
             if (Bukkit.getWorld(capture.world().getName()) != capture.world()) { task[0].cancel(); lang.send(sender, "failed"); return; }
+            if (!folia) { copySnapshotStep(name, storageKey, capture, sender, writer, failed, task[0], SNAPSHOT_CHUNKS_PER_TICK); return; }
+            if (busySince.get() != 0) return;
+            int[] next = capture.nextChunk();
+            if (next == null) return;
+            busySince.set(System.currentTimeMillis());
+            tasks.region(capture.world(), next[0], next[1], () -> {
+                try { copySnapshotStep(name, storageKey, capture, sender, writer, failed, task[0], 1); }
+                finally { busySince.set(0); }
+            });
+        });
+    }
+
+    /** Copies the next {@code perStep} chunks of a snapshot (on the thread that owns them) and hands them to the writer. */
+    private void copySnapshotStep(String name, String storageKey, PlotSnapshot.Capture capture, CommandSender sender,
+                                  java.util.concurrent.ExecutorService writer, boolean[] failed, org.bukkit.scheduler.BukkitTask task, int perStep) {
+        {
             List<org.bukkit.ChunkSnapshot> chunks;
-            try { chunks = capture.copy(SNAPSHOT_CHUNKS_PER_TICK); }
+            try { chunks = capture.copy(perStep); }
             catch (RuntimeException failure) {
-                task[0].cancel();
+                task.cancel();
                 getLogger().log(Level.WARNING, "Could not capture " + name, failure);
                 lang.send(sender, "failed");
                 return;
             }
             boolean last = capture.copied();
-            if (last) task[0].cancel();
+            if (last) task.cancel();
             try {
                 writer.execute(() -> {
                     try { if (!failed[0]) for (var chunk : chunks) capture.read(chunk); }
@@ -1546,15 +1645,15 @@ public final class EstatesPlugin implements Listener {
                                 writer.execute(() -> writeSnapshot(name, storageKey, capture, sender));
                         };
                         if (sender instanceof Player player)
-                            confirm(player, "qol-admin", "snapshot-omissions", save, "name", name, "count", capture.omissions);
+                            nextTick(this, player, () -> confirm(player, "qol-admin", "snapshot-omissions", save, "name", name, "count", capture.omissions));
                         else {
                             lang.send(sender, "snapshot-omissions", "name", name, "count", capture.omissions);
                             save.run();
                         }
                     });
                 });
-            } catch (java.util.concurrent.RejectedExecutionException stopping) { task[0].cancel(); }
-        });
+            } catch (java.util.concurrent.RejectedExecutionException stopping) { task.cancel(); }
+        }
     }
 
     private void writeSnapshot(String name, String storageKey, PlotSnapshot.Capture capture, CommandSender sender) {
@@ -1572,9 +1671,31 @@ public final class EstatesPlugin implements Listener {
         try { tasks.now(action); } catch (RuntimeException stopping) { getLogger().fine("Reply dropped while stopping: " + stopping); }
     }
 
+    /** Folia: when the region thread took the current rebuild step (0 = none running). */
+    private final java.util.concurrent.atomic.AtomicLong restoreBusy = new java.util.concurrent.atomic.AtomicLong();
+
     private void restoreStep() {
         if (storageProblem != null || restores.isEmpty() || !enabled(this, Feature.SNAPSHOTS)) return; // a running restore pauses while snapshots are off
-        PlotSnapshot.Restore job = restores.getFirst();
+        PlotSnapshot.Restore job = restores.peekFirst();
+        if (job == null) return;
+        if (Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded()) {
+            // Folia: the global clock hands the next blocks to the thread of their region; one step at a time
+            if (restoreBusy.get() != 0) return;
+            Location next = job.worldAvailable() ? job.nextLocation() : null;
+            if (next == null) { finishRestore(job, !job.worldAvailable()); return; }
+            restoreBusy.set(System.currentTimeMillis());
+            tasks.region(next, () -> {
+                boolean done, failed = false;
+                try { done = job.step(restoreBlocksPerTick, EstatesPlugin::owns); }
+                catch (RuntimeException failure) {
+                    getLogger().log(Level.WARNING, "Rebuild interrupted, will retry", failure);
+                    done = failed = true;
+                }
+                restoreBusy.set(0);
+                if (done) { boolean unloaded = failed; onServerThread(() -> finishRestore(job, unloaded)); }
+            });
+            return;
+        }
         boolean unloaded = !job.worldAvailable();
         try {
             if (!unloaded && !job.step(restoreBlocksPerTick)) return;
@@ -1582,6 +1703,12 @@ public final class EstatesPlugin implements Listener {
             getLogger().log(Level.WARNING, "Rebuild interrupted, will retry", failure);
             unloaded = true;
         }
+        finishRestore(job, unloaded);
+    }
+
+    /** A rebuild ended (or its world is gone): the plot is told, saved and its signs updated. */
+    private void finishRestore(PlotSnapshot.Restore job, boolean unloaded) {
+        if (restores.peekFirst() != job) return;
         restores.removeFirst();
         String name = restoring.entrySet().stream().filter(e -> e.getValue() == job).map(Map.Entry::getKey).findFirst().orElse(null);
         if (name == null) return;
@@ -1616,7 +1743,7 @@ public final class EstatesPlugin implements Listener {
         if (plot != null) showBorder(player, plot);
     }
 
-    private final Map<UUID, org.bukkit.scheduler.BukkitTask> borders = new HashMap<>();
+    private final Map<UUID, org.bukkit.scheduler.BukkitTask> borders = new java.util.concurrent.ConcurrentHashMap<>();
 
     void showBorder(Player player, Plot plot) {
         if (off(player, Feature.BORDER)) return;
@@ -1637,7 +1764,7 @@ public final class EstatesPlugin implements Listener {
         org.bukkit.Particle.DustOptions dust = new org.bukkit.Particle.DustOptions(plot.owned() ? org.bukkit.Color.fromRGB(0xE3B04B) : org.bukkit.Color.fromRGB(0x3A7D44), 1.4f);
         int[] runs = {0};
         org.bukkit.scheduler.BukkitTask[] handle = new org.bukkit.scheduler.BukkitTask[1];
-        handle[0] = tasks.timer(0L, 10L, () -> {
+        handle[0] = tasks.entityTimer(player, 0L, 10L, () -> {
             if (!player.isOnline() || !plot.world.equals(player.getWorld().getName()) || runs[0]++ >= 20) {
                 handle[0].cancel();
                 borders.remove(player.getUniqueId(), handle[0]);
@@ -1660,7 +1787,7 @@ public final class EstatesPlugin implements Listener {
         Location at = player.getLocation();
         if (flags != EstateFlags.NONE && !inside(plot, at)) {
             // Core can fire the entry from a move or teleport before Bukkit updates the player's location.
-            Bukkit.getScheduler().runTask(owner(), () -> {
+            nextTick(this, player, () -> {
                 Location arrived = player.getLocation();
                 if (player.isOnline() && plots.named(plot.name) == plot && inside(plot, arrived))
                     showEntry(player, plot, arrived);
@@ -1726,7 +1853,7 @@ public final class EstatesPlugin implements Listener {
     private AutoMode autoMode;
     private PlotWorldLooks looks;
     /** Player → last teleport through the hub, for {@code hub.teleport-cooldown}. */
-    private final Map<UUID, Long> hubTeleports = new HashMap<>();
+    private final Map<UUID, Long> hubTeleports = java.util.Collections.synchronizedMap(new HashMap<>());
 
     SetupBar setupBar() { return setupBar; }
     SetupMenus setupMenus() { return setupMenus; }
@@ -1743,7 +1870,8 @@ public final class EstatesPlugin implements Listener {
         setupBar = new SetupBar(this);
         setupBar.register(core.priority().stages());
         getServer().getPluginManager().registerEvents(new SetupChest.Clicks(this), owner());
-        for (World world : Bukkit.getWorlds()) {
+        // left-behind holograms: a scan of every world is not allowed on Folia (they are not saved, so only a crash leaves one)
+        if (!Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded()) for (World world : Bukkit.getWorlds()) {
             try { looks.sweep(world); } catch (RuntimeException | LinkageError unsupported) { getLogger().fine("Hologram sweep skipped: " + unsupported); }
         }
         tasks.timer(20L, 20L, setupBar::tick);
@@ -1753,7 +1881,7 @@ public final class EstatesPlugin implements Listener {
 
     boolean nameInUse(String name) { return plots.nameInUse(name); }
 
-    Plot plotAt(Location at) { return at.getWorld() == null ? null : plots.at(at.getWorld().getName(), at.getBlockX(), at.getBlockY(), at.getBlockZ()); }
+    Plot plotAt(Location at) { return at == null || at.getWorld() == null ? null : plots.at(at.getWorld().getName(), at.getBlockX(), at.getBlockY(), at.getBlockZ()); }
 
     Plot overlapping(Plot candidate) { return plots.overlapping(candidate); }
 
@@ -1860,15 +1988,21 @@ public final class EstatesPlugin implements Listener {
             lang.send(player, "setup.hub-cooldown", "left", Durations.format(cooldown - (now - last)));
             return;
         }
-        MarketMenu.Landing landing = MarketMenu.landing(plot);
-        Location target = landing != null ? landing.location() : centre(plot);
-        if (target == null) { lang.send(player, "no-landing", "name", plot.name); return; }
         hubTeleports.put(player.getUniqueId(), now);
-        core.compat().platform().teleportAsync(player, target).whenComplete((ok, failure) -> onServerThread(() -> {
-            if (!player.isOnline()) return;
-            if (failure != null || !Boolean.TRUE.equals(ok)) { hubTeleports.remove(player.getUniqueId(), now); lang.send(player, "failed"); }
-            else lang.send(player, "plot-teleported", "name", plot.name);
-        }));
+        // the landing is looked up on the thread of the plot's place (Folia), the reply comes on the player's thread
+        atPlace(this, MarketMenu.middle(plot), () -> {
+            MarketMenu.Landing landing = MarketMenu.landing(plot);
+            Location target = landing != null ? landing.location() : centre(plot);
+            if (target == null) { hubTeleports.remove(player.getUniqueId(), now); lang.send(player, "no-landing", "name", plot.name); return; }
+            core.compat().platform().teleportAsync(player, target).whenComplete((ok, failure) -> {
+                if (failure != null || !Boolean.TRUE.equals(ok)) hubTeleports.remove(player.getUniqueId(), now);
+                nextTick(this, player, () -> {
+                    if (!player.isOnline()) return;
+                    if (failure != null || !Boolean.TRUE.equals(ok)) lang.send(player, "failed");
+                    else lang.send(player, "plot-teleported", "name", plot.name);
+                });
+            });
+        });
     }
 
     long teleportCooldown() {
@@ -1882,7 +2016,8 @@ public final class EstatesPlugin implements Listener {
         World world = Bukkit.getWorld(plot.world);
         if (world == null) return null;
         int x = (plot.minX + plot.maxX) / 2, z = (plot.minZ + plot.maxZ) / 2;
-        int y = world.getHighestBlockYAt(x, z, org.bukkit.HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1;
+        // Folia: a column of another region is not read; the top of the plot is the fallback
+        int y = owns(new Location(world, x, 0, z)) ? world.getHighestBlockYAt(x, z, org.bukkit.HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1 : plot.maxY;
         if (y < plot.minY || y > plot.maxY) y = Math.clamp(y, plot.minY + 1, Math.max(plot.minY + 1, plot.maxY - 1));
         return new Location(world, x + 0.5, y, z + 0.5, 0, 0);
     }
@@ -1937,6 +2072,11 @@ public final class EstatesPlugin implements Listener {
         stages.handle(owner(), EntityExplodeEvent.class, EventStage.PROTECT, this::onEntityExplode);
         stages.handle(owner(), BlockExplodeEvent.class, EventStage.PROTECT, this::onBlockExplode);
         stages.handle(owner(), BlockFromToEvent.class, EventStage.PROTECT, this::onFlow);
+        stages.handle(owner(), org.bukkit.event.inventory.InventoryMoveItemEvent.class, EventStage.PROTECT, this::onItemMove);
+        stages.handle(owner(), org.bukkit.event.entity.EntityChangeBlockEvent.class, EventStage.PROTECT, this::onEntityChangeBlock);
+        stages.handle(owner(), org.bukkit.event.player.PlayerFishEvent.class, EventStage.PROTECT, this::onFish);
+        stages.handle(owner(), org.bukkit.event.entity.EntityDamageEvent.class, EventStage.PROTECT, this::onBlastDamage);
+        stages.handle(owner(), org.bukkit.event.hanging.HangingBreakEvent.class, EventStage.PROTECT, this::onHangingBlast);
         stages.handle(owner(), BlockPistonExtendEvent.class, EventStage.PROTECT, this::onPistonExtend);
         stages.handle(owner(), BlockPistonRetractEvent.class, EventStage.PROTECT, this::onPistonRetract);
     }
@@ -2042,12 +2182,12 @@ public final class EstatesPlugin implements Listener {
     }
 
     /** Stage PROTECT, registered in {@link #handleSharedEvents}. */
-    private final java.util.Set<UUID> closingInventories = new java.util.HashSet<>();
+    private final java.util.Set<UUID> closingInventories = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
 
     private void closeDenied(Player player, org.bukkit.inventory.Inventory inventory) {
         if (!closingInventories.add(player.getUniqueId())) return;
         lang.send(player, "container-revoked");
-        onServerThread(() -> {
+        nextTick(this, player, () -> {
             closingInventories.remove(player.getUniqueId());
             if (player.isOnline() && inventory.getViewers().contains(player)) player.closeInventory();
         });
@@ -2118,6 +2258,68 @@ public final class EstatesPlugin implements Listener {
     /** Stage PROTECT, registered in {@link #handleSharedEvents}. */
     public void onBlockExplode(BlockExplodeEvent event) {
         if (protectExplosions) event.blockList().removeIf(block -> plots.at(block.getWorld().getName(), block.getX(), block.getY(), block.getZ()) != null);
+    }
+
+    /** A plot that protects its blocks: owned, or unowned while unowned plots are protected. */
+    private boolean guarded(Plot plot) {
+        return plot != null && (plot.owned() || protectUnowned) && enabled(this, Feature.PROTECTION);
+    }
+
+    /**
+     * Stage PROTECT, registered in {@link #handleSharedEvents}: a hopper or hopper minecart outside a plot (or in
+     * another plot) cannot pull items out of a container inside it; a hopper inside may still push items out. Reads only the inventories' locations (no block
+     * state copies), so busy hopper lines stay cheap; pushing items into a plot stays allowed.
+     */
+    public void onItemMove(org.bukkit.event.inventory.InventoryMoveItemEvent event) {
+        if (!protectHoppers || event.getInitiator() != event.getDestination()) return; // pushing out of a plot is the owner's own hopper
+        Plot source = plotAt(event.getSource().getLocation());
+        if (source == null || !guarded(source)) return;
+        if (plotAt(event.getDestination().getLocation()) != source) event.setCancelled(true);
+    }
+
+    private static boolean griefer(Entity entity) {
+        return entity instanceof org.bukkit.entity.Enderman || entity instanceof org.bukkit.entity.Wither || entity instanceof org.bukkit.entity.Ravager
+                || entity instanceof org.bukkit.entity.EnderDragon || entity instanceof org.bukkit.entity.Zombie;
+    }
+
+    /**
+     * Stage PROTECT, registered in {@link #handleSharedEvents}: endermen, withers, ravagers, the dragon and zombies
+     * breaking doors change no blocks inside plots; a player's projectile (decorated pots, chorus flowers, candles)
+     * needs the build right there. Sheep, rabbits and falling sand keep their vanilla behaviour.
+     */
+    public void onEntityChangeBlock(org.bukkit.event.entity.EntityChangeBlockEvent event) {
+        Entity entity = event.getEntity();
+        Block block = event.getBlock();
+        if (entity instanceof Projectile && playerBehind(entity) instanceof Player shooter) {
+            if (!allowed(shooter, block)) event.setCancelled(true);
+            return;
+        }
+        if (protectMobGrief && griefer(entity) && guarded(plots.at(block.getWorld().getName(), block.getX(), block.getY(), block.getZ())))
+            event.setCancelled(true);
+    }
+
+    /** Stage PROTECT, registered in {@link #handleSharedEvents}: a fishing rod cannot pull animals, stands or vehicles out of a plot. */
+    public void onFish(org.bukkit.event.player.PlayerFishEvent event) {
+        Entity caught = event.getCaught();
+        if (event.getState() != org.bukkit.event.player.PlayerFishEvent.State.CAUGHT_ENTITY || caught == null || caught instanceof Player || !decoration(caught)) return;
+        if (!allowed(event.getPlayer(), caught.getLocation().getBlock())) { event.setCancelled(true); deny(event.getPlayer()); }
+    }
+
+    private static boolean blast(org.bukkit.event.entity.EntityDamageEvent.DamageCause cause) {
+        return cause == org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_EXPLOSION || cause == org.bukkit.event.entity.EntityDamageEvent.DamageCause.BLOCK_EXPLOSION;
+    }
+
+    /** Stage PROTECT, registered in {@link #handleSharedEvents}: blasts (creepers, TNT, beds, anchors) leave armour stands and item frames in plots alone. */
+    public void onBlastDamage(org.bukkit.event.entity.EntityDamageEvent event) {
+        Entity entity = event.getEntity();
+        if (!protectExplosions || !blast(event.getCause()) || !(entity instanceof org.bukkit.entity.ArmorStand || entity instanceof org.bukkit.entity.Hanging)) return;
+        if (guarded(plotAt(entity.getLocation()))) event.setCancelled(true);
+    }
+
+    /** Stage PROTECT, registered in {@link #handleSharedEvents}: also blasts without an entity behind them (beds, respawn anchors). */
+    public void onHangingBlast(org.bukkit.event.hanging.HangingBreakEvent event) {
+        if (protectExplosions && event.getCause() == org.bukkit.event.hanging.HangingBreakEvent.RemoveCause.EXPLOSION && guarded(plotAt(event.getEntity().getLocation())))
+            event.setCancelled(true);
     }
 
     /** Different plot (or plot vs. outside) on both sides → blocked. */
@@ -2396,7 +2598,7 @@ public final class EstatesPlugin implements Listener {
         Long old = plot.guests.get(guest);
         if (old != null && now + millis < old) {
             long proposed = now + millis;
-            onServerThread(() -> confirm(player, "guest-duration-label", "guest-shorten", () -> {
+            nextTick(this, player, () -> confirm(player, "guest-duration-label", "guest-shorten", () -> {
                 long remaining = proposed - System.currentTimeMillis();
                 if (mayManageGuests(player, plot) && plotNamed(plot.name) == plot && old.equals(plot.guests.get(guest)) && remaining > 0)
                     applyGuest(player, plot, guest, guestName, System.currentTimeMillis(), remaining);
@@ -2454,7 +2656,7 @@ public final class EstatesPlugin implements Listener {
         }
         long now = System.currentTimeMillis();
         lang.send(player, "guests-header", "name", plot.name,
-                "count", Long.toString(plot.guests.values().stream().filter(end -> end > now).count()));
+                "count", Long.toString(List.copyOf(plot.guests.values()).stream().filter(end -> end > now).count()));
         plot.guests.forEach((id, end) -> {
             if (end <= now) return;
             String name = Bukkit.getOfflinePlayer(id).getName();
@@ -2669,11 +2871,13 @@ public final class EstatesPlugin implements Listener {
             plots.retiredSigns.add(at);
             return;
         }
-        if (world.getBlockAt(at.x(), at.y(), at.z()).getState() instanceof Sign sign) {
-            sign.setWaxed(plots.previouslyWaxed.contains(at));
-            for (int i = 0; i < 4; i++) SignText.line(core.compat().platform(), sign.getSide(Side.FRONT), i, Component.empty());
-            sign.update(true, false);
-        }
+        atPlace(this, new Location(world, at.x(), at.y(), at.z()), () -> { // on the thread of its place (Folia)
+            if (world.getBlockAt(at.x(), at.y(), at.z()).getState() instanceof Sign sign) {
+                sign.setWaxed(plots.previouslyWaxed.contains(at));
+                for (int i = 0; i < 4; i++) SignText.line(core.compat().platform(), sign.getSide(Side.FRONT), i, Component.empty());
+                sign.update(true, false);
+            }
+        });
     }
 
     private boolean mayCreate(Player player) { return player.hasPermission("vystormestates.admin") && enabled(this, Feature.PLOTS); }

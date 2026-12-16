@@ -39,10 +39,11 @@ final class PlotWorldLooks {
     private float edgeSize = 0.7f;
     private double edgeHeight = 3;
     /** Plot name (lower case) → its display. */
-    private final Map<String, TextDisplay> displays = new HashMap<>();
-    private final Map<String, String> shownText = new HashMap<>();
+    // holograms are put up on the thread of their place (Folia): concurrent
+    private final Map<String, TextDisplay> displays = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<String, String> shownText = new java.util.concurrent.ConcurrentHashMap<>();
     /** Ground height per column, refreshed after a minute: "world;x;z" → y and time. */
-    private final Map<String, long[]> ground = new HashMap<>();
+    private final Map<String, long[]> ground = new java.util.concurrent.ConcurrentHashMap<>();
 
     PlotWorldLooks(EstatesPlugin plugin) {
         this.plugin = plugin;
@@ -72,8 +73,12 @@ final class PlotWorldLooks {
         if (!EstatesPlugin.enabled(plugin, Feature.EDGES)) return;
         if (ground.size() > 50_000) ground.clear();
         long now = System.currentTimeMillis();
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            if (player.getGameMode() == GameMode.SPECTATOR) continue;
+        EstatesPlugin.eachPlayer(plugin, player -> edges(player, now)); // each player on his own thread (Folia)
+    }
+
+    private void edges(Player player, long now) {
+        {
+            if (player.getGameMode() == GameMode.SPECTATOR) return;
             Location at = player.getLocation();
             World world = at.getWorld();
             int left = edgeBudget;
@@ -103,6 +108,7 @@ final class PlotWorldLooks {
         long[] cached = ground.get(key);
         if (cached != null && now - cached[1] < 60_000L) return (int) cached[0];
         if (!world.isChunkLoaded(x >> 4, z >> 4)) return Integer.MIN_VALUE;
+        if (!EstatesPlugin.owns(new Location(world, x, 0, z))) return Integer.MIN_VALUE; // Folia: another region's column
         int y = world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
         ground.put(key, new long[] {y, now});
         return y;
@@ -118,11 +124,17 @@ final class PlotWorldLooks {
             for (Plot plot : plugin.setupMenus().nearby(player, hologramRadius, 24)) {
                 String key = plot.name.toLowerCase(Locale.ROOT);
                 if (!wanted.add(key)) continue;
-                try { show(plot, key, now); }
-                catch (RuntimeException | LinkageError unsupported) {
-                    plugin.getLogger().fine("Hologram not shown: " + unsupported);
-                    wanted.remove(key);
-                }
+                World world = Bukkit.getWorld(plot.world);
+                if (world == null) continue;
+                int[] corner = PlotLooks.corner(plot);
+                // put up on the thread of the corner's place (Folia); on Paper right here
+                EstatesPlugin.atPlace(plugin, new Location(world, corner[0], 0, corner[1]), () -> {
+                    try { show(plot, key, now); }
+                    catch (RuntimeException | LinkageError unsupported) {
+                        plugin.getLogger().fine("Hologram not shown: " + unsupported);
+                        remove(key);
+                    }
+                });
             }
         for (String key : List.copyOf(displays.keySet())) if (!wanted.contains(key)) remove(key);
     }
@@ -175,7 +187,13 @@ final class PlotWorldLooks {
     private void remove(String key) {
         TextDisplay display = displays.remove(key);
         shownText.remove(key);
-        if (display != null && display.isValid()) display.remove();
+        if (display == null) return;
+        // the display is removed by the thread of its place (Folia); while stopping, one elsewhere just stays (not saved)
+        if (Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded() && !Vystorm.vystorm_core.schedule.TaskGroup.owns(display)) {
+            if (plugin.isEnabled()) EstatesPlugin.onThread(plugin, display, () -> { if (display.isValid()) display.remove(); });
+            return;
+        }
+        if (display.isValid()) display.remove();
     }
 
     void removeAll() {

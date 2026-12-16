@@ -648,6 +648,8 @@ panel:
   buy-confirm: "Mit {name} für {price} fortfahren?"
 feature-off: "<red>Diese Funktion ist auf diesem Server ausgeschaltet."
 switches:
+  hoppers: "Trichter außerhalb eines Grundstücks leeren seine Truhen nicht"
+  mob-grief: "Endermen, Wither und Verwüster lassen Grundstücksblöcke in Ruhe"
   setup-bar: "Einrichtungs-Hotbar für Admins: Ecken, Preis, Schild, Miete oder Kauf, Rückgängig (/estates createbar)"
   hub: "Bloßes /estates öffnet eine Karte und Liste der Grundstücke in der Nähe mit Teleport"
   admin-menu: "Admin-Menü mit allen Grundstücken und ihren Einstellungen (/estates admin)"
@@ -703,6 +705,8 @@ placeholder:
   plots_total: "Alle Grundstücke"
   plots_free: "Freie Grundstücke"
 switch-names:
+  hoppers: "Trichterschutz"
+  mob-grief: "Schutz vor Mob-Schäden"
   setup-bar: "Einrichtungs-Hotbar"
   hub: "Grundstücks-Übersicht"
   admin-menu: "Admin-Menü"
@@ -874,6 +878,11 @@ bid-buy-terms: "Das Höchstgebot kauft das Grundstück dauerhaft."
 duration-fallback: "Ungültige Zeitspannen und aktive Ersatzwerte: {keys}"
 
 setup:
+  menu-frees: "Wegen Inaktivität frei am"
+  menu-freed: "Wegen Inaktivität freigegeben"
+  menu-freed-value: "{date}, Besitzer war {player}"
+  btn-give-back: "Zurückgeben"
+  given-back: "<green>{name} gehört wieder {player}, mit den bisherigen Mitgliedern."
   tool-corner-one: "<green>Ecke 1"
   tool-corner-two: "<aqua>Ecke 2"
   tool-price: "<gold>Preis"

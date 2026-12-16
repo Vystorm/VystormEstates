@@ -648,6 +648,8 @@ panel:
   buy-confirm: "继续以 {price} 获取 {name}？"
 feature-off: "<red>此功能在本服务器上已关闭。"
 switches:
+  hoppers: "地块外的漏斗不能抽空地块内的箱子"
+  mob-grief: "末影人、凋灵和劫掠兽不破坏地块方块"
   setup-bar: "管理员设置快捷栏：角点、价格、告示牌、出租或出售、撤销（/estates createbar）"
   hub: "直接输入 /estates 打开附近地块的地图和列表，可传送"
   admin-menu: "包含所有地块及其设置的管理菜单（/estates admin）"
@@ -703,6 +705,8 @@ placeholder:
   plots_total: "全部地块"
   plots_free: "无主地块"
 switch-names:
+  hoppers: "漏斗保护"
+  mob-grief: "生物破坏保护"
   setup-bar: "设置快捷栏"
   hub: "地块总览"
   admin-menu: "管理菜单"
@@ -874,6 +878,11 @@ bid-buy-terms: "中标者将一次性买下地皮。"
 duration-fallback: "无效时长与当前使用的备用值：{keys}"
 
 setup:
+  menu-frees: "因不活跃释放于"
+  menu-freed: "已因不活跃释放"
+  menu-freed-value: "{date}，原主人 {player}"
+  btn-give-back: "归还"
+  given-back: "<green>{name} 已归还给 {player}，原成员一并恢复。"
   tool-corner-one: "<green>角点 1"
   tool-corner-two: "<aqua>角点 2"
   tool-price: "<gold>价格"

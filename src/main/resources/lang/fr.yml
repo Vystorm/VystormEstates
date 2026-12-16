@@ -653,6 +653,8 @@ panel:
   buy-confirm: "Continuer avec {name} pour {price} ?"
 feature-off: "<red>Cette fonctionnalité est désactivée sur ce serveur."
 switches:
+  hoppers: "Les entonnoirs hors d'un terrain ne vident pas ses coffres"
+  mob-grief: "Endermen, withers et ravageurs ne touchent pas aux blocs des terrains"
   setup-bar: "Barre de configuration pour admins : coins, prix, panneau, location ou achat, annuler (/estates createbar)"
   hub: "/estates seul ouvre une carte et une liste des parcelles proches avec téléportation"
   admin-menu: "Menu admin avec toutes les parcelles et leurs réglages (/estates admin)"
@@ -708,6 +710,8 @@ placeholder:
   plots_total: "Tous les terrains"
   plots_free: "Terrains libres"
 switch-names:
+  hoppers: "Protection contre les entonnoirs"
+  mob-grief: "Protection contre les dégâts des mobs"
   setup-bar: "Barre de configuration"
   hub: "Aperçu des parcelles"
   admin-menu: "Menu admin"
@@ -879,6 +883,11 @@ bid-buy-terms: "L’enchère gagnante achète définitivement la parcelle."
 duration-fallback: "Durées invalides et valeurs de remplacement actives : {keys}"
 
 setup:
+  menu-frees: "Libéré pour inactivité le"
+  menu-freed: "Libéré pour inactivité"
+  menu-freed-value: "{date}, propriétaire : {player}"
+  btn-give-back: "Rendre"
+  given-back: "<green>{name} appartient de nouveau à {player}, avec les anciens membres."
   tool-corner-one: "<green>Coin 1"
   tool-corner-two: "<aqua>Coin 2"
   tool-price: "<gold>Prix"

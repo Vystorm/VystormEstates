@@ -65,11 +65,11 @@ final class PlotPanel {
     @FunctionalInterface interface Actions { Result run(Player player, String action, Object value); }
 
     private final EstatesPlugin plugin;
-    private final Map<UUID, String> selected = new HashMap<>();
-    private final Map<UUID, Plot> targets = new HashMap<>();
-    private final Map<UUID, Integer> pages = new HashMap<>();
-    private final Map<UUID, Integer> memberPages = new HashMap<>();
-    private final Map<UUID, String> selectedMembers = new HashMap<>();
+    private final Map<UUID, String> selected = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, Plot> targets = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, Integer> pages = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, Integer> memberPages = java.util.Collections.synchronizedMap(new HashMap<>());
+    private final Map<UUID, String> selectedMembers = java.util.Collections.synchronizedMap(new HashMap<>());
 
     PlotPanel(EstatesPlugin plugin) { this.plugin = plugin; }
     void target(Player p, Plot plot) {
@@ -142,7 +142,7 @@ final class PlotPanel {
     Panel renderMembers(PanelContext ctx) {
         Player p = ctx.player(); Plot plot = targets.get(p.getUniqueId());
         if (!access(p) || !visible(p, plot) || !manages(p, plot)) return unavailable(ctx);
-        List<UUID> all = plot.members.stream().sorted().toList();
+        List<UUID> all = List.copyOf(plot.members).stream().sorted().toList();
         int count = Market.pages(all.size(), PAGE_SIZE);
         int page = Math.clamp(memberPages.getOrDefault(p.getUniqueId(), 0), 0, count - 1);
         List<Member> rows = Market.page(all, page, PAGE_SIZE).stream().map(id -> {
@@ -239,7 +239,7 @@ final class PlotPanel {
 
     Result act(Player p, Plot plot, String op, Object value) {
         if (!access(p) || !p.isOnline()) return denied(p);
-        if (op.equals("hub")) { p.performCommand("vmenu"); return Result.ok(); }
+        if (op.equals("hub")) { EstatesPlugin.command(plugin, p, "vmenu"); return Result.ok(); }
         if (op.equals("market")) { if (!EstatesPlugin.enabled(plugin, Feature.MARKET)) return denied(p); MarketMenu.open(plugin, p); return Result.ok(); }
         if (op.equals("back")) { PlotMenu.overview(plugin, p); return Result.ok(); }
         if (!visible(p, plot)) return denied(p);
