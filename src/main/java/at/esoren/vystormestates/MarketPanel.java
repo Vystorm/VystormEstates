@@ -136,7 +136,7 @@ final class MarketPanel {
         Player p = ctx.player(); Plot plot = targets.get(p.getUniqueId());
         if (!access(p) || !offered(plot)) return unavailable(ctx);
         double price = Market.askedPrice(plot); UUID owner = plot.owner;
-        PlotPanel.Actions actions = (viewer, op, value) -> act(viewer, plot, price, owner, op);
+        PlotPanel.Actions actions = PlotPanel.Actions.on(PlotPanel.platform(plugin), (viewer, op, value) -> act(viewer, plot, price, owner, op));
         return Panel.page(ctx.text("market-detail-title", "name", plot.name)).subtitle(ctx.text("vmenu-market-desc"))
                 .icon(Ui.item(Material.MAP)).size(Panel.Size.MEDIUM).child(detail(ctx, offer(p, plot), actions))
                 .footer(PlotPanel.button(ctx, "back", "plots-back", Material.ARROW, actions, true));

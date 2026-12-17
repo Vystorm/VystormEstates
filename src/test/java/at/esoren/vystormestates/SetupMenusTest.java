@@ -23,7 +23,7 @@ class SetupMenusTest {
     }
 
     @Test void givenAFreeRentPlot_whenItsSettingsAreRendered_thenTermsCanChangeAndOwnerToolsWait() throws Exception {
-        var doc = PanelTesting.render(SetupMenus.settingsPanel(PanelTestSupport.context(null, "en"), settings(false, true), actions));
+        var doc = PanelTesting.render(SetupPanels.settingsPanel(PanelTestSupport.context(null, "en"), settings(false, true), actions));
         var ids = PanelTesting.ids(doc);
         assertTrue(ids.containsAll(List.of("settings-stats", "price", "mode", "terms", "owner", "border", "teleport", "delete")), ids.toString());
         assertFalse(PanelTesting.find(doc, "mode").has("disabled") && PanelTesting.find(doc, "mode").get("disabled").getAsBoolean());
@@ -32,7 +32,7 @@ class SetupMenusTest {
     }
 
     @Test void givenAnOwnedPlot_whenItsSettingsAreRendered_thenModeAndTermsAreLockedAndOwnerToolsShow() throws Exception {
-        var doc = PanelTesting.render(SetupMenus.settingsPanel(PanelTestSupport.context(null, "en"), settings(true, true), actions));
+        var doc = PanelTesting.render(SetupPanels.settingsPanel(PanelTestSupport.context(null, "en"), settings(true, true), actions));
         assertTrue(PanelTesting.find(doc, "mode").get("disabled").getAsBoolean());
         assertTrue(PanelTesting.find(doc, "terms").get("disabled").getAsBoolean());
         assertTrue(PanelTesting.ids(doc).containsAll(List.of("free", "members", "renew", "greeting", "withdraw")));
@@ -41,7 +41,7 @@ class SetupMenusTest {
     @Test void givenNearbyPlots_whenTheHubIsRendered_thenListStatesAndTeleportShow() throws Exception {
         var rows = List.of(new SetupMenus.HubRow("a", "harbour", PlotLooks.State.FREE, "free · 4 m · 100", true),
                 new SetupMenus.HubRow("b", "mill", PlotLooks.State.RENTED, "rented · 30 m · Alex", false));
-        var doc = PanelTesting.render(SetupMenus.hubPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Hub(rows, "b", null, true, true, true, 192), actions));
+        var doc = PanelTesting.render(SetupPanels.hubPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Hub(rows, "b", null, true, true, true, 192), actions));
         assertTrue(PanelTesting.ids(doc).containsAll(List.of("hub-list", "teleport", "offer", "mine", "market")));
         assertTrue(PanelTesting.find(doc, "offer").get("disabled").getAsBoolean(), "the rented plot is not on offer");
         assertFalse(PanelTesting.find(doc, "teleport").has("disabled") && PanelTesting.find(doc, "teleport").get("disabled").getAsBoolean());
@@ -49,7 +49,7 @@ class SetupMenusTest {
     }
 
     @Test void givenNoTeleportRight_whenTheHubIsRendered_thenNoTeleportButton() throws Exception {
-        var doc = PanelTesting.render(SetupMenus.hubPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Hub(List.of(), null, null, false, false, true, 64), actions));
+        var doc = PanelTesting.render(SetupPanels.hubPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Hub(List.of(), null, null, false, false, true, 64), actions));
         assertFalse(PanelTesting.ids(doc).contains("teleport"));
         assertTrue(doc.toString().contains("No plots within 64 blocks."));
     }
@@ -57,18 +57,18 @@ class SetupMenusTest {
     @Test void givenEveryLanguage_whenAllNewMenusAreRendered_thenNoLanguageKeyIsLeftRaw() throws Exception {
         for (String code : PanelTestSupport.LANGUAGES) {
             var ctx = PanelTestSupport.context(null, code);
-            String all = PanelTesting.render(SetupMenus.settingsPanel(ctx, settings(true, true), actions)).toString()
-                    + PanelTesting.render(SetupMenus.hubPanel(ctx, new SetupMenus.Hub(List.of(), null, null, true, true, true, 64), actions))
-                    + PanelTesting.render(SetupMenus.adminPanel(ctx, new SetupMenus.Admin(List.of(new SetupMenus.AdminRow("k", "harbour", PlotLooks.State.SOLD, "sold")),
+            String all = PanelTesting.render(SetupPanels.settingsPanel(ctx, settings(true, true), actions)).toString()
+                    + PanelTesting.render(SetupPanels.hubPanel(ctx, new SetupMenus.Hub(List.of(), null, null, true, true, true, 64), actions))
+                    + PanelTesting.render(SetupPanels.adminPanel(ctx, new SetupMenus.Admin(List.of(new SetupMenus.AdminRow("k", "harbour", PlotLooks.State.SOLD, "sold")),
                             "k", List.of(new SetupMenus.Stat("Owner", "Alex")), 0, 2, 11), actions))
-                    + PanelTesting.render(SetupMenus.proposalsPanel(ctx, new SetupMenus.Proposals(List.of(new SetupMenus.ProposalRow("0", "#1", "16×16")), "0"), actions));
+                    + PanelTesting.render(SetupPanels.proposalsPanel(ctx, new SetupMenus.Proposals(List.of(new SetupMenus.ProposalRow("0", "#1", "16×16")), "0"), actions));
             assertFalse(all.matches("(?s).*\"setup\\.[a-z-]+\".*"), code + ": " + all);
             assertFalse(all.contains("setup."), code);
         }
     }
 
     @Test void givenTheAdminView_whenRendered_thenPagesAndToolsAreThere() throws Exception {
-        var doc = PanelTesting.render(SetupMenus.adminPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Admin(
+        var doc = PanelTesting.render(SetupPanels.adminPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Admin(
                 List.of(new SetupMenus.AdminRow("k", "harbour", PlotLooks.State.FREE, "free")), "k", List.of(new SetupMenus.Stat("Owner", "nobody")), 0, 2, 11), actions));
         assertTrue(PanelTesting.ids(doc).containsAll(List.of("admin-list", "admin-stats", "settings", "teleport", "border", "admin-prev", "admin-next", "createbar", "auto", "detect")));
         assertTrue(PanelTesting.find(doc, "admin-prev").get("disabled").getAsBoolean());
@@ -77,7 +77,7 @@ class SetupMenusTest {
     }
 
     @Test void givenNoProposals_whenRendered_thenNoDeadButtonsAndAClearLine() throws Exception {
-        var doc = PanelTesting.render(SetupMenus.proposalsPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Proposals(List.of(), null), actions));
+        var doc = PanelTesting.render(SetupPanels.proposalsPanel(PanelTestSupport.context(null, "en"), new SetupMenus.Proposals(List.of(), null), actions));
         var ids = PanelTesting.ids(doc);
         for (String button : List.of("accept", "skip", "show", "all")) assertFalse(ids.contains(button), button);
         assertTrue(doc.toString().contains("No sensible plots"));
@@ -85,7 +85,7 @@ class SetupMenusTest {
     }
 
     @Test void givenProposals_whenAcceptAllIsShown_thenItAsksFirst() throws Exception {
-        var doc = PanelTesting.render(SetupMenus.proposalsPanel(PanelTestSupport.context(null, "en"),
+        var doc = PanelTesting.render(SetupPanels.proposalsPanel(PanelTestSupport.context(null, "en"),
                 new SetupMenus.Proposals(List.of(new SetupMenus.ProposalRow("0", "#1 Building", "10×9 at 1 2")), "0"), actions));
         assertTrue(PanelTesting.find(doc, "all").has("confirm"));
         assertTrue(PanelTesting.ids(doc).containsAll(List.of("proposal-list", "accept", "skip", "show")));
@@ -107,7 +107,7 @@ class SetupMenusTest {
             while (m.find()) if (!m.group(1).endsWith("-")) keys.add(m.group(1));
         }
         for (SetupBar.Tool tool : SetupBar.Tool.values()) { keys.add("setup.tool-" + tool.key()); keys.add("setup.hint-" + tool.key()); }
-        for (PlotLooks.State state : PlotLooks.State.values()) keys.add(SetupMenus.stateKey(state));
+        for (PlotLooks.State state : PlotLooks.State.values()) keys.add(SetupPanels.stateKey(state));
         assertTrue(keys.size() > 100, keys.toString());
         for (String code : PanelTestSupport.LANGUAGES) {
             YamlConfiguration lang = YamlConfiguration.loadConfiguration(new File("src/main/resources/lang/" + code + ".yml"));

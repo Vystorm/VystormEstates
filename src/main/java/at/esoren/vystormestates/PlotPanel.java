@@ -1,6 +1,6 @@
 package at.esoren.vystormestates;
 
-import Vystorm.vystorm_core.compat.PlatformCompat;
+import Vystorm.vystorm_core.compat.PlatformCompatInterface;
 import Vystorm.vystorm_core.panel.Panel;
 import Vystorm.vystorm_core.panel.PanelAction;
 import Vystorm.vystorm_core.panel.PanelContext;
@@ -62,7 +62,21 @@ final class PlotPanel {
     }
     static String duration(Object value) { return value instanceof String s && GUEST_DURATIONS.contains(s) ? s : GUEST_DURATIONS.getFirst(); }
 
-    @FunctionalInterface interface Actions { Result run(Player player, String action, Object value); }
+    /** What a panel button does for a player; server thread only. */
+    @FunctionalInterface interface Actions {
+        Result run(Player player, String action, Object value);
+
+        /** Core's platform part that tells a refusal after a deferred action; the default part unless bound with {@link #on}. */
+        default PlatformCompatInterface platform() { return PlatformCompatInterface.DEFAULT; }
+
+        /** The same actions, telling refusals through the given platform part (the plugin's hub). */
+        static Actions on(PlatformCompatInterface platform, Actions actions) {
+            return new Actions() {
+                @Override public Result run(Player player, String action, Object value) { return actions.run(player, action, value); }
+                @Override public PlatformCompatInterface platform() { return platform; }
+            };
+        }
+    }
 
     private final EstatesPlugin plugin;
     private final Map<UUID, String> selected = java.util.Collections.synchronizedMap(new HashMap<>());
@@ -72,6 +86,11 @@ final class PlotPanel {
     private final Map<UUID, String> selectedMembers = java.util.Collections.synchronizedMap(new HashMap<>());
 
     PlotPanel(EstatesPlugin plugin) { this.plugin = plugin; }
+    /** The hub's platform part; the default part when the plugin was built without Core (unit tests). */
+    static PlatformCompatInterface platform(EstatesPlugin plugin) {
+        var core = plugin.core();
+        return core == null ? PlatformCompatInterface.DEFAULT : core.compat().platform();
+    }
     void target(Player p, Plot plot) {
         if (targets.put(p.getUniqueId(), plot) != plot) {
             memberPages.remove(p.getUniqueId()); selectedMembers.remove(p.getUniqueId());
@@ -230,11 +249,11 @@ final class PlotPanel {
         double price = plot == null ? 0 : plot.price;
         long period = plot == null ? 0 : plot.period;
         UUID owner = plot == null ? null : plot.owner;
-        return (p, op, value) -> {
+        return Actions.on(platform(plugin), (p, op, value) -> {
             if (op.equals("extend") && (plot == null || plot.price != price || plot.period != period || !java.util.Objects.equals(owner, plot.owner)))
                 return Result.error(plugin.lang().plain(p, "market-gone", "name", plot == null ? "" : plot.name));
             return act(p, plot, op, value);
-        };
+        });
     }
 
     Result act(Player p, Plot plot, String op, Object value) {
@@ -294,7 +313,7 @@ final class PlotPanel {
     static Result handoff(PanelAction a, Actions actions, String op, Object value) {
         a.closeAndThen(p -> {
             Result result = actions.run(p, op, value);
-            if (!result.success()) PlatformCompat.sendMessage(p, Component.text(result.message()));
+            if (!result.success()) actions.platform().sendMessage(p, Component.text(result.message()));
         });
         return Result.ok();
     }

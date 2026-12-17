@@ -221,7 +221,7 @@ class SwitchesTest {
 
     @Test void givenSwitchesOff_whenTheCommandTreeIsBuilt_thenTheirSubcommandsAreHiddenAndReloadStays() throws Exception {
         EstatesPlugin p = plugin(store());
-        CommandSpec tree = EstatesPlugin.commandSpec(p);
+        CommandSpec tree = EstatesCommands.commandSpec(p);
         assertTrue(tree.children().values().stream().noneMatch(CommandSpec::hidden));
         assertTrue(tree.children().values().stream().allMatch(sub -> sub.visibleTo(null)));
         // the same built tree follows the switch: no second registration needed

@@ -1,3 +1,9 @@
+## 1.26.0 — 2026-12-17
+
+- Plot members are known to other Vystorm plugins (Vystorm Core 0.88.2): Vystorm Paddock lets them handle the owner's animals there. Guests and players with a single role are not included. Switch it off in Paddock (`region-members.enabled`).
+- Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Apart from the points above, commands, permissions, configs and saved data stay the same.
+- Requires Vystorm Core 0.88.0 or newer.
+
 ## 1.25.0 — 2026-12-16
 
 - Hoppers and hopper minecarts outside a plot (or in another plot) can no longer pull items out of chests inside it; a hopper inside the plot may still push items out. Switch: `protection.hoppers` (on).

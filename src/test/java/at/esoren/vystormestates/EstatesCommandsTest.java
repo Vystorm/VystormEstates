@@ -47,7 +47,7 @@ class EstatesCommandsTest {
         when(plugin.isEnabled()).thenReturn(true);
         when(plugin.getName()).thenReturn("VystormEstates");
         Lang lang = Lang.create("VystormEstates", Map.of("en", read("en.yml"), "de", read("de.yml"), "zh_cn", read("zh_cn.yml")));
-        return CommandTesting.detached(plugin, lang, EstatesPlugin.commandSpec(handlers));
+        return CommandTesting.detached(plugin, lang, EstatesCommands.commandSpec(handlers));
     }
 
     private <T extends CommandSender> T capture(T sender) {
@@ -226,7 +226,7 @@ class EstatesCommandsTest {
     void givenLanguageFiles_whenCompared_thenSameCommandKeysAndEveryNodeDescribed() {
         Set<String> english = null;
         List<CommandSpec> nodes = new ArrayList<>();
-        collect(EstatesPlugin.commandSpec(null), nodes);
+        collect(EstatesCommands.commandSpec(null), nodes);
         for (String file : FILES) {
             YamlConfiguration yaml = YamlConfiguration.loadConfiguration(new File("src/main/resources/lang/" + file));
             Set<String> keys = new TreeSet<>(yaml.getConfigurationSection("commands").getKeys(true));
