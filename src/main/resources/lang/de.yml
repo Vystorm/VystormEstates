@@ -132,6 +132,12 @@ plot-show: "<yellow>Grenze anzeigen"
 plot-show-lore:
   - "<gray>Partikel entlang des Rands, 10 Sekunden."
 plot-teleport: "<light_purple>Hingehen"
+plot-greeting: "<aqua>Begrüßung"
+plot-greeting-lore:
+  - "<gray>Die Zeile, die Spieler beim Betreten sehen"
+greeting-prompt-title: "Begrüßung des Grundstücks"
+greeting-prompt: "Zeile, die Spieler beim Betreten deines Grundstücks sehen. Leer lassen entfernt sie."
+tab-hub: "Zentrale"
 plot-teleport-lore:
   - "<gray>Zum Schild des Grundstücks teleportieren."
 plot-teleported: "<green>Willkommen zurück auf {name}."
@@ -205,6 +211,20 @@ market-line-size-full:
   - "<gray>Größe: <white>{width}×{length}</white> ({area} m²), vom Grund bis zum Himmel"
 market-line-size:
   - "<gray>Größe: <white>{width}×{length}</white> ({area} m²), {height} hoch (Y {low} bis {high})"
+market-detail-rent:
+  - "<green>Miete je {period}"
+market-detail-buy:
+  - "<green>Gehört dir dauerhaft"
+market-detail-resale-buy:
+  - "<gold>Angeboten von {owner}, gehört dir dauerhaft"
+market-detail-resale-rent:
+  - "<gold>Weitergegeben von {owner}"
+market-detail-auction:
+  - "<gold>Auktion, noch {time}"
+market-detail-size-full:
+  - "<gray>Größe: <white>{width}×{length}</white>, vom Grund bis zum Himmel"
+market-detail-size:
+  - "<gray>Größe: <white>{width}×{length}</white>, {height} hoch (Y {low} bis {high})"
 market-line-where:
   - "<gray>Ort: <white>{world}</white> bei {x} {z}"
 market-line-distance:
@@ -640,7 +660,7 @@ panel:
   world: "Welt"
   size: "Größe"
   sort: "Sortierung"
-  area: "Fläche (Blöcke)"
+  area: "Blöcke"
   no-members: "Noch keine Mitglieder"
   remove-member: "Mitglied entfernen"
   remove-confirm: "{player} von {name} entfernen?"
@@ -878,9 +898,9 @@ bid-buy-terms: "Das Höchstgebot kauft das Grundstück dauerhaft."
 duration-fallback: "Ungültige Zeitspannen und aktive Ersatzwerte: {keys}"
 
 setup:
-  menu-frees: "Wegen Inaktivität frei am"
-  menu-freed: "Wegen Inaktivität freigegeben"
-  menu-freed-value: "{date}, Besitzer war {player}"
+  menu-frees: "Frei ab"
+  menu-freed: "Freigegeben"
+  menu-freed-value: "{date}, inaktiver Besitzer {player}"
   btn-give-back: "Zurückgeben"
   given-back: "<green>{name} gehört wieder {player}, mit den bisherigen Mitgliedern."
   tool-corner-one: "<green>Ecke 1"
@@ -949,7 +969,7 @@ setup:
   menu-owner: "Besitzer"
   menu-owner-none: "niemand"
   menu-mode: "Art"
-  menu-terms: "Mietbedingungen"
+  menu-terms: "Mietzeit"
   menu-until: "Bezahlt bis"
   menu-signs: "Schilder"
   menu-section-terms: "Preis und Bedingungen"

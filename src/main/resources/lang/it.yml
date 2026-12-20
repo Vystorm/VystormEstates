@@ -136,6 +136,12 @@ plot-show: <yellow>Mostra il confine
 plot-show-lore:
 - <gray>Particelle lungo il bordo, 10 secondi.
 plot-teleport: <light_purple>Vai
+plot-greeting: "<aqua>Benvenuto"
+plot-greeting-lore:
+  - "<gray>La riga che i giocatori vedono entrando"
+greeting-prompt-title: "Benvenuto del terreno"
+greeting-prompt: "Riga che i giocatori vedono entrando nel tuo terreno. Lasciala vuota per rimuoverla."
+tab-hub: "Menu"
 plot-teleport-lore:
 - <gray>Teletrasporto al cartello della trama.
 plot-teleported: <green>Bentornato a {name}.
@@ -212,6 +218,20 @@ market-line-size-full:
 - '<gray>Dimensioni: <white>{width}×{length}</white> ({area} m2), roccia al cielo'
 market-line-size:
 - '<gray>Dimensioni: <white>{width}×{length}</white> ({area} m2), {height} alto (Y {low} a {high})'
+market-detail-rent:
+  - "<green>Affitto per {period}"
+market-detail-buy:
+  - "<green>Tuo per sempre"
+market-detail-resale-buy:
+  - "<gold>Offerto da {owner}, tuo per sempre"
+market-detail-resale-rent:
+  - "<gold>Ceduto da {owner}"
+market-detail-auction:
+  - "<gold>Asta, restano {time}"
+market-detail-size-full:
+  - "<gray>Dimensioni: <white>{width}×{length}</white>, dalla bedrock al cielo"
+market-detail-size:
+  - "<gray>Dimensioni: <white>{width}×{length}</white>, alto {height} (Y da {low} a {high})"
 market-line-where:
 - '<gray>Dove: <white>{world}</white> a {x} {z}'
 market-line-distance:
@@ -642,7 +662,7 @@ panel:
   world: "Mondo"
   size: "Dimensioni"
   sort: "Ordine"
-  area: "Superficie (blocchi)"
+  area: "Blocchi"
   no-members: "Ancora nessun membro"
   remove-member: "Rimuovi membro"
   remove-confirm: "Rimuovere {player} da {name}?"
@@ -880,9 +900,9 @@ bid-buy-terms: "L’offerta vincente acquista il lotto a titolo definitivo."
 duration-fallback: "Durate non valide e valori sostitutivi attivi: {keys}"
 
 setup:
-  menu-frees: "Liberato per inattività il"
-  menu-freed: "Liberato per inattività"
-  menu-freed-value: "{date}, proprietario: {player}"
+  menu-frees: "Libero il"
+  menu-freed: "Liberato"
+  menu-freed-value: "{date}, proprietario inattivo {player}"
   btn-give-back: "Restituisci"
   given-back: "<green>{name} appartiene di nuovo a {player}, con i membri di prima."
   tool-corner-one: "<green>Angolo 1"
@@ -948,11 +968,11 @@ setup:
   confirm-text: "Creare il lotto «{name}» ({size}) nel mondo «{world}», {mode} a {price}?"
   menu-title: "Impostazioni: {name}"
   menu-where: "Area"
-  menu-owner: "Proprietario"
+  menu-owner: "Titolare"
   menu-owner-none: "nessuno"
   menu-mode: "Modalità"
-  menu-terms: "Condizioni d'affitto"
-  menu-until: "Pagato fino a"
+  menu-terms: "Affitto"
+  menu-until: "Scadenza"
   menu-signs: "Cartelli"
   menu-section-terms: "Prezzo e condizioni"
   menu-section-owner: "Proprietario"

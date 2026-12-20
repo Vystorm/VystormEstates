@@ -132,6 +132,12 @@ plot-show: "<yellow>Show border"
 plot-show-lore:
   - "<gray>Particles along the edge, 10 seconds."
 plot-teleport: "<light_purple>Go there"
+plot-greeting: "<aqua>Greeting"
+plot-greeting-lore:
+  - "<gray>The line players see when they walk in"
+greeting-prompt-title: "Plot greeting"
+greeting-prompt: "Line players see when they walk into your plot. Leave it empty to remove it."
+tab-hub: "Hub"
 plot-teleport-lore:
   - "<gray>Teleport to the plot sign."
 plot-teleported: "<green>Welcome back at {name}."
@@ -205,6 +211,20 @@ market-line-size-full:
   - "<gray>Size: <white>{width}×{length}</white> ({area} m²), bedrock to sky"
 market-line-size:
   - "<gray>Size: <white>{width}×{length}</white> ({area} m²), {height} high (Y {low} to {high})"
+market-detail-rent:
+  - "<green>Rent is paid per {period}"
+market-detail-buy:
+  - "<green>Yours for good"
+market-detail-resale-buy:
+  - "<gold>Offered by {owner}, yours for good"
+market-detail-resale-rent:
+  - "<gold>Passed on by {owner}"
+market-detail-auction:
+  - "<gold>Auction, {time} left"
+market-detail-size-full:
+  - "<gray>Size: <white>{width}×{length}</white>, bedrock to sky"
+market-detail-size:
+  - "<gray>Size: <white>{width}×{length}</white>, {height} high (Y {low} to {high})"
 market-line-where:
   - "<gray>Where: <white>{world}</white> at {x} {z}"
 market-line-distance:
@@ -640,7 +660,7 @@ panel:
   world: "World"
   size: "Size"
   sort: "Sort"
-  area: "Area (blocks)"
+  area: "Blocks"
   no-members: "No members yet"
   remove-member: "Remove member"
   remove-confirm: "Remove {player} from {name}?"
@@ -878,9 +898,9 @@ bid-buy-terms: "The winning bid buys the plot outright."
 duration-fallback: "Invalid durations and active fallback values: {keys}"
 
 setup:
-  menu-frees: "Freed for inactivity on"
-  menu-freed: "Freed for inactivity"
-  menu-freed-value: "{date}, owner was {player}"
+  menu-frees: "Frees on"
+  menu-freed: "Freed"
+  menu-freed-value: "{date}, inactive owner {player}"
   btn-give-back: "Give back"
   given-back: "<green>{name} belongs to {player} again, with the former members."
   tool-corner-one: "<green>Corner 1"

@@ -164,32 +164,39 @@ final class MarketMenu implements InventoryHolder {
     }
 
     /** Lore of a plot on offer: price and terms, size, place and distance, members, snapshot, availability. */
-    static List<Component> describe(EstatesPlugin plugin, Player player, Plot plot) {
+    static List<Component> describe(EstatesPlugin plugin, Player player, Plot plot) { return describe(plugin, player, plot, false); }
+
+    /** {@code detail}: for the offer detail screen, whose key-value rows already show price and blocks (1.27.0): the
+     *  lines here then leave both out instead of saying them a second time. */
+    static List<Component> describe(EstatesPlugin plugin, Player player, Plot plot, boolean detail) {
         Lang lang = plugin.lang();
         List<Component> lore = new ArrayList<>();
         String price = plugin.money(Market.askedPrice(plot)), period = Durations.format(plot.period);
         Auctions.Auction auction = plugin.marketAuction(plot);
-        if (auction != null) {
+        String k = detail ? "market-detail-" : "market-line-";
+        if (auction != null && detail) {
+            lore.addAll(lang.lines(player, "market-detail-auction", "time", plugin.left(player, auction.end() - System.currentTimeMillis())));
+        } else if (auction != null) {
             lore.add(lang.component(player, "qol-auction", "bid", plugin.money(auction.hasBid() ? auction.bid() : auction.minimum()),
                     "time", plugin.left(player, auction.end() - System.currentTimeMillis())));
         } else if (plot.owned()) {
             String owner = plot.ownerName == null ? "?" : plot.ownerName;
             if (plot.mode == Plot.Mode.RENT) {
-                lore.addAll(lang.lines(player, "market-line-resale-rent", "owner", owner, "price", price));
+                lore.addAll(lang.lines(player, k + "resale-rent", "owner", owner, "price", price));
                 lore.addAll(lang.lines(player, "market-line-resale-until", "until", plot.until > 0 ? plugin.deadline(player, plot.until) : "-",
                         "rent", plugin.money(plot.price), "period", period, "ahead", Durations.format(plot.maxAhead)));
-            } else lore.addAll(lang.lines(player, "market-line-resale-buy", "owner", owner, "price", price));
+            } else lore.addAll(lang.lines(player, k + "resale-buy", "owner", owner, "price", price));
             double tax = plugin.resaleTax();
             if (tax > 0) lore.addAll(lang.lines(player, "market-line-tax", "share", plugin.money(Plot.sellerShare(plot.resalePrice, tax)),
                     "tax", Money.plain(tax * 100).replaceAll("\\.?0+$", "")));
         } else if (plot.mode == Plot.Mode.RENT) {
-            lore.addAll(lang.lines(player, "market-line-rent", "price", price, "period", period));
+            lore.addAll(lang.lines(player, k + "rent", "price", price, "period", period));
             lore.addAll(lang.lines(player, "market-line-ahead", "ahead", Durations.format(plot.maxAhead)));
-        } else lore.addAll(lang.lines(player, "market-line-buy", "price", price));
+        } else lore.addAll(lang.lines(player, k + "buy", "price", price));
 
         String width = Integer.toString(plot.maxX - plot.minX + 1), length = Integer.toString(plot.maxZ - plot.minZ + 1), area = Long.toString(Market.area(plot));
-        if (plugin.fullHeight(plot)) lore.addAll(lang.lines(player, "market-line-size-full", "width", width, "length", length, "area", area));
-        else lore.addAll(lang.lines(player, "market-line-size", "width", width, "length", length, "area", area,
+        if (plugin.fullHeight(plot)) lore.addAll(lang.lines(player, k + "size-full", "width", width, "length", length, "area", area));
+        else lore.addAll(lang.lines(player, k + "size", "width", width, "length", length, "area", area,
                 "height", Integer.toString(plot.maxY - plot.minY + 1), "low", Integer.toString(plot.minY), "high", Integer.toString(plot.maxY)));
         lore.addAll(lang.lines(player, "market-line-where", "world", plot.world, "x", Integer.toString((plot.minX + plot.maxX) / 2),
                 "z", Integer.toString((plot.minZ + plot.maxZ) / 2)));

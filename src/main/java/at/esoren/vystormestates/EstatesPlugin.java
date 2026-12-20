@@ -626,6 +626,8 @@ public final class EstatesPlugin implements Listener {
 
     void createForm(Player player) { adminActions().createForm(player); }
     void greeting(Player player, String text, boolean off) { ownerActions().greeting(player, text, off); }
+    void promptGreeting(Player player, Plot plot) { ownerActions().promptGreeting(player, plot); }
+    boolean greetingButton(Player player, Plot plot) { return ownerActions().greetingButton(player, plot); }
     void ownerCommand(Player player, String sub, String[] args) { ownerActions().ownerCommand(player, sub, args); }
 
     // Same entries as before the split, kept so callers that look them up by name still find them.

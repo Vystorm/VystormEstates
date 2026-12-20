@@ -137,6 +137,12 @@ plot-show: <yellow>Afficher la bordure
 plot-show-lore:
 - <gray>Particules le long du bord, 10 secondes.
 plot-teleport: <light_purple>Allez-y
+plot-greeting: "<aqua>Message d'accueil"
+plot-greeting-lore:
+  - "<gray>La ligne que les joueurs voient en entrant"
+greeting-prompt-title: "Message d'accueil du terrain"
+greeting-prompt: "Ligne que les joueurs voient en entrant sur votre terrain. Laissez vide pour la retirer."
+tab-hub: "Accueil"
 plot-teleport-lore:
 - <gray>Téléportez au panneau de l'intrigue.
 plot-teleported: <green>Bienvenue à {name}.
@@ -213,6 +219,20 @@ market-line-size-full:
 - '<gray>Taille: <white>{width}×{length}</white> ({area} m2), roche tombale au ciel'
 market-line-size:
 - '<gray>Taille: <white>{width}×{length}</white> ({area} m2), {height} haut (Y {low} à {high})'
+market-detail-rent:
+  - "<green>Loyer payé par {period}"
+market-detail-buy:
+  - "<green>À toi pour de bon"
+market-detail-resale-buy:
+  - "<gold>Proposé par {owner}, à toi pour de bon"
+market-detail-resale-rent:
+  - "<gold>Cédé par {owner}"
+market-detail-auction:
+  - "<gold>Enchère, reste {time}"
+market-detail-size-full:
+  - "<gray>Taille : <white>{width}×{length}</white>, de la bedrock au ciel"
+market-detail-size:
+  - "<gray>Taille : <white>{width}×{length}</white>, {height} de haut (Y {low} à {high})"
 market-line-where:
 - '<gray>où: <white>{world}</white> à {x} {z}'
 market-line-distance:
@@ -645,7 +665,7 @@ panel:
   world: "Monde"
   size: "Taille"
   sort: "Tri"
-  area: "Surface (blocs)"
+  area: "Blocs"
   no-members: "Aucun membre pour le moment"
   remove-member: "Retirer le membre"
   remove-confirm: "Retirer {player} de {name} ?"
@@ -883,9 +903,9 @@ bid-buy-terms: "L’enchère gagnante achète définitivement la parcelle."
 duration-fallback: "Durées invalides et valeurs de remplacement actives : {keys}"
 
 setup:
-  menu-frees: "Libéré pour inactivité le"
-  menu-freed: "Libéré pour inactivité"
-  menu-freed-value: "{date}, propriétaire : {player}"
+  menu-frees: "Libre le"
+  menu-freed: "Libéré"
+  menu-freed-value: "{date}, propriétaire inactif {player}"
   btn-give-back: "Rendre"
   given-back: "<green>{name} appartient de nouveau à {player}, avec les anciens membres."
   tool-corner-one: "<green>Coin 1"
@@ -951,11 +971,11 @@ setup:
   confirm-text: "Créer la parcelle « {name} » ({size}) dans le monde « {world} », {mode} à {price} ?"
   menu-title: "Réglages : {name}"
   menu-where: "Zone"
-  menu-owner: "Propriétaire"
+  menu-owner: "Titulaire"
   menu-owner-none: "personne"
   menu-mode: "Mode"
-  menu-terms: "Conditions de location"
-  menu-until: "Payé jusqu'au"
+  menu-terms: "Location"
+  menu-until: "Échéance"
   menu-signs: "Panneaux"
   menu-section-terms: "Prix et conditions"
   menu-section-owner: "Propriétaire"

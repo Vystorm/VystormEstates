@@ -132,6 +132,34 @@ final class EstatesOwnerActions {
             if (!EstatesPlugin.enabled(ep, needed)) { EstatesPlugin.lang(ep).send(player, "feature-needs", "switch", needed.path, "name", EstatesPlugin.lang(ep).plain(player, needed.label())); return; }
         Plot plot = EstatesPlugin.target(ep, player, new String[] {"greeting"}, 1);
         if (plot == null) return;
+        greeting(player, plot, text, off);
+    }
+
+    /** Whether the plot menu offers "Greeting" to this player: greetings work on this server and the player owns the plot. */
+    boolean greetingButton(Player player, Plot plot) {
+        return plot != null && player.hasPermission("vystormestates.use") && EstatesPlugin.greetingsOn(ep)
+                && EstatesPlugin.enabled(ep, Feature.ENTER_MESSAGES) && EstatesPlugin.enabled(ep, Feature.REGIONS)
+                && (player.getUniqueId().equals(plot.owner) || player.hasPermission("vystormestates.bypass") && plot.owned());
+    }
+
+    /** "Greeting" of the plot menu (1.27.0): the current line to edit; an empty line removes it. Every check runs again. */
+    void promptGreeting(Player player, Plot plot) {
+        if (EstatesPlugin.off(ep, player, Feature.GREETINGS)) return;
+        ep.dialogs().prompt(ep.owner(), player, EstatesPlugin.lang(ep).ref("greeting-prompt-title"), EstatesPlugin.lang(ep).ref("greeting-prompt"),
+                plot.greeting == null ? "" : plot.greeting,
+                text -> {
+                    if (ep.plotNamed(plot.name) != plot) return;
+                    if (text.isBlank() && plot.greeting == null) return;
+                    greeting(player, plot, text, text.isBlank());
+                }, () -> { }, Player::isOnline);
+    }
+
+    /** Sets or clears the welcome line of this plot after the same checks as the command. */
+    void greeting(Player player, Plot plot, String text, boolean off) {
+        if (!player.hasPermission("vystormestates.use")) { EstatesPlugin.lang(ep).send(player, "denied"); return; }
+        if (!EstatesPlugin.greetingsOn(ep)) { EstatesPlugin.lang(ep).send(player, "feature-off"); return; }
+        for (Feature needed : List.of(Feature.ENTER_MESSAGES, Feature.REGIONS))
+            if (!EstatesPlugin.enabled(ep, needed)) { EstatesPlugin.lang(ep).send(player, "feature-needs", "switch", needed.path, "name", EstatesPlugin.lang(ep).plain(player, needed.label())); return; }
         boolean owner = player.getUniqueId().equals(plot.owner) || player.hasPermission("vystormestates.bypass") && plot.owned();
         if (!owner) { EstatesPlugin.lang(ep).send(player, "not-owner"); return; }
         String cleaned = off ? null : Plot.cleanGreeting(text, EstatesPlugin.greetingMax(ep));

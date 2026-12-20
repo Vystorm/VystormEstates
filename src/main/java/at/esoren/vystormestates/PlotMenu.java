@@ -158,6 +158,8 @@ final class PlotMenu implements InventoryHolder {
             });
         if (!manages) menu.put(16, item(platform, lang, player, Material.BARRIER, "qol-resign", null),
                 viewer -> plugin.confirmResign(viewer, plot));
+        if (manages && plugin.greetingButton(player, plot)) menu.put(24, item(platform, lang, player, Material.PAPER, "plot-greeting", "plot-greeting-lore", values),
+                viewer -> { viewer.closeInventory(); plugin.promptGreeting(viewer, plot); });
         if (manages && EstatesPlugin.enabled(plugin, Feature.TRANSFER)) menu.put(23, item(platform, lang, player, Material.NAME_TAG, "qol-transfer", null),
                 viewer -> plugin.pickManagerTarget(viewer, plot, true));
         if (manages && plugin.resaleAllowed(player, plot)) {

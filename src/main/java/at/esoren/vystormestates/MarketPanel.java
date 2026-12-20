@@ -137,8 +137,9 @@ final class MarketPanel {
         if (!access(p) || !offered(plot)) return unavailable(ctx);
         double price = Market.askedPrice(plot); UUID owner = plot.owner;
         PlotPanel.Actions actions = PlotPanel.Actions.on(PlotPanel.platform(plugin), (viewer, op, value) -> act(viewer, plot, price, owner, op));
-        return Panel.page(ctx.text("market-detail-title", "name", plot.name)).subtitle(ctx.text("vmenu-market-desc"))
-                .icon(Ui.item(Material.MAP)).size(Panel.Size.MEDIUM).child(detail(ctx, offer(p, plot), actions))
+        // 1.27.0: no heading and no subtitle that repeat the page title "Plot NAME"
+        return Panel.page(ctx.text("market-detail-title", "name", plot.name))
+                .icon(Ui.item(Material.MAP)).size(Panel.Size.MEDIUM).child(detail(ctx, offer(p, plot), actions, false))
                 .footer(PlotPanel.button(ctx, "back", "plots-back", Material.ARROW, actions, true));
     }
 
@@ -154,7 +155,7 @@ final class MarketPanel {
         String buyKey = route == Market.Route.RESALE ? "market-buy-resale" : plot.mode == Plot.Mode.RENT ? "market-rent" : "market-buy";
         boolean use = p.hasPermission("vystormestates.use");
         if (plugin.marketAuction(plot) != null) buyKey = "qol-bid";
-        return new Offer(plot.name, MarketMenu.describe(plugin, p, plot), plugin.money(plugin.marketPrice(plot)), Long.toString(Market.area(plot)),
+        return new Offer(plot.name, MarketMenu.describe(plugin, p, plot, true), plugin.money(plugin.marketPrice(plot)), Long.toString(Market.area(plot)),
                 plot.ownerName == null ? "-" : plot.ownerName, buyKey, use && route != Market.Route.NONE && (economy || buyKey.equals("qol-bid")),
                 p.hasPermission("vystormestates.teleport") && EstatesPlugin.enabled(plugin, Feature.TELEPORT),
                 !use ? "market-no-permission" : economy ? "market-own" : "market-unavailable", EstatesPlugin.enabled(plugin, Feature.BORDER));
@@ -215,7 +216,7 @@ final class MarketPanel {
             if (key.equals(d.kind())) tabs.tab(key, ctx.text("market-kind-" + key), Ui.row().gap(8).children(list, detail));
             else tabs.lazyTab(key, ctx.text("market-kind-" + key));
         }
-        tabs.lazyTab("hub", ctx.text("qol-hub"));
+        tabs.lazyTab("hub", ctx.text("tab-hub"));
         if (d.alerts()) tabs.lazyTab("alerts", ctx.text("qol-alerts"));
         Panel panel = Panel.page(ctx.text("market-title", "count", d.count(), "page", d.page() + 1, "pages", d.pages()))
                 .subtitle(ctx.text("vmenu-market-desc")).icon(Ui.item(Material.MAP)).size(Panel.Size.LARGE)
@@ -227,8 +228,12 @@ final class MarketPanel {
         return panel;
     }
 
-    static Ui.Box detail(PanelContext ctx, Offer d, PlotPanel.Actions actions) {
-        Ui.Box box = Ui.col().gap(6).scrollY(150).child(Ui.heading(ctx.text("market-detail-title", "name", d.name())).level(2));
+    static Ui.Box detail(PanelContext ctx, Offer d, PlotPanel.Actions actions) { return detail(ctx, d, actions, true); }
+
+    /** The offer part; {@code heading}: false where the page title already names the plot. */
+    static Ui.Box detail(PanelContext ctx, Offer d, PlotPanel.Actions actions, boolean heading) {
+        Ui.Box box = Ui.col().gap(6).scrollY(150);
+        if (heading) box.child(Ui.heading(ctx.text("market-detail-title", "name", d.name())).level(2));
         box.child(Ui.kv().id("offer-stats").row(ctx.text("panel.price"), d.price()).row(ctx.text("panel.area"), d.area()));
         for (Component line : d.lines()) box.child(Ui.text(line));
         if (d.canBuy() && d.buyKey().equals("qol-bid")) box.child(PlotPanel.button(ctx, "bid", "qol-bid", Material.GOLD_INGOT, actions, true));

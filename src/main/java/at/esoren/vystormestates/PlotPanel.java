@@ -23,7 +23,13 @@ final class PlotPanel {
     record Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew,
                   boolean resale, boolean offered, boolean teleport, int members, String price, String refund,
                   String resalePrice, String period, boolean renewOn, boolean membersOn, boolean rolesOn, boolean leaveOn, boolean borderOn,
-                  boolean guestsOn, int guests, boolean transferOn) {
+                  boolean guestsOn, int guests, boolean transferOn, boolean greetingOn) {
+        /** Before the greeting button (1.27.0): no greeting button. */
+        Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew, boolean resale, boolean offered, boolean teleport,
+               int members, String price, String refund, String resalePrice, String period, boolean renewOn, boolean membersOn, boolean rolesOn,
+               boolean leaveOn, boolean borderOn, boolean guestsOn, int guests, boolean transferOn) {
+            this(name, lines, manages, rent, renew, resale, offered, teleport, members, price, refund, resalePrice, period, renewOn, membersOn, rolesOn, leaveOn, borderOn, guestsOn, guests, transferOn, false);
+        }
         Detail(String name, List<Component> lines, boolean manages, boolean rent, boolean renew, boolean resale, boolean offered, boolean teleport,
                int members, String price, String refund, String resalePrice, String period, boolean renewOn, boolean membersOn, boolean rolesOn,
                boolean leaveOn, boolean borderOn, boolean guestsOn, int guests) {
@@ -152,9 +158,10 @@ final class PlotPanel {
         if (!access(ctx.player()) || !visible(ctx.player(), plot)) return unavailable(ctx);
         Detail data = detail(ctx.player(), plot);
         Actions actions = actions(plot);
-        return Panel.page(ctx.text("plot-title", "name", plot.name)).subtitle(ctx.text("vmenu-plots-desc"))
+        // 1.27.0: no heading and no subtitle that repeat the page title "Plot NAME"
+        return Panel.page(ctx.text("plot-title", "name", plot.name))
                 .icon(Ui.item(Material.OAK_DOOR)).size(Panel.Size.MEDIUM)
-                .child(detail(ctx, data, actions))
+                .child(detail(ctx, data, actions, false))
                 .footer(button(ctx, "back", "plots-back", Material.ARROW, actions, true));
     }
 
@@ -241,7 +248,8 @@ final class PlotPanel {
                 plugin.money(plugin.leaveRefund(plot)), plugin.money(plot.resalePrice), Durations.format(plot.period),
                 EstatesPlugin.enabled(plugin, Feature.AUTO_RENEW), EstatesPlugin.enabled(plugin, Feature.MEMBERS), EstatesPlugin.enabled(plugin, Feature.ROLES),
                 EstatesPlugin.enabled(plugin, Feature.LEAVE), EstatesPlugin.enabled(plugin, Feature.BORDER),
-                EstatesPlugin.enabled(plugin, Feature.GUESTS), guestRows(plugin, plot, System.currentTimeMillis()).size(), EstatesPlugin.enabled(plugin, Feature.TRANSFER));
+                EstatesPlugin.enabled(plugin, Feature.GUESTS), guestRows(plugin, plot, System.currentTimeMillis()).size(), EstatesPlugin.enabled(plugin, Feature.TRANSFER),
+                manages(p, plot) && plugin.greetingButton(p, plot));
     }
 
     /** Re-check identity, permissions and current ownership even after closeAndThen's deferred callback. */
@@ -276,6 +284,7 @@ final class PlotPanel {
             case "add" -> plugin.promptMember(p, plot);
             case "transfer" -> plugin.pickManagerTarget(p, plot, true);
             case "roles" -> plugin.roleMenu(p, plot);
+            case "greeting" -> plugin.promptGreeting(p, plot);
             case "extend" -> {
                 if (plot.mode != Plot.Mode.RENT) return denied(p);
                 plugin.ownerAction(p, "extend", plot.name);
@@ -336,15 +345,23 @@ final class PlotPanel {
         right.grow(3);
         Panel panel = Panel.page(ctx.text("plots-title", "count", data.count())).subtitle(ctx.text("vmenu-plots-desc"))
                 .icon(Ui.item(Material.OAK_DOOR)).size(Panel.Size.LARGE).child(Ui.tabs("plot-navigation").select("plots").tab("plots", ctx.text("vmenu-plots"), Ui.row().gap(8).children(list, right))
-                        .lazyTab("hub", ctx.text("qol-hub")).onTab((a, id) -> id.equals("hub") ? handoff(a, actions, "hub", null) : Result.ok()))
+                        .lazyTab("hub", ctx.text("tab-hub")).onTab((a, id) -> id.equals("hub") ? handoff(a, actions, "hub", null) : Result.ok()))
                 .footer(page(ctx, "plots-prev", data.page() - 1, data.pages(), "page", actions),
                         page(ctx, "plots-next", data.page() + 1, data.pages(), "page", actions));
         if (data.market()) panel.footer(button(ctx, "market", "plots-market", Material.MAP, actions, true).primary());
         return panel;
     }
 
-    static Ui.Box detail(PanelContext ctx, Detail d, Actions actions) {
-        Ui.Box box = Ui.col().gap(6).scrollY(150).child(Ui.heading(ctx.text("plot-title", "name", d.name())).level(2));
+    static Ui.Box detail(PanelContext ctx, Detail d, Actions actions) { return detail(ctx, d, actions, true); }
+
+    /**
+     * The plot part: lines, price and members, then the buttons, the everyday ones first (1.27.0: extend, teleport,
+     * border, members, guests, roles, greeting, resale, transfer, give up last). {@code heading}: false where the page
+     * title already names the plot.
+     */
+    static Ui.Box detail(PanelContext ctx, Detail d, Actions actions, boolean heading) {
+        Ui.Box box = Ui.col().gap(6).scrollY(150);
+        if (heading) box.child(Ui.heading(ctx.text("plot-title", "name", d.name())).level(2));
         for (Component line : d.lines()) box.child(Ui.text(line));
         box.child(Ui.kv().id("plot-stats").row(ctx.text("panel.price"), d.price()).row(ctx.text("panel.members"), d.members()));
         Ui.Box buttons = Ui.row().gap(6).wrap();
@@ -355,11 +372,16 @@ final class PlotPanel {
                 if (d.renewOn()) box.child(Ui.toggle("renew", ctx.text(d.renew() ? "plot-renew-on" : "plot-renew-off")).value(d.renew())
                         .onChange((a, on) -> change(a, actions, "renew", on)));
             }
+        }
+        if (d.teleport()) buttons.child(button(ctx, "teleport", "plot-teleport", Material.ENDER_PEARL, actions, true));
+        if (d.borderOn()) buttons.child(button(ctx, "show", "plot-show", Material.GLOWSTONE_DUST, actions, true));
+        if (d.manages()) {
             if (d.membersOn()) buttons.child(button(ctx, "members", "member-prompt-title", Material.PLAYER_HEAD, actions, true)
                     .label(ctx.text("plot-members", "members", d.members())));
             if (d.guestsOn()) buttons.child(button(ctx, "guests", "guests-title-menu", Material.CLOCK, actions, true)
                     .label(ctx.text("plot-guests", "count", d.guests())));
             if (d.rolesOn()) buttons.child(button(ctx, "roles", "roles-title", Material.IRON_DOOR, actions, true));
+            if (d.greetingOn()) buttons.child(button(ctx, "greeting", "plot-greeting", Material.PAPER, actions, true));
             if (d.resale()) buttons.child(d.offered()
                     ? button(ctx, "withdraw", "plot-resale", Material.GOLD_INGOT, actions, false)
                         .label(ctx.text("plot-resale-stop", "resale", d.resalePrice()))
@@ -367,8 +389,6 @@ final class PlotPanel {
             if (d.transferOn()) buttons.child(button(ctx, "transfer", "qol-transfer", Material.NAME_TAG, actions, true));
             if (d.leaveOn()) buttons.child(button(ctx, "leave", d.rent() ? "plot-leave" : "plot-sell", Material.BARRIER, actions, true).danger());
         } else if (d.membersOn()) buttons.child(button(ctx, "resign", "qol-resign", Material.BARRIER, actions, true));
-        if (d.borderOn()) buttons.child(button(ctx, "show", "plot-show", Material.GLOWSTONE_DUST, actions, true));
-        if (d.teleport()) buttons.child(button(ctx, "teleport", "plot-teleport", Material.ENDER_PEARL, actions, true));
         return box.child(buttons);
     }
 
@@ -421,7 +441,7 @@ final class PlotPanel {
                             ctx.text("panel.remove-confirm", "player", chosen.name(), "name", data.plot()))
                     .onClick(a -> change(a, actions, "remove", chosen.key())));
         }
-        return Panel.page(ctx.text("members-title", "name", data.plot())).subtitle(ctx.text("panel.members"))
+        return Panel.page(ctx.text("members-title", "name", data.plot()))
                 .icon(Ui.item(Material.PLAYER_HEAD)).size(Panel.Size.LARGE).child(Ui.row().gap(8).children(list, detail))
                 .footer(button(ctx, "detail", "plots-back", Material.ARROW, actions, true),
                         page(ctx, "members-prev", data.page() - 1, data.pages(), "member-page", actions),

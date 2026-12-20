@@ -1,3 +1,12 @@
+## 1.27.0 — 2026-12-20
+
+- Plot menu (/estates menu, "My plots"): the buttons start with what you use most. Extend, Go there and Show border come first, then members, guests and roles, and "Give up" or "Sell back" is last. Members see Go there and Show border before "Leave membership".
+- New "Greeting" button for plot owners in the plot menu (screen and chest). It opens a text field with the current welcome line, and saving an empty line removes it. It does the same as /estates greeting and only shows when greetings work on the server.
+- Plot and offer pages no longer show "Plot NAME" a second time under the page title, and the members page no longer has a "Members" line under "Members of NAME".
+- Offer details in the plot market screen show the price and the number of blocks only once, in the Price and Blocks rows. The text below keeps the rest (rent period, who offers it, width × length and height, where it is). The chest menu lore is unchanged.
+- The tab back to the main menu in "My plots" and in the plot market is now just "Hub" instead of "Back to /vmenu".
+- Shorter labels in the info lists, so they are no longer cut off: "Blocks" instead of "Area (blocks)" on offers, "Frees on" and "Freed" instead of "Freed for inactivity on/Freed for inactivity" in the admin plot settings, and shorter rent, owner and paid-until labels in French, Italian, German, Portuguese and Russian.
+
 ## 1.26.0 — 2026-12-17
 
 - Plot members are known to other Vystorm plugins (Vystorm Core 0.88.2): Vystorm Paddock lets them handle the owner's animals there. Guests and players with a single role are not included. Switch it off in Paddock (`region-members.enabled`).

@@ -132,6 +132,12 @@ plot-show: "<yellow>显示边界"
 plot-show-lore:
   - "<gray>沿边缘显示粒子，持续 10 秒。"
 plot-teleport: "<light_purple>前往"
+plot-greeting: "<aqua>欢迎语"
+plot-greeting-lore:
+  - "<gray>玩家进入时看到的那一行"
+greeting-prompt-title: "地块欢迎语"
+greeting-prompt: "玩家进入你的地块时看到的一行字。留空即可删除。"
+tab-hub: "主菜单"
 plot-teleport-lore:
   - "<gray>传送到地皮告示牌处。"
 plot-teleported: "<green>欢迎回到 {name}。"
@@ -205,6 +211,20 @@ market-line-size-full:
   - "<gray>大小：<white>{width}×{length}</white>（{area} m²），从基岩到天空"
 market-line-size:
   - "<gray>大小：<white>{width}×{length}</white>（{area} m²），高 {height}（Y {low} 至 {high}）"
+market-detail-rent:
+  - "<green>每 {period} 付一次租金"
+market-detail-buy:
+  - "<green>永久归你所有"
+market-detail-resale-buy:
+  - "<gold>{owner} 出售，永久归你所有"
+market-detail-resale-rent:
+  - "<gold>{owner} 转让"
+market-detail-auction:
+  - "<gold>拍卖，剩余 {time}"
+market-detail-size-full:
+  - "<gray>大小：<white>{width}×{length}</white>，从基岩到天空"
+market-detail-size:
+  - "<gray>大小：<white>{width}×{length}</white>，高 {height}（Y {low} 至 {high}）"
 market-line-where:
   - "<gray>位置：<white>{world}</white> 的 {x} {z}"
 market-line-distance:
@@ -640,7 +660,7 @@ panel:
   world: "世界"
   size: "大小"
   sort: "排序"
-  area: "面积（方块）"
+  area: "方块数"
   no-members: "暂无成员"
   remove-member: "移除成员"
   remove-confirm: "将 {player} 从 {name} 中移除？"
@@ -878,9 +898,9 @@ bid-buy-terms: "中标者将一次性买下地皮。"
 duration-fallback: "无效时长与当前使用的备用值：{keys}"
 
 setup:
-  menu-frees: "因不活跃释放于"
-  menu-freed: "已因不活跃释放"
-  menu-freed-value: "{date}，原主人 {player}"
+  menu-frees: "释放于"
+  menu-freed: "已释放"
+  menu-freed-value: "{date}，不活跃的主人 {player}"
   btn-give-back: "归还"
   given-back: "<green>{name} 已归还给 {player}，原成员一并恢复。"
   tool-corner-one: "<green>角点 1"

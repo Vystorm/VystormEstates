@@ -137,6 +137,12 @@ plot-show: <yellow>Показать границу
 plot-show-lore:
 - <gray>Частицы вдоль края, 10 секунд.
 plot-teleport: <light_purple>Иди туда
+plot-greeting: "<aqua>Приветствие"
+plot-greeting-lore:
+  - "<gray>Строка, которую игроки видят при входе"
+greeting-prompt-title: "Приветствие участка"
+greeting-prompt: "Строка, которую игроки видят при входе на ваш участок. Оставьте пустой, чтобы убрать её."
+tab-hub: "Меню"
 plot-teleport-lore:
 - <gray>Телепортируйтесь к знаку сюжета.
 plot-teleported: <green>Добро пожаловать на {name}.
@@ -212,6 +218,20 @@ market-line-size-full:
 - '<gray>Размер: <white>{width}×{length}</white> ({area} м2), основа неба'
 market-line-size:
 - '<gray>Размер: <white>{width}×{length}</white> ({area} м2), высота {height} (Y {low} - {high})'
+market-detail-rent:
+  - "<green>Аренда за {period}"
+market-detail-buy:
+  - "<green>Твой навсегда"
+market-detail-resale-buy:
+  - "<gold>Продаёт {owner}, твой навсегда"
+market-detail-resale-rent:
+  - "<gold>Передаёт {owner}"
+market-detail-auction:
+  - "<gold>Аукцион, осталось {time}"
+market-detail-size-full:
+  - "<gray>Размер: <white>{width}×{length}</white>, от бедрока до неба"
+market-detail-size:
+  - "<gray>Размер: <white>{width}×{length}</white>, высота {height} (Y {low} – {high})"
 market-line-where:
 - '<gray>Где: <white>{world}</white> {x} {z}'
 market-line-distance:
@@ -642,7 +662,7 @@ panel:
   world: "Мир"
   size: "Размер"
   sort: "Сортировка"
-  area: "Площадь (блоки)"
+  area: "Блоки"
   no-members: "Участников пока нет"
   remove-member: "Удалить участника"
   remove-confirm: "Удалить {player} из {name}?"
@@ -880,9 +900,9 @@ bid-buy-terms: "Победитель приобретает участок в с
 duration-fallback: "Некорректные сроки и применённые значения: {keys}"
 
 setup:
-  menu-frees: "Освободится за неактивность"
-  menu-freed: "Освобождён за неактивность"
-  menu-freed-value: "{date}, владелец: {player}"
+  menu-frees: "Свободен с"
+  menu-freed: "Освобождён"
+  menu-freed-value: "{date}, неактивный владелец {player}"
   btn-give-back: "Вернуть"
   given-back: "<green>{name} снова принадлежит {player}, вместе с прежними участниками."
   tool-corner-one: "<green>Угол 1"
@@ -951,7 +971,7 @@ setup:
   menu-owner: "Владелец"
   menu-owner-none: "никто"
   menu-mode: "Режим"
-  menu-terms: "Условия аренды"
+  menu-terms: "Аренда"
   menu-until: "Оплачено до"
   menu-signs: "Таблички"
   menu-section-terms: "Цена и условия"

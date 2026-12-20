@@ -136,6 +136,12 @@ plot-show: <yellow>Mostrar borda
 plot-show-lore:
 - <gray>Partículas ao longo da borda, 10 segundos.
 plot-teleport: <light_purple>Vá lá
+plot-greeting: "<aqua>Saudação"
+plot-greeting-lore:
+  - "<gray>A linha que os jogadores veem ao entrar"
+greeting-prompt-title: "Saudação do terreno"
+greeting-prompt: "Linha que os jogadores veem ao entrar no seu terreno. Deixe vazio para removê-la."
+tab-hub: "Central"
 plot-teleport-lore:
 - <gray>Teletransporte para o sinal do enredo.
 plot-teleported: <green>Bem-vindo de volta em {name}.
@@ -211,6 +217,20 @@ market-line-size-full:
 - '<gray>Tamanho: <white>{width}×{length}</white> ({area} m2), rocha para o céu'
 market-line-size:
 - '<gray>Tamanho: <white>{width}×{length}</white> ({area} m2), {height} de altura (Y {low} a {high})'
+market-detail-rent:
+  - "<green>Aluguel por {period}"
+market-detail-buy:
+  - "<green>Seu para sempre"
+market-detail-resale-buy:
+  - "<gold>Oferecido por {owner}, seu para sempre"
+market-detail-resale-rent:
+  - "<gold>Repassado por {owner}"
+market-detail-auction:
+  - "<gold>Leilão, restam {time}"
+market-detail-size-full:
+  - "<gray>Tamanho: <white>{width}×{length}</white>, da bedrock ao céu"
+market-detail-size:
+  - "<gray>Tamanho: <white>{width}×{length}</white>, {height} de altura (Y {low} a {high})"
 market-line-where:
 - '<gray>Onde: <white>{world}</white> {x} {z}'
 market-line-distance:
@@ -641,7 +661,7 @@ panel:
   world: "Mundo"
   size: "Tamanho"
   sort: "Ordem"
-  area: "Área (blocos)"
+  area: "Blocos"
   no-members: "Ainda não há membros"
   remove-member: "Remover membro"
   remove-confirm: "Remover {player} de {name}?"
@@ -879,9 +899,9 @@ bid-buy-terms: "O lance vencedor compra o terreno em definitivo."
 duration-fallback: "Durações inválidas e valores alternativos ativos: {keys}"
 
 setup:
-  menu-frees: "Liberado por inatividade em"
-  menu-freed: "Liberado por inatividade"
-  menu-freed-value: "{date}, dono era {player}"
+  menu-frees: "Livre em"
+  menu-freed: "Liberado"
+  menu-freed-value: "{date}, dono inativo {player}"
   btn-give-back: "Devolver"
   given-back: "<green>{name} pertence de novo a {player}, com os membros de antes."
   tool-corner-one: "<green>Canto 1"
@@ -950,7 +970,7 @@ setup:
   menu-owner: "Dono"
   menu-owner-none: "ninguém"
   menu-mode: "Modo"
-  menu-terms: "Condições de aluguel"
+  menu-terms: "Aluguel"
   menu-until: "Pago até"
   menu-signs: "Placas"
   menu-section-terms: "Preço e condições"
