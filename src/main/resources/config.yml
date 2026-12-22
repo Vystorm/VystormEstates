@@ -25,7 +25,9 @@ signs:
   enabled: true
 
 defaults:
+  # Length of one paid period when the command names none: number plus unit, e.g. 12h, 7d or 30d.
   period: 7d
+  # How far ahead a player can pay at most.
   max-ahead: 30d
   # true: plots reach from the bottom to the top of the world, so the corners only define the ground area
   full-height: true
@@ -118,6 +120,7 @@ regions:
 rankings:
   enabled: true
 
+# How dates are written: dd = day, MM = month, yyyy = year, HH:mm = time. Example: "MM/dd HH:mm".
 date-format: "dd.MM. HH:mm"
 
 # Action bar with owner or price when a player walks into a plot.
@@ -137,7 +140,9 @@ snapshots:
   # /estates snapshot <plot> saves how a plot looks; when it becomes free again (rent ended, left, sold, reset)
   # it is put back exactly like that, a few thousand blocks per tick.
   restore-when-freed: true
+  # Largest plot in blocks that can be saved (at least 1000).
   max-blocks: 500000
+  # Blocks put back per tick, 20 ticks = 1 second (100 to 200000). Lower = gentler on the server.
   blocks-per-tick: 8000
 
 # /estates menu (also plain /estates and the Vystorm Core main menu, category Economy): your plots with buttons to
@@ -170,6 +175,7 @@ market:
   price-steps: [100, 1000, 10000]
   # Size filter by ground area (width × length): small up to size-small, large from size-large, medium in between.
   size-small: 256
+  # From this many blocks of ground a plot counts as large.
   size-large: 1024
   # Chat line with a [Show offer] button when a player walks into a free plot or a player offer. Off by default
   # (chat lines on every walk annoy many players); the offers are always in /estates market.

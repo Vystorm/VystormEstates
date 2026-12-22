@@ -1,3 +1,7 @@
+## 1.27.1 — 2026-12-22
+
+- config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.
+
 ## 1.27.0 — 2026-12-20
 
 - Plot menu (/estates menu, "My plots"): the buttons start with what you use most. Extend, Go there and Show border come first, then members, guests and roles, and "Give up" or "Sell back" is last. Members see Go there and Show border before "Leave membership".
