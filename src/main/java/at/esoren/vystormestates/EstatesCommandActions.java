@@ -89,7 +89,7 @@ final class EstatesCommandActions {
         if (EstatesPlugin.configProblem(ep) != null) { EstatesPlugin.lang(ep).send(sender, "config-broken", "file", "config.yml", "problem", EstatesPlugin.configProblem(ep)); return; }
         if (EstatesPlugin.storageBlocked(ep, sender)) return;
         if (!EstatesPlugin.durationProblems(ep).isEmpty()) EstatesPlugin.lang(ep).send(sender, "duration-fallback", "keys", EstatesPlugin.durationProblems(ep).trim());
-        EstatesPlugin.auctions(ep, new Auctions(ep.getDataFolder().toPath().resolve("auctions.yml"), EstatesPlugin.core(ep).data().files(), ep.getLogger()));
+        EstatesPlugin.auctions(ep, new Auctions(ep.getDataFolder().toPath().resolve("auctions.yml"), EstatesPlugin.core(ep).data().files(), EstatesPlugin.core(ep).data().yaml(), ep.getLogger()));
         if (!EstatesPlugin.auctions(ep).damagedNames().isEmpty()) EstatesPlugin.lang(ep).send(sender, "auction-repair", "name", String.join(", ", EstatesPlugin.auctions(ep).damagedNames()));
         EstatesPlugin.lang(ep).send(sender, "reloaded", "count", Integer.toString(EstatesPlugin.plots(ep).all().size()));
     }

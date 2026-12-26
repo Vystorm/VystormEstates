@@ -1,6 +1,7 @@
 package at.esoren.vystormestates;
 
 import Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface;
+import Vystorm.vystorm_core.config.YamlFilesInterface;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -36,20 +37,22 @@ final class Auctions {
 
     private final Path file;
     private final AtomicFilesInterface files;
+    private final YamlFilesInterface yamlFiles;
     private final Map<String, Auction> auctions = new TreeMap<>();
 
     private final java.util.logging.Logger logger;
     /** The YAML error the file had when it was read; the file is copied aside before the first write (1.19.1). */
     private String problem;
 
-    Auctions(Path file, AtomicFilesInterface files) { this(file, files, null); }
+    Auctions(Path file, AtomicFilesInterface files, YamlFilesInterface yamlFiles) { this(file, files, yamlFiles, null); }
 
-    Auctions(Path file, AtomicFilesInterface files, java.util.logging.Logger logger) {
+    Auctions(Path file, AtomicFilesInterface files, YamlFilesInterface yamlFiles, java.util.logging.Logger logger) {
         this.file = file;
         this.files = files;
+        this.yamlFiles = yamlFiles;
         this.logger = logger;
         if (!Files.exists(file)) return;
-        problem = YamlCheck.problem(file.toFile());
+        problem = yamlFiles.problem(file.toFile());
         if (problem != null) {
             if (logger != null) logger.severe(file.getFileName() + " has a YAML error at " + problem
                     + "; its auctions are not loaded. The file stays as it is until an auction changes, then it is copied aside first.");
@@ -189,7 +192,8 @@ final class Auctions {
             y.set(p + "bid", a.bid()); y.set(p + "bids", a.bids());
         });
         Files.createDirectories(file.getParent());
-        if (problem != null && Files.exists(file)) YamlCheck.backup(file.toFile(), logger);
+        if (problem != null && Files.exists(file) && yamlFiles.backupBroken(file.toFile(), logger) == null && yamlFiles.problem(file.toFile()) != null)
+            throw new IOException(file.getFileName() + " has a YAML error and could not be copied aside; it is not written");
         problem = null;
         files.write(file, y.saveToString().getBytes(StandardCharsets.UTF_8));
     }

@@ -211,7 +211,7 @@ class BugFixTest {
         assertTrue(reloaded.pendingRestore);
         assertFalse(Market.onOffer(reloaded, true));
         assertEquals(Market.Route.NONE, Market.route(reloaded, UUID.randomUUID(), true));
-        Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         auctions.start(plot.name, plot.id, 1000, 1);
         var held = auctions.of(plot.name).orElseThrow();
         assertTrue(held.matches(reloaded));

@@ -28,7 +28,7 @@ class AuctionInfoTest {
     }
 
     @Test void infoShowsTheAuctionOfThatPlotOnly() throws Exception {
-        Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         auctions.start("Hill", System.currentTimeMillis() + 3_600_000L, 100);
         Lang lang = mock(Lang.class);
         CommandSender sender = mock(CommandSender.class);
@@ -40,7 +40,7 @@ class AuctionInfoTest {
     }
 
     @Test void infoStaysSilentWhenAuctionsAreSwitchedOff() throws Exception {
-        Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        Auctions auctions = new Auctions(folder.resolve("auctions.yml"), Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         auctions.start("Hill", System.currentTimeMillis() + 3_600_000L, 100);
         Lang lang = mock(Lang.class);
         plugin(lang, auctions, false).auctionLine(mock(CommandSender.class), "Hill");

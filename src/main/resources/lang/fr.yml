@@ -379,7 +379,7 @@ commands:
         aliases: []
         description: Toutes les parcelles, seulement celles libres ou seulement la vôtre
         args:
-          filter: Toutes les mines libres
+          filter: "tout|libres|miennes"
       market:
         name: market
         aliases: []
@@ -479,7 +479,7 @@ commands:
         aliases: []
         description: Offrez votre parcelle à d'autres joueurs pour un prix; off reprend l'offre
         args:
-          price: PRICEArrêt
+          price: "PRIX|désactivé"
           plot: PLOT
       greeting:
         name: greeting
@@ -487,7 +487,7 @@ commands:
         description: Ligne de bienvenue pour les joueurs marchant dans le terrain dans lequel vous vous tenez; hors de le
           supprimer
         args:
-          text: TEXTArrêt
+          text: "TEXTE|désactivé"
       leave:
         name: leave
         aliases: []
@@ -512,7 +512,7 @@ commands:
         description: Donner un accès temporaire au bâtiment et au conteneur; hors de la révoquer
         args:
           player: PLAYER
-          duration: DURATIONArrêt
+          duration: "DURÉE|désactivé"
           plot: PLOT
       guests:
         name: guests
@@ -534,7 +534,7 @@ commands:
         description: Créer une parcelle à partir des deux coins
         args:
           name: NAME
-          mode: loyer
+          mode: "loyer|acheter"
           price: PRICE
           period: PERIOD
           max-ahead: MAX-AHEAD
@@ -596,8 +596,8 @@ commands:
       accept: accepter
       skip: passer
       all: tout
-      free: gratuit
-      mine: la mienne
+      free: libres
+      mine: miennes
       rent: loyer
       buy: acheter
       full: plein

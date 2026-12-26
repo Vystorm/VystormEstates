@@ -196,7 +196,7 @@ public final class EstatesPlugin implements Listener {
     }
 
     /** Minimum Vystorm Core: placeholders through api.placeholders(). */
-    static final String MIN_CORE = "0.88.0";
+    static final String MIN_CORE = "0.91.0";
     /** Every feature switch as read in load(); null (= all on) until the first load and in tests that build the plugin by hand. */
     private Feature.Switches switches;
 
@@ -244,7 +244,7 @@ public final class EstatesPlugin implements Listener {
         loading().migrateConfig();
         lang = core.lang().register(owner());
         plots = new Plots(new File(getDataFolder(), "estates.yml"), getLogger(), core.data().files()::write);
-        auctions = new Auctions(getDataFolder().toPath().resolve("auctions.yml"), core.data().files(), getLogger());
+        auctions = new Auctions(getDataFolder().toPath().resolve("auctions.yml"), core.data().files(), core.data().yaml(), getLogger());
         plots.backgroundWrites();
         snapshots = new PlotSnapshot(getDataFolder().toPath().resolve("snapshots"), core.data().files());
         loadAlerts(new File(getDataFolder(), "alerts.yml"));

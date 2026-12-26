@@ -80,7 +80,7 @@ final class EstatesLoading {
         try {
             File file = new File(ep.getDataFolder(), "config.yml");
             // A config.yml with a YAML error loads empty: never save over it (readConfig reports the error).
-            if (file.exists() && YamlCheck.problem(file) != null) return;
+            if (file.exists() && EstatesPlugin.core(ep).data().yaml().problem(file) != null) return;
             org.bukkit.configuration.file.FileConfiguration config = ep.getConfig();
             if (file.exists() && config.getKeys(false).isEmpty()) return;
             int from = EstatesConfigMigration.migrator(ep.getLogger()::info).migrate(config);
@@ -118,7 +118,7 @@ final class EstatesLoading {
      * false is returned. At start getConfig() then holds the jar defaults; on a reload the last good settings stay.
      */
     boolean readConfig() {
-        EstatesPlugin.configProblem(ep, YamlCheck.problem(new File(ep.getDataFolder(), "config.yml")));
+        EstatesPlugin.configProblem(ep, EstatesPlugin.core(ep).data().yaml().problem(new File(ep.getDataFolder(), "config.yml")));
         if (EstatesPlugin.configProblem(ep) != null) {
             ep.getLogger().severe("config.yml has a YAML error at " + EstatesPlugin.configProblem(ep) + ". The file was left unchanged; "
                     + (EstatesPlugin.configLoaded(ep) ? "the last working settings stay in use." : "the default settings are used.") + " Fix it and run /estates reload.");

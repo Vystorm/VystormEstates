@@ -75,7 +75,7 @@ final class EstatesAlerts {
     /** Reads alerts.yml once at start; a file with a YAML error is left as it is (and copied aside before a later write). */
     void loadAlerts(File file) {
         EstatesPlugin.alertsFile(ep, file);
-        EstatesPlugin.alertsProblem(ep, YamlCheck.problem(file));
+        EstatesPlugin.alertsProblem(ep, EstatesPlugin.core(ep).data().yaml().problem(file));
         if (EstatesPlugin.alertsProblem(ep) != null) {
             ep.getLogger().severe("alerts.yml has a YAML error at " + EstatesPlugin.alertsProblem(ep) + "; plot alerts are not loaded. The file stays as it is until an alert changes, then it is copied aside first.");
             return;
@@ -86,7 +86,11 @@ final class EstatesAlerts {
     void saveAlerts() {
         if (EstatesPlugin.alertsFile(ep) == null || !EstatesPlugin.alerts(ep).dirty()) return;
         try {
-            if (EstatesPlugin.alertsProblem(ep) != null && EstatesPlugin.alertsFile(ep).exists()) YamlCheck.backup(EstatesPlugin.alertsFile(ep), ep.getLogger());
+            var yaml = EstatesPlugin.core(ep).data().yaml();
+            File file = EstatesPlugin.alertsFile(ep);
+            // never write over the broken file unless its copy exists (Core logs the copy or why it failed)
+            if (EstatesPlugin.alertsProblem(ep) != null && file.exists() && yaml.backupBroken(file, ep.getLogger()) == null && yaml.problem(file) != null)
+                throw new IOException("alerts.yml has a YAML error and could not be copied aside");
             EstatesPlugin.alertsProblem(ep, null);
             EstatesPlugin.core(ep).data().files().write(EstatesPlugin.alertsFile(ep).toPath(), EstatesPlugin.alerts(ep).save());
         } catch (IOException failure) { ep.getLogger().warning("Could not save alerts.yml: " + failure); }

@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 
 class LangTest {
     @Test void entryButtonsAndRussianFilterInstructionsAreTranslated() {
-        for (String code : new String[]{"fr", "it", "pt_br", "ru"}) {
+        for (String code : new String[]{"fr", "es", "it", "pt_br", "ru"}) {
             String label = load(code + ".yml").getString("market-enter-button", "").replaceAll("<[^>]+>", "");
             assertFalse(label.isBlank() || label.contains("Show offer"), code);
         }
@@ -21,7 +21,7 @@ class LangTest {
     }
 
     @Test void snapshotFailureMessageExistsInEveryLanguage() {
-        for (String code : new String[]{"en", "de", "zh_cn", "fr", "pt_br", "it", "ru"})
+        for (String code : new String[]{"en", "de", "zh_cn", "fr", "es", "pt_br", "it", "ru"})
             assertFalse(load(code + ".yml").getString("failed", "").isBlank(), code);
     }
     private static final String[] TRANSLATIONS = {"de.yml", "zh_cn.yml"};

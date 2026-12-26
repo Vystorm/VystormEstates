@@ -212,6 +212,13 @@ final class EstatesAdminActions {
         ep.dialogs().open(ep.owner(), player, new DialogRequest(EstatesPlugin.lang(ep).component(player, "qol-create"), List.of(), List.of(), buttons, viewer -> EstatesPlugin.mayCreate(ep, viewer), () -> {}));
     }
 
+    /** The mode word of {@code create} (already English after Core's keyword translation); anything else is null. */
+    static Plot.Mode createMode(String word) {
+        if ("rent".equalsIgnoreCase(word)) return Plot.Mode.RENT;
+        if ("buy".equalsIgnoreCase(word)) return Plot.Mode.BUY;
+        return null;
+    }
+
     /** create <name> <rent|buy> <price> [period] [max-ahead] [full-height] */
     void create(CommandSender sender, String[] args) {
         create(sender, args, false);
@@ -228,7 +235,8 @@ final class EstatesAdminActions {
         String name = args[1].toLowerCase(Locale.ROOT);
         if (!name.matches("[a-z0-9_-]{1,32}")) { EstatesPlugin.lang(ep).send(player, "bad-name"); return; }
         if (EstatesPlugin.plots(ep).nameInUse(name)) { EstatesPlugin.lang(ep).send(player, "exists", "name", name); return; }
-        Plot.Mode mode = args[2].equalsIgnoreCase("buy") ? Plot.Mode.BUY : Plot.Mode.RENT;
+        Plot.Mode mode = createMode(args[2]);
+        if (mode == null) { EstatesPlugin.lang(ep).send(player, "usage-create"); return; }
         double price;
         long period, maxAhead;
         try {

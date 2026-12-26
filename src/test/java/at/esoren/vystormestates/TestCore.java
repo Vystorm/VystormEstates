@@ -25,6 +25,10 @@ final class TestCore {
         when(gui.panels()).thenReturn(PanelsInterface.DEFAULT);
         when(core.compat()).thenReturn(new CompatInterface() {});
         when(core.gui()).thenReturn(gui);
+        var data = mock(Vystorm.vystorm_core._coreMethods.dataStorage.DataStorageInterface.class);
+        when(data.files()).thenReturn(Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT);
+        when(data.yaml()).thenReturn(Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
+        when(core.data()).thenReturn(data);
         return core;
     }
 }

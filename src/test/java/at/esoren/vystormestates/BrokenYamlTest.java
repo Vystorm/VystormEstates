@@ -4,9 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-import Vystorm.vystorm_core.API;
 import Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface;
-import Vystorm.vystorm_core._coreMethods.dataStorage.DataStorageInterface;
 import Vystorm.vystorm_core.lang.Lang;
 import java.io.File;
 import java.lang.reflect.Field;
@@ -46,6 +44,7 @@ class BrokenYamlTest {
         doAnswer(call -> { config.set(bukkitLoad(configFile)); return null; }).when(plugin).reloadConfig();
         doAnswer(call -> { config.get().save(configFile); return null; }).when(plugin).saveConfig();
         field(plugin, "lang", mock(Lang.class));
+        field(plugin, "core", TestCore.api());
         return plugin;
     }
 
@@ -83,11 +82,6 @@ class BrokenYamlTest {
         EstatesPlugin plugin = plugin();
         PlotAlerts alerts = new PlotAlerts();
         field(plugin, "alerts", alerts);
-        API core = mock(API.class);
-        DataStorageInterface data = mock(DataStorageInterface.class);
-        when(core.data()).thenReturn(data);
-        when(data.files()).thenReturn(AtomicFilesInterface.DEFAULT);
-        field(plugin, "core", core);
         plugin.loadAlerts(file.toFile());
         assertArrayEquals(broken.getBytes(), Files.readAllBytes(file), "start path");
         plugin.saveAlerts();
@@ -102,12 +96,23 @@ class BrokenYamlTest {
     @Test void givenABrokenAuctionsFile_whenLoadedAndLaterChanged_thenItIsCopiedAsideBeforeTheWrite() throws Exception {
         String broken = "auctions:\n  shop:\n    plot: shop\n    end: [\n";
         Path file = Files.writeString(dir.resolve("auctions.yml"), broken);
-        Auctions auctions = new Auctions(file, AtomicFilesInterface.DEFAULT, Logger.getLogger("BrokenYamlTest"));
+        Auctions auctions = new Auctions(file, AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT, Logger.getLogger("BrokenYamlTest"));
         assertArrayEquals(broken.getBytes(), Files.readAllBytes(file), "start path");
         auctions.start("barn", System.currentTimeMillis() + 60_000, 10);
         File[] copies = dir.toFile().listFiles((d, name) -> name.startsWith("auctions.yml.broken-"));
         assertEquals(1, copies.length);
         assertArrayEquals(broken.getBytes(), Files.readAllBytes(copies[0].toPath()));
+    }
+
+    @Test void givenABrokenAuctionsFileThatCannotBeCopied_whenChanged_thenItIsNotWritten() throws Exception {
+        String broken = "auctions:\n  shop:\n    plot: shop\n    end: [\n";
+        Path file = Files.writeString(dir.resolve("auctions.yml"), broken);
+        var yaml = mock(Vystorm.vystorm_core.config.YamlFilesInterface.class);
+        when(yaml.problem(any())).thenReturn("line 4, column 10: broken");
+        when(yaml.backupBroken(any(), any())).thenReturn(null);
+        Auctions auctions = new Auctions(file, AtomicFilesInterface.DEFAULT, yaml, Logger.getLogger("BrokenYamlTest"));
+        assertThrows(java.io.IOException.class, () -> auctions.start("barn", System.currentTimeMillis() + 60_000, 10));
+        assertArrayEquals(broken.getBytes(), Files.readAllBytes(file), "never written without its copy");
     }
 
     /** Bukkit's YamlConfiguration.loadConfiguration without a server: a parse error only gives an empty config. */

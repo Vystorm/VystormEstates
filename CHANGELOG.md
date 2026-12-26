@@ -1,3 +1,12 @@
+## 1.28.0 — 2026-12-26
+
+- Needs Vystorm Core 0.91.0 or newer.
+- YAML error handling for config.yml, alerts.yml and auctions.yml now comes from Vystorm Core. A broken file is still left unchanged and named with its line and column; a broken alerts.yml or auctions.yml is copied aside before the next change writes it, and if that copy cannot be made, the file is not written.
+
+## 1.27.2 — 2026-12-26
+
+- `/estates create <name> <rent|buy> <price>` only accepts `rent` or `buy` (or their translated words). A typo such as `byu` used to create a rental plot without a word; now it shows the usage line and creates nothing.
+
 ## 1.27.1 — 2026-12-22
 
 - config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.

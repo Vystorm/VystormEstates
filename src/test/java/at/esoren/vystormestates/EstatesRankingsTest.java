@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 
 /** The rankings estates:plots and estates:area in Core's placeholders (Core 0.67.0). */
 class EstatesRankingsTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
     private static final Plugin ESTATES = PlaceholderTesting.plugin("VystormEstates");
     private static final UUID ALEX = UUID.nameUUIDFromBytes("alex".getBytes()), SAM = UUID.nameUUIDFromBytes("sam".getBytes()),
             KIM = UUID.nameUUIDFromBytes("kim".getBytes());
@@ -125,7 +125,7 @@ class EstatesRankingsTest {
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml"));
         assertTrue(config.getBoolean("rankings.enabled", false), "on by default");
-        assertEquals("0.88.0", EstatesPlugin.MIN_CORE, "the minimum Core version (0.88.0: Folia scheduling)");
+        assertEquals("0.91.0", EstatesPlugin.MIN_CORE, "the minimum Core version (0.91.0: YAML checks)");
     }
 
     /** Only EstatesRankings may name Core's ranking types: on an older Core a class that does fails to load. */

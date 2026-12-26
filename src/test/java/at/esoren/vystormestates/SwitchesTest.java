@@ -40,7 +40,7 @@ import org.junit.jupiter.api.io.TempDir;
  * an old config.yml gains the new keys, and the placeholders resolve and are empty while plots are switched off.
  */
 class SwitchesTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
     private static final List<String> PLACEHOLDERS = List.of("plots_owned", "plots_limit", "plot", "plot_owner", "plot_mode", "plot_price",
             "plot_until", "plot_remaining", "plot_members", "plot_is_owner", "plots_total", "plots_free");
     @TempDir Path dir;

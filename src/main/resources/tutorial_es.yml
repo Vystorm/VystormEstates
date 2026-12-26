@@ -1,0 +1,12 @@
+title: 'Estates'
+pages:
+  - title: 'Alquila o compra una parcela'
+    text: |
+      Las parcelas se ofrecen en carteles. Haz clic derecho en un cartel para alquilar o comprar la parcela; /estates market lista todo lo que está en oferta.
+  - title: 'Tus parcelas'
+    text: |
+      /estates abre tus parcelas: añade miembros que puedan construir, renueva el alquiler automáticamente y pon un mensaje de bienvenida.
+  - title: 'Venta y bordes'
+    text: |
+      Ofrece tu parcela a otros por un precio y muestra el borde de una parcela durante diez segundos cuando lo necesites.
+      Escribe /estates help para ver todos los comandos.

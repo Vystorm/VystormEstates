@@ -1,0 +1,1054 @@
+resigned: "<green>Dejaste de ser miembro de {name}. Se te quitó el acceso para construir.</green>"
+resign-not-member: "<red>No eres miembro de {name}.</red>"
+resign-owner: "<red>Esta parcela es tuya. Usa /estates leave o /estates sell para renunciar a ella.</red>"
+usage-create: "<gray>/estates create NOMBRE rent|buy PRECIO [periodo como 7d] [máx. por adelantado como 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PARCELA PRECIO"
+usage-members: "<gray>/estates add|remove JUGADOR [parcela]"
+denied: "<red>No tienes permiso para esto."
+failed: "<red>La acción falló. Revisa el registro del servidor."
+player-only: "<red>Ejecuta esto dentro del juego."
+reloaded: "<green>Vystorm Estates recargado ({count} parcelas)."
+protected: "<red>Esta parcela es de otra persona."
+no-economy: "<red>No hay ningún plugin de economía instalado, así que no se puede pagar esta parcela."
+too-poor: "<red>Necesitas {price}."
+limit: "<red>Ya tienes el máximo de {max} parcelas."
+max-ahead: "<red>No puedes alquilar esta parcela con más antelación."
+rented: "<green>Alquilaste <yellow>{name}</yellow> por {price} hasta {until}. Haz clic en el cartel otra vez para prolongar."
+bought: "<green>Compraste <yellow>{name}</yellow> por {price}."
+extended: "<green>{name} prolongada por {price}, ahora hasta {until}."
+expired: "<red>Tu alquiler de {name} ha terminado; la parcela vuelve a estar libre."
+expires-soon: "<gold>Tu alquiler de {name} termina el {until}. Haz clic en su cartel o usa /estates extend para conservarla."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – precio <white>{price}</white> por {period}, dueño <yellow>{owner}</yellow>, hasta <white>{until}</white>, miembros: <white>{members}"
+mode-rent: "en alquiler"
+mode-buy: "en venta"
+free: "libre"
+list-header: "<gold>Parcelas ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>No hay ninguna parcela llamada {name}."
+not-in-plot: "<red>No estás en una parcela; añade su nombre."
+not-owner: "<red>Esta parcela no es tuya."
+not-rent: "<red>Las parcelas compradas no necesitan prolongarse."
+unknown-player: "<red>Jugador desconocido: {player} <gray>Revisa cómo se escribe: el jugador debe haber entrado antes en este servidor."
+member-added: "<green>{player} ya puede construir en {name}."
+member-removed: "<gray>{player} ya no puede construir en {name}."
+member-none: "<gray>{player} no tiene acceso a {name}."
+member-owner: "<gray>{player} ya es dueño de {name}."
+left: "<gray>Renunciaste a {name} y recuperaste {refund}."
+corner-set: "<green>Esquina {corner} fijada en {x} {y} {z}."
+select-first: "<red>Fija primero ambas esquinas: /estates pos1 y /estates pos2 (mismo mundo)."
+bad-name: "<red>Los nombres pueden usar a-z, 0-9, _ y - (máx. 32)."
+exists: "<red>Ya existe una parcela llamada {name}."
+overlap: "<red>Esta zona se solapa con la parcela {name}."
+created: "<green>Parcela <yellow>{name}</yellow> ({size}) creada. Ahora coloca un cartel con [estate] y {name}."
+deleted: "<green>Parcela {name} eliminada."
+price-set: "<green>El precio de {name} ahora es {price}."
+reset: "<green>{name} vuelve a estar libre."
+sign-linked: "<green>El cartel ahora vende {name}."
+sign-title: "<dark_blue><b>[Parcela]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Se alquila"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Se vende"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>hasta {until}"
+sign-sold-1: "<dark_red>Vendida"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} se renovó automáticamente por {price}, ahora hasta {until}."
+auto-renew-on: "<green>{name} se renueva sola automáticamente ({price} por periodo, mientras puedas pagar)."
+auto-renew-off: "<gray>{name} ya no se renueva automáticamente."
+transferred: "<green>{name} ahora pertenece a {player}."
+received: "<green>{player} te dio la parcela <yellow>{name}</yellow>."
+limit-other: "<red>{player} ya tiene el número máximo de parcelas."
+other-world: "<red>Esa parcela está en otro mundo."
+showing: "<green>Mostrando el borde de {name} durante 10 segundos."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Los jugadores que entren en {name} ahora verán: <white>{greeting}"
+greeting-cleared: "<gray>{name} ya no tiene saludo."
+greeting-disabled: "<red>Los saludos de parcela están desactivados en este servidor."
+enter-rent: "<gold>{name}</gold> <green>en alquiler: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>en venta: {price}"
+snapshot-saved: "<green>Instantánea de {name} guardada ({blocks} bloques, {kinds} tipos). Se restaura cada vez que la parcela queda libre."
+snapshot-too-big: "<red>Parcela demasiado grande para una instantánea (máx. {max} bloques, ver snapshots.max-blocks)."
+no-snapshot: "<red>{name} aún no tiene instantánea: /estates snapshot {name}"
+restoring: "<green>Restaurando {name} …"
+market-teleport: "<green>Bienvenido a {name}. Haz clic en el cartel para alquilar o comprar."
+market-where: "<gray>{name} está en {world}, en {where}."
+menu-member-add: "<green>Añadir como miembro de {name}"
+menu-member-add-lore:
+  - "<gray>{player} podrá construir en la parcela"
+  - "<gray>en la que estás."
+menu-member-remove: "<red>Quitar de {name}"
+menu-member-remove-lore:
+  - "<gray>{player} es miembro y puede construir aquí."
+  - "<gray>Haz clic para retirarlo."
+usage-resell: "<gray>/estates resell PRECIO [parcela] ofrece tu parcela a otros jugadores, /estates resell off [parcela] retira la oferta."
+menu-disabled: "<red>El menú de parcelas está desactivado en este servidor."
+confirm-yes: "<green>Sí"
+vmenu-plots: "Mis parcelas"
+vmenu-plots-desc: "Tus parcelas: prolongar, miembros, borde, reventa"
+plots-title: "Mis parcelas ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Alquilada hasta <white>{until}"
+  - "<gray>{price} por {period}, renovación auto: <white>{renew}"
+  - "<gray>Miembros: <white>{members}</white> · reventa: <white>{resale}"
+  - "<gray>{size} bloques · {world} {where}"
+plots-lore-buy:
+  - "<gray>Comprada, tuya para siempre"
+  - "<gray>Miembros: <white>{members}</white> · reventa: <white>{resale}"
+  - "<gray>{size} bloques · {world} {where}"
+plots-lore-member:
+  - "<gray>Eres miembro, dueño: <white>{owner}"
+  - "<gray>{size} bloques · {world} {where}"
+plots-click:
+  - "<yellow>Haz clic para abrir"
+plots-none: "<gray>Aún no tienes parcelas"
+plots-none-lore:
+  - "<gray>Alquila o compra una en un cartel de parcela"
+  - "<gray>o busca una en el mercado de abajo."
+plots-market: "<green>Parcelas en oferta"
+plots-market-lore:
+  - "<gray>Todas las parcelas libres y en reventa."
+plots-yes: "sí"
+plots-no: "no"
+plots-back: "<gray>Atrás"
+plot-title: "Parcela {name}"
+plot-extend: "<green>Prolongar"
+plot-extend-lore:
+  - "<gray>Paga {price} por {period} más."
+  - "<gray>Ahora hasta <white>{until}"
+plot-renew-on: "<green>Renovación auto: sí"
+plot-renew-off: "<gray>Renovación auto: no"
+plot-renew-lore:
+  - "<gray>Paga {price} de tu saldo"
+  - "<gray>cuando se acaba el alquiler. Clic para cambiar."
+plot-members: "<aqua>Miembros ({members})"
+plot-members-lore:
+  - "<gray>Añade o quita jugadores"
+  - "<gray>que pueden construir aquí."
+plot-show: "<yellow>Mostrar borde"
+plot-show-lore:
+  - "<gray>Partículas por el borde, 10 segundos."
+plot-teleport: "<light_purple>Ir allí"
+plot-greeting: "<aqua>Saludo"
+plot-greeting-lore:
+  - "<gray>La línea que ven los jugadores al entrar"
+greeting-prompt-title: "Saludo de la parcela"
+greeting-prompt: "Línea que ven los jugadores al entrar en tu parcela. Déjala vacía para quitarla."
+tab-hub: "Inicio"
+plot-teleport-lore:
+  - "<gray>Teletransporte al cartel de la parcela."
+plot-teleported: "<green>Bienvenido de nuevo a {name}."
+plot-resale: "<gold>Vender a un jugador"
+plot-resale-lore:
+  - "<gray>Pon un precio; otros jugadores pueden comprar"
+  - "<gray>la parcela en su cartel o en el mercado."
+plot-resale-stop: "<gold>Dejar de vender ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Haz clic para retirar la oferta."
+plot-leave: "<red>Renunciar"
+plot-sell: "<red>Revender al servidor"
+plot-leave-lore:
+  - "<gray>La parcela vuelve a estar libre."
+  - "<gray>Recuperas {refund}."
+members-title: "Miembros de {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>Puede construir en {name}."
+  - "<red>Haz clic para quitar"
+member-add: "<green>Añadir miembro"
+member-add-lore:
+  - "<gray>Escribe un nombre de jugador."
+  - "<gray>Consejo: agáchate + clic derecho en un jugador en tu parcela."
+member-prompt-title: "Añadir miembro"
+member-prompt: "Nombre del jugador que puede construir en tu parcela:"
+leave-confirm-title: "¿Renunciar a {name}?"
+leave-confirm: "La parcela {name} vuelve a estar libre y recuperas {refund}. No se puede deshacer."
+sign-resale-1: "<dark_green>Reventa"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} vende {name} por <white>{price}</white>. Haz clic en su cartel para comprarla."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>la vende por {price}"
+resale-confirm-title: "¿Comprar {name}?"
+resale-confirm-buy: "{owner} te vende la parcela {name} por {price}. Será tuya para siempre; los miembros y la renovación auto se reinician."
+resale-confirm-rent: "{owner} te traspasa la parcela alquilada {name} por {price}. Te quedas el tiempo pagado hasta {until}; los miembros y la renovación auto se reinician."
+resale-gone: "<red>{name} ya no se ofrece a este precio."
+resale-bought: "<green>Compraste <yellow>{name}</yellow> a {owner} por {price}."
+resale-sold: "<green>{player} compró tu parcela {name}; recibiste {price}."
+resale-disabled: "<red>En este servidor los jugadores no pueden venderse parcelas entre sí."
+resale-not-offered: "<red>{name} no está en venta."
+resale-withdrawn: "<gray>{name} ya no está en venta."
+resale-no-rented: "<red>Aquí solo se pueden vender a otros jugadores las parcelas compradas."
+resale-too-expensive: "<red>El precio máximo permitido es {max}."
+resale-offered: "<green>{name} se ofrece ahora por {price}; tú recibes {share}. Otros jugadores la compran en su cartel o en /estates market."
+resale-prompt-title: "Vender parcela"
+resale-prompt: "Precio que pagan otros jugadores por tu parcela:"
+vmenu-market: "Alquilar/comprar parcelas"
+vmenu-market-desc: "Todas las parcelas en alquiler, en venta y de jugadores, con filtros"
+market-title: "Parcelas en oferta ({count}) – {page}/{pages}"
+market-detail-title: "Parcela {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "en alquiler"
+market-type-buy: "en venta"
+market-type-resale: "oferta de jugador"
+market-line-rent:
+  - "<green>Alquiler: <white>{price}</white> por {period}"
+market-line-ahead:
+  - "<gray>Paga hasta {ahead} por adelantado, prolonga en el cartel"
+market-line-buy:
+  - "<green>Precio: <white>{price}</white>, tuya para siempre"
+market-line-resale-buy:
+  - "<gold>Ofrecida por {owner}: <white>{price}</white>, tuya para siempre"
+market-line-resale-rent:
+  - "<gold>Traspasada por {owner}: <white>{price}"
+market-line-resale-until:
+  - "<gray>Alquiler pagado hasta {until}, luego {rent} por {period}"
+  - "<gray>(hasta {ahead} por adelantado)"
+market-line-tax:
+  - "<gray>El vendedor recibe {share}, el {tax} % va al servidor"
+market-line-size-full:
+  - "<gray>Tamaño: <white>{width}×{length}</white> ({area} m²), de la roca madre al cielo"
+market-line-size:
+  - "<gray>Tamaño: <white>{width}×{length}</white> ({area} m²), {height} de alto (Y {low} a {high})"
+market-detail-rent:
+  - "<green>El alquiler se paga por {period}"
+market-detail-buy:
+  - "<green>Tuya para siempre"
+market-detail-resale-buy:
+  - "<gold>Ofrecida por {owner}, tuya para siempre"
+market-detail-resale-rent:
+  - "<gold>Traspasada por {owner}"
+market-detail-auction:
+  - "<gold>Subasta, quedan {time}"
+market-detail-size-full:
+  - "<gray>Tamaño: <white>{width}×{length}</white>, de la roca madre al cielo"
+market-detail-size:
+  - "<gray>Tamaño: <white>{width}×{length}</white>, {height} de alto (Y {low} a {high})"
+market-line-where:
+  - "<gray>Dónde: <white>{world}</white> en {x} {z}"
+market-line-distance:
+  - "<gray>A {distance} bloques al {direction} de ti"
+market-line-other-world:
+  - "<gray>En otro mundo"
+market-line-members-free:
+  - "<gray>Miembros: añade los jugadores que quieras para construir"
+market-line-members-resale:
+  - "<gray>Miembros actuales: {members}, se reinician al comprar"
+market-line-snapshot:
+  - "<aqua>Se reconstruye a su aspecto original cada vez que queda libre"
+market-line-no-economy:
+  - "<red>No disponible: no hay plugin de economía instalado"
+market-line-own:
+  - "<gray>Esta es tu propia oferta"
+market-line-click:
+  - "<yellow>Haz clic para ver detalles"
+market-filter-lore:
+  - "<gray>Clic izquierdo: siguiente · clic derecho: atrás"
+market-filter-kind: "<aqua>Tipo: <white>{value}"
+market-filter-world: "<aqua>Mundo: <white>{value}"
+market-filter-price: "<aqua>Precio: <white>{value}"
+market-filter-size: "<aqua>Tamaño: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Pequeña hasta {small} m², grande desde {large} m²"
+market-filter-sort: "<aqua>Orden: <white>{value}"
+market-kind-all: "todas las ofertas"
+market-kind-rent: "en alquiler"
+market-kind-buy: "en venta"
+market-kind-resale: "de jugadores"
+market-world-all: "todos los mundos"
+market-price-any: "cualquiera"
+market-price-up: "hasta {max}"
+market-price-between: "{min} a {max}"
+market-price-above: "más de {min}"
+market-size-any: "cualquiera"
+market-size-small: "pequeña"
+market-size-medium: "mediana"
+market-size-large: "grande"
+market-sort-price: "más baratas primero"
+market-sort-size: "más grandes primero"
+market-sort-distance: "más cercanas primero"
+market-sort-newest: "más nuevas primero"
+market-sort-period: "periodo de alquiler más corto primero"
+market-prev: "<gray>Página anterior ({page}/{pages})"
+market-next: "<gray>Página siguiente ({page}/{pages})"
+market-reset: "<red>Restablecer filtros"
+market-my-plots: "<green>Mis parcelas"
+market-empty: "<gray>Ninguna parcela coincide"
+market-empty-lore:
+  - "<gray>Cambia los filtros de abajo."
+market-rent: "<green>Alquilar por {price}"
+market-rent-lore:
+  - "<gray>Primer {period} ahora; prolonga en el cartel"
+  - "<gray>o en /estates menu, hasta {ahead} por adelantado."
+  - "<yellow>Haz clic para confirmar"
+market-buy: "<green>Comprar por {price}"
+market-buy-lore:
+  - "<gray>La parcela será tuya para siempre."
+  - "<yellow>Haz clic para confirmar"
+market-buy-resale: "<gold>Comprar a {owner} por {price}"
+market-buy-resale-lore:
+  - "<gray>El dinero va a {owner}."
+  - "<yellow>Haz clic para confirmar"
+market-own: "<gray>Tu propia oferta"
+market-own-lore:
+  - "<gray>Cámbiala o retírala en /estates menu."
+market-unavailable: "<red>No disponible"
+market-unavailable-lore:
+  - "<gray>No hay plugin de economía instalado,"
+  - "<gray>así que solo se pueden tomar parcelas gratis."
+market-no-permission: "<red>No puedes alquilar ni comprar parcelas"
+market-confirm-rent-title: "¿Alquilar {name}?"
+market-confirm-rent: "Alquilas {name} ({size}, {world}) por {price} por {period}. El primer periodo se paga ahora y dura hasta {until}; puedes pagar hasta {ahead} por adelantado."
+market-confirm-buy-title: "¿Comprar {name}?"
+market-confirm-buy: "Compras {name} ({size}, {world}) por {price}. Será tuya para siempre."
+market-gone: "<red>{name} ya no se ofrece así."
+market-enter-chat: "<gray>{name} está en oferta por {price}."
+market-enter-button: "<green>[Ver oferta]"
+market-enter-hover: "<gray>Abrir {name} en el mercado de parcelas"
+direction-n: "norte"
+direction-ne: "noreste"
+direction-e: "este"
+direction-se: "sureste"
+direction-s: "sur"
+direction-sw: "suroeste"
+direction-w: "oeste"
+direction-nw: "noroeste"
+
+# /estates mediante Vystorm Core: descripción, ayuda y autocompletado por jugador. Los "aliases" bajo commands.estates son
+# comandos raíz extra (en todo el servidor, el admin elige los idiomas: config de Core commands.localized-aliases); "name" y
+# "aliases" de un subcomando se aceptan en todos los idiomas, el inglés siempre funciona.
+commands:
+  estates:
+    description: "Parcelas: alquilar, comprar, vender y gestionar parcelas"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Mapa y lista de las parcelas a tu alrededor"
+      tp:
+        name: tp
+        aliases: []
+        description: "Teletransporte a una parcela"
+        args:
+          plot: PARCELA
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Barra de acceso rápido para crear parcelas (ejecútalo otra vez para salir)"
+        args:
+          action: "exit"
+      admin:
+        name: admin
+        aliases: []
+        description: "Todas las parcelas y sus ajustes"
+      auto:
+        name: auto
+        aliases: []
+        description: "Parcelas en cuadrícula con calles: vista previa, aplicar, deshacer"
+        args:
+          size: "TAMAÑO|apply|undo|cancel"
+          road: CALLE
+          road-block: BLOQUE
+          border-block: BLOQUE
+      detect:
+        name: detect
+        aliases: []
+        description: "Propone parcelas a partir del mundo a tu alrededor"
+        args:
+          action: "lista|aceptar|saltar|todas|cancelar"
+          number: NÚMERO
+      menu:
+        name: menu
+        aliases: []
+        description: "Abre el menú de parcelas con tus parcelas"
+      info:
+        name: info
+        aliases: []
+        description: "Detalles de la parcela en la que estás o de una parcela con nombre"
+        args:
+          plot: PARCELA
+      list:
+        name: list
+        aliases: []
+        description: "Todas las parcelas, solo las libres o solo las tuyas"
+        args:
+          filter: "todas|libres|mías"
+      market:
+        name: market
+        aliases: []
+        description: "El mercado de parcelas, o la página de una parcela en oferta"
+        args:
+          plot: PARCELA
+      notices:
+        name: notices
+        aliases: []
+        description: "Activa o desactiva avisos con /estates notices offers, greetings o auctions."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Alertas de parcelas: vigilar parcelas o fijar un límite de precio"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Vigila o deja de vigilar una parcela (sin nombre, la que pisas)"
+            args:
+              plot: PARCELA
+          price:
+            name: price
+            aliases: []
+            description: "Avísame de cualquier parcela hasta este precio (off = ninguna)"
+            args:
+              amount: CANTIDAD
+      auction:
+        name: auction
+        aliases: []
+        description: "Subastas de parcelas: listar, pujar, iniciar y cancelar"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Puja por una parcela en subasta"
+            args:
+              plot: PARCELA
+              amount: CANTIDAD
+          start:
+            name: start
+            aliases: []
+            description: "Admin: sacar a subasta una parcela libre"
+            args:
+              plot: PARCELA
+              hours: HORAS
+              minimum: MÍNIMO
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Admin: cancelar una subasta y devolver la puja"
+            args:
+              plot: PARCELA
+      show:
+        name: show
+        aliases: []
+        description: "Muestra el borde de una parcela durante diez segundos"
+        args:
+          plot: PARCELA
+      add:
+        name: add
+        aliases: []
+        description: "Deja que un jugador construya en tu parcela"
+        args:
+          player: JUGADOR
+          plot: PARCELA
+      remove:
+        name: remove
+        aliases: []
+        description: "Quita a un miembro el derecho a construir"
+        args:
+          player: JUGADOR
+          plot: PARCELA
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Da tu parcela a otro jugador"
+        args:
+          player: JUGADOR
+          plot: PARCELA
+      extend:
+        name: extend
+        aliases: []
+        description: "Paga el alquiler de un periodo más"
+        args:
+          plot: PARCELA
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Activa o desactiva la renovación automática del alquiler"
+        args:
+          plot: PARCELA
+      resell:
+        name: resell
+        aliases: []
+        description: "Ofrece tu parcela a otros jugadores por un precio; off retira la oferta"
+        args:
+          price: "PRECIO|off"
+          plot: PARCELA
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Línea de bienvenida para los jugadores que entran en la parcela donde estás; off la quita"
+        args:
+          text: "TEXTO|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Renuncia a una parcela alquilada (reembolso del tiempo no usado)"
+        args:
+          plot: PARCELA
+      sell:
+        name: sell
+        aliases: []
+        description: "Revende al servidor una parcela comprada"
+        args:
+          plot: PARCELA
+      resign:
+        name: resign
+        aliases: []
+        description: "Deja una parcela de la que eres miembro"
+        args:
+          plot: PARCELA
+      guest:
+        name: guest
+        aliases: []
+        description: "Da acceso temporal para construir y a contenedores; off lo revoca"
+        args:
+          player: JUGADOR
+          duration: "DURACIÓN|off"
+          plot: PARCELA
+      guests:
+        name: guests
+        aliases: []
+        description: "Lista los invitados activos y sus plazos de acceso"
+        args:
+          plot: PARCELA
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Primera esquina de una parcela nueva: el bloque que miras"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Segunda esquina de una parcela nueva: el bloque que miras"
+      create:
+        name: create
+        aliases: []
+        description: "Crea una parcela a partir de las dos esquinas"
+        args:
+          name: NAME
+          mode: "alquilar|comprar"
+          price: PRECIO
+          period: PERIODO
+          max-ahead: MÁX-ADELANTO
+          full-height: ALTURA-COMPLETA
+      delete:
+        name: delete
+        aliases: []
+        description: "Elimina una parcela y borra sus carteles"
+        args:
+          plot: PARCELA
+          confirm: REPETIR-PARCELA
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Cambia el precio de una parcela"
+        args:
+          plot: PARCELA
+          price: PRECIO
+      reset:
+        name: reset
+        aliases: []
+        description: "Libera una parcela: se quitan dueño y miembros"
+        args:
+          plot: PARCELA
+          confirm: REPETIR-PARCELA
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Guarda los bloques de una parcela para restaurarlos después"
+        args:
+          plot: PARCELA
+          min-y: "Y mín"
+          max-y: "Y máx"
+      restore:
+        name: restore
+        aliases: []
+        description: "Vuelve a poner los bloques guardados de una parcela"
+        args:
+          plot: PARCELA
+          confirm: REPETIR-PARCELA
+      reload:
+        name: reload
+        aliases: []
+        description: "Recarga la configuración, las parcelas y los archivos de idioma"
+      role:
+        name: "role"
+        aliases: []
+        description: "Escribe JUGADOR visitor/container/build on/off. Los derechos son independientes. Los miembros existentes conservan el acceso completo."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Roles de acceso a la parcela"
+    values:
+      exit: salir
+      apply: aplicar
+      undo: deshacer
+      cancel: cancelar
+      list: lista
+      accept: aceptar
+      skip: saltar
+      all: todas
+      free: libres
+      mine: mías
+      rent: alquilar
+      buy: comprar
+      full: completa
+
+guest-added: "<green>{player} puede construir y usar contenedores en {name} hasta {until}."
+guest-removed: "<green>Acceso de invitado de {player} en {name} retirado. La membresía permanente no cambia."
+guest-duration: "<red>Usa una duración positiva como 1h o 1d, como máximo {max}."
+guest-refused: "<red>Los dueños y miembros permanentes no pueden ser invitados. Se permiten como máximo {max} invitados activos."
+guests-header: "<gold>{name}: {count} invitados activos"
+guests-entry: "<gray>{player}: acceso hasta {until}"
+
+info-bounds: "<gray>Mundo: {world} · Límites (XYZ): {min} a {max}"
+
+roles-title: "Roles de acceso a la parcela"
+roles-prompt: "Escribe JUGADOR visitor/container/build on/off. Los derechos son independientes. Los miembros existentes conservan el acceso completo."
+roles-usage: "/estates role JUGADOR visitor/container/build on/off [PARCELA]; /estates roles [PARCELA]"
+roles-refused: "Usa a alguien que no sea miembro ni tenga acceso temporal de constructor; máximo 50 titulares de roles."
+roles-storage: "No se pudieron guardar los roles; se mantienen los derechos anteriores."
+roles-saved: "Roles guardados para {player} en {name}."
+roles-header: "Roles independientes en {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Visitante: puertas, botones, placas de presión"
+roles-container: "Acceso a contenedores"
+roles-build: "Acceso para construir"
+auction:
+  disabled: "<gray>Las subastas de parcelas están desactivadas en este servidor."
+  none: "<gray>Ahora mismo no hay ninguna parcela en subasta."
+  row: "<gold>{name}</gold> <gray>· puja más alta {bid} de {bidder} · siguiente desde {next} · {bids} puja(s) · termina en {time}"
+  row-empty: "<gold>{name}</gold> <gray>· aún sin pujas, desde {next} · termina en {time}"
+  usage: "<gray>/estates auction [bid PARCELA CANTIDAD | start PARCELA HORAS [MÍNIMO] | cancel PARCELA]"
+  owned: "<red>{name} tiene dueño y no se puede subastar."
+  already: "<red>{name} ya está en subasta."
+  started: "<green>Subasta de {name} iniciada: {hours} h, mínimo {minimum}."
+  announce: "<gold>🏠 Subasta: parcela {name} en {world}, desde {minimum}, {hours} h. <yellow>/estates auction"
+  unknown: "<red>{name} no está en subasta."
+  own: "<red>Ya tienes la puja más alta."
+  low: "<red>Puja al menos {next}."
+  closed: "<red>Esta subasta ha terminado."
+  bid: "<green>🏠 Pujaste {bid} por {name}. Termina en {time}."
+  outbid: "<gold>🏠 Te superaron la puja por {name} ({bid}); se te devolvieron {refund}."
+  outbid-inbox: "Te superaron la puja por la parcela {name} ({bid}); se te devolvieron {refund}."
+  won: "<gold>🏠 Ganaste la subasta: ¡la parcela {name} es tuya por {bid}!"
+  won-inbox: "Ganaste la subasta de la parcela {name} ({bid}). Ahora es tuya."
+  cancelled: "<gray>🏠 Se canceló la subasta de {name}; se te devolvieron {refund}."
+  cancelled-inbox: "Se canceló la subasta de la parcela {name}; se te devolvieron {refund}."
+  cancel-done: "<green>Subasta de {name} cancelada."
+  running: "<red>{name} está en subasta: puja con /estates auction bid {name} CANTIDAD."
+  storage: "<red>No se pudieron guardar las subastas; no se cambió nada."
+alert:
+  free: "<gold>🏠 La parcela {name} en {world} está libre – {price}. <yellow>[Ver en el mercado]"
+  resale: "<gold>🏠 La parcela {name} en {world} está en venta – {price}. <yellow>[Ver en el mercado]"
+  free-inbox: "La parcela {name} en {world} quedó libre ({price}). Mira /estates market."
+  resale-inbox: "La parcela {name} en {world} salió a la venta ({price}). Mira /estates market."
+  none: "<gray>No tienes alertas de parcelas. /estates alerts watch [parcela] o /estates alerts price CANTIDAD"
+  watching: "<gray>Vigilando: <white>{plots}"
+  price-set: "<green>Alerta de precio: cualquier parcela hasta {price}."
+  price-off: "<gray>Alerta de precio quitada."
+  watch-on: "<green>Se te avisará cuando {name} esté disponible."
+  watch-off: "<gray>Ya no vigilas {name}."
+  watch-full: "<red>Puedes vigilar como máximo {max} parcelas."
+  usage: "<gray>/estates alerts [watch [parcela] | price CANTIDAD|off]"
+  disabled: "<gray>Las alertas de parcelas están desactivadas en este servidor."
+panel:
+  price: "Precio"
+  members: "Miembros"
+  world: "Mundo"
+  size: "Tamaño"
+  sort: "Orden"
+  area: "Bloques"
+  no-members: "Aún no hay miembros"
+  remove-member: "Quitar miembro"
+  remove-confirm: "¿Quitar a {player} de {name}?"
+  extend-confirm: "¿Pagar {price} por {period} más?"
+  buy-confirm: "¿Seguir con {name} por {price}?"
+feature-off: "<red>Esta función está desactivada en este servidor."
+switches:
+  hoppers: "Las tolvas fuera de una parcela no pueden vaciar sus cofres"
+  mob-grief: "Los Enderman, withers y devastadores no tocan los bloques de las parcelas"
+  setup-bar: "Barra de configuración para admins: esquinas, precio, cartel, alquiler o compra, deshacer (/estates createbar)"
+  hub: "/estates sin más abre un mapa y una lista de las parcelas a tu alrededor con teletransporte"
+  admin-menu: "Menú de admin con todas las parcelas y sus ajustes (/estates admin)"
+  auto-grid: "Parcelas en cuadrícula con calles sobre una zona (/estates auto)"
+  detection: "Propuestas de parcelas leídas del mundo (/estates detect)"
+  edges: "Partículas de colores por los bordes de las parcelas cerca de los jugadores"
+  holograms: "Dueño o Disponible como texto flotante en una esquina de la parcela"
+  plots: "Todo el plugin: parcelas, carteles, protección, menús y plazos de alquiler"
+  signs: "Los carteles de alquiler y compra responden a los clics"
+  protection: "Las parcelas protegen bloques, contenedores, puertas y entidades"
+  unowned: "Las parcelas sin dueño solo las pueden cambiar los admins"
+  explosions: "Las explosiones respetan las parcelas"
+  fluids: "El agua, la lava y los pistones se detienen en los bordes de las parcelas"
+  members: "Miembros permanentes con acceso completo"
+  guests: "Invitados temporales con acceso para construir y a contenedores"
+  roles: "Roles de acceso para visitantes, contenedores y construcción"
+  leave: "Renuncia a una parcela con /estates leave o sell y recibe un reembolso"
+  auto-renew: "Los alquileres se pagan automáticamente del saldo del dueño"
+  rent-warnings: "Se avisa a los dueños antes de que termine su alquiler"
+  limit: "Los jugadores tienen como máximo el número configurado de parcelas"
+  transfer: "Los dueños pasan una parcela a otro jugador"
+  border: "Muestra el borde de la parcela con partículas"
+  info: "Información y listas de parcelas"
+  enter-messages: "Barra de acción con el dueño o el precio al entrar en una parcela"
+  greetings: "Los dueños fijan una línea de bienvenida para su parcela"
+  plot-menu: "El menú de parcela con botones para todo"
+  resale: "Los dueños venden sus parcelas a otros jugadores"
+  resale-rented: "También se pueden revender las parcelas alquiladas"
+  market: "El mercado de parcelas con filtros y orden"
+  market-distance: "Distancia y dirección en el mercado"
+  enter-button: "Botón en el chat hacia la oferta al entrar en una parcela en oferta"
+  teleport: "Botones de teletransporte en el mercado y el menú de parcela"
+  auctions: "Subastas de parcelas con pujas retenidas"
+  auction-announce: "Avisa a los jugadores conectados cuando empieza una subasta"
+  alerts: "Alertas de parcelas vigiladas y límites de precio"
+  snapshots: "Instantáneas de parcelas y /estates restore"
+  restore-when-freed: "Una parcela con instantánea se reconstruye cuando queda libre"
+  inactive: "Las parcelas de dueños inactivos quedan libres"
+  regions: "Parcelas en el registro de regiones compartido de Core"
+  rankings: "Clasificaciones estates:plots y estates:area para tableros y placeholders (requiere Vystorm Core 0.67.0)"
+  tutorial: "Tutorial"
+placeholder:
+  plots_owned: "Parcelas que tiene el jugador"
+  plots_limit: "Parcelas que puede tener el jugador"
+  plot: "Parcela en la que está el jugador, vacío fuera"
+  plot_owner: "Dueño de esa parcela, - si está libre"
+  plot_mode: "rent o buy"
+  plot_price: "Precio de esa parcela"
+  plot_until: "Fin del alquiler de esa parcela, - si no hay"
+  plot_remaining: "Tiempo que le queda al alquiler de esa parcela"
+  plot_members: "Miembros de esa parcela"
+  plot_is_owner: "true o false: el jugador es dueño de esa parcela"
+  plots_total: "Todas las parcelas"
+  plots_free: "Parcelas sin dueño"
+switch-names:
+  hoppers: "Protección contra tolvas"
+  mob-grief: "Protección contra criaturas destructoras"
+  setup-bar: "Barra de configuración"
+  hub: "Centro de parcelas"
+  admin-menu: "Menú de admin"
+  auto-grid: "Cuadrícula automática"
+  detection: "Detección de parcelas"
+  edges: "Partículas de borde"
+  holograms: "Hologramas de parcela"
+  plots: "Parcelas"
+  signs: "Carteles de alquiler y compra"
+  protection: "Protección de parcelas"
+  unowned: "Parcelas sin dueño bloqueadas"
+  explosions: "Protección contra explosiones"
+  fluids: "Bordes para líquidos y pistones"
+  members: "Miembros"
+  guests: "Invitados temporales"
+  roles: "Roles de acceso"
+  leave: "Renunciar con reembolso"
+  auto-renew: "Renovación automática"
+  rent-warnings: "Avisos de alquiler"
+  limit: "Límite de parcelas"
+  transfer: "Traspaso"
+  border: "Mostrar borde"
+  info: "Información y listas"
+  enter-messages: "Mensajes al entrar"
+  greetings: "Saludos"
+  plot-menu: "Menú de parcela"
+  resale: "Reventa"
+  resale-rented: "Reventa de parcelas alquiladas"
+  market: "Mercado de parcelas"
+  market-distance: "Distancia en el mercado"
+  enter-button: "Línea de chat con botón de oferta al entrar en una parcela"
+  teleport: "Teletransporte a una parcela"
+  auctions: "Subastas"
+  auction-announce: "Anuncio de subastas"
+  alerts: "Alertas de parcelas"
+  snapshots: "Instantáneas de parcelas"
+  restore-when-freed: "Reconstruir al quedar libre"
+  inactive: "Dueños inactivos"
+  regions: "Registro de regiones de Core"
+  rankings: "Clasificaciones"
+  tutorial: "Tutorial"
+feature-needs: "<red>Esto necesita “{name}” ({switch}), que está desactivado en este servidor."
+config-broken: "<red>{file} no se recargó: error YAML en {problem}. El archivo no se modificó; siguen en uso los últimos ajustes que funcionaban."
+rankings:
+  plots:
+    label: "Parcelas en propiedad"
+    description: "Parcelas que tiene un jugador, compradas o alquiladas"
+  area:
+    label: "Superficie de parcelas"
+    description: "Superficie de todas las parcelas de un jugador, en bloques"
+guests-title-menu: "Invitados"
+guests-title-plot: "Invitados de {name}"
+plot-guests: "<aqua>Invitados ({count})"
+plot-guests-lore: "<gray>Deja que otros jugadores construyan aquí durante 1 hora o 1 día"
+guests-add-section: "Nuevo invitado"
+guest-duration-label: "Acceso durante"
+guest-duration-1h: "1 hora"
+guest-duration-1d: "1 día"
+guest-add: "<green>Añadir invitado"
+guest-add-hint: "Construir, usar puertas y abrir almacenes privados durante {duration}."
+guest-add-lore: "<gray>Construir, usar puertas y abrir almacenes privados durante {duration}."
+guests-list: "Invitados activos ({count})"
+guests-none: "No hay invitados activos"
+guest-left: "quedan {left}"
+guest-remove-title: "Quitar invitado"
+guest-remove-confirm: "¿Quitar el acceso de invitado de {player} en {name}?"
+guest-chest-lore:
+  - "<gray>quedan {left}"
+  - "<red>Haz clic para quitar"
+guest-duration-chest: "<yellow>Acceso durante: {duration}"
+guest-duration-chest-lore: "<gray>Cambia la duración del acceso"
+guest-prompt-title: "Añadir invitado"
+guest-prompt: "Nombre del jugador que puede construir aquí por un tiempo:"
+guest-pick-title: "Añadir un invitado"
+guest-pick-subtitle-1h: "Puede construir en tu parcela durante 1 hora"
+guest-pick-subtitle-1d: "Puede construir en tu parcela durante 1 día"
+
+area-flag:
+  plot-create: "Creación de parcelas"
+  plot-create-desc: "Si se deniega este flag, los admins no pueden crear parcelas estando aquí."
+  plot-enter-messages: "Mensajes al entrar en parcelas"
+  plot-enter-messages-desc: "Si se deniega este flag, aquí se ocultan los avisos al entrar en parcelas y el botón de oferta del mercado."
+
+qol-release: "¿Liberar {name} con un reembolso de {refund}? Restaurar sus bloques: {restore}."
+qol-resign: "Dejar de ser miembro"
+qol-resign-confirm: "¿Dejar {name} y perder el acceso de miembro para construir?"
+qol-transfer: "Traspasar la propiedad"
+qol-transfer-confirm: "¿Dar {name} a {player}? Esto borra miembros, invitados, roles, renovación auto, la oferta de reventa y el saludo."
+qol-self: "Elige otro dueño."
+qol-player: "Elige un jugador"
+qol-hub: "Volver a /vmenu"
+qol-rights: "{player} en {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Pujar"
+qol-bid-confirm: "¿Retener {price} para tu puja por {name}?"
+qol-auction: "Precio de subasta {bid} · quedan {time}"
+qol-admin: "Revisar operación de parcela"
+qol-admin-preview: "{action} — {name}, mundo {world}, dueño {owner}."
+qol-console: "Confirma con /estates {operation} {name} {name}"
+qol-create: "Crear parcela"
+qol-create-preview: "¿Crear {name} en {world} a partir de {bounds}? {mode}, precio {price}."
+qol-preview: "Vista previa"
+qol-alerts: "Alertas de parcelas"
+qol-search: "Buscar nombres de parcelas"
+qol-ceiling: "Precio máximo: {price}"
+qol-clear: "Quitar precio máximo"
+qol-transfer-usage: "/estates transfer JUGADOR [parcela]"
+qol-filters: "Filtros del mercado"
+
+storage-paused: "El almacenamiento de parcelas está en pausa. Repara {file} como estates.yml y recarga."
+auction-repair: "Subasta {name} suspendida. Repara auctions.yml y recarga."
+auction-awaiting: "Cerrada, esperando resultado"
+charge-failed: "Falló el pago de {price} por {name}. Revisa tu saldo antes de reintentar."
+seller-receipt: "{player} compró {name} por {price}. Impuesto {tax}, pago {share}."
+seller-receipt-inbox: "{player} compró {name} por {price}. Impuesto {tax}, pago {share}."
+auction-rented: "Tu puja de {bid} alquiló {name} hasta {until}. El alquiler siguiente es {price} por {period}."
+auction-rented-inbox: "Tu puja de {bid} alquiló {name} hasta {until}. El alquiler siguiente es {price} por {period}."
+scheduled-renewal: "{name} se renueva el {until}. Cargo programado {price}."
+scheduled-renewal-inbox: "{name} se renueva el {until}. Cargo programado {price}."
+renew-outage: "El servicio de pago no está disponible para {name} ({price}). Lo reintentaremos. La parcela se reserva al menos hasta {until}."
+renew-outage-inbox: "El servicio de pago no está disponible para {name} ({price}). Lo reintentaremos. La parcela se reserva al menos hasta {until}."
+renew-funds: "Añade {price} para renovar {name} antes de que termine la reserva el {until}."
+renew-funds-inbox: "Añade {price} para renovar {name} antes de que termine la reserva el {until}."
+renew-price: "El alquiler de {name} subió a {price}. Usa /estates extend antes del {until} para aceptarlo."
+renew-price-inbox: "El alquiler de {name} subió a {price}. Usa /estates extend antes del {until} para aceptarlo."
+inactive-policy: "{name} puede ser reclamada tras {period} de inactividad."
+inactive-warning: "Conéctate antes del {until} para conservar {name}."
+inactive-warning-inbox: "Conéctate antes del {until} para conservar {name}."
+inactive-receipt: "{name} fue reclamada por inactividad el {until}."
+inactive-receipt-inbox: "{name} fue reclamada por inactividad el {until}."
+prepay-limit: "Pagado hasta {until}. Puedes comprar otro periodo el {next}."
+purchase-info: "{name} ({size}) · Precio de compra {price} · Dueño {owner} · Miembros {members}"
+sign-rent: "¿Pagar {price} para alquilar {name} hasta {until}?"
+restore-finished: "Restauración de {name} terminada. Estados omitidos {skipped}."
+snapshot-queued: "Instantánea de {name} en cola."
+baseline-needed: "Elige alturas de instantánea de {min} a {max} con /estates snapshot {name} minY maxY."
+no-landing: "No se encontró un aterrizaje seguro cerca de {name}."
+guest-shorten: "¿Acortar el acceso de {player} en {name} de {old} a {next}?"
+guest-rights-preview: "Los invitados pueden construir, usar puertas y abrir almacenes privados."
+guest-rights: "Puedes construir, usar puertas y abrir almacenes en {name} hasta {until}."
+guest-rights-inbox: "Puedes construir, usar puertas y abrir almacenes en {name} hasta {until}."
+member-rights: "Ahora puedes construir, usar puertas y abrir almacenes en {name}."
+member-rights-inbox: "Ahora puedes construir, usar puertas y abrir almacenes en {name}."
+access-removed: "Se revocó tu acceso a {name}."
+access-removed-inbox: "Se revocó tu acceso a {name}."
+access-role: "Cambió el acceso en {name}. {role} = {state}."
+access-role-inbox: "Cambió el acceso en {name}. {role} = {state}."
+container-revoked: "Tu acceso a los almacenes ha terminado. Se cerró el inventario."
+access-needed: "{name} requiere {right}."
+vacant-locked: "La parcela vacía {name} está protegida."
+notices-usage: "Activa o desactiva avisos con /estates notices offers, greetings o auctions."
+notices-muted: "Avisos de {kind} silenciados."
+notices-enabled: "Avisos de {kind} activados."
+
+expired-inbox: "<red>Tu alquiler de {name} ha terminado; la parcela vuelve a estar libre."
+
+expires-soon-inbox: "<gold>Tu alquiler de {name} termina el {until}. Haz clic en su cartel o usa /estates extend para conservarla."
+
+snapshot-omissions: "La instantánea de {name} tiene {count} estados de bloque, decoraciones o contenedores llenos no admitidos. Se omiten contenidos y decoraciones. ¿Usar esta base?"
+restore-wait: "La reconstrucción de {name} está en pausa y se reintentará."
+remaining-days: "quedan {n} d"
+remaining-hours: "quedan {n} h"
+remaining-minutes: "quedan {n} min"
+remaining-seconds: "quedan {n} s"
+
+bid-rent-terms: "La puja ganadora cubre un periodo de {period}. El alquiler siguiente es {price} por periodo."
+bid-buy-terms: "La puja ganadora compra la parcela en propiedad."
+
+duration-fallback: "Duraciones no válidas y valores de reserva activos: {keys}"
+
+setup:
+  menu-frees: "Se libera"
+  menu-freed: "Liberada"
+  menu-freed-value: "{date}, dueño inactivo {player}"
+  btn-give-back: "Devolver"
+  given-back: "<green>{name} vuelve a pertenecer a {player}, con los miembros anteriores."
+  tool-corner-one: "<green>Esquina 1"
+  tool-corner-two: "<aqua>Esquina 2"
+  tool-price: "<gold>Precio"
+  tool-info: "<yellow>Punto del cartel"
+  tool-mode: "<yellow>Alquilar o comprar"
+  tool-settings: "<white>Ajustes de parcela"
+  tool-undo: "<gray>Deshacer"
+  tool-confirm: "<green>Crear parcela"
+  tool-cancel: "<red>Salir de la configuración"
+  hint-corner-one: "<gray>Haz clic en un bloque: primera esquina"
+  hint-corner-two: "<gray>Haz clic en un bloque: esquina opuesta"
+  hint-price: "<gray>Clic: escribe el precio"
+  hint-info: "<gray>Clic derecho en un cartel o un sitio para un cartel nuevo, clic izquierdo: quitar"
+  hint-mode: "<gray>Clic derecho: alquilar o comprar, agacharse o clic izquierdo: periodo y renovación"
+  hint-settings: "<gray>Clic: todos los ajustes, clic en una parcela: su menú de ajustes"
+  hint-undo: "<gray>Clic: deshace el último paso"
+  hint-confirm: "<gray>Clic: comprueba y crea la parcela"
+  hint-cancel: "<gray>Clic: salir, tu inventario vuelve"
+  entered: "<green>Barra de configuración activada. Tu inventario se guarda y vuelve al salir (/estates createbar otra vez)."
+  left: "<gray>Barra de configuración desactivada, tu inventario ha vuelto."
+  busy: "<red>Guarda el objeto que tienes en el cursor e inténtalo de nuevo."
+  needs-core: "<red>La barra de configuración necesita un Vystorm Core más reciente."
+  look-at-block: "<red>Mira un bloque a menos de 64 bloques."
+  corner-set: "<green>Esquina {corner}: {x} {y} {z}"
+  price-set: "<green>Precio: {price}"
+  mode-set: "<green>Modo: {mode}"
+  info-set: "<green>Punto del cartel: {x} {y} {z}"
+  info-cleared: "<gray>Punto del cartel quitado."
+  terms-set: "<green>Periodo de alquiler {period}, pago por adelantado hasta {renewal}."
+  undone: "<gray>Deshecho."
+  nothing-to-undo: "<gray>No hay nada que deshacer."
+  need-corners: "<red>Fija primero ambas esquinas (en el mismo mundo)."
+  too-large: "<red>La parcela tiene más de {max} bloques de suelo."
+  bad-price: "<red>Escribe un número de 0 o más, por ejemplo 250 o 99.5."
+  bad-terms: "<red>Usa duraciones como 7d o 12h; el pago por adelantado debe ser al menos un periodo."
+  overlaps: "<red>La zona de {name} se solapa con otra parcela."
+  changed: "<red>El borrador cambió mientras tanto; revísalo y créalo de nuevo."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· cartel:</gray> {sign}"
+  status-terms: " / {period} (por adelantado hasta {renewal})"
+  status-auto-name: "nombre automático"
+  status-no-area: "sin zona"
+  sign-set: "sí"
+  sign-none: "no"
+  created: "<green>Parcela {name} creada. Marca la siguiente o sal de la barra."
+  undo-plot: "<gray>Parcela {name} quitada de nuevo."
+  undo-plot-kept: "<red>{name} ya tiene dueño, una subasta o una reconstrucción y se queda."
+  sign-blocked: "<yellow>El punto del cartel no está libre. Coloca allí un cartel con [estate] y {name}."
+  price-title: "Precio de la parcela"
+  price-label: "Precio (0 = gratis)"
+  terms-title: "Condiciones de alquiler"
+  period-label: "Periodo de alquiler, por ejemplo 7d"
+  renewal-label: "Pago por adelantado hasta, por ejemplo 30d"
+  settings-title: "Ajustes de parcela"
+  name-label: "Nombre (vacío = automático)"
+  rent-label: "Alquiler (no = compra única)"
+  full-height-label: "De la roca madre al cielo"
+  save: "Guardar"
+  cancel: "Cancelar"
+  saved: "<green>Guardado."
+  confirm-title: "¿Crear parcela?"
+  confirm-text: "¿Crear la parcela “{name}” ({size}) en el mundo “{world}”, {mode} a {price}?"
+  menu-title: "Ajustes: {name}"
+  menu-where: "Zona"
+  menu-owner: "Dueño"
+  menu-owner-none: "nadie"
+  menu-mode: "Modo"
+  menu-terms: "Condiciones"
+  menu-until: "Vencimiento"
+  menu-signs: "Carteles"
+  menu-section-terms: "Precio y condiciones"
+  menu-section-owner: "Dueño"
+  menu-section-flags: "Ajustes y herramientas"
+  btn-price: "Cambiar precio"
+  btn-mode: "Cambiar alquiler/compra"
+  btn-terms: "Condiciones de alquiler"
+  btn-owner: "Fijar dueño"
+  btn-free: "Liberar la parcela"
+  btn-members: "Miembros"
+  btn-renew: "Renovación auto"
+  btn-greeting: "Quitar saludo"
+  btn-resale: "Retirar oferta de reventa"
+  btn-delete: "Eliminar parcela"
+  toggle-on: "<green>sí"
+  toggle-off: "<red>no"
+  owner-title: "Fijar dueño"
+  owner-label: "Nombre del jugador"
+  owner-set: "<green>{player} ahora es dueño de {name}."
+  owner-unknown: "<red>Ningún jugador llamado {player} ha jugado aquí."
+  owned-locked: "<red>Libera primero la parcela para cambiar su modo o condiciones de alquiler."
+  state-free: "libre"
+  state-for-sale: "en venta"
+  state-rented: "alquilada"
+  state-sold: "vendida"
+  state-owned: "tuya"
+  hub-title: "Estates"
+  hub-sub: "Parcelas a menos de {radius} bloques"
+  hub-none: "No hay parcelas a menos de {radius} bloques."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Mis parcelas"
+  hub-teleport: "Teletransporte"
+  hub-offer: "Ver oferta"
+  hub-click-teleport: "<gray>Clic izquierdo: teletransporte"
+  hub-click-offer: "<gray>Clic derecho: ver oferta"
+  hub-cooldown: "<red>Espera {left} antes del siguiente teletransporte."
+  admin-title: "Admin de Estates"
+  admin-sub: "{count} parcelas"
+  admin-none: "Aún no hay parcelas. Empieza con la barra de configuración."
+  admin-settings: "Ajustes"
+  admin-createbar: "Barra de configuración"
+  admin-auto: "Cuadrícula"
+  admin-detect: "Detectar parcelas"
+  admin-click: "<gray>Clic izquierdo: ajustes, clic derecho: teletransporte"
+  auto-help: "<gray>Selecciona una zona con las esquinas de la barra de configuración (o /estates pos1 y pos2) y luego /estates auto TAMAÑO [CALLE] [BLOQUE-CALLE] [BLOQUE-BORDE]."
+  auto-need-area: "<red>Selecciona primero la zona: esquinas de la barra de configuración o /estates pos1 y pos2."
+  auto-too-large: "<red>La zona tiene {area} columnas; se permiten como máximo {max}."
+  auto-bad: "<red>Tamaño de parcela de 1 a 256 y ancho de calle de 0 a 32."
+  auto-bad-block: "<red>{block} no es un bloque que se pueda colocar."
+  auto-nothing: "<red>No cabe ninguna parcela libre completa en la zona."
+  auto-preview: "<green>Vista previa: {count} parcelas de {size}×{size}, {roads} columnas de calle. /estates auto apply la construye, /estates auto cancel la descarta."
+  auto-skipped: "<yellow>{count} celdas de la cuadrícula se solapan con parcelas existentes y se omiten."
+  auto-running: "<gray>Construyendo la cuadrícula ({total} columnas de calle) …"
+  auto-done: "<green>Cuadrícula construida: {count} parcelas creadas, {blocks} bloques cambiados. /estates auto undo la deshace."
+  auto-undone: "<green>Cuadrícula deshecha: {blocks} bloques restaurados, {count} parcelas eliminadas, {kept} conservadas (dueño, subasta o reconstrucción)."
+  auto-none: "<red>No hay nada que aplicar ni deshacer."
+  auto-cancelled: "<gray>Vista previa descartada."
+  auto-busy: "<red>Hay una cuadrícula o una detección en curso; espera a que termine."
+  detect-title: "Propuestas de parcelas"
+  detect-sub: "{count} propuestas"
+  detect-scanning: "<gray>Leyendo la zona … ({width}×{length})"
+  detect-found: "<green>{count} propuestas de parcelas, {buildings} de ellas alrededor de construcciones."
+  detect-none: "<yellow>No se encontraron parcelas razonables aquí."
+  detect-empty: "<gray>Marca una zona más grande con /estates pos1 y pos2, o ve a terreno abierto, y ejecuta /estates detect otra vez."
+  detect-unloaded: "<yellow>{count} columnas están en chunks sin cargar y se omitieron."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} en {x} {z} · puntuación {score}"
+  detect-kind-building: "Construcción"
+  detect-kind-empty: "Terreno libre"
+  detect-accept: "Aceptar"
+  detect-skip: "Omitir"
+  detect-all: "Aceptar todas"
+  detect-all-confirm: "¿Crear las {count} parcelas propuestas?"
+  detect-click: "<gray>Clic izquierdo: aceptar, clic derecho: omitir"
+  detect-accepted: "<green>Parcela {name} creada a partir de la propuesta #{number}."
+  detect-skipped: "<gray>Propuesta #{number} omitida."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>en venta: {price}"
+  hologram-free: "<green>Disponible"
+  hologram-rent: "Se alquila: {price} / {period}"
+  hologram-buy: "Se vende: {price}"

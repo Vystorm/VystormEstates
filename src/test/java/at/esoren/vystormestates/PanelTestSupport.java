@@ -10,7 +10,7 @@ import java.util.Map;
 import org.bukkit.entity.Player;
 
 final class PanelTestSupport {
-    static final String[] LANGUAGES = {"de", "en", "fr", "it", "pt_br", "ru", "zh_cn"};
+    static final String[] LANGUAGES = {"de", "en", "fr", "es", "it", "pt_br", "ru", "zh_cn"};
     static Lang lang() throws Exception {
         Map<String, String> files = new HashMap<>();
         for (String code : LANGUAGES) {
