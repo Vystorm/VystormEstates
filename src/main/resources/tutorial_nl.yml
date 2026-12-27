@@ -1,0 +1,12 @@
+title: 'Estates'
+pages:
+  - title: 'Een perceel huren of kopen'
+    text: |
+      Percelen worden op borden aangeboden. Klik met rechts op een bord om het perceel te huren of te kopen; /estates market toont alles wat wordt aangeboden.
+  - title: 'Je percelen'
+    text: |
+      /estates opent je percelen: voeg leden toe die mogen bouwen, verleng de huur automatisch en stel een welkomstbericht in.
+  - title: 'Verkopen en randen'
+    text: |
+      Bied je perceel voor een prijs aan anderen aan en toon de rand van een perceel tien seconden wanneer je dat nodig hebt.
+      Typ /estates help om alle commando's te zien.

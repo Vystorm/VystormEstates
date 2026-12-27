@@ -1,0 +1,12 @@
+title: 'Estates'
+pages:
+  - title: 'Arsa kirala veya satın al'
+    text: |
+      Arsalar tabelalarla sunulur. Arsayı kiralamak veya satın almak için tabelaya sağ tıkla; /estates market sunulan her şeyi listeler.
+  - title: 'Arsaların'
+    text: |
+      /estates arsalarını açar: inşa edebilecek üyeler ekle, kirayı otomatik yenile ve bir karşılama mesajı ayarla.
+  - title: 'Satış ve sınırlar'
+    text: |
+      Arsanı fiyatla başkalarına sun ve gerektiğinde arsanın sınırını on saniye göster.
+      Tüm komutları görmek için /estates help yaz.

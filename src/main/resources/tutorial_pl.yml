@@ -1,0 +1,12 @@
+title: 'Estates'
+pages:
+  - title: 'Wynajmij lub kup działkę'
+    text: |
+      Działki są oferowane na tabliczkach. Kliknij tabliczkę prawym przyciskiem, aby wynająć lub kupić działkę; /estates market pokazuje wszystko, co jest w ofercie.
+  - title: 'Twoje działki'
+    text: |
+      /estates otwiera twoje działki: dodawaj członków, którzy mogą budować, odnawiaj wynajem automatycznie i ustaw wiadomość powitalną.
+  - title: 'Sprzedaż i granice'
+    text: |
+      Zaoferuj swoją działkę innym za cenę i pokaż granicę działki na dziesięć sekund, gdy jej potrzebujesz.
+      Wpisz /estates help, aby zobaczyć wszystkie komendy.

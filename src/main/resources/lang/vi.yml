@@ -1,0 +1,1054 @@
+resigned: "<green>Bạn đã rời khỏi thành viên của {name}. Quyền xây dựng của bạn đã bị gỡ.</green>"
+resign-not-member: "<red>Bạn không phải thành viên của {name}.</red>"
+resign-owner: "<red>Bạn sở hữu lô đất này. Dùng /estates leave hoặc /estates sell để từ bỏ.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [chu kỳ như 7d] [trả trước tối đa như 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [lô đất]"
+denied: "<red>Bạn không có quyền làm điều này."
+failed: "<red>Hành động thất bại. Hãy kiểm tra nhật ký máy chủ."
+player-only: "<red>Hãy chạy lệnh này trong trò chơi."
+reloaded: "<green>Vystorm Estates đã tải lại ({count} lô đất)."
+protected: "<red>Lô đất này thuộc về người khác."
+no-economy: "<red>Chưa cài plugin kinh tế nên không thể thanh toán cho lô đất này."
+too-poor: "<red>Bạn cần {price}."
+limit: "<red>Bạn đã sở hữu tối đa {max} lô đất."
+max-ahead: "<red>Bạn không thể thuê lô đất này xa hơn nữa."
+rented: "<green>Bạn đã thuê <yellow>{name}</yellow> với giá {price} đến {until}. Nhấp vào biển lần nữa để gia hạn."
+bought: "<green>Bạn đã mua <yellow>{name}</yellow> với giá {price}."
+extended: "<green>{name} đã gia hạn với giá {price}, đến {until}."
+expired: "<red>Hợp đồng thuê {name} đã kết thúc; lô đất lại trống."
+expires-soon: "<gold>Hợp đồng thuê {name} kết thúc lúc {until}. Nhấp vào biển hoặc dùng /estates extend để giữ lại."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – giá <white>{price}</white> mỗi {period}, chủ <yellow>{owner}</yellow>, đến <white>{until}</white>, thành viên: <white>{members}"
+mode-rent: "cho thuê"
+mode-buy: "đang bán"
+free: "trống"
+list-header: "<gold>Lô đất ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>Không có lô đất tên {name}."
+not-in-plot: "<red>Bạn không đứng trong lô đất nào; hãy thêm tên lô đất."
+not-owner: "<red>Đây không phải lô đất của bạn."
+not-rent: "<red>Lô đất đã mua không cần gia hạn."
+unknown-player: "<red>Người chơi không xác định: {player} <gray>Kiểm tra chính tả – người chơi phải từng vào máy chủ này."
+member-added: "<green>{player} giờ có thể xây trên {name}."
+member-removed: "<gray>{player} không còn được xây trên {name}."
+member-none: "<gray>{player} không có quyền truy cập {name}."
+member-owner: "<gray>{player} đã sở hữu {name}."
+left: "<gray>Bạn đã từ bỏ {name} và nhận lại {refund}."
+corner-set: "<green>Góc {corner} đặt tại {x} {y} {z}."
+select-first: "<red>Hãy đặt cả hai góc trước: /estates pos1 và /estates pos2 (cùng thế giới)."
+bad-name: "<red>Tên chỉ dùng a-z, 0-9, _ và - (tối đa 32)."
+exists: "<red>Đã có lô đất tên {name}."
+overlap: "<red>Khu vực này chồng lên lô đất {name}."
+created: "<green>Đã tạo lô đất <yellow>{name}</yellow> ({size}). Giờ hãy đặt một biển ghi [estate] và {name}."
+deleted: "<green>Đã xóa lô đất {name}."
+price-set: "<green>Giá của {name} giờ là {price}."
+reset: "<green>{name} lại trống."
+sign-linked: "<green>Biển giờ bán {name}."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Cho thuê"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Đang bán"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>đến {until}"
+sign-sold-1: "<dark_red>Đã bán"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} đã tự động gia hạn với giá {price}, đến {until}."
+auto-renew-on: "<green>{name} tự động gia hạn ({price} mỗi kỳ, miễn là bạn đủ tiền)."
+auto-renew-off: "<gray>{name} không còn tự động gia hạn."
+transferred: "<green>{name} giờ thuộc về {player}."
+received: "<green>{player} đã tặng bạn lô đất <yellow>{name}</yellow>."
+limit-other: "<red>{player} đã sở hữu số lô đất tối đa."
+other-world: "<red>Lô đất đó ở thế giới khác."
+showing: "<green>Hiển thị đường biên của {name} trong 10 giây."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Người chơi bước vào {name} giờ sẽ thấy: <white>{greeting}"
+greeting-cleared: "<gray>{name} không còn lời chào."
+greeting-disabled: "<red>Lời chào lô đất đã bị tắt trên máy chủ này."
+enter-rent: "<gold>{name}</gold> <green>cho thuê: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>đang bán: {price}"
+snapshot-saved: "<green>Đã lưu ảnh chụp của {name} ({blocks} khối, {kinds} loại). Sẽ được khôi phục mỗi khi lô đất trống."
+snapshot-too-big: "<red>Lô đất quá lớn để chụp (tối đa {max} khối, xem snapshots.max-blocks)."
+no-snapshot: "<red>{name} chưa có ảnh chụp: /estates snapshot {name}"
+restoring: "<green>Đang khôi phục {name} …"
+market-teleport: "<green>Chào mừng đến {name}. Nhấp vào biển để thuê hoặc mua."
+market-where: "<gray>{name} ở {world} tại {where}."
+menu-member-add: "<green>Thêm làm thành viên của {name}"
+menu-member-add-lore:
+  - "<gray>{player} sẽ được xây trên lô đất"
+  - "<gray>bạn đang đứng."
+menu-member-remove: "<red>Xóa khỏi {name}"
+menu-member-remove-lore:
+  - "<gray>{player} là thành viên và được xây ở đây."
+  - "<gray>Nhấp để thu hồi."
+usage-resell: "<gray>/estates resell PRICE [lô đất] chào bán lô đất của bạn cho người chơi khác, /estates resell off [lô đất] rút lại."
+menu-disabled: "<red>Menu lô đất đã bị tắt trên máy chủ này."
+confirm-yes: "<green>Có"
+vmenu-plots: "Lô đất của tôi"
+vmenu-plots-desc: "Lô đất của bạn: gia hạn, thành viên, biên, bán lại"
+plots-title: "Lô đất của tôi ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Thuê đến <white>{until}"
+  - "<gray>{price} mỗi {period}, tự gia hạn: <white>{renew}"
+  - "<gray>Thành viên: <white>{members}</white> · bán lại: <white>{resale}"
+  - "<gray>{size} khối · {world} {where}"
+plots-lore-buy:
+  - "<gray>Đã mua, thuộc về bạn mãi mãi"
+  - "<gray>Thành viên: <white>{members}</white> · bán lại: <white>{resale}"
+  - "<gray>{size} khối · {world} {where}"
+plots-lore-member:
+  - "<gray>Bạn là thành viên, chủ: <white>{owner}"
+  - "<gray>{size} khối · {world} {where}"
+plots-click:
+  - "<yellow>Nhấp để mở"
+plots-none: "<gray>Bạn chưa có lô đất nào"
+plots-none-lore:
+  - "<gray>Thuê hoặc mua tại biển lô đất"
+  - "<gray>hoặc tìm ở chợ bên dưới."
+plots-market: "<green>Lô đất đang rao"
+plots-market-lore:
+  - "<gray>Mọi lô đất trống và lô đất bán lại."
+plots-yes: "bật"
+plots-no: "không"
+plots-back: "<gray>Quay lại"
+plot-title: "Lô đất {name}"
+plot-extend: "<green>Gia hạn"
+plot-extend-lore:
+  - "<gray>Trả {price} cho thêm {period}."
+  - "<gray>Hiện đến <white>{until}"
+plot-renew-on: "<green>Tự gia hạn: bật"
+plot-renew-off: "<gray>Tự gia hạn: tắt"
+plot-renew-lore:
+  - "<gray>Trừ {price} từ số dư của bạn"
+  - "<gray>khi hết hạn thuê. Nhấp để chuyển."
+plot-members: "<aqua>Thành viên ({members})"
+plot-members-lore:
+  - "<gray>Thêm hoặc xóa người chơi"
+  - "<gray>được xây ở đây."
+plot-show: "<yellow>Hiện đường biên"
+plot-show-lore:
+  - "<gray>Hạt dọc theo viền, 10 giây."
+plot-teleport: "<light_purple>Đi đến đó"
+plot-greeting: "<aqua>Lời chào"
+plot-greeting-lore:
+  - "<gray>Dòng người chơi thấy khi bước vào"
+greeting-prompt-title: "Lời chào lô đất"
+greeting-prompt: "Dòng người chơi thấy khi bước vào lô đất của bạn. Để trống để xóa."
+tab-hub: "Trung tâm"
+plot-teleport-lore:
+  - "<gray>Dịch chuyển đến biển lô đất."
+plot-teleported: "<green>Chào mừng trở lại {name}."
+plot-resale: "<gold>Bán cho người chơi"
+plot-resale-lore:
+  - "<gray>Đặt giá; người chơi khác có thể mua"
+  - "<gray>lô đất tại biển hoặc ở chợ."
+plot-resale-stop: "<gold>Ngừng bán ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Nhấp để rút lại chào bán."
+plot-leave: "<red>Từ bỏ"
+plot-sell: "<red>Bán lại cho server"
+plot-leave-lore:
+  - "<gray>Lô đất lại trống."
+  - "<gray>Bạn nhận lại {refund}."
+members-title: "Thành viên của {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>Được xây trên {name}."
+  - "<red>Nhấp để xóa"
+member-add: "<green>Thêm thành viên"
+member-add-lore:
+  - "<gray>Nhập tên người chơi."
+  - "<gray>Mẹo: ngồi xổm + nhấp chuột phải người chơi trên lô đất."
+member-prompt-title: "Thêm thành viên"
+member-prompt: "Tên người chơi được xây trên lô đất của bạn:"
+leave-confirm-title: "Từ bỏ {name}?"
+leave-confirm: "Lô đất {name} lại trống và bạn nhận lại {refund}. Không thể hoàn tác."
+sign-resale-1: "<dark_green>Bán lại"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} bán {name} với giá <white>{price}</white>. Nhấp vào biển để mua."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>bán với giá {price}"
+resale-confirm-title: "Mua {name}?"
+resale-confirm-buy: "{owner} bán cho bạn lô đất {name} với giá {price}. Sau đó thuộc về bạn mãi mãi; thành viên và tự gia hạn sẽ được đặt lại."
+resale-confirm-rent: "{owner} chuyển lô đất đang thuê {name} cho bạn với giá {price}. Bạn nhận phần thời gian đã trả đến {until}; thành viên và tự gia hạn sẽ được đặt lại."
+resale-gone: "<red>{name} không còn được chào bán với giá này."
+resale-bought: "<green>Bạn đã mua <yellow>{name}</yellow> từ {owner} với giá {price}."
+resale-sold: "<green>{player} đã mua lô đất {name} của bạn; bạn nhận {price}."
+resale-disabled: "<red>Người chơi không thể bán lô đất cho nhau trên máy chủ này."
+resale-not-offered: "<red>{name} không được chào bán."
+resale-withdrawn: "<gray>{name} không còn được bán."
+resale-no-rented: "<red>Ở đây chỉ lô đất đã mua mới bán được cho người chơi khác."
+resale-too-expensive: "<red>Giá cao nhất được phép là {max}."
+resale-offered: "<green>{name} giờ được chào bán với giá {price}; bạn nhận {share}. Người chơi khác mua tại biển hoặc /estates market."
+resale-prompt-title: "Bán lô đất"
+resale-prompt: "Giá người chơi khác trả cho lô đất của bạn:"
+vmenu-market: "Thuê/mua lô đất"
+vmenu-market-desc: "Mọi lô đất cho thuê, đang bán và từ người chơi, có bộ lọc"
+market-title: "Lô đất đang rao ({count}) – {page}/{pages}"
+market-detail-title: "Lô đất {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "cho thuê"
+market-type-buy: "đang bán"
+market-type-resale: "người chơi bán"
+market-line-rent:
+  - "<green>Thuê: <white>{price}</white> mỗi {period}"
+market-line-ahead:
+  - "<gray>Trả trước tối đa {ahead}, gia hạn tại biển"
+market-line-buy:
+  - "<green>Giá: <white>{price}</white>, thuộc về bạn mãi mãi"
+market-line-resale-buy:
+  - "<gold>{owner} chào bán: <white>{price}</white>, thuộc về bạn mãi mãi"
+market-line-resale-rent:
+  - "<gold>{owner} chuyển nhượng: <white>{price}"
+market-line-resale-until:
+  - "<gray>Đã trả thuê đến {until}, sau đó {rent} mỗi {period}"
+  - "<gray>(trước tối đa {ahead})"
+market-line-tax:
+  - "<gray>Người bán nhận {share}, {tax} % về máy chủ"
+market-line-size-full:
+  - "<gray>Kích thước: <white>{width}×{length}</white> ({area} m²), từ đá nền đến bầu trời"
+market-line-size:
+  - "<gray>Kích thước: <white>{width}×{length}</white> ({area} m²), cao {height} (Y {low} đến {high})"
+market-detail-rent:
+  - "<green>Tiền thuê trả mỗi {period}"
+market-detail-buy:
+  - "<green>Thuộc về bạn mãi mãi"
+market-detail-resale-buy:
+  - "<gold>{owner} chào bán, thuộc về bạn mãi mãi"
+market-detail-resale-rent:
+  - "<gold>{owner} chuyển nhượng"
+market-detail-auction:
+  - "<gold>Đấu giá, còn {time}"
+market-detail-size-full:
+  - "<gray>Kích thước: <white>{width}×{length}</white>, từ đá nền đến bầu trời"
+market-detail-size:
+  - "<gray>Kích thước: <white>{width}×{length}</white>, cao {height} (Y {low} đến {high})"
+market-line-where:
+  - "<gray>Vị trí: <white>{world}</white> tại {x} {z}"
+market-line-distance:
+  - "<gray>Cách bạn {distance} khối về phía {direction}"
+market-line-other-world:
+  - "<gray>Ở thế giới khác"
+market-line-members-free:
+  - "<gray>Thành viên: thêm người chơi được xây"
+market-line-members-resale:
+  - "<gray>Thành viên hiện tại: {members}, đặt lại khi bạn mua"
+market-line-snapshot:
+  - "<aqua>Được xây lại như ban đầu mỗi khi trống"
+market-line-no-economy:
+  - "<red>Không khả dụng: chưa cài plugin kinh tế"
+market-line-own:
+  - "<gray>Đây là chào bán của chính bạn"
+market-line-click:
+  - "<yellow>Nhấp để xem chi tiết"
+market-filter-lore:
+  - "<gray>Chuột trái: tiếp · chuột phải: lùi"
+market-filter-kind: "<aqua>Loại: <white>{value}"
+market-filter-world: "<aqua>Thế giới: <white>{value}"
+market-filter-price: "<aqua>Giá: <white>{value}"
+market-filter-size: "<aqua>Kích thước: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Nhỏ đến {small} m², lớn từ {large} m²"
+market-filter-sort: "<aqua>Sắp xếp: <white>{value}"
+market-kind-all: "tất cả chào bán"
+market-kind-rent: "cho thuê"
+market-kind-buy: "đang bán"
+market-kind-resale: "từ người chơi"
+market-world-all: "mọi thế giới"
+market-price-any: "bất kỳ"
+market-price-up: "đến {max}"
+market-price-between: "{min} đến {max}"
+market-price-above: "trên {min}"
+market-size-any: "bất kỳ"
+market-size-small: "nhỏ"
+market-size-medium: "vừa"
+market-size-large: "lớn"
+market-sort-price: "rẻ nhất trước"
+market-sort-size: "lớn nhất trước"
+market-sort-distance: "gần nhất trước"
+market-sort-newest: "mới nhất trước"
+market-sort-period: "chu kỳ thuê ngắn nhất trước"
+market-prev: "<gray>Trang trước ({page}/{pages})"
+market-next: "<gray>Trang sau ({page}/{pages})"
+market-reset: "<red>Đặt lại bộ lọc"
+market-my-plots: "<green>Lô đất của tôi"
+market-empty: "<gray>Không có lô đất phù hợp"
+market-empty-lore:
+  - "<gray>Hãy đổi bộ lọc bên dưới."
+market-rent: "<green>Thuê với giá {price}"
+market-rent-lore:
+  - "<gray>{period} đầu tiên bây giờ; gia hạn tại biển"
+  - "<gray>hoặc trong /estates menu, trước tối đa {ahead}."
+  - "<yellow>Nhấp để xác nhận"
+market-buy: "<green>Mua với giá {price}"
+market-buy-lore:
+  - "<gray>Lô đất sẽ thuộc về bạn mãi mãi."
+  - "<yellow>Nhấp để xác nhận"
+market-buy-resale: "<gold>Mua từ {owner} với giá {price}"
+market-buy-resale-lore:
+  - "<gray>Tiền sẽ chuyển cho {owner}."
+  - "<yellow>Nhấp để xác nhận"
+market-own: "<gray>Chào bán của chính bạn"
+market-own-lore:
+  - "<gray>Đổi hoặc rút lại trong /estates menu."
+market-unavailable: "<red>Không khả dụng"
+market-unavailable-lore:
+  - "<gray>Chưa cài plugin kinh tế,"
+  - "<gray>nên chỉ nhận được lô đất trống."
+market-no-permission: "<red>Bạn không được thuê hoặc mua lô đất"
+market-confirm-rent-title: "Thuê {name}?"
+market-confirm-rent: "Bạn thuê {name} ({size}, {world}) với giá {price} mỗi {period}. Kỳ đầu trả ngay và kéo dài đến {until}; bạn có thể trả trước tối đa {ahead}."
+market-confirm-buy-title: "Mua {name}?"
+market-confirm-buy: "Bạn mua {name} ({size}, {world}) với giá {price}. Sau đó thuộc về bạn mãi mãi."
+market-gone: "<red>{name} không còn được chào bán như vậy."
+market-enter-chat: "<gray>{name} đang chào bán với giá {price}."
+market-enter-button: "<green>[Xem chào bán]"
+market-enter-hover: "<gray>Mở {name} trong chợ lô đất"
+direction-n: "bắc"
+direction-ne: "đông bắc"
+direction-e: "đông"
+direction-se: "đông nam"
+direction-s: "nam"
+direction-sw: "tây nam"
+direction-w: "tây"
+direction-nw: "tây bắc"
+
+# /estates qua Vystorm Core: mô tả, trợ giúp và gợi ý tab theo từng người chơi. "aliases" dưới commands.estates là
+# các lệnh gốc bổ sung (toàn máy chủ, quản trị viên chọn ngôn ngữ: cấu hình Core commands.localized-aliases); "name" và
+# "aliases" của lệnh con được chấp nhận ở mọi ngôn ngữ, tiếng Anh luôn dùng được.
+commands:
+  estates:
+    description: "Lô đất: thuê, mua, bán và quản lý lô đất"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Bản đồ và danh sách lô đất quanh bạn"
+      tp:
+        name: tp
+        aliases: []
+        description: "Dịch chuyển đến một lô đất"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Thanh công cụ tạo lô đất (chạy lại để thoát)"
+        args:
+          action: "thoát"
+      admin:
+        name: admin
+        aliases: []
+        description: "Mọi lô đất và cài đặt của chúng"
+      auto:
+        name: auto
+        aliases: []
+        description: "Lô đất dạng lưới có đường: xem trước, áp dụng, hoàn tác"
+        args:
+          size: "SIZE|áp-dụng|hoàn-tác|hủy"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "Đề xuất lô đất từ thế giới quanh bạn"
+        args:
+          action: "danh-sách|chấp-nhận|bỏ-qua|tất-cả|hủy"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "Mở menu lô đất với các lô đất của bạn"
+      info:
+        name: info
+        aliases: []
+        description: "Chi tiết lô đất bạn đang đứng hoặc lô đất được nêu tên"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "Mọi lô đất, chỉ lô trống hoặc chỉ của bạn"
+        args:
+          filter: "tất-cả|trống|của-tôi"
+      market:
+        name: market
+        aliases: []
+        description: "Chợ lô đất, hoặc trang của một lô đất đang rao"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Bật/tắt thông báo bằng /estates notices offers, greetings hoặc auctions."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Cảnh báo lô đất: theo dõi lô đất hoặc đặt giới hạn giá"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Theo dõi hoặc bỏ theo dõi lô đất (không tên: lô bạn đang đứng)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Báo cho tôi mọi lô đất đến mức giá này (off = không)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Đấu giá lô đất: danh sách, đặt giá, bắt đầu và hủy"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Đặt giá cho lô đất đang đấu giá"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Quản trị: đưa lô đất trống ra đấu giá"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Quản trị: hủy đấu giá và hoàn lại tiền đặt"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "Hiện đường biên lô đất trong mười giây"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "Cho phép người chơi xây trên lô đất của bạn"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "Thu hồi quyền xây của thành viên"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Tặng lô đất của bạn cho người chơi khác"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "Trả tiền thuê thêm một kỳ"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Bật hoặc tắt tự động gia hạn thuê"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "Chào bán lô đất cho người chơi khác với một mức giá; off rút lại"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Lời chào cho người chơi bước vào lô đất bạn đứng; off để xóa"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Từ bỏ lô đất thuê (hoàn tiền cho thời gian chưa dùng)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "Bán lô đất đã mua lại cho máy chủ"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "Rời lô đất bạn là thành viên"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "Cấp quyền xây và mở rương tạm thời; off để thu hồi"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "Liệt kê khách đang hoạt động và hạn truy cập"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Góc đầu tiên của lô đất mới: khối bạn đang nhìn"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Góc thứ hai của lô đất mới: khối bạn đang nhìn"
+      create:
+        name: create
+        aliases: []
+        description: "Tạo lô đất từ hai góc"
+        args:
+          name: NAME
+          mode: "thuê|mua"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "Xóa lô đất và dọn các biển"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Đổi giá của lô đất"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "Giải phóng lô đất: chủ và thành viên bị xóa"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Lưu các khối của lô đất để khôi phục sau"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "Đặt lại các khối đã lưu của lô đất"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "Tải lại cấu hình, lô đất và tệp ngôn ngữ"
+      role:
+        name: "role"
+        aliases: []
+        description: "Nhập PLAYER visitor/container/build on/off. Các quyền độc lập. Thành viên hiện có giữ toàn quyền."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Vai trò truy cập lô đất"
+    values:
+      exit: thoát
+      apply: áp-dụng
+      undo: hoàn-tác
+      cancel: hủy
+      list: danh-sách
+      accept: chấp-nhận
+      skip: bỏ-qua
+      all: tất-cả
+      free: trống
+      mine: của-tôi
+      rent: thuê
+      buy: mua
+      full: đầy-đủ
+
+guest-added: "<green>{player} được xây và dùng rương trên {name} đến {until}."
+guest-removed: "<green>Đã gỡ quyền khách của {player} trên {name}. Tư cách thành viên vĩnh viễn không đổi."
+guest-duration: "<red>Dùng thời hạn dương như 1h hoặc 1d, tối đa {max}."
+guest-refused: "<red>Chủ và thành viên vĩnh viễn không thể là khách. Tối đa {max} khách đang hoạt động."
+guests-header: "<gold>{name}: {count} khách đang hoạt động"
+guests-entry: "<gray>{player}: truy cập đến {until}"
+
+info-bounds: "<gray>Thế giới: {world} · Giới hạn (XYZ): {min} đến {max}"
+
+roles-title: "Vai trò truy cập lô đất"
+roles-prompt: "Nhập PLAYER visitor/container/build on/off. Các quyền độc lập. Thành viên hiện có giữ toàn quyền."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "Dùng người không phải thành viên và không có quyền xây tạm thời; tối đa 50 người giữ vai trò."
+roles-storage: "Không thể lưu vai trò; quyền trước đó vẫn giữ."
+roles-saved: "Đã lưu vai trò cho {player} trên {name}."
+roles-header: "Vai trò độc lập trên {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Khách thăm: cửa, nút, bàn đạp"
+roles-container: "Quyền truy cập rương"
+roles-build: "Quyền xây dựng"
+auction:
+  disabled: "<gray>Đấu giá lô đất đã bị tắt trên máy chủ này."
+  none: "<gray>Hiện không có lô đất nào đang đấu giá."
+  row: "<gold>{name}</gold> <gray>· giá cao nhất {bid} bởi {bidder} · tiếp theo từ {next} · {bids} lượt đặt · kết thúc sau {time}"
+  row-empty: "<gold>{name}</gold> <gray>· chưa có lượt đặt, từ {next} · kết thúc sau {time}"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name} đã có chủ và không thể đấu giá."
+  already: "<red>{name} đang được đấu giá."
+  started: "<green>Đã bắt đầu đấu giá {name}: {hours} giờ, tối thiểu {minimum}."
+  announce: "<gold>🏠 Đấu giá: lô đất {name} ở {world}, từ {minimum}, {hours} giờ. <yellow>/estates auction"
+  unknown: "<red>{name} không đang đấu giá."
+  own: "<red>Bạn đang giữ giá cao nhất."
+  low: "<red>Hãy đặt ít nhất {next}."
+  closed: "<red>Cuộc đấu giá này đã kết thúc."
+  bid: "<green>🏠 Bạn đặt {bid} cho {name}. Kết thúc sau {time}."
+  outbid: "<gold>🏠 Bạn bị trả giá cao hơn ở {name} ({bid}); {refund} đã được hoàn lại."
+  outbid-inbox: "Bạn bị trả giá cao hơn ở lô đất {name} ({bid}); {refund} đã được hoàn lại."
+  won: "<gold>🏠 Bạn thắng đấu giá: lô đất {name} thuộc về bạn với giá {bid}!"
+  won-inbox: "Bạn thắng đấu giá lô đất {name} ({bid}). Giờ nó là của bạn."
+  cancelled: "<gray>🏠 Cuộc đấu giá {name} đã bị hủy; {refund} đã được hoàn lại."
+  cancelled-inbox: "Cuộc đấu giá lô đất {name} đã bị hủy; {refund} đã được hoàn lại."
+  cancel-done: "<green>Đã hủy đấu giá {name}."
+  running: "<red>{name} đang đấu giá – đặt giá bằng /estates auction bid {name} AMOUNT."
+  storage: "<red>Không thể lưu đấu giá; không có gì thay đổi."
+alert:
+  free: "<gold>🏠 Lô đất {name} ở {world} đã trống – {price}. <yellow>[Xem trong chợ]"
+  resale: "<gold>🏠 Lô đất {name} ở {world} đang bán – {price}. <yellow>[Xem trong chợ]"
+  free-inbox: "Lô đất {name} ở {world} đã trống ({price}). Xem /estates market."
+  resale-inbox: "Lô đất {name} ở {world} được rao bán ({price}). Xem /estates market."
+  none: "<gray>Bạn chưa có cảnh báo lô đất. /estates alerts watch [lô đất] hoặc /estates alerts price AMOUNT"
+  watching: "<gray>Đang theo dõi: <white>{plots}"
+  price-set: "<green>Cảnh báo giá: mọi lô đất đến {price}."
+  price-off: "<gray>Đã xóa cảnh báo giá."
+  watch-on: "<green>Bạn sẽ được báo khi {name} khả dụng."
+  watch-off: "<gray>Bạn không còn theo dõi {name}."
+  watch-full: "<red>Bạn chỉ theo dõi được tối đa {max} lô đất."
+  usage: "<gray>/estates alerts [watch [lô đất] | price AMOUNT|off]"
+  disabled: "<gray>Cảnh báo lô đất đã bị tắt trên máy chủ này."
+panel:
+  price: "Giá"
+  members: "Thành viên"
+  world: "Thế giới"
+  size: "Kích thước"
+  sort: "Sắp xếp"
+  area: "Khối"
+  no-members: "Chưa có thành viên"
+  remove-member: "Xóa thành viên"
+  remove-confirm: "Xóa {player} khỏi {name}?"
+  extend-confirm: "Trả {price} cho thêm {period}?"
+  buy-confirm: "Tiếp tục với {name} giá {price}?"
+feature-off: "<red>Tính năng này đã bị tắt trên máy chủ này."
+switches:
+  hoppers: "Phễu ngoài lô đất không thể làm trống rương của nó"
+  mob-grief: "Enderman, wither và ravager không phá khối lô đất"
+  setup-bar: "Thanh công cụ cho quản trị: góc, giá, biển, thuê hoặc mua, hoàn tác (/estates createbar)"
+  hub: "/estates trống mở bản đồ và danh sách lô đất quanh bạn kèm dịch chuyển"
+  admin-menu: "Menu quản trị với mọi lô đất và cài đặt (/estates admin)"
+  auto-grid: "Lô đất dạng lưới có đường trên một khu vực (/estates auto)"
+  detection: "Đề xuất lô đất đọc từ thế giới (/estates detect)"
+  edges: "Hạt màu dọc theo biên lô đất gần người chơi"
+  holograms: "Chủ hoặc Khả dụng dưới dạng chữ nổi ở góc lô đất"
+  plots: "Toàn bộ plugin: lô đất, biển, bảo vệ, menu và thời gian thuê"
+  signs: "Biển thuê và mua phản hồi khi nhấp"
+  protection: "Lô đất bảo vệ khối, rương, cửa và thực thể"
+  unowned: "Lô đất không có chủ chỉ quản trị viên mới sửa được"
+  explosions: "Vụ nổ không phá lô đất"
+  fluids: "Nước, dung nham và piston dừng ở biên lô đất"
+  members: "Thành viên vĩnh viễn có toàn quyền"
+  guests: "Khách tạm thời có quyền xây và mở rương"
+  roles: "Vai trò truy cập cho khách thăm, rương và xây dựng"
+  leave: "Từ bỏ lô đất bằng /estates leave hoặc sell và nhận hoàn tiền"
+  auto-renew: "Tiền thuê được trả tự động từ số dư của chủ"
+  rent-warnings: "Chủ được cảnh báo trước khi hết hạn thuê"
+  limit: "Người chơi sở hữu tối đa số lô đất đã cấu hình"
+  transfer: "Chủ tặng lô đất cho người chơi khác"
+  border: "Hiện biên lô đất bằng hạt"
+  info: "Thông tin và danh sách lô đất"
+  enter-messages: "Thanh hành động hiện chủ hoặc giá khi vào lô đất"
+  greetings: "Chủ đặt lời chào cho lô đất của mình"
+  plot-menu: "Menu lô đất với nút cho mọi thứ"
+  resale: "Chủ bán lô đất cho người chơi khác"
+  resale-rented: "Lô đất thuê cũng có thể bán lại"
+  market: "Chợ lô đất với bộ lọc và sắp xếp"
+  market-distance: "Khoảng cách và hướng trong chợ"
+  enter-button: "Nút chat dẫn tới chào bán khi vào lô đất đang rao"
+  teleport: "Nút dịch chuyển trong chợ và menu lô đất"
+  auctions: "Đấu giá lô đất với tiền đặt được giữ"
+  auction-announce: "Báo cho người chơi trực tuyến khi đấu giá bắt đầu"
+  alerts: "Cảnh báo lô đất cho lô theo dõi và giới hạn giá"
+  snapshots: "Ảnh chụp lô đất và /estates restore"
+  restore-when-freed: "Lô đất có ảnh chụp được xây lại khi trống"
+  inactive: "Lô đất của chủ không hoạt động sẽ trống"
+  regions: "Lô đất trong sổ vùng chung của Core"
+  rankings: "Xếp hạng estates:plots và estates:area cho bảng và placeholder (cần Vystorm Core 0.67.0)"
+  tutorial: "Hướng dẫn"
+placeholder:
+  plots_owned: "Lô đất người chơi sở hữu"
+  plots_limit: "Lô đất người chơi được sở hữu"
+  plot: "Lô đất người chơi đang đứng, trống bên ngoài"
+  plot_owner: "Chủ của lô đất đó, - khi trống"
+  plot_mode: "thuê hoặc mua"
+  plot_price: "Giá của lô đất đó"
+  plot_until: "Ngày hết hạn thuê của lô đất đó, - khi không có"
+  plot_remaining: "Thời gian thuê còn lại của lô đất đó"
+  plot_members: "Thành viên của lô đất đó"
+  plot_is_owner: "true hoặc false: người chơi sở hữu lô đất đó"
+  plots_total: "Tất cả lô đất"
+  plots_free: "Lô đất chưa có chủ"
+switch-names:
+  hoppers: "Bảo vệ phễu"
+  mob-grief: "Chống phá hoại bởi mob"
+  setup-bar: "Thanh thiết lập"
+  hub: "Trung tâm lô đất"
+  admin-menu: "Menu quản trị"
+  auto-grid: "Lưới tự động"
+  detection: "Phát hiện lô đất"
+  edges: "Hạt biên"
+  holograms: "Hình ảnh nổi lô đất"
+  plots: "Lô đất"
+  signs: "Biển thuê và mua"
+  protection: "Bảo vệ lô đất"
+  unowned: "Lô đất chưa có chủ bị khóa"
+  explosions: "Bảo vệ khỏi nổ"
+  fluids: "Biên chất lỏng và piston"
+  members: "Thành viên"
+  guests: "Khách tạm thời"
+  roles: "Vai trò truy cập"
+  leave: "Từ bỏ có hoàn tiền"
+  auto-renew: "Tự gia hạn"
+  rent-warnings: "Cảnh báo tiền thuê"
+  limit: "Giới hạn lô đất"
+  transfer: "Chuyển nhượng"
+  border: "Hiển thị biên"
+  info: "Thông tin và danh sách"
+  enter-messages: "Tin nhắn khi vào"
+  greetings: "Lời chào"
+  plot-menu: "Menu lô đất"
+  resale: "Bán lại"
+  resale-rented: "Bán lại lô đất thuê"
+  market: "Chợ lô đất"
+  market-distance: "Khoảng cách trong chợ"
+  enter-button: "Dòng chat có nút chào bán khi vào lô đất"
+  teleport: "Dịch chuyển đến lô đất"
+  auctions: "Đấu giá"
+  auction-announce: "Thông báo đấu giá"
+  alerts: "Cảnh báo lô đất"
+  snapshots: "Ảnh chụp lô đất"
+  restore-when-freed: "Xây lại khi trống"
+  inactive: "Chủ không hoạt động"
+  regions: "Sổ vùng Core"
+  rankings: "Xếp hạng"
+  tutorial: "Hướng dẫn"
+feature-needs: "<red>Việc này cần “{name}” ({switch}), đang bị tắt trên máy chủ này."
+config-broken: "<red>{file} chưa được tải lại: lỗi YAML tại {problem}. Tệp được giữ nguyên; vẫn dùng cài đặt hoạt động gần nhất."
+rankings:
+  plots:
+    label: "Lô đất sở hữu"
+    description: "Lô đất người chơi sở hữu, đã mua hoặc thuê"
+  area:
+    label: "Diện tích lô đất"
+    description: "Diện tích mặt đất của mọi lô đất người chơi sở hữu, tính bằng khối"
+guests-title-menu: "Khách"
+guests-title-plot: "Khách của {name}"
+plot-guests: "<aqua>Khách ({count})"
+plot-guests-lore: "<gray>Cho phép người chơi xây ở đây trong 1 giờ hoặc 1 ngày"
+guests-add-section: "Khách mới"
+guest-duration-label: "Truy cập trong"
+guest-duration-1h: "1 giờ"
+guest-duration-1d: "1 ngày"
+guest-add: "<green>Thêm khách"
+guest-add-hint: "Xây dựng, dùng cửa và mở kho riêng trong {duration}."
+guest-add-lore: "<gray>Xây dựng, dùng cửa và mở kho riêng trong {duration}."
+guests-list: "Khách đang hoạt động ({count})"
+guests-none: "Không có khách đang hoạt động"
+guest-left: "còn {left}"
+guest-remove-title: "Xóa khách"
+guest-remove-confirm: "Xóa quyền khách của {player} trên {name}?"
+guest-chest-lore:
+  - "<gray>còn {left}"
+  - "<red>Nhấp để xóa"
+guest-duration-chest: "<yellow>Truy cập trong: {duration}"
+guest-duration-chest-lore: "<gray>Đổi thời hạn truy cập"
+guest-prompt-title: "Thêm khách"
+guest-prompt: "Tên người chơi được xây ở đây trong một thời gian:"
+guest-pick-title: "Thêm một khách"
+guest-pick-subtitle-1h: "Được xây trên lô đất của bạn trong 1 giờ"
+guest-pick-subtitle-1d: "Được xây trên lô đất của bạn trong 1 ngày"
+
+area-flag:
+  plot-create: "Tạo lô đất"
+  plot-create-desc: "Từ chối cờ này sẽ ngăn quản trị viên tạo lô đất khi đứng ở đây."
+  plot-enter-messages: "Tin nhắn vào lô đất"
+  plot-enter-messages-desc: "Từ chối cờ này sẽ ẩn thông báo vào lô đất và nút chào bán của chợ ở đây."
+
+qol-release: "Giải phóng {name} và nhận hoàn {refund}? Khôi phục khối: {restore}."
+qol-resign: "Rời tư cách thành viên"
+qol-resign-confirm: "Rời {name} và mất quyền xây của thành viên?"
+qol-transfer: "Chuyển quyền sở hữu"
+qol-transfer-confirm: "Tặng {name} cho {player}? Việc này xóa thành viên, khách, vai trò, tự gia hạn, chào bán lại và lời chào."
+qol-self: "Hãy chọn chủ khác."
+qol-player: "Chọn một người chơi"
+qol-hub: "Quay lại /vmenu"
+qol-rights: "{player} trên {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Đặt giá"
+qol-bid-confirm: "Giữ {price} cho giá bạn đặt trên {name}?"
+qol-auction: "Giá đấu {bid} · còn {time}"
+qol-admin: "Xem lại thao tác lô đất"
+qol-admin-preview: "{action} — {name}, thế giới {world}, chủ {owner}."
+qol-console: "Xác nhận bằng /estates {operation} {name} {name}"
+qol-create: "Tạo lô đất"
+qol-create-preview: "Tạo {name} ở {world} từ {bounds}? {mode}, giá {price}."
+qol-preview: "Xem trước"
+qol-alerts: "Cảnh báo lô đất"
+qol-search: "Tìm tên lô đất"
+qol-ceiling: "Giá trần: {price}"
+qol-clear: "Xóa giá trần"
+qol-transfer-usage: "/estates transfer PLAYER [lô đất]"
+qol-filters: "Bộ lọc chợ"
+
+storage-paused: "Lưu trữ lô đất đang tạm dừng. Sửa {file} thành estates.yml rồi tải lại."
+auction-repair: "Đã tạm ngưng đấu giá {name}. Sửa auctions.yml rồi tải lại."
+auction-awaiting: "Đã đóng, chờ kết quả"
+charge-failed: "Thanh toán {price} cho {name} thất bại. Hãy kiểm tra số dư trước khi thử lại."
+seller-receipt: "{player} đã mua {name} với giá {price}. Thuế {tax}, chi trả {share}."
+seller-receipt-inbox: "{player} đã mua {name} với giá {price}. Thuế {tax}, chi trả {share}."
+auction-rented: "Giá {bid} của bạn đã thuê {name} đến {until}. Tiền thuê tiếp theo là {price} mỗi {period}."
+auction-rented-inbox: "Giá {bid} của bạn đã thuê {name} đến {until}. Tiền thuê tiếp theo là {price} mỗi {period}."
+scheduled-renewal: "{name} gia hạn vào {until}. Khoản trừ dự kiến {price}."
+scheduled-renewal-inbox: "{name} gia hạn vào {until}. Khoản trừ dự kiến {price}."
+renew-outage: "Dịch vụ thanh toán không khả dụng cho {name} ({price}). Chúng tôi sẽ thử lại. Lô đất được giữ ít nhất đến {until}."
+renew-outage-inbox: "Dịch vụ thanh toán không khả dụng cho {name} ({price}). Chúng tôi sẽ thử lại. Lô đất được giữ ít nhất đến {until}."
+renew-funds: "Nạp thêm {price} để gia hạn {name} trước khi giữ chỗ hết hạn vào {until}."
+renew-funds-inbox: "Nạp thêm {price} để gia hạn {name} trước khi giữ chỗ hết hạn vào {until}."
+renew-price: "Tiền thuê {name} đã tăng lên {price}. Dùng /estates extend trước {until} để chấp nhận."
+renew-price-inbox: "Tiền thuê {name} đã tăng lên {price}. Dùng /estates extend trước {until} để chấp nhận."
+inactive-policy: "{name} có thể bị thu hồi sau {period} không hoạt động."
+inactive-warning: "Hãy đăng nhập trước {until} để giữ {name}."
+inactive-warning-inbox: "Hãy đăng nhập trước {until} để giữ {name}."
+inactive-receipt: "{name} đã bị thu hồi do không hoạt động vào {until}."
+inactive-receipt-inbox: "{name} đã bị thu hồi do không hoạt động vào {until}."
+prepay-limit: "Đã trả đến {until}. Bạn có thể mua thêm một kỳ vào {next}."
+purchase-info: "{name} ({size}) · Giá mua {price} · Chủ {owner} · Thành viên {members}"
+sign-rent: "Trả {price} để thuê {name} đến {until}?"
+restore-finished: "Khôi phục {name} hoàn tất. Trạng thái bỏ qua {skipped}."
+snapshot-queued: "Ảnh chụp cho {name} đã vào hàng đợi."
+baseline-needed: "Chọn độ cao ảnh chụp từ {min} đến {max} bằng /estates snapshot {name} minY maxY."
+no-landing: "Không tìm thấy điểm hạ cánh an toàn gần {name}."
+guest-shorten: "Rút ngắn quyền truy cập của {player} trên {name} từ {old} xuống {next}?"
+guest-rights-preview: "Khách có thể xây, dùng cửa và mở kho riêng."
+guest-rights: "Bạn có thể xây, dùng cửa và mở kho trên {name} đến {until}."
+guest-rights-inbox: "Bạn có thể xây, dùng cửa và mở kho trên {name} đến {until}."
+member-rights: "Giờ bạn có thể xây, dùng cửa và mở kho trên {name}."
+member-rights-inbox: "Giờ bạn có thể xây, dùng cửa và mở kho trên {name}."
+access-removed: "Quyền truy cập {name} của bạn đã bị thu hồi."
+access-removed-inbox: "Quyền truy cập {name} của bạn đã bị thu hồi."
+access-role: "Quyền truy cập trên {name} đã đổi. {role} = {state}."
+access-role-inbox: "Quyền truy cập trên {name} đã đổi. {role} = {state}."
+container-revoked: "Quyền truy cập kho của bạn đã kết thúc. Túi đồ đã được đóng."
+access-needed: "{name} yêu cầu {right}."
+vacant-locked: "Lô đất trống {name} được bảo vệ."
+notices-usage: "Bật/tắt thông báo bằng /estates notices offers, greetings hoặc auctions."
+notices-muted: "Đã tắt thông báo {kind}."
+notices-enabled: "Đã bật thông báo {kind}."
+
+expired-inbox: "<red>Hợp đồng thuê {name} đã kết thúc; lô đất lại trống."
+
+expires-soon-inbox: "<gold>Hợp đồng thuê {name} kết thúc lúc {until}. Nhấp vào biển hoặc dùng /estates extend để giữ lại."
+
+snapshot-omissions: "Ảnh chụp của {name} có {count} trạng thái khối, vật trang trí hoặc rương chứa đồ không được hỗ trợ. Nội dung và vật trang trí sẽ bị bỏ qua. Dùng bản gốc này?"
+restore-wait: "Việc xây lại {name} đang tạm dừng và sẽ thử lại."
+remaining-days: "còn {n} ngày"
+remaining-hours: "còn {n} giờ"
+remaining-minutes: "còn {n} phút"
+remaining-seconds: "còn {n} giây"
+
+bid-rent-terms: "Giá thắng bao một kỳ {period}. Tiền thuê tiếp theo là {price} mỗi kỳ."
+bid-buy-terms: "Giá thắng mua đứt lô đất."
+
+duration-fallback: "Thời hạn không hợp lệ và giá trị dự phòng đang dùng: {keys}"
+
+setup:
+  menu-frees: "Trống vào"
+  menu-freed: "Đã trống"
+  menu-freed-value: "{date}, chủ không hoạt động {player}"
+  btn-give-back: "Trả lại"
+  given-back: "<green>{name} lại thuộc về {player}, cùng các thành viên cũ."
+  tool-corner-one: "<green>Góc 1"
+  tool-corner-two: "<aqua>Góc 2"
+  tool-price: "<gold>Giá"
+  tool-info: "<yellow>Điểm biển"
+  tool-mode: "<yellow>Thuê hoặc mua"
+  tool-settings: "<white>Cài đặt lô đất"
+  tool-undo: "<gray>Hoàn tác"
+  tool-confirm: "<green>Tạo lô đất"
+  tool-cancel: "<red>Thoát thiết lập"
+  hint-corner-one: "<gray>Nhấp một khối: góc đầu tiên"
+  hint-corner-two: "<gray>Nhấp một khối: góc đối diện"
+  hint-price: "<gray>Nhấp: nhập giá"
+  hint-info: "<gray>Nhấp chuột phải vào biển hoặc một chỗ để đặt biển mới, nhấp trái: xóa"
+  hint-mode: "<gray>Chuột phải: thuê hoặc mua, ngồi xổm hoặc nhấp trái: chu kỳ thuê và gia hạn"
+  hint-settings: "<gray>Nhấp: mọi cài đặt, nhấp một lô đất: menu cài đặt của nó"
+  hint-undo: "<gray>Nhấp: hoàn tác bước cuối"
+  hint-confirm: "<gray>Nhấp: kiểm tra và tạo lô đất"
+  hint-cancel: "<gray>Nhấp: thoát, túi đồ của bạn sẽ quay lại"
+  entered: "<green>Thanh thiết lập đã bật. Túi đồ được cất và trả lại khi bạn thoát (/estates createbar lần nữa)."
+  left: "<gray>Thanh thiết lập đã tắt, túi đồ đã trả lại."
+  busy: "<red>Hãy cất vật phẩm đang cầm trên con trỏ rồi thử lại."
+  needs-core: "<red>Thanh thiết lập cần Vystorm Core mới hơn."
+  look-at-block: "<red>Hãy nhìn vào một khối trong phạm vi 64 khối."
+  corner-set: "<green>Góc {corner}: {x} {y} {z}"
+  price-set: "<green>Giá: {price}"
+  mode-set: "<green>Chế độ: {mode}"
+  info-set: "<green>Điểm biển: {x} {y} {z}"
+  info-cleared: "<gray>Đã xóa điểm biển."
+  terms-set: "<green>Chu kỳ thuê {period}, trả trước tối đa {renewal}."
+  undone: "<gray>Đã hoàn tác."
+  nothing-to-undo: "<gray>Không có gì để hoàn tác."
+  need-corners: "<red>Hãy đặt cả hai góc trước (cùng thế giới)."
+  too-large: "<red>Lô đất lớn hơn {max} khối mặt đất."
+  bad-price: "<red>Nhập số từ 0 trở lên, ví dụ 250 hoặc 99.5."
+  bad-terms: "<red>Dùng thời hạn như 7d hoặc 12h; trả trước tối thiểu một kỳ."
+  overlaps: "<red>Khu vực của {name} chồng lên lô đất khác."
+  changed: "<red>Bản nháp đã thay đổi trong lúc đó; hãy kiểm tra và tạo lại."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· biển:</gray> {sign}"
+  status-terms: " / {period} (trả trước tối đa {renewal})"
+  status-auto-name: "tên tự động"
+  status-no-area: "không có khu vực"
+  sign-set: "có"
+  sign-none: "không"
+  created: "<green>Đã tạo lô đất {name}. Đánh dấu lô tiếp theo hoặc thoát thanh."
+  undo-plot: "<gray>Đã xóa lại lô đất {name}."
+  undo-plot-kept: "<red>{name} giờ có chủ, đấu giá hoặc đang xây lại nên được giữ."
+  sign-blocked: "<yellow>Điểm biển không trống. Hãy đặt biển ghi [estate] và {name} ở đó."
+  price-title: "Giá lô đất"
+  price-label: "Giá (0 = miễn phí)"
+  terms-title: "Điều khoản thuê"
+  period-label: "Chu kỳ thuê, ví dụ 7d"
+  renewal-label: "Trả trước tối đa, ví dụ 30d"
+  settings-title: "Cài đặt lô đất"
+  name-label: "Tên (để trống = tự động)"
+  rent-label: "Thuê (tắt = mua một lần)"
+  full-height-label: "Từ đá nền đến bầu trời"
+  save: "Lưu"
+  cancel: "Hủy"
+  saved: "<green>Đã lưu."
+  confirm-title: "Tạo lô đất?"
+  confirm-text: "Tạo lô đất “{name}” ({size}) ở thế giới “{world}”, {mode} giá {price}?"
+  menu-title: "Cài đặt: {name}"
+  menu-where: "Khu vực"
+  menu-owner: "Chủ"
+  menu-owner-none: "không ai"
+  menu-mode: "Chế độ"
+  menu-terms: "Điều khoản"
+  menu-until: "Đã trả đến"
+  menu-signs: "Biển"
+  menu-section-terms: "Giá và điều khoản"
+  menu-section-owner: "Chủ"
+  menu-section-flags: "Cài đặt và công cụ"
+  btn-price: "Đổi giá"
+  btn-mode: "Chuyển thuê/mua"
+  btn-terms: "Điều khoản thuê"
+  btn-owner: "Đặt chủ"
+  btn-free: "Giải phóng lô đất"
+  btn-members: "Thành viên"
+  btn-renew: "Tự gia hạn"
+  btn-greeting: "Xóa lời chào"
+  btn-resale: "Rút chào bán lại"
+  btn-delete: "Xóa lô đất"
+  toggle-on: "<green>bật"
+  toggle-off: "<red>tắt"
+  owner-title: "Đặt chủ"
+  owner-label: "Tên người chơi"
+  owner-set: "<green>{player} giờ sở hữu {name}."
+  owner-unknown: "<red>Chưa có người chơi nào tên {player} chơi ở đây."
+  owned-locked: "<red>Hãy giải phóng lô đất trước để đổi chế độ hoặc điều khoản thuê."
+  state-free: "trống"
+  state-for-sale: "đang bán"
+  state-rented: "đã thuê"
+  state-sold: "đã bán"
+  state-owned: "của bạn"
+  hub-title: "Estates"
+  hub-sub: "Lô đất trong {radius} khối"
+  hub-none: "Không có lô đất nào trong {radius} khối."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Lô đất của tôi"
+  hub-teleport: "Dịch chuyển"
+  hub-offer: "Xem chào bán"
+  hub-click-teleport: "<gray>Chuột trái: dịch chuyển"
+  hub-click-offer: "<gray>Chuột phải: xem chào bán"
+  hub-cooldown: "<red>Hãy chờ {left} trước lần dịch chuyển tiếp theo."
+  admin-title: "Quản trị Estates"
+  admin-sub: "{count} lô đất"
+  admin-none: "Chưa có lô đất. Hãy bắt đầu với thanh thiết lập."
+  admin-settings: "Cài đặt"
+  admin-createbar: "Thanh thiết lập"
+  admin-auto: "Lưới"
+  admin-detect: "Phát hiện lô đất"
+  admin-click: "<gray>Chuột trái: cài đặt, chuột phải: dịch chuyển"
+  auto-help: "<gray>Chọn khu vực bằng các góc của thanh thiết lập (hoặc /estates pos1 và pos2), rồi /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]."
+  auto-need-area: "<red>Hãy chọn khu vực trước: các góc thanh thiết lập hoặc /estates pos1 và pos2."
+  auto-too-large: "<red>Khu vực có {area} cột; tối đa cho phép {max}."
+  auto-bad: "<red>Kích thước lô đất từ 1 đến 256 và độ rộng đường từ 0 đến 32."
+  auto-bad-block: "<red>{block} không phải khối có thể đặt."
+  auto-nothing: "<red>Không có lô đất trống nguyên vẹn nào vừa khu vực này."
+  auto-preview: "<green>Xem trước: {count} lô đất {size}×{size}, {roads} cột đường. /estates auto apply để xây, /estates auto cancel để bỏ."
+  auto-skipped: "<yellow>{count} ô lưới chồng lên lô đất hiện có và bị bỏ qua."
+  auto-running: "<gray>Đang xây lưới ({total} cột đường) …"
+  auto-done: "<green>Đã xây lưới: tạo {count} lô đất, đổi {blocks} khối. /estates auto undo để hoàn tác."
+  auto-undone: "<green>Đã hoàn tác lưới: khôi phục {blocks} khối, xóa {count} lô đất, giữ {kept} (chủ, đấu giá hoặc xây lại)."
+  auto-none: "<red>Không có gì để áp dụng hoặc hoàn tác."
+  auto-cancelled: "<gray>Đã bỏ bản xem trước."
+  auto-busy: "<red>Đang chạy lưới hoặc phát hiện; hãy chờ cho xong."
+  detect-title: "Đề xuất lô đất"
+  detect-sub: "{count} đề xuất"
+  detect-scanning: "<gray>Đang đọc khu vực … ({width}×{length})"
+  detect-found: "<green>{count} đề xuất lô đất, trong đó {buildings} quanh công trình."
+  detect-none: "<yellow>Không tìm thấy lô đất hợp lý ở đây."
+  detect-empty: "<gray>Đánh dấu khu vực lớn hơn bằng /estates pos1 và pos2, hoặc đến nơi trống, rồi chạy lại /estates detect."
+  detect-unloaded: "<yellow>{count} cột nằm trong chunk chưa tải và bị bỏ qua."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} tại {x} {z} · điểm {score}"
+  detect-kind-building: "Công trình"
+  detect-kind-empty: "Đất trống"
+  detect-accept: "Chấp nhận"
+  detect-skip: "Bỏ qua"
+  detect-all: "Chấp nhận tất cả"
+  detect-all-confirm: "Tạo tất cả {count} lô đất được đề xuất?"
+  detect-click: "<gray>Chuột trái: chấp nhận, chuột phải: bỏ qua"
+  detect-accepted: "<green>Đã tạo lô đất {name} từ đề xuất #{number}."
+  detect-skipped: "<gray>Đã bỏ qua đề xuất #{number}."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>đang bán: {price}"
+  hologram-free: "<green>Khả dụng"
+  hologram-rent: "Cho thuê: {price} / {period}"
+  hologram-buy: "Đang bán: {price}"

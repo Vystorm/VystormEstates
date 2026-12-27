@@ -1,0 +1,1054 @@
+resigned: "<green>Kamu keluar dari anggota {name}. Akses membangunmu telah dihapus.</green>"
+resign-not-member: "<red>Kamu bukan anggota {name}.</red>"
+resign-owner: "<red>Kamu pemilik petak ini. Gunakan /estates leave atau /estates sell untuk melepasnya.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [periode seperti 7d] [maks. di muka seperti 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [petak]"
+denied: "<red>Kamu tidak punya izin untuk ini."
+failed: "<red>Aksi gagal. Periksa log server."
+player-only: "<red>Jalankan ini di dalam game."
+reloaded: "<green>Vystorm Estates dimuat ulang ({count} petak)."
+protected: "<red>Petak ini milik orang lain."
+no-economy: "<red>Plugin ekonomi tidak terpasang, jadi petak ini tidak bisa dibayar."
+too-poor: "<red>Kamu butuh {price}."
+limit: "<red>Kamu sudah memiliki petak maksimum: {max}."
+max-ahead: "<red>Kamu tidak bisa menyewa petak ini lebih jauh ke depan."
+rented: "<green>Kamu menyewa <yellow>{name}</yellow> seharga {price} sampai {until}. Klik papan lagi untuk memperpanjang."
+bought: "<green>Kamu membeli <yellow>{name}</yellow> seharga {price}."
+extended: "<green>{name} diperpanjang seharga {price}, sekarang sampai {until}."
+expired: "<red>Sewamu atas {name} telah berakhir; petak ini bebas lagi."
+expires-soon: "<gold>Sewamu atas {name} berakhir pada {until}. Klik papannya atau pakai /estates extend untuk mempertahankannya."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – harga <white>{price}</white> per {period}, pemilik <yellow>{owner}</yellow>, sampai <white>{until}</white>, anggota: <white>{members}"
+mode-rent: "disewakan"
+mode-buy: "dijual"
+free: "bebas"
+list-header: "<gold>Petak ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>Tidak ada petak bernama {name}."
+not-in-plot: "<red>Kamu tidak berdiri di petak; tambahkan namanya."
+not-owner: "<red>Ini bukan petakmu."
+not-rent: "<red>Petak yang dibeli tidak perlu diperpanjang."
+unknown-player: "<red>Pemain tidak dikenal: {player} <gray>Periksa ejaannya – pemain harus pernah bergabung ke server ini."
+member-added: "<green>{player} sekarang boleh membangun di {name}."
+member-removed: "<gray>{player} tidak boleh lagi membangun di {name}."
+member-none: "<gray>{player} tidak punya akses ke {name}."
+member-owner: "<gray>{player} sudah memiliki {name}."
+left: "<gray>Kamu melepas {name} dan mendapat {refund} kembali."
+corner-set: "<green>Sudut {corner} diatur ke {x} {y} {z}."
+select-first: "<red>Atur kedua sudut dulu: /estates pos1 dan /estates pos2 (dunia yang sama)."
+bad-name: "<red>Nama boleh berisi a-z, 0-9, _ dan - (maks. 32)."
+exists: "<red>Petak bernama {name} sudah ada."
+overlap: "<red>Area ini tumpang tindih dengan petak {name}."
+created: "<green>Petak <yellow>{name}</yellow> ({size}) dibuat. Sekarang pasang papan dengan [estate] dan {name}."
+deleted: "<green>Petak {name} dihapus."
+price-set: "<green>Harga {name} sekarang {price}."
+reset: "<green>{name} bebas lagi."
+sign-linked: "<green>Papan sekarang menjual {name}."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Disewakan"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Dijual"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>sampai {until}"
+sign-sold-1: "<dark_red>Terjual"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} diperpanjang otomatis seharga {price}, sekarang sampai {until}."
+auto-renew-on: "<green>{name} diperpanjang otomatis ({price} per periode, selama kamu mampu membayar)."
+auto-renew-off: "<gray>{name} tidak lagi diperpanjang otomatis."
+transferred: "<green>{name} sekarang milik {player}."
+received: "<green>{player} memberimu petak <yellow>{name}</yellow>."
+limit-other: "<red>{player} sudah memiliki jumlah petak maksimum."
+other-world: "<red>Petak itu ada di dunia lain."
+showing: "<green>Menampilkan batas {name} selama 10 detik."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Pemain yang masuk ke {name} sekarang melihat: <white>{greeting}"
+greeting-cleared: "<gray>{name} tidak punya sapaan lagi."
+greeting-disabled: "<red>Sapaan petak dimatikan di server ini."
+enter-rent: "<gold>{name}</gold> <green>disewakan: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>dijual: {price}"
+snapshot-saved: "<green>Snapshot {name} disimpan ({blocks} blok, {kinds} jenis). Akan dipulihkan setiap kali petak bebas."
+snapshot-too-big: "<red>Petak terlalu besar untuk snapshot (maks. {max} blok, lihat snapshots.max-blocks)."
+no-snapshot: "<red>{name} belum punya snapshot: /estates snapshot {name}"
+restoring: "<green>Memulihkan {name} …"
+market-teleport: "<green>Selamat datang di {name}. Klik papan untuk menyewa atau membeli."
+market-where: "<gray>{name} ada di {world} di {where}."
+menu-member-add: "<green>Tambahkan sebagai anggota {name}"
+menu-member-add-lore:
+  - "<gray>{player} kemudian boleh membangun di petak"
+  - "<gray>tempat kamu berdiri."
+menu-member-remove: "<red>Hapus dari {name}"
+menu-member-remove-lore:
+  - "<gray>{player} adalah anggota dan boleh membangun di sini."
+  - "<gray>Klik untuk membatalkannya."
+usage-resell: "<gray>/estates resell PRICE [petak] menawarkan petakmu ke pemain lain, /estates resell off [petak] menarik tawaran."
+menu-disabled: "<red>Menu petak dimatikan di server ini."
+confirm-yes: "<green>Ya"
+vmenu-plots: "Petakku"
+vmenu-plots-desc: "Petakmu: perpanjang, anggota, batas, jual kembali"
+plots-title: "Petakku ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Disewa sampai <white>{until}"
+  - "<gray>{price} per {period}, perpanjang otomatis: <white>{renew}"
+  - "<gray>Anggota: <white>{members}</white> · jual kembali: <white>{resale}"
+  - "<gray>{size} blok · {world} {where}"
+plots-lore-buy:
+  - "<gray>Dibeli, milikmu selamanya"
+  - "<gray>Anggota: <white>{members}</white> · jual kembali: <white>{resale}"
+  - "<gray>{size} blok · {world} {where}"
+plots-lore-member:
+  - "<gray>Kamu anggota, pemilik: <white>{owner}"
+  - "<gray>{size} blok · {world} {where}"
+plots-click:
+  - "<yellow>Klik untuk membuka"
+plots-none: "<gray>Kamu belum punya petak"
+plots-none-lore:
+  - "<gray>Sewa atau beli di papan petak"
+  - "<gray>atau cari di pasar di bawah."
+plots-market: "<green>Petak ditawarkan"
+plots-market-lore:
+  - "<gray>Semua petak bebas dan petak untuk dijual kembali."
+plots-yes: "aktif"
+plots-no: "tidak"
+plots-back: "<gray>Kembali"
+plot-title: "Petak {name}"
+plot-extend: "<green>Perpanjang"
+plot-extend-lore:
+  - "<gray>Bayar {price} untuk {period} lagi."
+  - "<gray>Sekarang sampai <white>{until}"
+plot-renew-on: "<green>Perpanjang otomatis: aktif"
+plot-renew-off: "<gray>Perpanjang otomatis: mati"
+plot-renew-lore:
+  - "<gray>Membayar {price} dari saldomu"
+  - "<gray>saat sewa habis. Klik untuk mengganti."
+plot-members: "<aqua>Anggota ({members})"
+plot-members-lore:
+  - "<gray>Tambah atau hapus pemain"
+  - "<gray>yang boleh membangun di sini."
+plot-show: "<yellow>Tampilkan batas"
+plot-show-lore:
+  - "<gray>Partikel di sepanjang tepi, 10 detik."
+plot-teleport: "<light_purple>Pergi ke sana"
+plot-greeting: "<aqua>Sapaan"
+plot-greeting-lore:
+  - "<gray>Baris yang dilihat pemain saat masuk"
+greeting-prompt-title: "Sapaan petak"
+greeting-prompt: "Baris yang dilihat pemain saat masuk ke petakmu. Kosongkan untuk menghapus."
+tab-hub: "Hub"
+plot-teleport-lore:
+  - "<gray>Teleportasi ke papan petak."
+plot-teleported: "<green>Selamat datang kembali di {name}."
+plot-resale: "<gold>Jual ke pemain"
+plot-resale-lore:
+  - "<gray>Tentukan harga; pemain lain bisa membeli"
+  - "<gray>petak di papannya atau di pasar."
+plot-resale-stop: "<gold>Berhenti menjual ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Klik untuk menarik tawaran."
+plot-leave: "<red>Lepaskan"
+plot-sell: "<red>Jual kembali"
+plot-leave-lore:
+  - "<gray>Petak menjadi bebas lagi."
+  - "<gray>Kamu mendapat {refund} kembali."
+members-title: "Anggota {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>Boleh membangun di {name}."
+  - "<red>Klik untuk menghapus"
+member-add: "<green>Tambah anggota"
+member-add-lore:
+  - "<gray>Ketik nama pemain."
+  - "<gray>Tips: jongkok + klik kanan pemain di petakmu."
+member-prompt-title: "Tambah anggota"
+member-prompt: "Nama pemain yang boleh membangun di petakmu:"
+leave-confirm-title: "Lepaskan {name}?"
+leave-confirm: "Petak {name} menjadi bebas lagi dan kamu mendapat {refund} kembali. Ini tidak dapat dibatalkan."
+sign-resale-1: "<dark_green>Jual kembali"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} menjual {name} seharga <white>{price}</white>. Klik papannya untuk membeli."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>dijual seharga {price}"
+resale-confirm-title: "Beli {name}?"
+resale-confirm-buy: "{owner} menjual petak {name} kepadamu seharga {price}. Setelah itu milikmu selamanya; anggota dan perpanjang otomatis direset."
+resale-confirm-rent: "{owner} mengalihkan petak sewaan {name} kepadamu seharga {price}. Kamu mengambil alih masa yang sudah dibayar sampai {until}; anggota dan perpanjang otomatis direset."
+resale-gone: "<red>{name} tidak lagi ditawarkan dengan harga ini."
+resale-bought: "<green>Kamu membeli <yellow>{name}</yellow> dari {owner} seharga {price}."
+resale-sold: "<green>{player} membeli petakmu {name}; kamu mendapat {price}."
+resale-disabled: "<red>Pemain tidak bisa saling menjual petak di server ini."
+resale-not-offered: "<red>{name} tidak ditawarkan untuk dijual."
+resale-withdrawn: "<gray>{name} tidak lagi dijual."
+resale-no-rented: "<red>Hanya petak yang dibeli yang bisa dijual ke pemain lain di sini."
+resale-too-expensive: "<red>Harga tertinggi yang diizinkan adalah {max}."
+resale-offered: "<green>{name} sekarang ditawarkan seharga {price}; kamu mendapat {share}. Pemain lain membelinya di papan atau lewat /estates market."
+resale-prompt-title: "Jual petak"
+resale-prompt: "Harga yang dibayar pemain lain untuk petakmu:"
+vmenu-market: "Sewa/beli petak"
+vmenu-market-desc: "Semua petak disewakan, dijual, dan dari pemain, dengan filter"
+market-title: "Petak ditawarkan ({count}) – {page}/{pages}"
+market-detail-title: "Petak {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "disewakan"
+market-type-buy: "dijual"
+market-type-resale: "tawaran pemain"
+market-line-rent:
+  - "<green>Sewa: <white>{price}</white> per {period}"
+market-line-ahead:
+  - "<gray>Bayar sampai {ahead} di muka, perpanjang di papan"
+market-line-buy:
+  - "<green>Harga: <white>{price}</white>, milikmu selamanya"
+market-line-resale-buy:
+  - "<gold>Ditawarkan oleh {owner}: <white>{price}</white>, milikmu selamanya"
+market-line-resale-rent:
+  - "<gold>Dialihkan oleh {owner}: <white>{price}"
+market-line-resale-until:
+  - "<gray>Sewa dibayar sampai {until}, lalu {rent} per {period}"
+  - "<gray>(sampai {ahead} di muka)"
+market-line-tax:
+  - "<gray>Penjual mendapat {share}, {tax} % masuk ke server"
+market-line-size-full:
+  - "<gray>Ukuran: <white>{width}×{length}</white> ({area} m²), dari batu dasar sampai langit"
+market-line-size:
+  - "<gray>Ukuran: <white>{width}×{length}</white> ({area} m²), tinggi {height} (Y {low} sampai {high})"
+market-detail-rent:
+  - "<green>Sewa dibayar per {period}"
+market-detail-buy:
+  - "<green>Milikmu selamanya"
+market-detail-resale-buy:
+  - "<gold>Ditawarkan oleh {owner}, milikmu selamanya"
+market-detail-resale-rent:
+  - "<gold>Dialihkan oleh {owner}"
+market-detail-auction:
+  - "<gold>Lelang, sisa {time}"
+market-detail-size-full:
+  - "<gray>Ukuran: <white>{width}×{length}</white>, dari batu dasar sampai langit"
+market-detail-size:
+  - "<gray>Ukuran: <white>{width}×{length}</white>, tinggi {height} (Y {low} sampai {high})"
+market-line-where:
+  - "<gray>Lokasi: <white>{world}</white> di {x} {z}"
+market-line-distance:
+  - "<gray>{distance} blok {direction} darimu"
+market-line-other-world:
+  - "<gray>Di dunia lain"
+market-line-members-free:
+  - "<gray>Anggota: tambahkan pemain yang boleh membangun"
+market-line-members-resale:
+  - "<gray>Anggota sekarang: {members}, direset saat kamu membeli"
+market-line-snapshot:
+  - "<aqua>Dibangun ulang seperti aslinya setiap kali petak bebas"
+market-line-no-economy:
+  - "<red>Tidak tersedia: plugin ekonomi tidak terpasang"
+market-line-own:
+  - "<gray>Ini tawaranmu sendiri"
+market-line-click:
+  - "<yellow>Klik untuk detail"
+market-filter-lore:
+  - "<gray>Klik kiri: berikutnya · klik kanan: kembali"
+market-filter-kind: "<aqua>Tipe: <white>{value}"
+market-filter-world: "<aqua>Dunia: <white>{value}"
+market-filter-price: "<aqua>Harga: <white>{value}"
+market-filter-size: "<aqua>Ukuran: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Kecil hingga {small} m², besar mulai {large} m²"
+market-filter-sort: "<aqua>Urutan: <white>{value}"
+market-kind-all: "semua tawaran"
+market-kind-rent: "disewakan"
+market-kind-buy: "dijual"
+market-kind-resale: "dari pemain"
+market-world-all: "semua dunia"
+market-price-any: "apa saja"
+market-price-up: "hingga {max}"
+market-price-between: "{min} sampai {max}"
+market-price-above: "di atas {min}"
+market-size-any: "apa saja"
+market-size-small: "kecil"
+market-size-medium: "sedang"
+market-size-large: "besar"
+market-sort-price: "termurah dulu"
+market-sort-size: "terbesar dulu"
+market-sort-distance: "terdekat dulu"
+market-sort-newest: "terbaru dulu"
+market-sort-period: "masa sewa terpendek dulu"
+market-prev: "<gray>Halaman sebelumnya ({page}/{pages})"
+market-next: "<gray>Halaman berikutnya ({page}/{pages})"
+market-reset: "<red>Atur ulang filter"
+market-my-plots: "<green>Petakku"
+market-empty: "<gray>Tidak ada petak yang cocok"
+market-empty-lore:
+  - "<gray>Ubah filter di bawah."
+market-rent: "<green>Sewa seharga {price}"
+market-rent-lore:
+  - "<gray>{period} pertama sekarang; perpanjang di papan"
+  - "<gray>atau di /estates menu, sampai {ahead} di muka."
+  - "<yellow>Klik untuk konfirmasi"
+market-buy: "<green>Beli seharga {price}"
+market-buy-lore:
+  - "<gray>Petak ini lalu menjadi milikmu selamanya."
+  - "<yellow>Klik untuk konfirmasi"
+market-buy-resale: "<gold>Beli dari {owner} seharga {price}"
+market-buy-resale-lore:
+  - "<gray>Uangnya masuk ke {owner}."
+  - "<yellow>Klik untuk konfirmasi"
+market-own: "<gray>Tawaranmu sendiri"
+market-own-lore:
+  - "<gray>Ubah atau tarik di /estates menu."
+market-unavailable: "<red>Tidak tersedia"
+market-unavailable-lore:
+  - "<gray>Plugin ekonomi tidak terpasang,"
+  - "<gray>jadi hanya petak bebas yang bisa diambil."
+market-no-permission: "<red>Kamu tidak boleh menyewa atau membeli petak"
+market-confirm-rent-title: "Sewa {name}?"
+market-confirm-rent: "Kamu menyewa {name} ({size}, {world}) seharga {price} per {period}. Periode pertama dibayar sekarang dan berlaku sampai {until}; kamu bisa membayar hingga {ahead} di muka."
+market-confirm-buy-title: "Beli {name}?"
+market-confirm-buy: "Kamu membeli {name} ({size}, {world}) seharga {price}. Setelah itu milikmu selamanya."
+market-gone: "<red>{name} tidak lagi ditawarkan seperti itu."
+market-enter-chat: "<gray>{name} ditawarkan seharga {price}."
+market-enter-button: "<green>[Lihat tawaran]"
+market-enter-hover: "<gray>Buka {name} di pasar petak"
+direction-n: "utara"
+direction-ne: "timur laut"
+direction-e: "timur"
+direction-se: "tenggara"
+direction-s: "selatan"
+direction-sw: "barat daya"
+direction-w: "barat"
+direction-nw: "barat laut"
+
+# /estates melalui Vystorm Core: deskripsi, bantuan, dan pelengkapan tab per pemain. "aliases" di commands.estates adalah
+# perintah utama tambahan (seluruh server, admin memilih bahasanya: konfigurasi Core commands.localized-aliases); "name" dan
+# "aliases" sub-perintah diterima di semua bahasa, bahasa Inggris selalu berfungsi.
+commands:
+  estates:
+    description: "Petak: sewa, beli, jual, dan kelola petak"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Peta dan daftar petak di sekitarmu"
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleportasi ke petak"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Hotbar pengaturan untuk membuat petak (jalankan lagi untuk keluar)"
+        args:
+          action: "keluar"
+      admin:
+        name: admin
+        aliases: []
+        description: "Semua petak dan pengaturannya"
+      auto:
+        name: auto
+        aliases: []
+        description: "Petak dalam grid dengan jalan: pratinjau, terapkan, urungkan"
+        args:
+          size: "SIZE|terapkan|urungkan|batal"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "Usulkan petak dari dunia di sekitarmu"
+        args:
+          action: "daftar|terima|lewati|semua|batal"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "Buka menu petak dengan petakmu"
+      info:
+        name: info
+        aliases: []
+        description: "Detail petak tempatmu berdiri atau petak bernama"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "Semua petak, hanya yang bebas, atau hanya milikmu"
+        args:
+          filter: "semua|bebas|milikku"
+      market:
+        name: market
+        aliases: []
+        description: "Pasar petak, atau halaman satu petak yang ditawarkan"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Aktifkan/nonaktifkan notifikasi dengan /estates notices offers, greetings atau auctions."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Peringatan petak: pantau petak atau atur batas harga"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Pantau atau berhenti memantau petak (tanpa nama: petak tempatmu berdiri)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Beri tahu aku tentang petak mana pun hingga harga ini (off = tidak ada)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Lelang petak: daftar, tawar, mulai, dan batalkan"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Tawar petak dalam lelang"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Admin: lelang petak bebas"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Admin: batalkan lelang dan kembalikan tawaran"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "Tampilkan batas petak selama sepuluh detik"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "Izinkan pemain membangun di petakmu"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "Cabut hak membangun anggota"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Berikan petakmu ke pemain lain"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "Bayar sewa untuk satu periode lagi"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Aktifkan atau matikan perpanjangan sewa otomatis"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "Tawarkan petakmu ke pemain lain dengan harga; off menarik tawaran"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Kalimat sambutan untuk pemain yang masuk ke petak tempatmu berdiri; off menghapusnya"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Lepaskan petak sewaan (pengembalian untuk waktu yang tidak terpakai)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "Jual petak yang dibeli kembali ke server"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "Tinggalkan petak yang kamu ikuti sebagai anggota"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "Beri akses membangun dan kontainer sementara; off mencabutnya"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "Daftar tamu aktif dan batas waktu aksesnya"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Sudut pertama petak baru: blok yang kamu lihat"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Sudut kedua petak baru: blok yang kamu lihat"
+      create:
+        name: create
+        aliases: []
+        description: "Buat petak dari dua sudut"
+        args:
+          name: NAME
+          mode: "sewa|beli"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "Hapus petak dan bersihkan papannya"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Ubah harga petak"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "Bebaskan petak: pemilik dan anggota dihapus"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Simpan blok petak untuk dipulihkan nanti"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "Kembalikan blok petak yang tersimpan"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "Muat ulang konfigurasi, petak, dan file bahasa"
+      role:
+        name: "role"
+        aliases: []
+        description: "Masukkan PLAYER visitor/container/build on/off. Hak bersifat independen. Anggota yang ada tetap punya akses penuh."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Peran akses petak"
+    values:
+      exit: keluar
+      apply: terapkan
+      undo: urungkan
+      cancel: batal
+      list: daftar
+      accept: terima
+      skip: lewati
+      all: semua
+      free: bebas
+      mine: milikku
+      rent: sewa
+      buy: beli
+      full: penuh
+
+guest-added: "<green>{player} boleh membangun dan memakai kontainer di {name} sampai {until}."
+guest-removed: "<green>Akses tamu untuk {player} di {name} dihapus. Keanggotaan tetap tidak berubah."
+guest-duration: "<red>Gunakan durasi positif seperti 1h atau 1d, paling lama {max}."
+guest-refused: "<red>Pemilik dan anggota tetap tidak bisa menjadi tamu. Maksimal {max} tamu aktif."
+guests-header: "<gold>{name}: {count} tamu aktif"
+guests-entry: "<gray>{player}: akses sampai {until}"
+
+info-bounds: "<gray>Dunia: {world} · Batas (XYZ): {min} sampai {max}"
+
+roles-title: "Peran akses petak"
+roles-prompt: "Masukkan PLAYER visitor/container/build on/off. Hak bersifat independen. Anggota yang ada tetap punya akses penuh."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "Gunakan non-anggota tanpa akses membangun sementara; maksimal 50 pemegang peran."
+roles-storage: "Peran tidak dapat disimpan; hak sebelumnya tetap berlaku."
+roles-saved: "Peran disimpan untuk {player} di {name}."
+roles-header: "Peran independen di {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Pengunjung: pintu, tombol, pelat tekan"
+roles-container: "Akses kontainer"
+roles-build: "Akses membangun"
+auction:
+  disabled: "<gray>Lelang petak dimatikan di server ini."
+  none: "<gray>Tidak ada petak yang dilelang saat ini."
+  row: "<gold>{name}</gold> <gray>· tawaran tertinggi {bid} oleh {bidder} · berikutnya mulai {next} · {bids} tawaran · berakhir dalam {time}"
+  row-empty: "<gold>{name}</gold> <gray>· belum ada tawaran, mulai {next} · berakhir dalam {time}"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name} punya pemilik dan tidak bisa dilelang."
+  already: "<red>{name} sudah dilelang."
+  started: "<green>Lelang {name} dimulai: {hours} jam, minimum {minimum}."
+  announce: "<gold>🏠 Lelang: petak {name} di {world}, mulai {minimum}, {hours} jam. <yellow>/estates auction"
+  unknown: "<red>{name} tidak sedang dilelang."
+  own: "<red>Kamu sudah memegang tawaran tertinggi."
+  low: "<red>Tawar minimal {next}."
+  closed: "<red>Lelang ini sudah berakhir."
+  bid: "<green>🏠 Kamu menawar {bid} untuk {name}. Berakhir dalam {time}."
+  outbid: "<gold>🏠 Tawaranmu untuk {name} dilampaui ({bid}); {refund} kembali padamu."
+  outbid-inbox: "Tawaranmu untuk petak {name} dilampaui ({bid}); {refund} dikembalikan."
+  won: "<gold>🏠 Kamu memenangkan lelang: petak {name} milikmu seharga {bid}!"
+  won-inbox: "Kamu memenangkan lelang petak {name} ({bid}). Sekarang milikmu."
+  cancelled: "<gray>🏠 Lelang {name} dibatalkan; {refund} kembali padamu."
+  cancelled-inbox: "Lelang petak {name} dibatalkan; {refund} dikembalikan."
+  cancel-done: "<green>Lelang {name} dibatalkan."
+  running: "<red>{name} sedang dilelang – tawar dengan /estates auction bid {name} AMOUNT."
+  storage: "<red>Lelang tidak dapat disimpan; tidak ada yang berubah."
+alert:
+  free: "<gold>🏠 Petak {name} di {world} bebas – {price}. <yellow>[Lihat di pasar]"
+  resale: "<gold>🏠 Petak {name} di {world} dijual – {price}. <yellow>[Lihat di pasar]"
+  free-inbox: "Petak {name} di {world} menjadi bebas ({price}). Lihat /estates market."
+  resale-inbox: "Petak {name} di {world} dijual ({price}). Lihat /estates market."
+  none: "<gray>Kamu tidak punya peringatan petak. /estates alerts watch [petak] atau /estates alerts price AMOUNT"
+  watching: "<gray>Memantau: <white>{plots}"
+  price-set: "<green>Peringatan harga: petak mana pun hingga {price}."
+  price-off: "<gray>Peringatan harga dihapus."
+  watch-on: "<green>Kamu akan diberi tahu saat {name} tersedia."
+  watch-off: "<gray>Kamu tidak lagi memantau {name}."
+  watch-full: "<red>Kamu hanya bisa memantau maksimal {max} petak."
+  usage: "<gray>/estates alerts [watch [petak] | price AMOUNT|off]"
+  disabled: "<gray>Peringatan petak dimatikan di server ini."
+panel:
+  price: "Harga"
+  members: "Anggota"
+  world: "Dunia"
+  size: "Ukuran"
+  sort: "Urutan"
+  area: "Blok"
+  no-members: "Belum ada anggota"
+  remove-member: "Hapus anggota"
+  remove-confirm: "Hapus {player} dari {name}?"
+  extend-confirm: "Bayar {price} untuk {period} lagi?"
+  buy-confirm: "Lanjutkan dengan {name} seharga {price}?"
+feature-off: "<red>Fitur ini dimatikan di server ini."
+switches:
+  hoppers: "Hopper di luar petak tidak bisa mengosongkan petinya"
+  mob-grief: "Enderman, wither, dan ravager tidak merusak blok petak"
+  setup-bar: "Hotbar pengaturan untuk admin: sudut, harga, papan, sewa atau beli, urungkan (/estates createbar)"
+  hub: "/estates saja membuka peta dan daftar petak di sekitarmu dengan teleportasi"
+  admin-menu: "Menu admin dengan semua petak dan pengaturannya (/estates admin)"
+  auto-grid: "Petak dalam grid dengan jalan di suatu area (/estates auto)"
+  detection: "Usulan petak yang dibaca dari dunia (/estates detect)"
+  edges: "Partikel berwarna di sepanjang batas petak dekat pemain"
+  holograms: "Pemilik atau Tersedia sebagai teks melayang di sudut petak"
+  plots: "Seluruh plugin: petak, papan, perlindungan, menu, dan waktu sewa"
+  signs: "Papan sewa dan beli bereaksi terhadap klik"
+  protection: "Petak melindungi blok, kontainer, pintu, dan entitas"
+  unowned: "Petak tanpa pemilik hanya bisa diubah admin"
+  explosions: "Ledakan tidak merusak petak"
+  fluids: "Air, lava, dan piston berhenti di batas petak"
+  members: "Anggota tetap dengan akses penuh"
+  guests: "Tamu sementara dengan akses membangun dan kontainer"
+  roles: "Peran akses untuk pengunjung, kontainer, dan membangun"
+  leave: "Lepaskan petak dengan /estates leave atau sell dan dapatkan pengembalian"
+  auto-renew: "Sewa dibayar otomatis dari saldo pemilik"
+  rent-warnings: "Pemilik diperingatkan sebelum sewanya berakhir"
+  limit: "Pemain memiliki maksimal jumlah petak yang dikonfigurasi"
+  transfer: "Pemilik menyerahkan petak ke pemain lain"
+  border: "Tampilkan batas petak dengan partikel"
+  info: "Info dan daftar petak"
+  enter-messages: "Action bar dengan pemilik atau harga saat memasuki petak"
+  greetings: "Pemilik mengatur kalimat sambutan untuk petaknya"
+  plot-menu: "Menu petak dengan tombol untuk semuanya"
+  resale: "Pemilik menjual petaknya ke pemain lain"
+  resale-rented: "Petak sewaan juga bisa dijual kembali"
+  market: "Pasar petak dengan filter dan pengurutan"
+  market-distance: "Jarak dan arah di pasar"
+  enter-button: "Tombol chat ke penawaran saat memasuki petak yang ditawarkan"
+  teleport: "Tombol teleportasi di pasar dan menu petak"
+  auctions: "Lelang petak dengan tawaran yang ditahan"
+  auction-announce: "Beri tahu pemain online saat lelang dimulai"
+  alerts: "Peringatan petak untuk petak yang dipantau dan batas harga"
+  snapshots: "Snapshot petak dan /estates restore"
+  restore-when-freed: "Petak dengan snapshot dibangun ulang saat bebas"
+  inactive: "Petak pemilik yang tidak aktif menjadi bebas"
+  regions: "Petak di register wilayah bersama Core"
+  rankings: "Peringkat estates:plots dan estates:area untuk papan dan placeholder (butuh Vystorm Core 0.67.0)"
+  tutorial: "Tutorial"
+placeholder:
+  plots_owned: "Petak yang dimiliki pemain"
+  plots_limit: "Petak yang boleh dimiliki pemain"
+  plot: "Petak tempat pemain berdiri, kosong di luar"
+  plot_owner: "Pemilik petak itu, - jika bebas"
+  plot_mode: "sewa atau beli"
+  plot_price: "Harga petak itu"
+  plot_until: "Akhir sewa petak itu, - jika tidak ada"
+  plot_remaining: "Sisa waktu sewa petak itu"
+  plot_members: "Anggota petak itu"
+  plot_is_owner: "true atau false: pemain memiliki petak itu"
+  plots_total: "Semua petak"
+  plots_free: "Petak tanpa pemilik"
+switch-names:
+  hoppers: "Perlindungan hopper"
+  mob-grief: "Perlindungan dari perusakan mob"
+  setup-bar: "Bar pengaturan"
+  hub: "Hub petak"
+  admin-menu: "Menu admin"
+  auto-grid: "Grid otomatis"
+  detection: "Deteksi petak"
+  edges: "Partikel batas"
+  holograms: "Hologram petak"
+  plots: "Petak"
+  signs: "Papan sewa dan beli"
+  protection: "Perlindungan petak"
+  unowned: "Petak tanpa pemilik yang terkunci"
+  explosions: "Perlindungan ledakan"
+  fluids: "Batas cairan dan piston"
+  members: "Anggota"
+  guests: "Tamu sementara"
+  roles: "Peran akses"
+  leave: "Melepas dengan pengembalian"
+  auto-renew: "Perpanjangan otomatis"
+  rent-warnings: "Peringatan sewa"
+  limit: "Batas petak"
+  transfer: "Transfer"
+  border: "Tampilan batas"
+  info: "Info dan daftar"
+  enter-messages: "Pesan masuk"
+  greetings: "Sapaan"
+  plot-menu: "Menu petak"
+  resale: "Jual kembali"
+  resale-rented: "Jual kembali petak sewaan"
+  market: "Pasar petak"
+  market-distance: "Jarak di pasar"
+  enter-button: "Baris chat dengan tombol penawaran saat memasuki petak"
+  teleport: "Teleportasi ke petak"
+  auctions: "Lelang"
+  auction-announce: "Pengumuman lelang"
+  alerts: "Peringatan petak"
+  snapshots: "Snapshot petak"
+  restore-when-freed: "Bangun ulang saat bebas"
+  inactive: "Pemilik tidak aktif"
+  regions: "Register wilayah Core"
+  rankings: "Peringkat"
+  tutorial: "Tutorial"
+feature-needs: "<red>Ini butuh “{name}” ({switch}), yang dimatikan di server ini."
+config-broken: "<red>{file} tidak dimuat ulang: kesalahan YAML di {problem}. File dibiarkan tidak berubah; pengaturan terakhir yang berfungsi tetap dipakai."
+rankings:
+  plots:
+    label: "Petak dimiliki"
+    description: "Petak yang dimiliki pemain, dibeli atau disewa"
+  area:
+    label: "Luas petak"
+    description: "Luas dasar semua petak milik pemain, dalam blok"
+guests-title-menu: "Tamu"
+guests-title-plot: "Tamu {name}"
+plot-guests: "<aqua>Tamu ({count})"
+plot-guests-lore: "<gray>Izinkan pemain membangun di sini selama 1 jam atau 1 hari"
+guests-add-section: "Tamu baru"
+guest-duration-label: "Akses selama"
+guest-duration-1h: "1 jam"
+guest-duration-1d: "1 hari"
+guest-add: "<green>Tambah tamu"
+guest-add-hint: "Membangun, memakai pintu, dan membuka penyimpanan pribadi selama {duration}."
+guest-add-lore: "<gray>Membangun, memakai pintu, dan membuka penyimpanan pribadi selama {duration}."
+guests-list: "Tamu aktif ({count})"
+guests-none: "Tidak ada tamu aktif"
+guest-left: "sisa {left}"
+guest-remove-title: "Hapus tamu"
+guest-remove-confirm: "Hapus akses tamu {player} di {name}?"
+guest-chest-lore:
+  - "<gray>sisa {left}"
+  - "<red>Klik untuk menghapus"
+guest-duration-chest: "<yellow>Akses selama: {duration}"
+guest-duration-chest-lore: "<gray>Ubah durasi akses"
+guest-prompt-title: "Tambah tamu"
+guest-prompt: "Nama pemain yang boleh membangun di sini untuk sementara:"
+guest-pick-title: "Tambah tamu"
+guest-pick-subtitle-1h: "Boleh membangun di petakmu selama 1 jam"
+guest-pick-subtitle-1d: "Boleh membangun di petakmu selama 1 hari"
+
+area-flag:
+  plot-create: "Pembuatan petak"
+  plot-create-desc: "Menolak flag ini mencegah admin membuat petak saat berdiri di sini."
+  plot-enter-messages: "Pesan masuk petak"
+  plot-enter-messages-desc: "Menolak flag ini menyembunyikan notifikasi masuk petak dan tombol penawaran pasar di sini."
+
+qol-release: "Lepaskan {name} dengan pengembalian {refund}? Pulihkan bloknya: {restore}."
+qol-resign: "Tinggalkan keanggotaan"
+qol-resign-confirm: "Tinggalkan {name} dan kehilangan akses membangun sebagai anggota?"
+qol-transfer: "Transfer kepemilikan"
+qol-transfer-confirm: "Berikan {name} ke {player}? Ini menghapus anggota, tamu, peran, perpanjangan otomatis, penawaran jual kembali, dan sapaan."
+qol-self: "Pilih pemilik lain."
+qol-player: "Pilih pemain"
+qol-hub: "Kembali ke /vmenu"
+qol-rights: "{player} di {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Tawar"
+qol-bid-confirm: "Tahan {price} untuk tawaranmu di {name}?"
+qol-auction: "Harga lelang {bid} · sisa {time}"
+qol-admin: "Tinjau operasi petak"
+qol-admin-preview: "{action} — {name}, dunia {world}, pemilik {owner}."
+qol-console: "Konfirmasi dengan /estates {operation} {name} {name}"
+qol-create: "Buat petak"
+qol-create-preview: "Buat {name} di {world} dari {bounds}? {mode}, harga {price}."
+qol-preview: "Pratinjau"
+qol-alerts: "Peringatan petak"
+qol-search: "Cari nama petak"
+qol-ceiling: "Batas harga: {price}"
+qol-clear: "Hapus batas harga"
+qol-transfer-usage: "/estates transfer PLAYER [petak]"
+qol-filters: "Filter pasar"
+
+storage-paused: "Penyimpanan petak dijeda. Perbaiki {file} sebagai estates.yml dan muat ulang."
+auction-repair: "Lelang {name} ditangguhkan. Perbaiki auctions.yml dan muat ulang."
+auction-awaiting: "Ditutup, menunggu hasil"
+charge-failed: "Pembayaran {price} untuk {name} gagal. Periksa saldomu sebelum mencoba lagi."
+seller-receipt: "{player} membeli {name} seharga {price}. Pajak {tax}, pembayaran {share}."
+seller-receipt-inbox: "{player} membeli {name} seharga {price}. Pajak {tax}, pembayaran {share}."
+auction-rented: "Tawaranmu sebesar {bid} menyewa {name} sampai {until}. Sewa berikutnya {price} per {period}."
+auction-rented-inbox: "Tawaranmu sebesar {bid} menyewa {name} sampai {until}. Sewa berikutnya {price} per {period}."
+scheduled-renewal: "{name} diperpanjang pada {until}. Debit terjadwal {price}."
+scheduled-renewal-inbox: "{name} diperpanjang pada {until}. Debit terjadwal {price}."
+renew-outage: "Layanan pembayaran tidak tersedia untuk {name} ({price}). Kami akan mencoba lagi. Petak ditahan setidaknya sampai {until}."
+renew-outage-inbox: "Layanan pembayaran tidak tersedia untuk {name} ({price}). Kami akan mencoba lagi. Petak ditahan setidaknya sampai {until}."
+renew-funds: "Tambahkan {price} untuk memperpanjang {name} sebelum penahanan berakhir pada {until}."
+renew-funds-inbox: "Tambahkan {price} untuk memperpanjang {name} sebelum penahanan berakhir pada {until}."
+renew-price: "Sewa {name} naik menjadi {price}. Gunakan /estates extend sebelum {until} untuk menerima."
+renew-price-inbox: "Sewa {name} naik menjadi {price}. Gunakan /estates extend sebelum {until} untuk menerima."
+inactive-policy: "{name} dapat diambil kembali setelah {period} tidak aktif."
+inactive-warning: "Masuk sebelum {until} untuk mempertahankan {name}."
+inactive-warning-inbox: "Masuk sebelum {until} untuk mempertahankan {name}."
+inactive-receipt: "{name} diambil kembali karena tidak aktif pada {until}."
+inactive-receipt-inbox: "{name} diambil kembali karena tidak aktif pada {until}."
+prepay-limit: "Dibayar sampai {until}. Kamu bisa membeli periode lagi pada {next}."
+purchase-info: "{name} ({size}) · Harga beli {price} · Pemilik {owner} · Anggota {members}"
+sign-rent: "Bayar {price} untuk menyewa {name} sampai {until}?"
+restore-finished: "Pemulihan {name} selesai. Status dilewati {skipped}."
+snapshot-queued: "Snapshot untuk {name} masuk antrean."
+baseline-needed: "Pilih tinggi snapshot dari {min} sampai {max} dengan /estates snapshot {name} minY maxY."
+no-landing: "Tidak ditemukan titik pendaratan aman di dekat {name}."
+guest-shorten: "Persingkat akses {player} di {name} dari {old} menjadi {next}?"
+guest-rights-preview: "Tamu bisa membangun, memakai pintu, dan membuka penyimpanan pribadi."
+guest-rights: "Kamu boleh membangun, memakai pintu, dan membuka penyimpanan di {name} sampai {until}."
+guest-rights-inbox: "Kamu boleh membangun, memakai pintu, dan membuka penyimpanan di {name} sampai {until}."
+member-rights: "Kamu sekarang boleh membangun, memakai pintu, dan membuka penyimpanan di {name}."
+member-rights-inbox: "Kamu sekarang boleh membangun, memakai pintu, dan membuka penyimpanan di {name}."
+access-removed: "Aksesmu ke {name} dicabut."
+access-removed-inbox: "Aksesmu ke {name} dicabut."
+access-role: "Akses di {name} berubah. {role} = {state}."
+access-role-inbox: "Akses di {name} berubah. {role} = {state}."
+container-revoked: "Akses penyimpananmu telah berakhir. Inventaris ditutup."
+access-needed: "{name} membutuhkan {right}."
+vacant-locked: "Petak kosong {name} dilindungi."
+notices-usage: "Aktifkan/nonaktifkan notifikasi dengan /estates notices offers, greetings atau auctions."
+notices-muted: "Notifikasi {kind} dibisukan."
+notices-enabled: "Notifikasi {kind} diaktifkan."
+
+expired-inbox: "<red>Sewamu atas {name} telah berakhir; petak ini bebas lagi."
+
+expires-soon-inbox: "<gold>Sewamu atas {name} berakhir pada {until}. Klik papannya atau pakai /estates extend untuk mempertahankannya."
+
+snapshot-omissions: "Snapshot {name} memiliki {count} status blok, dekorasi, atau kontainer berisi yang tidak didukung. Isi dan dekorasi dilewati. Pakai dasar ini?"
+restore-wait: "Pembangunan ulang {name} dijeda dan akan dicoba lagi."
+remaining-days: "sisa {n} hari"
+remaining-hours: "sisa {n} jam"
+remaining-minutes: "sisa {n} mnt"
+remaining-seconds: "sisa {n} dtk"
+
+bid-rent-terms: "Tawaran pemenang mencakup satu periode {period}. Sewa berikutnya {price} per periode."
+bid-buy-terms: "Tawaran pemenang langsung membeli petak."
+
+duration-fallback: "Durasi tidak valid dan nilai cadangan aktif: {keys}"
+
+setup:
+  menu-frees: "Bebas pada"
+  menu-freed: "Dibebaskan"
+  menu-freed-value: "{date}, pemilik tidak aktif {player}"
+  btn-give-back: "Kembalikan"
+  given-back: "<green>{name} kembali milik {player}, bersama anggota sebelumnya."
+  tool-corner-one: "<green>Sudut 1"
+  tool-corner-two: "<aqua>Sudut 2"
+  tool-price: "<gold>Harga"
+  tool-info: "<yellow>Titik papan"
+  tool-mode: "<yellow>Sewa atau beli"
+  tool-settings: "<white>Pengaturan petak"
+  tool-undo: "<gray>Urungkan"
+  tool-confirm: "<green>Buat petak"
+  tool-cancel: "<red>Keluar dari pengaturan"
+  hint-corner-one: "<gray>Klik blok: sudut pertama"
+  hint-corner-two: "<gray>Klik blok: sudut seberang"
+  hint-price: "<gray>Klik: ketik harga"
+  hint-info: "<gray>Klik kanan papan atau tempat untuk papan baru, klik kiri: hapus"
+  hint-mode: "<gray>Klik kanan: sewa atau beli, jongkok atau klik kiri: periode sewa dan perpanjangan"
+  hint-settings: "<gray>Klik: semua pengaturan, klik petak: menu pengaturannya"
+  hint-undo: "<gray>Klik: urungkan langkah terakhir"
+  hint-confirm: "<gray>Klik: periksa dan buat petak"
+  hint-cancel: "<gray>Klik: keluar, inventarismu kembali"
+  entered: "<green>Bar pengaturan aktif. Inventarismu disimpan dan kembali saat kamu keluar (/estates createbar lagi)."
+  left: "<gray>Bar pengaturan mati, inventarismu kembali."
+  busy: "<red>Simpan item di kursormu lalu coba lagi."
+  needs-core: "<red>Bar pengaturan membutuhkan Vystorm Core yang lebih baru."
+  look-at-block: "<red>Lihat blok dalam jarak 64 blok."
+  corner-set: "<green>Sudut {corner}: {x} {y} {z}"
+  price-set: "<green>Harga: {price}"
+  mode-set: "<green>Mode: {mode}"
+  info-set: "<green>Titik papan: {x} {y} {z}"
+  info-cleared: "<gray>Titik papan dihapus."
+  terms-set: "<green>Periode sewa {period}, bayar di muka hingga {renewal}."
+  undone: "<gray>Dibatalkan."
+  nothing-to-undo: "<gray>Tidak ada yang bisa diurungkan."
+  need-corners: "<red>Atur kedua sudut dulu (di dunia yang sama)."
+  too-large: "<red>Petak lebih besar dari {max} blok tanah."
+  bad-price: "<red>Ketik angka 0 atau lebih, misalnya 250 atau 99.5."
+  bad-terms: "<red>Gunakan durasi seperti 7d atau 12h; bayar di muka minimal satu periode."
+  overlaps: "<red>Area {name} tumpang tindih dengan petak lain."
+  changed: "<red>Draf berubah sementara itu; periksa dan buat lagi."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· papan:</gray> {sign}"
+  status-terms: " / {period} (di muka hingga {renewal})"
+  status-auto-name: "nama otomatis"
+  status-no-area: "tanpa area"
+  sign-set: "ya"
+  sign-none: "tidak"
+  created: "<green>Petak {name} dibuat. Tandai petak berikutnya atau keluar dari bar."
+  undo-plot: "<gray>Petak {name} dihapus lagi."
+  undo-plot-kept: "<red>{name} kini punya pemilik, lelang, atau pembangunan ulang dan tetap ada."
+  sign-blocked: "<yellow>Titik papan tidak kosong. Pasang papan dengan [estate] dan {name} di sana."
+  price-title: "Harga petak"
+  price-label: "Harga (0 = gratis)"
+  terms-title: "Ketentuan sewa"
+  period-label: "Periode sewa, misalnya 7d"
+  renewal-label: "Bayar di muka hingga, misalnya 30d"
+  settings-title: "Pengaturan petak"
+  name-label: "Nama (kosong = otomatis)"
+  rent-label: "Sewa (mati = beli sekali)"
+  full-height-label: "Dari batu dasar sampai langit"
+  save: "Simpan"
+  cancel: "Batal"
+  saved: "<green>Tersimpan."
+  confirm-title: "Buat petak?"
+  confirm-text: "Buat petak “{name}” ({size}) di dunia “{world}”, {mode} seharga {price}?"
+  menu-title: "Pengaturan: {name}"
+  menu-where: "Area"
+  menu-owner: "Pemilik"
+  menu-owner-none: "tidak ada"
+  menu-mode: "Mode"
+  menu-terms: "Ketentuan"
+  menu-until: "Sampai"
+  menu-signs: "Papan"
+  menu-section-terms: "Harga dan ketentuan"
+  menu-section-owner: "Pemilik"
+  menu-section-flags: "Pengaturan dan alat"
+  btn-price: "Ubah harga"
+  btn-mode: "Ganti sewa/beli"
+  btn-terms: "Ketentuan sewa"
+  btn-owner: "Atur pemilik"
+  btn-free: "Bebaskan petak"
+  btn-members: "Anggota"
+  btn-renew: "Perpanjang otomatis"
+  btn-greeting: "Hapus sapaan"
+  btn-resale: "Tarik tawaran jual kembali"
+  btn-delete: "Hapus petak"
+  toggle-on: "<green>aktif"
+  toggle-off: "<red>mati"
+  owner-title: "Atur pemilik"
+  owner-label: "Nama pemain"
+  owner-set: "<green>{player} sekarang memiliki {name}."
+  owner-unknown: "<red>Tidak ada pemain bernama {player} yang pernah bermain di sini."
+  owned-locked: "<red>Bebaskan petak dulu untuk mengubah mode atau ketentuan sewanya."
+  state-free: "bebas"
+  state-for-sale: "dijual"
+  state-rented: "disewa"
+  state-sold: "terjual"
+  state-owned: "milikmu"
+  hub-title: "Estates"
+  hub-sub: "Petak dalam {radius} blok"
+  hub-none: "Tidak ada petak dalam {radius} blok."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Petakku"
+  hub-teleport: "Teleportasi"
+  hub-offer: "Lihat tawaran"
+  hub-click-teleport: "<gray>Klik kiri: teleportasi"
+  hub-click-offer: "<gray>Klik kanan: lihat tawaran"
+  hub-cooldown: "<red>Tunggu {left} sebelum teleportasi berikutnya."
+  admin-title: "Admin Estates"
+  admin-sub: "{count} petak"
+  admin-none: "Belum ada petak. Mulai dengan bar pengaturan."
+  admin-settings: "Pengaturan"
+  admin-createbar: "Bar pengaturan"
+  admin-auto: "Grid"
+  admin-detect: "Deteksi petak"
+  admin-click: "<gray>Klik kiri: pengaturan, klik kanan: teleportasi"
+  auto-help: "<gray>Pilih area dengan sudut bar pengaturan (atau /estates pos1 dan pos2), lalu /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]."
+  auto-need-area: "<red>Pilih area dulu: sudut bar pengaturan atau /estates pos1 dan pos2."
+  auto-too-large: "<red>Area memiliki {area} kolom; maksimal {max} diizinkan."
+  auto-bad: "<red>Ukuran petak 1 sampai 256 dan lebar jalan 0 sampai 32."
+  auto-bad-block: "<red>{block} bukan blok yang bisa ditempatkan."
+  auto-nothing: "<red>Tidak ada petak bebas utuh yang muat di area ini."
+  auto-preview: "<green>Pratinjau: {count} petak {size}×{size}, {roads} kolom jalan. /estates auto apply membangunnya, /estates auto cancel membuangnya."
+  auto-skipped: "<yellow>{count} sel grid tumpang tindih dengan petak yang ada dan dilewati."
+  auto-running: "<gray>Membangun grid ({total} kolom jalan) …"
+  auto-done: "<green>Grid dibangun: {count} petak dibuat, {blocks} blok diubah. /estates auto undo mengembalikannya."
+  auto-undone: "<green>Grid dikembalikan: {blocks} blok dipulihkan, {count} petak dihapus, {kept} dipertahankan (pemilik, lelang, atau pembangunan ulang)."
+  auto-none: "<red>Tidak ada yang bisa diterapkan atau diurungkan."
+  auto-cancelled: "<gray>Pratinjau dibuang."
+  auto-busy: "<red>Grid atau deteksi sedang berjalan; tunggu sampai selesai."
+  detect-title: "Usulan petak"
+  detect-sub: "{count} usulan"
+  detect-scanning: "<gray>Membaca area … ({width}×{length})"
+  detect-found: "<green>{count} usulan petak, {buildings} di antaranya di sekitar bangunan."
+  detect-none: "<yellow>Tidak ditemukan petak yang masuk akal di sini."
+  detect-empty: "<gray>Tandai area lebih besar dengan /estates pos1 dan pos2, atau pergi ke tanah terbuka, lalu jalankan /estates detect lagi."
+  detect-unloaded: "<yellow>{count} kolom berada di chunk yang tidak dimuat dan dilewati."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} di {x} {z} · skor {score}"
+  detect-kind-building: "Bangunan"
+  detect-kind-empty: "Tanah kosong"
+  detect-accept: "Terima"
+  detect-skip: "Lewati"
+  detect-all: "Terima semua"
+  detect-all-confirm: "Buat semua {count} petak yang diusulkan?"
+  detect-click: "<gray>Klik kiri: terima, klik kanan: lewati"
+  detect-accepted: "<green>Petak {name} dibuat dari usulan #{number}."
+  detect-skipped: "<gray>Usulan #{number} dilewati."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>dijual: {price}"
+  hologram-free: "<green>Tersedia"
+  hologram-rent: "Disewakan: {price} / {period}"
+  hologram-buy: "Dijual: {price}"

@@ -1,0 +1,1054 @@
+resigned: "<green>{name}의 멤버에서 나갔습니다. 건축 권한이 제거되었습니다.</green>"
+resign-not-member: "<red>{name}의 멤버가 아닙니다.</red>"
+resign-owner: "<red>이 구역은 당신 소유입니다. 포기하려면 /estates leave 또는 /estates sell을 사용하세요.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [기간 예: 7d] [최대 선불 예: 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [구역]"
+denied: "<red>이 작업을 할 권한이 없습니다."
+failed: "<red>작업에 실패했습니다. 서버 로그를 확인하세요."
+player-only: "<red>게임 안에서 실행하세요."
+reloaded: "<green>Vystorm Estates를 다시 불러왔습니다 (구역 {count}개)."
+protected: "<red>이 구역은 다른 사람의 것입니다."
+no-economy: "<red>경제 플러그인이 없어 이 구역의 비용을 지불할 수 없습니다."
+too-poor: "<red>{price}이(가) 필요합니다."
+limit: "<red>이미 최대 {max}개의 구역을 소유하고 있습니다."
+max-ahead: "<red>이 구역을 더 미리 임대할 수 없습니다."
+rented: "<green><yellow>{name}</yellow>을(를) {price}에 {until}까지 임대했습니다. 표지판을 다시 클릭하면 연장됩니다."
+bought: "<green><yellow>{name}</yellow>을(를) {price}에 구매했습니다."
+extended: "<green>{name}을(를) {price}에 연장했습니다. 만료: {until}"
+expired: "<red>{name}의 임대가 끝났습니다. 구역이 다시 비었습니다."
+expires-soon: "<gold>{name}의 임대가 {until}에 끝납니다. 표지판이나 /estates extend로 연장하세요."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – 가격 <white>{price}</white>/{period}, 소유자 <yellow>{owner}</yellow>, 만료 <white>{until}</white>, 멤버: <white>{members}"
+mode-rent: "임대"
+mode-buy: "판매"
+free: "빈 구역"
+list-header: "<gold>구역 ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>{name}이라는 구역이 없습니다."
+not-in-plot: "<red>구역 안에 있지 않습니다. 이름을 추가하세요."
+not-owner: "<red>당신의 구역이 아닙니다."
+not-rent: "<red>구매한 구역은 연장할 필요가 없습니다."
+unknown-player: "<red>알 수 없는 플레이어: {player} <gray>철자를 확인하세요. 이 서버에 접속한 적이 있어야 합니다."
+member-added: "<green>{player}이(가) 이제 {name}에서 건축할 수 있습니다."
+member-removed: "<gray>{player}은(는) 더 이상 {name}에서 건축할 수 없습니다."
+member-none: "<gray>{player}은(는) {name}에 접근할 수 없습니다."
+member-owner: "<gray>{player}이(가) 이미 {name}을(를) 소유하고 있습니다."
+left: "<gray>{name}을(를) 포기하고 {refund}을(를) 돌려받았습니다."
+corner-set: "<green>모서리 {corner}을(를) {x} {y} {z}(으)로 설정했습니다."
+select-first: "<red>먼저 두 모서리를 설정하세요: /estates pos1, /estates pos2 (같은 월드)."
+bad-name: "<red>이름은 a-z, 0-9, _, -만 가능합니다 (최대 32자)."
+exists: "<red>{name}이라는 구역이 이미 있습니다."
+overlap: "<red>이 영역이 구역 {name}과(와) 겹칩니다."
+created: "<green>구역 <yellow>{name}</yellow>({size})을(를) 만들었습니다. [estate]와 {name}을(를) 적은 표지판을 설치하세요."
+deleted: "<green>구역 {name}을(를) 삭제했습니다."
+price-set: "<green>{name}의 가격이 {price}(으)로 설정되었습니다."
+reset: "<green>{name}이(가) 다시 비었습니다."
+sign-linked: "<green>표지판이 이제 {name}을(를) 판매합니다."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>임대"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>판매"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>{until}까지"
+sign-sold-1: "<dark_red>판매됨"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name}이(가) {price}에 자동 갱신되었습니다. 만료: {until}"
+auto-renew-on: "<green>{name}은(는) 자동 갱신됩니다 (기간당 {price}, 지불 가능한 동안)."
+auto-renew-off: "<gray>{name}은(는) 더 이상 자동 갱신되지 않습니다."
+transferred: "<green>{name}은(는) 이제 {player}의 것입니다."
+received: "<green>{player}이(가) 구역 <yellow>{name}</yellow>을(를) 넘겨주었습니다."
+limit-other: "<red>{player}은(는) 이미 최대 구역 수를 소유하고 있습니다."
+other-world: "<red>그 구역은 다른 월드에 있습니다."
+showing: "<green>{name}의 경계를 10초 동안 표시합니다."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>{name}에 들어온 플레이어에게 표시: <white>{greeting}"
+greeting-cleared: "<gray>{name}에는 이제 인사말이 없습니다."
+greeting-disabled: "<red>이 서버에서는 구역 인사말이 꺼져 있습니다."
+enter-rent: "<gold>{name}</gold> <green>임대: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>판매: {price}"
+snapshot-saved: "<green>{name}의 스냅샷을 저장했습니다 ({blocks}블록, {kinds}종). 구역이 비면 복원됩니다."
+snapshot-too-big: "<red>구역이 너무 커서 스냅샷을 만들 수 없습니다 (최대 {max}블록, snapshots.max-blocks 참고)."
+no-snapshot: "<red>{name}에는 아직 스냅샷이 없습니다: /estates snapshot {name}"
+restoring: "<green>{name} 복원 중…"
+market-teleport: "<green>{name}에 오신 것을 환영합니다. 표지판을 클릭해 임대하거나 구매하세요."
+market-where: "<gray>{name}: {world}의 {where}"
+menu-member-add: "<green>{name}의 멤버로 추가"
+menu-member-add-lore:
+  - "<gray>{player}이(가) 지금 서 있는 구역에서"
+  - "<gray>건축할 수 있게 됩니다."
+menu-member-remove: "<red>{name}에서 제거"
+menu-member-remove-lore:
+  - "<gray>{player}은(는) 멤버이며 여기서 건축할 수 있습니다."
+  - "<gray>클릭하면 취소합니다."
+usage-resell: "<gray>/estates resell PRICE [구역]로 다른 플레이어에게 판매, /estates resell off [구역]로 취소합니다."
+menu-disabled: "<red>이 서버에서는 구역 메뉴가 꺼져 있습니다."
+confirm-yes: "<green>예"
+vmenu-plots: "내 구역"
+vmenu-plots-desc: "내 구역: 연장, 멤버, 경계, 재판매"
+plots-title: "내 구역 ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>임대 만료: <white>{until}"
+  - "<gray>{price}/{period}, 자동 갱신: <white>{renew}"
+  - "<gray>멤버: <white>{members}</white> · 재판매: <white>{resale}"
+  - "<gray>{size}블록 · {world} {where}"
+plots-lore-buy:
+  - "<gray>구매함, 영구 소유"
+  - "<gray>멤버: <white>{members}</white> · 재판매: <white>{resale}"
+  - "<gray>{size}블록 · {world} {where}"
+plots-lore-member:
+  - "<gray>멤버입니다. 소유자: <white>{owner}"
+  - "<gray>{size}블록 · {world} {where}"
+plots-click:
+  - "<yellow>클릭하여 열기"
+plots-none: "<gray>아직 구역이 없습니다"
+plots-none-lore:
+  - "<gray>구역 표지판에서 임대하거나 구매하거나"
+  - "<gray>아래 시장에서 찾아보세요."
+plots-market: "<green>판매 중인 구역"
+plots-market-lore:
+  - "<gray>모든 빈 구역과 재판매 구역."
+plots-yes: "켜짐"
+plots-no: "아니요"
+plots-back: "<gray>뒤로"
+plot-title: "구역 {name}"
+plot-extend: "<green>연장"
+plot-extend-lore:
+  - "<gray>{price}을(를) 내고 {period} 연장합니다."
+  - "<gray>현재 만료: <white>{until}"
+plot-renew-on: "<green>자동 갱신: 켜짐"
+plot-renew-off: "<gray>자동 갱신: 꺼짐"
+plot-renew-lore:
+  - "<gray>{price}을(를) 잔액에서 결제합니다"
+  - "<gray>임대가 끝나면. 클릭하여 전환."
+plot-members: "<aqua>멤버 ({members})"
+plot-members-lore:
+  - "<gray>여기서 건축할 수 있는 플레이어를"
+  - "<gray>추가하거나 제거합니다."
+plot-show: "<yellow>경계 표시"
+plot-show-lore:
+  - "<gray>가장자리에 입자를 10초간 표시합니다."
+plot-teleport: "<light_purple>이동"
+plot-greeting: "<aqua>인사말"
+plot-greeting-lore:
+  - "<gray>들어온 플레이어에게 보이는 문구"
+greeting-prompt-title: "구역 인사말"
+greeting-prompt: "구역에 들어온 플레이어에게 보일 문구. 비워 두면 삭제됩니다."
+tab-hub: "허브"
+plot-teleport-lore:
+  - "<gray>구역 표지판으로 순간이동합니다."
+plot-teleported: "<green>{name}에 돌아오신 것을 환영합니다."
+plot-resale: "<gold>플레이어에게 판매"
+plot-resale-lore:
+  - "<gray>가격을 정하면 다른 플레이어가"
+  - "<gray>표지판이나 시장에서 구매할 수 있습니다."
+plot-resale-stop: "<gold>판매 중지 ({resale})"
+plot-resale-stop-lore:
+  - "<gray>클릭하여 판매를 취소합니다."
+plot-leave: "<red>포기"
+plot-sell: "<red>되팔기"
+plot-leave-lore:
+  - "<gray>구역이 다시 비게 됩니다."
+  - "<gray>{refund}을(를) 돌려받습니다."
+members-title: "{name}의 멤버"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>{name}에서 건축할 수 있습니다."
+  - "<red>클릭하여 제거"
+member-add: "<green>멤버 추가"
+member-add-lore:
+  - "<gray>플레이어 이름을 입력하세요."
+  - "<gray>팁: 웅크리고 구역 안의 플레이어를 우클릭."
+member-prompt-title: "멤버 추가"
+member-prompt: "구역에서 건축할 수 있는 플레이어 이름:"
+leave-confirm-title: "{name}을(를) 포기할까요?"
+leave-confirm: "구역 {name}이(가) 다시 비고 {refund}을(를) 돌려받습니다. 되돌릴 수 없습니다."
+sign-resale-1: "<dark_green>재판매"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner}이(가) {name}을(를) <white>{price}</white>에 판매 중입니다. 표지판을 클릭해 구매하세요."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>{price}에 판매"
+resale-confirm-title: "{name}을(를) 구매할까요?"
+resale-confirm-buy: "{owner}이(가) 구역 {name}을(를) {price}에 판매합니다. 영구 소유가 되며 멤버와 자동 갱신은 초기화됩니다."
+resale-confirm-rent: "{owner}이(가) 임대 중인 구역 {name}을(를) {price}에 넘깁니다. {until}까지 지불된 기간을 이어받으며 멤버와 자동 갱신은 초기화됩니다."
+resale-gone: "<red>{name}은(는) 더 이상 이 가격에 판매되지 않습니다."
+resale-bought: "<green>{owner}에게서 <yellow>{name}</yellow>을(를) {price}에 구매했습니다."
+resale-sold: "<green>{player}이(가) 당신의 구역 {name}을(를) 구매했습니다. {price}을(를) 받았습니다."
+resale-disabled: "<red>이 서버에서는 플레이어끼리 구역을 판매할 수 없습니다."
+resale-not-offered: "<red>{name}은(는) 판매 중이 아닙니다."
+resale-withdrawn: "<gray>{name}은(는) 더 이상 판매 중이 아닙니다."
+resale-no-rented: "<red>여기서는 구매한 구역만 다른 플레이어에게 판매할 수 있습니다."
+resale-too-expensive: "<red>허용되는 최고 가격은 {max}입니다."
+resale-offered: "<green>{name}을(를) {price}에 내놓았습니다. 수령액 {share}. 표지판이나 /estates market에서 구매됩니다."
+resale-prompt-title: "구역 판매"
+resale-prompt: "다른 플레이어가 지불할 가격:"
+vmenu-market: "구역 임대/구매"
+vmenu-market-desc: "임대, 판매, 플레이어 구역 전체 (필터 지원)"
+market-title: "판매 중인 구역 ({count}) – {page}/{pages}"
+market-detail-title: "구역 {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "임대"
+market-type-buy: "판매"
+market-type-resale: "플레이어 판매"
+market-line-rent:
+  - "<green>임대료: <white>{price}</white>/{period}"
+market-line-ahead:
+  - "<gray>최대 {ahead}까지 선불, 표지판에서 연장"
+market-line-buy:
+  - "<green>가격: <white>{price}</white>, 영구 소유"
+market-line-resale-buy:
+  - "<gold>{owner}의 판매: <white>{price}</white>, 영구 소유"
+market-line-resale-rent:
+  - "<gold>{owner}이(가) 양도: <white>{price}"
+market-line-resale-until:
+  - "<gray>{until}까지 임대 완료, 이후 {rent}/{period}"
+  - "<gray>(최대 {ahead} 선불)"
+market-line-tax:
+  - "<gray>판매자 {share}, {tax}%는 서버로"
+market-line-size-full:
+  - "<gray>크기: <white>{width}×{length}</white> ({area} m²), 기반암부터 하늘까지"
+market-line-size:
+  - "<gray>크기: <white>{width}×{length}</white> ({area} m²), 높이 {height} (Y {low}~{high})"
+market-detail-rent:
+  - "<green>임대료는 {period}마다 지불"
+market-detail-buy:
+  - "<green>영구 소유"
+market-detail-resale-buy:
+  - "<gold>{owner}의 판매, 영구 소유"
+market-detail-resale-rent:
+  - "<gold>{owner}이(가) 양도"
+market-detail-auction:
+  - "<gold>경매, {time} 남음"
+market-detail-size-full:
+  - "<gray>크기: <white>{width}×{length}</white>, 기반암부터 하늘까지"
+market-detail-size:
+  - "<gray>크기: <white>{width}×{length}</white>, 높이 {height} (Y {low}~{high})"
+market-line-where:
+  - "<gray>위치: <white>{world}</white> {x} {z}"
+market-line-distance:
+  - "<gray>당신의 {direction}쪽 {distance}블록"
+market-line-other-world:
+  - "<gray>다른 월드"
+market-line-members-free:
+  - "<gray>멤버: 건축할 수 있는 플레이어를 추가"
+market-line-members-resale:
+  - "<gray>현재 멤버: {members} (구매 시 초기화)"
+market-line-snapshot:
+  - "<aqua>비면 원래 모습으로 복원됩니다"
+market-line-no-economy:
+  - "<red>사용 불가: 경제 플러그인 없음"
+market-line-own:
+  - "<gray>내 판매입니다"
+market-line-click:
+  - "<yellow>클릭하여 자세히 보기"
+market-filter-lore:
+  - "<gray>좌클릭: 다음 · 우클릭: 뒤로"
+market-filter-kind: "<aqua>종류: <white>{value}"
+market-filter-world: "<aqua>월드: <white>{value}"
+market-filter-price: "<aqua>가격: <white>{value}"
+market-filter-size: "<aqua>크기: <white>{value}"
+market-filter-size-lore:
+  - "<gray>작음 {small} m²까지, 큼 {large} m² 이상"
+market-filter-sort: "<aqua>정렬: <white>{value}"
+market-kind-all: "모든 판매"
+market-kind-rent: "임대"
+market-kind-buy: "판매"
+market-kind-resale: "플레이어"
+market-world-all: "모든 월드"
+market-price-any: "전체"
+market-price-up: "{max}까지"
+market-price-between: "{min}~{max}"
+market-price-above: "{min} 초과"
+market-size-any: "전체"
+market-size-small: "작음"
+market-size-medium: "중간"
+market-size-large: "큼"
+market-sort-price: "저렴한 순"
+market-sort-size: "넓은 순"
+market-sort-distance: "가까운 순"
+market-sort-newest: "최신 순"
+market-sort-period: "임대 기간 짧은 순"
+market-prev: "<gray>이전 페이지 ({page}/{pages})"
+market-next: "<gray>다음 페이지 ({page}/{pages})"
+market-reset: "<red>필터 초기화"
+market-my-plots: "<green>내 구역"
+market-empty: "<gray>일치하는 구역 없음"
+market-empty-lore:
+  - "<gray>아래 필터를 변경하세요."
+market-rent: "<green>{price}에 임대"
+market-rent-lore:
+  - "<gray>먼저 {period} 결제, 표지판에서 연장"
+  - "<gray>또는 /estates menu에서 최대 {ahead}까지."
+  - "<yellow>클릭하여 확인"
+market-buy: "<green>{price}에 구매"
+market-buy-lore:
+  - "<gray>구역은 영구 소유가 됩니다."
+  - "<yellow>클릭하여 확인"
+market-buy-resale: "<gold>{owner}에게서 {price}에 구매"
+market-buy-resale-lore:
+  - "<gray>금액은 {owner}에게 지급됩니다."
+  - "<yellow>클릭하여 확인"
+market-own: "<gray>내 판매"
+market-own-lore:
+  - "<gray>/estates menu에서 변경하거나 취소하세요."
+market-unavailable: "<red>사용 불가"
+market-unavailable-lore:
+  - "<gray>경제 플러그인이 없어"
+  - "<gray>빈 구역만 가질 수 있습니다."
+market-no-permission: "<red>구역을 임대하거나 구매할 수 없습니다"
+market-confirm-rent-title: "{name}을(를) 임대할까요?"
+market-confirm-rent: "{name}({size}, {world})을(를) {period}당 {price}에 임대합니다. 첫 기간은 지금 결제하며 {until}까지입니다. 최대 {ahead}까지 선불할 수 있습니다."
+market-confirm-buy-title: "{name}을(를) 구매할까요?"
+market-confirm-buy: "{name}({size}, {world})을(를) {price}에 구매합니다. 영구 소유가 됩니다."
+market-gone: "<red>{name}은(는) 더 이상 그 조건으로 판매되지 않습니다."
+market-enter-chat: "<gray>{name}이(가) {price}에 판매 중입니다."
+market-enter-button: "<green>[판매 보기]"
+market-enter-hover: "<gray>구역 시장에서 {name} 열기"
+direction-n: "북쪽"
+direction-ne: "북동쪽"
+direction-e: "동쪽"
+direction-se: "남동쪽"
+direction-s: "남쪽"
+direction-sw: "남서쪽"
+direction-w: "서쪽"
+direction-nw: "북서쪽"
+
+# Vystorm Core를 통한 /estates: 플레이어별 설명, 도움말, 탭 완성. commands.estates의 "aliases"는
+# 추가 루트 명령입니다 (서버 전체, 사용할 언어는 관리자가 Core 설정 commands.localized-aliases에서 선택). 하위 명령의 "name"과
+# "aliases"는 모든 언어에서 사용할 수 있고 영어는 항상 작동합니다.
+commands:
+  estates:
+    description: "구역: 임대, 구매, 판매, 관리"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "주변 구역의 지도와 목록"
+      tp:
+        name: tp
+        aliases: []
+        description: "구역으로 순간이동"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "구역 생성용 핫바 (다시 실행하면 종료)"
+        args:
+          action: "종료"
+      admin:
+        name: admin
+        aliases: []
+        description: "모든 구역과 설정"
+      auto:
+        name: auto
+        aliases: []
+        description: "도로가 있는 격자 구역: 미리보기, 적용, 되돌리기"
+        args:
+          size: "SIZE|적용|되돌리기|취소"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "주변 월드에서 구역 제안"
+        args:
+          action: "목록|수락|건너뛰기|전체|취소"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "내 구역이 있는 구역 메뉴 열기"
+      info:
+        name: info
+        aliases: []
+        description: "서 있는 구역 또는 지정한 구역의 정보"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "모든 구역, 빈 구역만 또는 내 구역만"
+        args:
+          filter: "전체|빈구역|내것"
+      market:
+        name: market
+        aliases: []
+        description: "구역 시장 또는 판매 중인 구역 한 곳의 페이지"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "/estates notices offers, greetings, auctions로 알림 전환."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "구역 알림: 구역 관찰 또는 가격 상한 설정"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "구역 관찰 시작/해제 (이름 없으면 서 있는 구역)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "이 가격 이하의 구역을 알림 (off = 없음)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "구역 경매: 목록, 입찰, 시작, 취소"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "경매 중인 구역에 입찰"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "관리자: 빈 구역을 경매에 올림"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "관리자: 경매를 취소하고 입찰금 반환"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "구역 경계를 10초간 표시"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "플레이어가 내 구역에서 건축하도록 허용"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "멤버의 건축 권한 회수"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "내 구역을 다른 플레이어에게 양도"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "한 기간 더 임대료 결제"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "임대 자동 갱신 켜기/끄기"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "내 구역을 가격과 함께 다른 플레이어에게 판매, off로 취소"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "서 있는 구역에 들어오는 플레이어에게 보일 환영 문구, off로 삭제"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "임대한 구역 포기 (사용하지 않은 기간 환불)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "구매한 구역을 서버에 되팔기"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "멤버로 있는 구역에서 나가기"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "임시 건축 및 상자 접근 권한 부여, off로 회수"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "활성 게스트와 접근 기한 목록"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "새 구역의 첫 모서리: 바라보는 블록"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "새 구역의 두 번째 모서리: 바라보는 블록"
+      create:
+        name: create
+        aliases: []
+        description: "두 모서리로 구역 생성"
+        args:
+          name: NAME
+          mode: "임대|구매"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "구역 삭제 및 표지판 제거"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "구역 가격 변경"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "구역 비우기: 소유자와 멤버 제거"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "나중에 복원하기 위해 구역 블록 저장"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "저장된 구역 블록 복원"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "설정, 구역, 언어 파일 다시 불러오기"
+      role:
+        name: "role"
+        aliases: []
+        description: "PLAYER visitor/container/build on/off를 입력하세요. 권한은 서로 독립적입니다. 기존 멤버는 전체 권한을 유지합니다."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "구역 접근 역할"
+    values:
+      exit: 종료
+      apply: 적용
+      undo: 되돌리기
+      cancel: 취소
+      list: 목록
+      accept: 수락
+      skip: 건너뛰기
+      all: 전체
+      free: 빈구역
+      mine: 내것
+      rent: 임대
+      buy: 구매
+      full: 최대
+
+guest-added: "<green>{player}이(가) {until}까지 {name}에서 건축하고 상자를 사용할 수 있습니다."
+guest-removed: "<green>{name}에서 {player}의 게스트 권한을 제거했습니다. 영구 멤버십은 그대로입니다."
+guest-duration: "<red>1h나 1d처럼 양수 기간을 사용하세요 (최대 {max})."
+guest-refused: "<red>소유자와 영구 멤버는 게스트가 될 수 없습니다. 활성 게스트는 최대 {max}명입니다."
+guests-header: "<gold>{name}: 활성 게스트 {count}명"
+guests-entry: "<gray>{player}: {until}까지 접근 가능"
+
+info-bounds: "<gray>월드: {world} · 범위 (XYZ): {min}~{max}"
+
+roles-title: "구역 접근 역할"
+roles-prompt: "PLAYER visitor/container/build on/off를 입력하세요. 권한은 서로 독립적입니다. 기존 멤버는 전체 권한을 유지합니다."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "임시 건축 권한이 없는 비멤버를 사용하세요. 역할 보유자는 최대 50명입니다."
+roles-storage: "역할을 저장할 수 없습니다. 이전 권한이 유지됩니다."
+roles-saved: "{name}에서 {player}의 역할을 저장했습니다."
+roles-header: "{name}의 독립 역할:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "방문자: 문, 버튼, 압력판"
+roles-container: "상자 접근"
+roles-build: "건축 권한"
+auction:
+  disabled: "<gray>이 서버에서는 구역 경매가 꺼져 있습니다."
+  none: "<gray>현재 경매 중인 구역이 없습니다."
+  row: "<gold>{name}</gold> <gray>· 최고 입찰 {bid} ({bidder}) · 다음 {next}부터 · 입찰 {bids}건 · {time} 후 종료"
+  row-empty: "<gold>{name}</gold> <gray>· 입찰 없음, {next}부터 · {time} 후 종료"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name}은(는) 소유자가 있어 경매할 수 없습니다."
+  already: "<red>{name}은(는) 이미 경매 중입니다."
+  started: "<green>{name} 경매 시작: {hours}시간, 최소 {minimum}."
+  announce: "<gold>🏠 경매: {world}의 구역 {name}, {minimum}부터, {hours}시간. <yellow>/estates auction"
+  unknown: "<red>{name}은(는) 경매 중이 아닙니다."
+  own: "<red>이미 최고 입찰자입니다."
+  low: "<red>최소 {next} 이상 입찰하세요."
+  closed: "<red>이 경매는 종료되었습니다."
+  bid: "<green>🏠 {name}에 {bid} 입찰했습니다. {time} 후 종료."
+  outbid: "<gold>🏠 {name}에서 더 높은 입찰이 있습니다 ({bid}). {refund}을(를) 돌려받았습니다."
+  outbid-inbox: "구역 {name}에서 더 높은 입찰이 있습니다 ({bid}). {refund}을(를) 반환했습니다."
+  won: "<gold>🏠 경매 낙찰: 구역 {name}이(가) {bid}에 당신의 것이 되었습니다!"
+  won-inbox: "구역 {name} 경매에 낙찰되었습니다 ({bid}). 이제 당신의 것입니다."
+  cancelled: "<gray>🏠 {name}의 경매가 취소되었습니다. {refund}을(를) 돌려받았습니다."
+  cancelled-inbox: "구역 {name}의 경매가 취소되었습니다. {refund}을(를) 반환했습니다."
+  cancel-done: "<green>{name} 경매를 취소했습니다."
+  running: "<red>{name}은(는) 경매 중입니다 – /estates auction bid {name} AMOUNT로 입찰하세요."
+  storage: "<red>경매를 저장할 수 없습니다. 변경된 것이 없습니다."
+alert:
+  free: "<gold>🏠 {world}의 구역 {name}이(가) 비었습니다 – {price}. <yellow>[시장에서 보기]"
+  resale: "<gold>🏠 {world}의 구역 {name}이(가) 판매 중입니다 – {price}. <yellow>[시장에서 보기]"
+  free-inbox: "{world}의 구역 {name}이(가) 비었습니다 ({price}). /estates market 참고."
+  resale-inbox: "{world}의 구역 {name}이(가) 판매에 나왔습니다 ({price}). /estates market 참고."
+  none: "<gray>구역 알림이 없습니다. /estates alerts watch [구역] 또는 /estates alerts price AMOUNT"
+  watching: "<gray>관찰 중: <white>{plots}"
+  price-set: "<green>가격 알림: {price} 이하의 모든 구역."
+  price-off: "<gray>가격 알림을 삭제했습니다."
+  watch-on: "<green>{name}을(를) 이용할 수 있게 되면 알려 드립니다."
+  watch-off: "<gray>더 이상 {name}을(를) 관찰하지 않습니다."
+  watch-full: "<red>최대 {max}개의 구역만 관찰할 수 있습니다."
+  usage: "<gray>/estates alerts [watch [구역] | price AMOUNT|off]"
+  disabled: "<gray>이 서버에서는 구역 알림이 꺼져 있습니다."
+panel:
+  price: "가격"
+  members: "멤버"
+  world: "월드"
+  size: "크기"
+  sort: "정렬"
+  area: "블록"
+  no-members: "아직 멤버 없음"
+  remove-member: "멤버 제거"
+  remove-confirm: "{name}에서 {player}을(를) 제거할까요?"
+  extend-confirm: "{period} 연장에 {price}을(를) 결제할까요?"
+  buy-confirm: "{name}을(를) {price}에 계속할까요?"
+feature-off: "<red>이 서버에서는 이 기능이 꺼져 있습니다."
+switches:
+  hoppers: "구역 밖의 호퍼는 구역의 상자를 비울 수 없습니다"
+  mob-grief: "엔더맨, 위더, 라바저는 구역 블록을 건드리지 않습니다"
+  setup-bar: "관리자용 핫바: 모서리, 가격, 표지판, 임대/구매, 되돌리기 (/estates createbar)"
+  hub: "/estates만 입력하면 주변 구역의 지도와 목록(순간이동 포함)을 엽니다"
+  admin-menu: "모든 구역과 설정이 있는 관리자 메뉴 (/estates admin)"
+  auto-grid: "영역에 도로가 있는 격자 구역 (/estates auto)"
+  detection: "월드에서 읽은 구역 제안 (/estates detect)"
+  edges: "플레이어 근처 구역 경계에 색깔 입자"
+  holograms: "구역 모서리에 소유자 또는 이용 가능을 떠 있는 글자로 표시"
+  plots: "플러그인 전체: 구역, 표지판, 보호, 메뉴, 임대 기간"
+  signs: "임대 및 판매 표지판이 클릭에 반응"
+  protection: "구역이 블록, 상자, 문, 개체를 보호"
+  unowned: "소유자 없는 구역은 관리자만 변경 가능"
+  explosions: "폭발이 구역을 피해 감"
+  fluids: "물, 용암, 피스톤이 구역 경계에서 멈춤"
+  members: "전체 권한을 가진 영구 멤버"
+  guests: "건축 및 상자 접근 권한이 있는 임시 게스트"
+  roles: "방문자, 상자, 건축용 접근 역할"
+  leave: "/estates leave 또는 sell로 구역을 포기하고 환불 받기"
+  auto-renew: "임대료는 소유자의 잔액에서 자동 결제"
+  rent-warnings: "임대 종료 전에 소유자에게 경고"
+  limit: "플레이어는 설정된 최대 수까지만 구역 소유"
+  transfer: "소유자가 구역을 다른 플레이어에게 양도"
+  border: "입자로 구역 경계 표시"
+  info: "구역 정보와 목록"
+  enter-messages: "구역 진입 시 액션바에 소유자나 가격 표시"
+  greetings: "소유자가 구역 환영 문구 설정"
+  plot-menu: "모든 기능이 있는 구역 메뉴"
+  resale: "소유자가 구역을 다른 플레이어에게 판매"
+  resale-rented: "임대한 구역도 재판매 가능"
+  market: "필터와 정렬이 있는 구역 시장"
+  market-distance: "시장에서 거리와 방향 표시"
+  enter-button: "판매 중인 구역에 들어가면 판매로 연결되는 채팅 버튼"
+  teleport: "시장과 구역 메뉴의 순간이동 버튼"
+  auctions: "입찰금을 보류하는 구역 경매"
+  auction-announce: "경매 시작 시 접속 중인 플레이어에게 알림"
+  alerts: "관찰 구역과 가격 상한 구역 알림"
+  snapshots: "구역 스냅샷과 /estates restore"
+  restore-when-freed: "스냅샷이 있는 구역은 비면 다시 지어짐"
+  inactive: "비활성 소유자의 구역은 비워짐"
+  regions: "Core 공유 지역 등록부에 구역 등록"
+  rankings: "게시판과 플레이스홀더용 순위 estates:plots, estates:area (Vystorm Core 0.67.0 필요)"
+  tutorial: "튜토리얼"
+placeholder:
+  plots_owned: "플레이어가 소유한 구역"
+  plots_limit: "플레이어가 소유할 수 있는 구역"
+  plot: "플레이어가 서 있는 구역, 밖에서는 비어 있음"
+  plot_owner: "그 구역의 소유자, 비었으면 -"
+  plot_mode: "임대 또는 구매"
+  plot_price: "그 구역의 가격"
+  plot_until: "그 구역의 임대 종료일, 없으면 -"
+  plot_remaining: "그 구역의 임대 남은 시간"
+  plot_members: "그 구역의 멤버"
+  plot_is_owner: "true 또는 false: 플레이어가 그 구역을 소유하는지"
+  plots_total: "모든 구역"
+  plots_free: "소유자 없는 구역"
+switch-names:
+  hoppers: "호퍼 보호"
+  mob-grief: "몹 파괴 방지"
+  setup-bar: "설정 바"
+  hub: "구역 허브"
+  admin-menu: "관리자 메뉴"
+  auto-grid: "자동 격자"
+  detection: "구역 감지"
+  edges: "경계 입자"
+  holograms: "구역 홀로그램"
+  plots: "구역"
+  signs: "임대 및 판매 표지판"
+  protection: "구역 보호"
+  unowned: "소유자 없는 구역 잠금"
+  explosions: "폭발 보호"
+  fluids: "액체와 피스톤 경계"
+  members: "멤버"
+  guests: "임시 게스트"
+  roles: "접근 역할"
+  leave: "환불과 함께 포기"
+  auto-renew: "자동 갱신"
+  rent-warnings: "임대료 경고"
+  limit: "구역 한도"
+  transfer: "양도"
+  border: "경계 표시"
+  info: "정보와 목록"
+  enter-messages: "진입 메시지"
+  greetings: "인사말"
+  plot-menu: "구역 메뉴"
+  resale: "재판매"
+  resale-rented: "임대 구역 재판매"
+  market: "구역 시장"
+  market-distance: "시장 거리"
+  enter-button: "구역 진입 시 판매 버튼이 있는 채팅 줄"
+  teleport: "구역으로 순간이동"
+  auctions: "경매"
+  auction-announce: "경매 공지"
+  alerts: "구역 알림"
+  snapshots: "구역 스냅샷"
+  restore-when-freed: "비면 재건축"
+  inactive: "비활성 소유자"
+  regions: "Core 지역 등록부"
+  rankings: "순위"
+  tutorial: "튜토리얼"
+feature-needs: "<red>이 기능에는 “{name}”({switch})이(가) 필요하지만 이 서버에서는 꺼져 있습니다."
+config-broken: "<red>{file}을(를) 다시 불러오지 못했습니다: {problem}에서 YAML 오류. 파일은 그대로 두었고 마지막으로 작동한 설정을 계속 사용합니다."
+rankings:
+  plots:
+    label: "소유 구역"
+    description: "플레이어가 소유한 구역 (구매 또는 임대)"
+  area:
+    label: "구역 면적"
+    description: "플레이어가 소유한 모든 구역의 지면 면적 (블록)"
+guests-title-menu: "게스트"
+guests-title-plot: "{name}의 게스트"
+plot-guests: "<aqua>게스트 ({count})"
+plot-guests-lore: "<gray>1시간 또는 1일 동안 여기서 건축 허용"
+guests-add-section: "새 게스트"
+guest-duration-label: "접근 기간"
+guest-duration-1h: "1시간"
+guest-duration-1d: "1일"
+guest-add: "<green>게스트 추가"
+guest-add-hint: "{duration} 동안 건축, 문 사용, 개인 보관함 열기가 가능합니다."
+guest-add-lore: "<gray>{duration} 동안 건축, 문 사용, 개인 보관함 열기가 가능합니다."
+guests-list: "활성 게스트 ({count})"
+guests-none: "활성 게스트 없음"
+guest-left: "{left} 남음"
+guest-remove-title: "게스트 제거"
+guest-remove-confirm: "{name}에서 {player}의 게스트 접근을 제거할까요?"
+guest-chest-lore:
+  - "<gray>{left} 남음"
+  - "<red>클릭하여 제거"
+guest-duration-chest: "<yellow>접근 기간: {duration}"
+guest-duration-chest-lore: "<gray>접근 기간 변경"
+guest-prompt-title: "게스트 추가"
+guest-prompt: "잠시 여기서 건축할 수 있는 플레이어 이름:"
+guest-pick-title: "게스트 추가"
+guest-pick-subtitle-1h: "1시간 동안 내 구역에서 건축 가능"
+guest-pick-subtitle-1d: "1일 동안 내 구역에서 건축 가능"
+
+area-flag:
+  plot-create: "구역 생성"
+  plot-create-desc: "이 플래그를 거부하면 관리자가 여기에 서서 구역을 만들 수 없습니다."
+  plot-enter-messages: "구역 진입 메시지"
+  plot-enter-messages-desc: "이 플래그를 거부하면 여기서 구역 진입 알림과 시장 판매 버튼이 숨겨집니다."
+
+qol-release: "{name}을(를) 해제하고 {refund}을(를) 환불받을까요? 블록 복원: {restore}."
+qol-resign: "멤버십 탈퇴"
+qol-resign-confirm: "{name}에서 나가고 멤버 건축 권한을 잃을까요?"
+qol-transfer: "소유권 양도"
+qol-transfer-confirm: "{name}을(를) {player}에게 줄까요? 멤버, 게스트, 역할, 자동 갱신, 재판매 판매, 인사말이 초기화됩니다."
+qol-self: "다른 소유자를 선택하세요."
+qol-player: "플레이어 선택"
+qol-hub: "/vmenu로 돌아가기"
+qol-rights: "{name}의 {player}"
+qol-toggle: "{label}: {state}"
+qol-bid: "입찰"
+qol-bid-confirm: "{name} 입찰을 위해 {price}을(를) 보류할까요?"
+qol-auction: "경매 가격 {bid} · {time} 남음"
+qol-admin: "구역 작업 확인"
+qol-admin-preview: "{action} — {name}, 월드 {world}, 소유자 {owner}."
+qol-console: "/estates {operation} {name} {name}로 확인"
+qol-create: "구역 생성"
+qol-create-preview: "{bounds}로 {world}에 {name}을(를) 만들까요? {mode}, 가격 {price}."
+qol-preview: "미리보기"
+qol-alerts: "구역 알림"
+qol-search: "구역 이름 검색"
+qol-ceiling: "가격 상한: {price}"
+qol-clear: "가격 상한 해제"
+qol-transfer-usage: "/estates transfer PLAYER [구역]"
+qol-filters: "시장 필터"
+
+storage-paused: "구역 저장이 일시 중지되었습니다. {file}을(를) estates.yml로 수리하고 다시 불러오세요."
+auction-repair: "경매 {name}이(가) 중단되었습니다. auctions.yml을 수리하고 다시 불러오세요."
+auction-awaiting: "종료, 결과 대기 중"
+charge-failed: "{name}에 대한 {price} 결제에 실패했습니다. 다시 시도하기 전에 잔액을 확인하세요."
+seller-receipt: "{player}이(가) {name}을(를) {price}에 구매했습니다. 세금 {tax}, 지급액 {share}."
+seller-receipt-inbox: "{player}이(가) {name}을(를) {price}에 구매했습니다. 세금 {tax}, 지급액 {share}."
+auction-rented: "{bid} 입찰로 {name}을(를) {until}까지 임대했습니다. 이후 임대료는 {period}당 {price}입니다."
+auction-rented-inbox: "{bid} 입찰로 {name}을(를) {until}까지 임대했습니다. 이후 임대료는 {period}당 {price}입니다."
+scheduled-renewal: "{name}은(는) {until}에 갱신됩니다. 예정 차감 {price}."
+scheduled-renewal-inbox: "{name}은(는) {until}에 갱신됩니다. 예정 차감 {price}."
+renew-outage: "{name}({price})의 결제 서비스를 사용할 수 없습니다. 다시 시도합니다. 구역은 최소 {until}까지 보류됩니다."
+renew-outage-inbox: "{name}({price})의 결제 서비스를 사용할 수 없습니다. 다시 시도합니다. 구역은 최소 {until}까지 보류됩니다."
+renew-funds: "{until}에 보류가 끝나기 전에 {price}을(를) 추가해 {name}을(를) 갱신하세요."
+renew-funds-inbox: "{until}에 보류가 끝나기 전에 {price}을(를) 추가해 {name}을(를) 갱신하세요."
+renew-price: "{name}의 임대료가 {price}(으)로 올랐습니다. {until} 전에 /estates extend로 수락하세요."
+renew-price-inbox: "{name}의 임대료가 {price}(으)로 올랐습니다. {until} 전에 /estates extend로 수락하세요."
+inactive-policy: "{name}은(는) {period} 동안 활동이 없으면 회수될 수 있습니다."
+inactive-warning: "{name}을(를) 유지하려면 {until} 전에 접속하세요."
+inactive-warning-inbox: "{name}을(를) 유지하려면 {until} 전에 접속하세요."
+inactive-receipt: "{name}은(는) 비활동으로 {until}에 회수되었습니다."
+inactive-receipt-inbox: "{name}은(는) 비활동으로 {until}에 회수되었습니다."
+prepay-limit: "{until}까지 결제됨. {next}에 다음 기간을 구매할 수 있습니다."
+purchase-info: "{name} ({size}) · 구매 가격 {price} · 소유자 {owner} · 멤버 {members}"
+sign-rent: "{price}을(를) 결제하고 {name}을(를) {until}까지 임대할까요?"
+restore-finished: "{name} 복원 완료. 건너뛴 상태 {skipped}."
+snapshot-queued: "{name}의 스냅샷이 대기열에 추가되었습니다."
+baseline-needed: "/estates snapshot {name} minY maxY로 {min}~{max} 사이의 스냅샷 높이를 선택하세요."
+no-landing: "{name} 근처에서 안전한 착지 지점을 찾지 못했습니다."
+guest-shorten: "{name}에서 {player}의 접근을 {old}에서 {next}(으)로 줄일까요?"
+guest-rights-preview: "게스트는 건축, 문 사용, 개인 보관함 열기가 가능합니다."
+guest-rights: "{until}까지 {name}에서 건축, 문 사용, 보관함 열기가 가능합니다."
+guest-rights-inbox: "{until}까지 {name}에서 건축, 문 사용, 보관함 열기가 가능합니다."
+member-rights: "이제 {name}에서 건축, 문 사용, 보관함 열기가 가능합니다."
+member-rights-inbox: "이제 {name}에서 건축, 문 사용, 보관함 열기가 가능합니다."
+access-removed: "{name}에 대한 접근 권한이 회수되었습니다."
+access-removed-inbox: "{name}에 대한 접근 권한이 회수되었습니다."
+access-role: "{name}의 접근이 변경되었습니다. {role} = {state}."
+access-role-inbox: "{name}의 접근이 변경되었습니다. {role} = {state}."
+container-revoked: "보관함 접근이 종료되었습니다. 인벤토리를 닫았습니다."
+access-needed: "{name}에는 {right}이(가) 필요합니다."
+vacant-locked: "빈 구역 {name}은(는) 보호됩니다."
+notices-usage: "/estates notices offers, greetings, auctions로 알림 전환."
+notices-muted: "{kind} 알림을 껐습니다."
+notices-enabled: "{kind} 알림을 켰습니다."
+
+expired-inbox: "<red>{name}의 임대가 끝났습니다. 구역이 다시 비었습니다."
+
+expires-soon-inbox: "<gold>{name}의 임대가 {until}에 끝납니다. 표지판이나 /estates extend로 연장하세요."
+
+snapshot-omissions: "{name}의 스냅샷에는 지원되지 않는 블록 상태, 장식 또는 내용물이 있는 보관함이 {count}개 있습니다. 내용물과 장식은 생략됩니다. 이 기준으로 사용할까요?"
+restore-wait: "{name}의 재건축이 일시 중지되었으며 다시 시도합니다."
+remaining-days: "{n}일 남음"
+remaining-hours: "{n}시간 남음"
+remaining-minutes: "{n}분 남음"
+remaining-seconds: "{n}초 남음"
+
+bid-rent-terms: "낙찰가는 {period} 한 기간분입니다. 이후 임대료는 기간당 {price}입니다."
+bid-buy-terms: "낙찰가로 구역을 바로 구매합니다."
+
+duration-fallback: "잘못된 기간과 사용 중인 대체 값: {keys}"
+
+setup:
+  menu-frees: "비게 되는 날"
+  menu-freed: "해제됨"
+  menu-freed-value: "{date}, 비활성 소유자 {player}"
+  btn-give-back: "돌려주기"
+  given-back: "<green>{name}이(가) 이전 멤버와 함께 다시 {player}의 것이 되었습니다."
+  tool-corner-one: "<green>모서리 1"
+  tool-corner-two: "<aqua>모서리 2"
+  tool-price: "<gold>가격"
+  tool-info: "<yellow>표지판 위치"
+  tool-mode: "<yellow>임대 또는 구매"
+  tool-settings: "<white>구역 설정"
+  tool-undo: "<gray>되돌리기"
+  tool-confirm: "<green>구역 생성"
+  tool-cancel: "<red>설정 종료"
+  hint-corner-one: "<gray>블록 클릭: 첫 번째 모서리"
+  hint-corner-two: "<gray>블록 클릭: 반대쪽 모서리"
+  hint-price: "<gray>클릭: 가격 입력"
+  hint-info: "<gray>표지판이나 장소를 우클릭하면 새 표지판, 좌클릭: 제거"
+  hint-mode: "<gray>우클릭: 임대 또는 구매, 웅크리기나 좌클릭: 임대 기간과 갱신"
+  hint-settings: "<gray>클릭: 모든 설정, 구역 클릭: 해당 설정 메뉴"
+  hint-undo: "<gray>클릭: 마지막 단계 되돌리기"
+  hint-confirm: "<gray>클릭: 확인 후 구역 생성"
+  hint-cancel: "<gray>클릭: 종료, 인벤토리가 돌아옵니다"
+  entered: "<green>설정 바를 켰습니다. 인벤토리는 보관되며 종료하면 돌아옵니다 (/estates createbar 다시)."
+  left: "<gray>설정 바를 껐습니다. 인벤토리가 돌아왔습니다."
+  busy: "<red>커서의 아이템을 치우고 다시 시도하세요."
+  needs-core: "<red>설정 바에는 더 최신 Vystorm Core가 필요합니다."
+  look-at-block: "<red>64블록 이내의 블록을 바라보세요."
+  corner-set: "<green>모서리 {corner}: {x} {y} {z}"
+  price-set: "<green>가격: {price}"
+  mode-set: "<green>모드: {mode}"
+  info-set: "<green>표지판 위치: {x} {y} {z}"
+  info-cleared: "<gray>표지판 위치를 제거했습니다."
+  terms-set: "<green>임대 기간 {period}, 최대 {renewal}까지 선불."
+  undone: "<gray>되돌렸습니다."
+  nothing-to-undo: "<gray>되돌릴 것이 없습니다."
+  need-corners: "<red>먼저 두 모서리를 설정하세요 (같은 월드)."
+  too-large: "<red>구역이 지면 {max}블록보다 큽니다."
+  bad-price: "<red>0 이상의 숫자를 입력하세요. 예: 250 또는 99.5."
+  bad-terms: "<red>7d나 12h 같은 기간을 사용하세요. 선불은 최소 한 기간이어야 합니다."
+  overlaps: "<red>{name}의 영역이 다른 구역과 겹칩니다."
+  changed: "<red>그동안 초안이 변경되었습니다. 확인하고 다시 생성하세요."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· 표지판:</gray> {sign}"
+  status-terms: " / {period} (최대 {renewal}까지 선불)"
+  status-auto-name: "자동 이름"
+  status-no-area: "영역 없음"
+  sign-set: "예"
+  sign-none: "아니요"
+  created: "<green>구역 {name}을(를) 생성했습니다. 다음 구역을 지정하거나 바를 종료하세요."
+  undo-plot: "<gray>구역 {name}을(를) 다시 제거했습니다."
+  undo-plot-kept: "<red>{name}에는 소유자, 경매 또는 재건축이 있어 그대로 남습니다."
+  sign-blocked: "<yellow>표지판 위치가 비어 있지 않습니다. 거기에 [estate]와 {name}을(를) 적은 표지판을 설치하세요."
+  price-title: "구역 가격"
+  price-label: "가격 (0 = 무료)"
+  terms-title: "임대 조건"
+  period-label: "임대 기간, 예: 7d"
+  renewal-label: "최대 선불 기간, 예: 30d"
+  settings-title: "구역 설정"
+  name-label: "이름 (비우면 자동)"
+  rent-label: "임대 (끄면 일회 구매)"
+  full-height-label: "기반암부터 하늘까지"
+  save: "저장"
+  cancel: "취소"
+  saved: "<green>저장했습니다."
+  confirm-title: "구역을 생성할까요?"
+  confirm-text: "월드 “{world}”에 구역 “{name}”({size})을(를) {mode}, {price}에 생성할까요?"
+  menu-title: "설정: {name}"
+  menu-where: "영역"
+  menu-owner: "소유자"
+  menu-owner-none: "없음"
+  menu-mode: "모드"
+  menu-terms: "임대 조건"
+  menu-until: "결제 기한"
+  menu-signs: "표지판"
+  menu-section-terms: "가격과 조건"
+  menu-section-owner: "소유자"
+  menu-section-flags: "설정과 도구"
+  btn-price: "가격 변경"
+  btn-mode: "임대/구매 전환"
+  btn-terms: "임대 조건"
+  btn-owner: "소유자 지정"
+  btn-free: "구역 비우기"
+  btn-members: "멤버"
+  btn-renew: "자동 갱신"
+  btn-greeting: "인사말 삭제"
+  btn-resale: "재판매 취소"
+  btn-delete: "구역 삭제"
+  toggle-on: "<green>켜짐"
+  toggle-off: "<red>꺼짐"
+  owner-title: "소유자 지정"
+  owner-label: "플레이어 이름"
+  owner-set: "<green>{player}이(가) 이제 {name}을(를) 소유합니다."
+  owner-unknown: "<red>{player}이라는 플레이어는 여기서 플레이한 적이 없습니다."
+  owned-locked: "<red>모드나 임대 조건을 바꾸려면 먼저 구역을 비우세요."
+  state-free: "빈 구역"
+  state-for-sale: "판매"
+  state-rented: "임대 중"
+  state-sold: "판매됨"
+  state-owned: "내 구역"
+  hub-title: "Estates"
+  hub-sub: "{radius}블록 이내 구역"
+  hub-none: "{radius}블록 이내에 구역이 없습니다."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "내 구역"
+  hub-teleport: "순간이동"
+  hub-offer: "판매 보기"
+  hub-click-teleport: "<gray>좌클릭: 순간이동"
+  hub-click-offer: "<gray>우클릭: 판매 보기"
+  hub-cooldown: "<red>다음 순간이동까지 {left} 기다리세요."
+  admin-title: "Estates 관리"
+  admin-sub: "구역 {count}개"
+  admin-none: "구역이 없습니다. 설정 바로 시작하세요."
+  admin-settings: "설정"
+  admin-createbar: "설정 바"
+  admin-auto: "격자"
+  admin-detect: "구역 감지"
+  admin-click: "<gray>좌클릭: 설정, 우클릭: 순간이동"
+  auto-help: "<gray>설정 바 모서리(또는 /estates pos1, pos2)로 영역을 선택한 뒤 /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]를 실행하세요."
+  auto-need-area: "<red>먼저 영역을 선택하세요: 설정 바 모서리 또는 /estates pos1, pos2."
+  auto-too-large: "<red>영역이 {area}열입니다. 최대 {max}열까지 허용됩니다."
+  auto-bad: "<red>구역 크기는 1~256, 도로 폭은 0~32입니다."
+  auto-bad-block: "<red>{block}은(는) 설치할 수 있는 블록이 아닙니다."
+  auto-nothing: "<red>영역에 완전한 빈 구역이 들어가지 않습니다."
+  auto-preview: "<green>미리보기: {size}×{size} 구역 {count}개, 도로 {roads}열. /estates auto apply로 건설, /estates auto cancel로 폐기."
+  auto-skipped: "<yellow>격자 칸 {count}개가 기존 구역과 겹쳐 제외되었습니다."
+  auto-running: "<gray>격자 건설 중 (도로 {total}열) …"
+  auto-done: "<green>격자 완성: 구역 {count}개 생성, 블록 {blocks}개 변경. /estates auto undo로 되돌릴 수 있습니다."
+  auto-undone: "<green>격자를 되돌렸습니다: 블록 {blocks}개 복원, 구역 {count}개 삭제, {kept}개 유지 (소유자, 경매 또는 재건축)."
+  auto-none: "<red>적용하거나 되돌릴 것이 없습니다."
+  auto-cancelled: "<gray>미리보기를 폐기했습니다."
+  auto-busy: "<red>격자 또는 감지가 실행 중입니다. 끝날 때까지 기다리세요."
+  detect-title: "구역 제안"
+  detect-sub: "제안 {count}개"
+  detect-scanning: "<gray>영역 읽는 중 … ({width}×{length})"
+  detect-found: "<green>구역 제안 {count}개, 그중 {buildings}개는 건물 주변입니다."
+  detect-none: "<yellow>여기서는 적절한 구역을 찾지 못했습니다."
+  detect-empty: "<gray>/estates pos1, pos2로 더 큰 영역을 지정하거나 트인 땅으로 가서 /estates detect를 다시 실행하세요."
+  detect-unloaded: "<yellow>로드되지 않은 청크의 {count}열은 제외되었습니다."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} {x} {z} · 점수 {score}"
+  detect-kind-building: "건물"
+  detect-kind-empty: "빈 땅"
+  detect-accept: "수락"
+  detect-skip: "건너뛰기"
+  detect-all: "모두 수락"
+  detect-all-confirm: "제안된 구역 {count}개를 모두 생성할까요?"
+  detect-click: "<gray>좌클릭: 수락, 우클릭: 건너뛰기"
+  detect-accepted: "<green>제안 #{number}으로 구역 {name}을(를) 생성했습니다."
+  detect-skipped: "<gray>제안 #{number}을(를) 건너뛰었습니다."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>판매: {price}"
+  hologram-free: "<green>이용 가능"
+  hologram-rent: "임대: {price} / {period}"
+  hologram-buy: "판매: {price}"

@@ -1,0 +1,12 @@
+title: 'Estates'
+pages:
+  - title: 'Sewa atau beli petak'
+    text: |
+      Petak ditawarkan lewat papan. Klik kanan papan untuk menyewa atau membeli petak; /estates market menampilkan semua yang ditawarkan.
+  - title: 'Petakmu'
+    text: |
+      /estates membuka petakmu: tambahkan anggota yang boleh membangun, perpanjang sewa otomatis, dan atur pesan sambutan.
+  - title: 'Jual dan batas'
+    text: |
+      Tawarkan petakmu ke orang lain dengan harga tertentu, dan tampilkan batas petak selama sepuluh detik saat kamu membutuhkannya.
+      Ketik /estates help untuk melihat semua perintah.

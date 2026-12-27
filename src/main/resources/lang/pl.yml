@@ -1,0 +1,1054 @@
+resigned: "<green>Opuściłeś członków {name}. Twój dostęp do budowania został usunięty.</green>"
+resign-not-member: "<red>Nie jesteś członkiem {name}.</red>"
+resign-owner: "<red>Ta działka należy do ciebie. Użyj /estates leave lub /estates sell, aby ją oddać.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [okres np. 7d] [maks. z wyprzedzeniem np. 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [działka]"
+denied: "<red>Nie masz uprawnień do tego."
+failed: "<red>Akcja nie powiodła się. Sprawdź log serwera."
+player-only: "<red>Uruchom to w grze."
+reloaded: "<green>Vystorm Estates przeładowany (działek: {count})."
+protected: "<red>Ta działka należy do kogoś innego."
+no-economy: "<red>Nie zainstalowano pluginu ekonomii, więc nie można zapłacić za tę działkę."
+too-poor: "<red>Potrzebujesz {price}."
+limit: "<red>Masz już maksymalną liczbę działek: {max}."
+max-ahead: "<red>Nie możesz wynająć tej działki dalej do przodu."
+rented: "<green>Wynająłeś <yellow>{name}</yellow> za {price} do {until}. Kliknij tabliczkę ponownie, aby przedłużyć."
+bought: "<green>Kupiłeś <yellow>{name}</yellow> za {price}."
+extended: "<green>{name} przedłużona za {price}, teraz do {until}."
+expired: "<red>Twój wynajem {name} dobiegł końca; działka jest znów wolna."
+expires-soon: "<gold>Twój wynajem {name} kończy się {until}. Kliknij tabliczkę lub użyj /estates extend, aby go zachować."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – cena <white>{price}</white> za {period}, właściciel <yellow>{owner}</yellow>, do <white>{until}</white>, członkowie: <white>{members}"
+mode-rent: "do wynajęcia"
+mode-buy: "na sprzedaż"
+free: "wolna"
+list-header: "<gold>Działki ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>Nie ma działki o nazwie {name}."
+not-in-plot: "<red>Nie stoisz na działce; dodaj jej nazwę."
+not-owner: "<red>To nie jest twoja działka."
+not-rent: "<red>Kupionych działek nie trzeba przedłużać."
+unknown-player: "<red>Nieznany gracz: {player} <gray>Sprawdź pisownię – gracz musiał wcześniej wejść na ten serwer."
+member-added: "<green>{player} może teraz budować na {name}."
+member-removed: "<gray>{player} nie może już budować na {name}."
+member-none: "<gray>{player} nie ma dostępu do {name}."
+member-owner: "<gray>{player} jest już właścicielem {name}."
+left: "<gray>Oddałeś {name} i dostałeś {refund} z powrotem."
+corner-set: "<green>Róg {corner} ustawiony na {x} {y} {z}."
+select-first: "<red>Najpierw ustaw oba rogi: /estates pos1 i /estates pos2 (ten sam świat)."
+bad-name: "<red>Nazwy mogą zawierać a-z, 0-9, _ i - (maks. 32)."
+exists: "<red>Działka o nazwie {name} już istnieje."
+overlap: "<red>Ten obszar nachodzi na działkę {name}."
+created: "<green>Działka <yellow>{name}</yellow> ({size}) utworzona. Postaw teraz tabliczkę z [estate] i {name}."
+deleted: "<green>Działka {name} usunięta."
+price-set: "<green>Cena {name} wynosi teraz {price}."
+reset: "<green>{name} jest znów wolna."
+sign-linked: "<green>Tabliczka sprzedaje teraz {name}."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Do wynajęcia"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Na sprzedaż"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>do {until}"
+sign-sold-1: "<dark_red>Sprzedana"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} została automatycznie przedłużona za {price}, teraz do {until}."
+auto-renew-on: "<green>{name} odnawia się automatycznie ({price} za okres, dopóki możesz płacić)."
+auto-renew-off: "<gray>{name} nie odnawia się już automatycznie."
+transferred: "<green>{name} należy teraz do {player}."
+received: "<green>{player} dał ci działkę <yellow>{name}</yellow>."
+limit-other: "<red>{player} ma już maksymalną liczbę działek."
+other-world: "<red>Ta działka jest w innym świecie."
+showing: "<green>Granica {name} jest pokazywana przez 10 sekund."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Gracze wchodzący na {name} widzą teraz: <white>{greeting}"
+greeting-cleared: "<gray>{name} nie ma już powitania."
+greeting-disabled: "<red>Powitania działek są wyłączone na tym serwerze."
+enter-rent: "<gold>{name}</gold> <green>do wynajęcia: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>na sprzedaż: {price}"
+snapshot-saved: "<green>Zapisano zrzut działki {name} ({blocks} bloków, {kinds} rodzajów). Zostanie przywrócona, gdy działka stanie się wolna."
+snapshot-too-big: "<red>Działka za duża na zrzut (maks. {max} bloków, zob. snapshots.max-blocks)."
+no-snapshot: "<red>{name} nie ma jeszcze zrzutu: /estates snapshot {name}"
+restoring: "<green>Przywracanie {name} …"
+market-teleport: "<green>Witaj na {name}. Kliknij tabliczkę, aby wynająć lub kupić."
+market-where: "<gray>{name} jest w {world} na {where}."
+menu-member-add: "<green>Dodaj jako członka {name}"
+menu-member-add-lore:
+  - "<gray>{player} będzie mógł wtedy budować na działce,"
+  - "<gray>na której stoisz."
+menu-member-remove: "<red>Usuń z {name}"
+menu-member-remove-lore:
+  - "<gray>{player} jest członkiem i może tu budować."
+  - "<gray>Kliknij, aby to cofnąć."
+usage-resell: "<gray>/estates resell PRICE [działka] oferuje twoją działkę innym graczom, /estates resell off [działka] wycofuje ofertę."
+menu-disabled: "<red>Menu działek jest wyłączone na tym serwerze."
+confirm-yes: "<green>Tak"
+vmenu-plots: "Moje działki"
+vmenu-plots-desc: "Twoje działki: przedłużanie, członkowie, granica, odsprzedaż"
+plots-title: "Moje działki ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Wynajęta do <white>{until}"
+  - "<gray>{price} za {period}, autoodnawianie: <white>{renew}"
+  - "<gray>Członkowie: <white>{members}</white> · odsprzedaż: <white>{resale}"
+  - "<gray>{size} bloków · {world} {where}"
+plots-lore-buy:
+  - "<gray>Kupiona, twoja na stałe"
+  - "<gray>Członkowie: <white>{members}</white> · odsprzedaż: <white>{resale}"
+  - "<gray>{size} bloków · {world} {where}"
+plots-lore-member:
+  - "<gray>Jesteś członkiem, właściciel: <white>{owner}"
+  - "<gray>{size} bloków · {world} {where}"
+plots-click:
+  - "<yellow>Kliknij, aby otworzyć"
+plots-none: "<gray>Nie masz jeszcze działek"
+plots-none-lore:
+  - "<gray>Wynajmij lub kup jedną przy tabliczce działki"
+  - "<gray>albo znajdź ją na rynku poniżej."
+plots-market: "<green>Działki w ofercie"
+plots-market-lore:
+  - "<gray>Wszystkie wolne działki i działki na odsprzedaż."
+plots-yes: "tak"
+plots-no: "nie"
+plots-back: "<gray>Wstecz"
+plot-title: "Działka {name}"
+plot-extend: "<green>Przedłuż"
+plot-extend-lore:
+  - "<gray>Zapłać {price} za kolejne {period}."
+  - "<gray>Teraz do <white>{until}"
+plot-renew-on: "<green>Autoodnawianie: włączone"
+plot-renew-off: "<gray>Autoodnawianie: wyłączone"
+plot-renew-lore:
+  - "<gray>Pobiera {price} z twojego salda"
+  - "<gray>gdy wynajem się skończy. Kliknij, aby przełączyć."
+plot-members: "<aqua>Członkowie ({members})"
+plot-members-lore:
+  - "<gray>Dodaj lub usuń graczy,"
+  - "<gray>którzy mogą tu budować."
+plot-show: "<yellow>Pokaż granicę"
+plot-show-lore:
+  - "<gray>Cząsteczki wzdłuż krawędzi, 10 sekund."
+plot-teleport: "<light_purple>Idź tam"
+plot-greeting: "<aqua>Powitanie"
+plot-greeting-lore:
+  - "<gray>Linia, którą gracze widzą po wejściu"
+greeting-prompt-title: "Powitanie działki"
+greeting-prompt: "Linia, którą gracze widzą po wejściu na twoją działkę. Zostaw puste, aby usunąć."
+tab-hub: "Hub"
+plot-teleport-lore:
+  - "<gray>Teleportuj do tabliczki działki."
+plot-teleported: "<green>Witaj z powrotem na {name}."
+plot-resale: "<gold>Sprzedaj graczowi"
+plot-resale-lore:
+  - "<gray>Podaj cenę; inni gracze mogą kupić"
+  - "<gray>działkę przy tabliczce lub na rynku."
+plot-resale-stop: "<gold>Przestań sprzedawać ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Kliknij, aby wycofać ofertę."
+plot-leave: "<red>Oddaj"
+plot-sell: "<red>Sprzedaj z powrotem"
+plot-leave-lore:
+  - "<gray>Działka znów stanie się wolna."
+  - "<gray>Dostajesz {refund} z powrotem."
+members-title: "Członkowie {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>Może budować na {name}."
+  - "<red>Kliknij, aby usunąć"
+member-add: "<green>Dodaj członka"
+member-add-lore:
+  - "<gray>Wpisz nazwę gracza."
+  - "<gray>Wskazówka: kucnij i kliknij prawym gracza na swojej działce."
+member-prompt-title: "Dodaj członka"
+member-prompt: "Nazwa gracza, który może budować na twojej działce:"
+leave-confirm-title: "Oddać {name}?"
+leave-confirm: "Działka {name} stanie się znów wolna, a ty dostaniesz {refund} z powrotem. Nie można tego cofnąć."
+sign-resale-1: "<dark_green>Odsprzedaż"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} sprzedaje {name} za <white>{price}</white>. Kliknij tabliczkę, aby kupić."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>sprzedaje za {price}"
+resale-confirm-title: "Kupić {name}?"
+resale-confirm-buy: "{owner} sprzedaje ci działkę {name} za {price}. Będzie twoja na stałe; członkowie i autoodnawianie zostaną zresetowane."
+resale-confirm-rent: "{owner} przekazuje ci wynajętą działkę {name} za {price}. Przejmujesz opłacony czas do {until}; członkowie i autoodnawianie zostaną zresetowane."
+resale-gone: "<red>{name} nie jest już oferowana za tę cenę."
+resale-bought: "<green>Kupiłeś <yellow>{name}</yellow> od {owner} za {price}."
+resale-sold: "<green>{player} kupił twoją działkę {name}; dostałeś {price}."
+resale-disabled: "<red>Gracze nie mogą sprzedawać sobie działek na tym serwerze."
+resale-not-offered: "<red>{name} nie jest wystawiona na sprzedaż."
+resale-withdrawn: "<gray>{name} nie jest już na sprzedaż."
+resale-no-rented: "<red>Tutaj innym graczom można sprzedawać tylko kupione działki."
+resale-too-expensive: "<red>Najwyższa dozwolona cena to {max}."
+resale-offered: "<green>{name} jest teraz oferowana za {price}; dostajesz {share}. Inni gracze kupią ją przy tabliczce lub w /estates market."
+resale-prompt-title: "Sprzedaj działkę"
+resale-prompt: "Cena, którą inni gracze zapłacą za twoją działkę:"
+vmenu-market: "Wynajmij/kup działki"
+vmenu-market-desc: "Wszystkie działki do wynajęcia, na sprzedaż i od graczy, z filtrami"
+market-title: "Działki w ofercie ({count}) – {page}/{pages}"
+market-detail-title: "Działka {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "do wynajęcia"
+market-type-buy: "na sprzedaż"
+market-type-resale: "oferta gracza"
+market-line-rent:
+  - "<green>Wynajem: <white>{price}</white> za {period}"
+market-line-ahead:
+  - "<gray>Płać do {ahead} z wyprzedzeniem, przedłużaj przy tabliczce"
+market-line-buy:
+  - "<green>Cena: <white>{price}</white>, twoja na stałe"
+market-line-resale-buy:
+  - "<gold>Oferuje {owner}: <white>{price}</white>, twoja na stałe"
+market-line-resale-rent:
+  - "<gold>Przekazuje {owner}: <white>{price}"
+market-line-resale-until:
+  - "<gray>Wynajem opłacony do {until}, potem {rent} za {period}"
+  - "<gray>(do {ahead} z wyprzedzeniem)"
+market-line-tax:
+  - "<gray>Sprzedający dostaje {share}, {tax} % idzie na serwer"
+market-line-size-full:
+  - "<gray>Rozmiar: <white>{width}×{length}</white> ({area} m²), od skały macierzystej do nieba"
+market-line-size:
+  - "<gray>Rozmiar: <white>{width}×{length}</white> ({area} m²), wysokość {height} (Y {low} do {high})"
+market-detail-rent:
+  - "<green>Czynsz płatny za {period}"
+market-detail-buy:
+  - "<green>Twoja na stałe"
+market-detail-resale-buy:
+  - "<gold>Oferuje {owner}, twoja na stałe"
+market-detail-resale-rent:
+  - "<gold>Przekazuje {owner}"
+market-detail-auction:
+  - "<gold>Aukcja, zostało {time}"
+market-detail-size-full:
+  - "<gray>Rozmiar: <white>{width}×{length}</white>, od skały macierzystej do nieba"
+market-detail-size:
+  - "<gray>Rozmiar: <white>{width}×{length}</white>, wysokość {height} (Y {low} do {high})"
+market-line-where:
+  - "<gray>Gdzie: <white>{world}</white> na {x} {z}"
+market-line-distance:
+  - "<gray>{distance} bloków {direction} od ciebie"
+market-line-other-world:
+  - "<gray>W innym świecie"
+market-line-members-free:
+  - "<gray>Członkowie: dodaj graczy, którzy mogą budować"
+market-line-members-resale:
+  - "<gray>Członkowie teraz: {members}, resetowani przy zakupie"
+market-line-snapshot:
+  - "<aqua>Odbudowywana do pierwotnego wyglądu, gdy stanie się wolna"
+market-line-no-economy:
+  - "<red>Niedostępne: nie zainstalowano pluginu ekonomii"
+market-line-own:
+  - "<gray>To twoja własna oferta"
+market-line-click:
+  - "<yellow>Kliknij, aby zobaczyć szczegóły"
+market-filter-lore:
+  - "<gray>LPM: dalej · PPM: wstecz"
+market-filter-kind: "<aqua>Typ: <white>{value}"
+market-filter-world: "<aqua>Świat: <white>{value}"
+market-filter-price: "<aqua>Cena: <white>{value}"
+market-filter-size: "<aqua>Rozmiar: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Małe do {small} m², duże od {large} m²"
+market-filter-sort: "<aqua>Sortowanie: <white>{value}"
+market-kind-all: "wszystkie oferty"
+market-kind-rent: "do wynajęcia"
+market-kind-buy: "na sprzedaż"
+market-kind-resale: "od graczy"
+market-world-all: "wszystkie światy"
+market-price-any: "dowolna"
+market-price-up: "do {max}"
+market-price-between: "{min} do {max}"
+market-price-above: "powyżej {min}"
+market-size-any: "dowolny"
+market-size-small: "mały"
+market-size-medium: "średni"
+market-size-large: "duży"
+market-sort-price: "najtańsze najpierw"
+market-sort-size: "największe najpierw"
+market-sort-distance: "najbliższe najpierw"
+market-sort-newest: "najnowsze najpierw"
+market-sort-period: "najkrótszy okres najmu najpierw"
+market-prev: "<gray>Poprzednia strona ({page}/{pages})"
+market-next: "<gray>Następna strona ({page}/{pages})"
+market-reset: "<red>Resetuj filtry"
+market-my-plots: "<green>Moje działki"
+market-empty: "<gray>Brak pasujących działek"
+market-empty-lore:
+  - "<gray>Zmień filtry poniżej."
+market-rent: "<green>Wynajmij za {price}"
+market-rent-lore:
+  - "<gray>Najpierw {period} teraz; przedłużaj przy tabliczce"
+  - "<gray>lub w /estates menu, do {ahead} z wyprzedzeniem."
+  - "<yellow>Kliknij, aby potwierdzić"
+market-buy: "<green>Kup za {price}"
+market-buy-lore:
+  - "<gray>Działka będzie wtedy twoja na stałe."
+  - "<yellow>Kliknij, aby potwierdzić"
+market-buy-resale: "<gold>Kup od {owner} za {price}"
+market-buy-resale-lore:
+  - "<gray>Pieniądze trafią do {owner}."
+  - "<yellow>Kliknij, aby potwierdzić"
+market-own: "<gray>Twoja własna oferta"
+market-own-lore:
+  - "<gray>Zmień ją lub wycofaj w /estates menu."
+market-unavailable: "<red>Niedostępne"
+market-unavailable-lore:
+  - "<gray>Nie zainstalowano pluginu ekonomii,"
+  - "<gray>więc można brać tylko wolne działki."
+market-no-permission: "<red>Nie możesz wynajmować ani kupować działek"
+market-confirm-rent-title: "Wynająć {name}?"
+market-confirm-rent: "Wynajmujesz {name} ({size}, {world}) za {price} na {period}. Pierwszy okres płacisz teraz i trwa do {until}; możesz płacić do {ahead} z wyprzedzeniem."
+market-confirm-buy-title: "Kupić {name}?"
+market-confirm-buy: "Kupujesz {name} ({size}, {world}) za {price}. Będzie twoja na stałe."
+market-gone: "<red>{name} nie jest już oferowana w ten sposób."
+market-enter-chat: "<gray>{name} jest w ofercie za {price}."
+market-enter-button: "<green>[Pokaż ofertę]"
+market-enter-hover: "<gray>Otwórz {name} na rynku działek"
+direction-n: "północ"
+direction-ne: "północny wschód"
+direction-e: "wschód"
+direction-se: "południowy wschód"
+direction-s: "południe"
+direction-sw: "południowy zachód"
+direction-w: "zachód"
+direction-nw: "północny zachód"
+
+# /estates przez Vystorm Core: opis, pomoc i uzupełnianie tabem dla każdego gracza. "aliases" w commands.estates to
+# dodatkowe komendy główne (dla całego serwera, admin wybiera języki: konfiguracja Core commands.localized-aliases); "name" i
+# "aliases" podkomendy są akceptowane w każdym języku, angielski zawsze działa.
+commands:
+  estates:
+    description: "Działki: wynajem, kupno, sprzedaż i zarządzanie"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Mapa i lista działek wokół ciebie"
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleportuj do działki"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Pasek do tworzenia działek (uruchom ponownie, aby wyjść)"
+        args:
+          action: "wyjdź"
+      admin:
+        name: admin
+        aliases: []
+        description: "Wszystkie działki i ich ustawienia"
+      auto:
+        name: auto
+        aliases: []
+        description: "Działki w siatce z drogami: podgląd, zastosuj, cofnij"
+        args:
+          size: "SIZE|zastosuj|cofnij|anuluj"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "Zaproponuj działki na podstawie świata wokół ciebie"
+        args:
+          action: "lista|akceptuj|pomiń|wszystkie|anuluj"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "Otwórz menu działek z twoimi działkami"
+      info:
+        name: info
+        aliases: []
+        description: "Szczegóły działki, na której stoisz, lub wskazanej działki"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "Wszystkie działki, tylko wolne lub tylko twoje"
+        args:
+          filter: "wszystkie|wolne|moje"
+      market:
+        name: market
+        aliases: []
+        description: "Rynek działek lub strona jednej działki w ofercie"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Przełącz powiadomienia: /estates notices offers, greetings lub auctions."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Alerty działek: obserwuj działki lub ustaw limit ceny"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Obserwuj lub przestań obserwować działkę (bez nazwy: tę, na której stoisz)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Powiadom mnie o każdej działce do tej ceny (off = brak)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Aukcje działek: lista, licytacja, start i anulowanie"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Licytuj działkę na aukcji"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Admin: wystaw wolną działkę na aukcję"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Admin: anuluj aukcję i zwróć ofertę"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "Pokaż granicę działki przez dziesięć sekund"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "Pozwól graczowi budować na twojej działce"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "Odbierz członkowi prawa do budowania"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Przekaż swoją działkę innemu graczowi"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "Zapłać czynsz za jeszcze jeden okres"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Włącz lub wyłącz automatyczne odnawianie najmu"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "Zaoferuj swoją działkę innym graczom za cenę; off wycofuje ofertę"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Linia powitalna dla graczy wchodzących na działkę, na której stoisz; off usuwa ją"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Zrezygnuj z wynajętej działki (zwrot za niewykorzystany czas)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "Odsprzedaj kupioną działkę serwerowi"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "Opuść działkę, której jesteś członkiem"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "Nadaj tymczasowy dostęp do budowy i pojemników; off cofa go"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "Lista aktywnych gości i terminów ich dostępu"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Pierwszy róg nowej działki: blok, na który patrzysz"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Drugi róg nowej działki: blok, na który patrzysz"
+      create:
+        name: create
+        aliases: []
+        description: "Utwórz działkę z dwóch rogów"
+        args:
+          name: NAME
+          mode: "wynajem|kup"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "Usuń działkę i wyczyść jej tabliczki"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Zmień cenę działki"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "Zwolnij działkę: właściciel i członkowie zostaną usunięci"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Zapisz bloki działki do późniejszego przywrócenia"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "Przywróć zapisane bloki działki"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "Przeładuj konfigurację, działki i pliki językowe"
+      role:
+        name: "role"
+        aliases: []
+        description: "Wpisz PLAYER visitor/container/build on/off. Uprawnienia są niezależne. Obecni członkowie zachowują pełny dostęp."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Role dostępu do działki"
+    values:
+      exit: wyjdź
+      apply: zastosuj
+      undo: cofnij
+      cancel: anuluj
+      list: lista
+      accept: akceptuj
+      skip: pomiń
+      all: wszystkie
+      free: wolne
+      mine: moje
+      rent: wynajem
+      buy: kup
+      full: pełny
+
+guest-added: "<green>{player} może budować i używać pojemników na {name} do {until}."
+guest-removed: "<green>Dostęp gościa dla {player} na {name} usunięty. Stałe członkostwo bez zmian."
+guest-duration: "<red>Podaj dodatni czas, np. 1h lub 1d, najwyżej {max}."
+guest-refused: "<red>Właściciele i stali członkowie nie mogą być gośćmi. Dozwolonych jest najwyżej {max} aktywnych gości."
+guests-header: "<gold>{name}: aktywni goście: {count}"
+guests-entry: "<gray>{player}: dostęp do {until}"
+
+info-bounds: "<gray>Świat: {world} · Granice (XYZ): {min} do {max}"
+
+roles-title: "Role dostępu do działki"
+roles-prompt: "Wpisz PLAYER visitor/container/build on/off. Uprawnienia są niezależne. Obecni członkowie zachowują pełny dostęp."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "Użyj osoby niebędącej członkiem bez tymczasowego dostępu do budowy; maksymalnie 50 posiadaczy ról."
+roles-storage: "Nie udało się zapisać ról; poprzednie uprawnienia pozostają."
+roles-saved: "Zapisano role dla {player} na {name}."
+roles-header: "Niezależne role na {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Odwiedzający: drzwi, przyciski, płyty naciskowe"
+roles-container: "Dostęp do pojemników"
+roles-build: "Dostęp do budowy"
+auction:
+  disabled: "<gray>Aukcje działek są wyłączone na tym serwerze."
+  none: "<gray>Żadna działka nie jest teraz na aukcji."
+  row: "<gold>{name}</gold> <gray>· najwyższa oferta {bid} od {bidder} · następna od {next} · ofert: {bids} · kończy się za {time}"
+  row-empty: "<gold>{name}</gold> <gray>· brak ofert, od {next} · kończy się za {time}"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name} ma właściciela i nie można jej wystawić na aukcję."
+  already: "<red>{name} jest już na aukcji."
+  started: "<green>Aukcja {name} rozpoczęta: {hours} godz., minimum {minimum}."
+  announce: "<gold>🏠 Aukcja: działka {name} w {world}, od {minimum}, {hours} godz. <yellow>/estates auction"
+  unknown: "<red>{name} nie jest na aukcji."
+  own: "<red>Masz już najwyższą ofertę."
+  low: "<red>Zaoferuj co najmniej {next}."
+  closed: "<red>Ta aukcja się zakończyła."
+  bid: "<green>🏠 Zaoferowałeś {bid} za {name}. Kończy się za {time}."
+  outbid: "<gold>🏠 Przebito twoją ofertę na {name} ({bid}); twoje {refund} wróciło."
+  outbid-inbox: "Przebito twoją ofertę na działkę {name} ({bid}); twoje {refund} zostało zwrócone."
+  won: "<gold>🏠 Wygrałeś aukcję: działka {name} jest twoja za {bid}!"
+  won-inbox: "Wygrałeś aukcję na działkę {name} ({bid}). Jest już twoja."
+  cancelled: "<gray>🏠 Aukcja {name} została anulowana; twoje {refund} wróciło."
+  cancelled-inbox: "Aukcja działki {name} została anulowana; twoje {refund} zostało zwrócone."
+  cancel-done: "<green>Aukcja {name} anulowana."
+  running: "<red>{name} jest na aukcji – licytuj przez /estates auction bid {name} AMOUNT."
+  storage: "<red>Nie udało się zapisać aukcji; nic nie zmieniono."
+alert:
+  free: "<gold>🏠 Działka {name} w {world} jest wolna – {price}. <yellow>[Pokaż na rynku]"
+  resale: "<gold>🏠 Działka {name} w {world} jest na sprzedaż – {price}. <yellow>[Pokaż na rynku]"
+  free-inbox: "Działka {name} w {world} zwolniła się ({price}). Zobacz /estates market."
+  resale-inbox: "Działka {name} w {world} trafiła na sprzedaż ({price}). Zobacz /estates market."
+  none: "<gray>Nie masz alertów działek. /estates alerts watch [działka] lub /estates alerts price AMOUNT"
+  watching: "<gray>Obserwujesz: <white>{plots}"
+  price-set: "<green>Alert cenowy: każda działka do {price}."
+  price-off: "<gray>Alert cenowy usunięty."
+  watch-on: "<green>Dostaniesz powiadomienie, gdy {name} będzie dostępna."
+  watch-off: "<gray>Nie obserwujesz już {name}."
+  watch-full: "<red>Możesz obserwować najwyżej {max} działek."
+  usage: "<gray>/estates alerts [watch [działka] | price AMOUNT|off]"
+  disabled: "<gray>Alerty działek są wyłączone na tym serwerze."
+panel:
+  price: "Cena"
+  members: "Członkowie"
+  world: "Świat"
+  size: "Rozmiar"
+  sort: "Sortowanie"
+  area: "Bloki"
+  no-members: "Brak członków"
+  remove-member: "Usuń członka"
+  remove-confirm: "Usunąć {player} z {name}?"
+  extend-confirm: "Zapłacić {price} za kolejne {period}?"
+  buy-confirm: "Kontynuować z {name} za {price}?"
+feature-off: "<red>Ta funkcja jest wyłączona na tym serwerze."
+switches:
+  hoppers: "Lejki poza działką nie opróżnią jej skrzyń"
+  mob-grief: "Enderman, wither i ravager nie ruszają bloków działek"
+  setup-bar: "Pasek admina: rogi, cena, tabliczka, wynajem lub kupno, cofnij (/estates createbar)"
+  hub: "Samo /estates otwiera mapę i listę działek wokół ciebie z teleportem"
+  admin-menu: "Menu admina ze wszystkimi działkami i ich ustawieniami (/estates admin)"
+  auto-grid: "Działki w siatce z drogami na obszarze (/estates auto)"
+  detection: "Propozycje działek odczytane ze świata (/estates detect)"
+  edges: "Kolorowe cząsteczki wzdłuż granic działek w pobliżu graczy"
+  holograms: "Właściciel lub Dostępna jako unoszący się tekst na rogu działki"
+  plots: "Cały plugin: działki, tabliczki, ochrona, menu i czasy najmu"
+  signs: "Tabliczki wynajmu i sprzedaży reagują na kliknięcia"
+  protection: "Działki chronią bloki, pojemniki, drzwi i byty"
+  unowned: "Działki bez właściciela mogą zmieniać tylko admini"
+  explosions: "Eksplozje oszczędzają działki"
+  fluids: "Woda, lawa i tłoki zatrzymują się na granicach działek"
+  members: "Stali członkowie z pełnym dostępem"
+  guests: "Tymczasowi goście z dostępem do budowy i pojemników"
+  roles: "Role dostępu dla odwiedzających, pojemników i budowy"
+  leave: "Zrezygnuj z działki przez /estates leave lub sell i dostań zwrot"
+  auto-renew: "Czynsz jest płacony automatycznie z salda właściciela"
+  rent-warnings: "Właściciele są ostrzegani przed końcem wynajmu"
+  limit: "Gracze mają najwyżej skonfigurowaną liczbę działek"
+  transfer: "Właściciele przekazują działkę innemu graczowi"
+  border: "Pokaż granicę działki cząsteczkami"
+  info: "Informacje o działkach i listy"
+  enter-messages: "Pasek akcji z właścicielem lub ceną po wejściu na działkę"
+  greetings: "Właściciele ustawiają linię powitalną dla swojej działki"
+  plot-menu: "Menu działek z przyciskami do wszystkiego"
+  resale: "Właściciele sprzedają swoje działki innym graczom"
+  resale-rented: "Wynajęte działki też można odsprzedać"
+  market: "Rynek działek z filtrami i sortowaniem"
+  market-distance: "Odległość i kierunek na rynku"
+  enter-button: "Przycisk na czacie do oferty po wejściu na działkę w ofercie"
+  teleport: "Przyciski teleportu na rynku i w menu działki"
+  auctions: "Aukcje działek z zablokowanymi ofertami"
+  auction-announce: "Informuj graczy online o rozpoczęciu aukcji"
+  alerts: "Alerty działek dla obserwowanych działek i limitów cen"
+  snapshots: "Zrzuty działek i /estates restore"
+  restore-when-freed: "Działka ze zrzutem jest odbudowywana, gdy się zwolni"
+  inactive: "Działki nieaktywnych właścicieli stają się wolne"
+  regions: "Działki we wspólnym rejestrze regionów Core"
+  rankings: "Rankingi estates:plots i estates:area dla tablic i placeholderów (wymaga Vystorm Core 0.67.0)"
+  tutorial: "Samouczek"
+placeholder:
+  plots_owned: "Działki należące do gracza"
+  plots_limit: "Działki, które gracz może posiadać"
+  plot: "Działka, na której stoi gracz, puste poza nią"
+  plot_owner: "Właściciel tej działki, - gdy wolna"
+  plot_mode: "wynajem lub kupno"
+  plot_price: "Cena tej działki"
+  plot_until: "Koniec wynajmu tej działki, - gdy brak"
+  plot_remaining: "Pozostały czas wynajmu tej działki"
+  plot_members: "Członkowie tej działki"
+  plot_is_owner: "true lub false: gracz jest właścicielem tej działki"
+  plots_total: "Wszystkie działki"
+  plots_free: "Działki bez właściciela"
+switch-names:
+  hoppers: "Ochrona lejków"
+  mob-grief: "Ochrona przed niszczeniem przez moby"
+  setup-bar: "Pasek ustawień"
+  hub: "Hub działek"
+  admin-menu: "Menu admina"
+  auto-grid: "Automatyczna siatka"
+  detection: "Wykrywanie działek"
+  edges: "Cząsteczki granic"
+  holograms: "Hologramy działek"
+  plots: "Działki"
+  signs: "Tabliczki wynajmu i sprzedaży"
+  protection: "Ochrona działek"
+  unowned: "Zablokowane działki bez właściciela"
+  explosions: "Ochrona przed wybuchami"
+  fluids: "Granice dla płynów i tłoków"
+  members: "Członkowie"
+  guests: "Tymczasowi goście"
+  roles: "Role dostępu"
+  leave: "Rezygnacja ze zwrotem"
+  auto-renew: "Autoodnawianie"
+  rent-warnings: "Ostrzeżenia o czynszu"
+  limit: "Limit działek"
+  transfer: "Przekazanie"
+  border: "Wyświetlanie granic"
+  info: "Info i listy"
+  enter-messages: "Komunikaty wejścia"
+  greetings: "Powitania"
+  plot-menu: "Menu działek"
+  resale: "Odsprzedaż"
+  resale-rented: "Odsprzedaż wynajętych działek"
+  market: "Rynek działek"
+  market-distance: "Odległość na rynku"
+  enter-button: "Linia czatu z przyciskiem oferty po wejściu na działkę"
+  teleport: "Teleport do działki"
+  auctions: "Aukcje"
+  auction-announce: "Ogłoszenie aukcji"
+  alerts: "Alerty działek"
+  snapshots: "Zrzuty działek"
+  restore-when-freed: "Odbudowa po zwolnieniu"
+  inactive: "Nieaktywni właściciele"
+  regions: "Rejestr regionów Core"
+  rankings: "Rankingi"
+  tutorial: "Samouczek"
+feature-needs: "<red>To wymaga „{name}” ({switch}), co jest wyłączone na tym serwerze."
+config-broken: "<red>{file} nie został przeładowany: błąd YAML w {problem}. Plik pozostał bez zmian; używane są ostatnie działające ustawienia."
+rankings:
+  plots:
+    label: "Posiadane działki"
+    description: "Działki należące do gracza, kupione lub wynajęte"
+  area:
+    label: "Powierzchnia działek"
+    description: "Powierzchnia gruntu wszystkich działek gracza, w blokach"
+guests-title-menu: "Goście"
+guests-title-plot: "Goście {name}"
+plot-guests: "<aqua>Goście ({count})"
+plot-guests-lore: "<gray>Pozwól graczom budować tu przez 1 godzinę lub 1 dzień"
+guests-add-section: "Nowy gość"
+guest-duration-label: "Dostęp na"
+guest-duration-1h: "1 godzina"
+guest-duration-1d: "1 dzień"
+guest-add: "<green>Dodaj gościa"
+guest-add-hint: "Budowanie, używanie drzwi i otwieranie prywatnych pojemników przez {duration}."
+guest-add-lore: "<gray>Budowanie, używanie drzwi i otwieranie prywatnych pojemników przez {duration}."
+guests-list: "Aktywni goście ({count})"
+guests-none: "Brak aktywnych gości"
+guest-left: "zostało {left}"
+guest-remove-title: "Usuń gościa"
+guest-remove-confirm: "Usunąć dostęp gościa {player} na {name}?"
+guest-chest-lore:
+  - "<gray>zostało {left}"
+  - "<red>Kliknij, aby usunąć"
+guest-duration-chest: "<yellow>Dostęp na: {duration}"
+guest-duration-chest-lore: "<gray>Zmień czas dostępu"
+guest-prompt-title: "Dodaj gościa"
+guest-prompt: "Nazwa gracza, który może tu budować przez jakiś czas:"
+guest-pick-title: "Dodaj gościa"
+guest-pick-subtitle-1h: "Może budować na twojej działce przez 1 godzinę"
+guest-pick-subtitle-1d: "Może budować na twojej działce przez 1 dzień"
+
+area-flag:
+  plot-create: "Tworzenie działek"
+  plot-create-desc: "Odmowa tej flagi uniemożliwia adminom tworzenie działek, gdy stoją tutaj."
+  plot-enter-messages: "Komunikaty wejścia na działkę"
+  plot-enter-messages-desc: "Odmowa tej flagi ukrywa tu powiadomienia o wejściu na działkę i przycisk oferty rynkowej."
+
+qol-release: "Zwolnić {name} za zwrot {refund}? Przywrócenie bloków: {restore}."
+qol-resign: "Opuść członkostwo"
+qol-resign-confirm: "Opuścić {name} i stracić dostęp do budowania jako członek?"
+qol-transfer: "Przekaż własność"
+qol-transfer-confirm: "Przekazać {name} graczowi {player}? Wyczyści to członków, gości, role, autoodnawianie, ofertę odsprzedaży i powitanie."
+qol-self: "Wybierz innego właściciela."
+qol-player: "Wybierz gracza"
+qol-hub: "Wróć do /vmenu"
+qol-rights: "{player} na {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Licytuj"
+qol-bid-confirm: "Zablokować {price} na twoją ofertę na {name}?"
+qol-auction: "Cena aukcji {bid} · zostało {time}"
+qol-admin: "Sprawdź operację na działce"
+qol-admin-preview: "{action} — {name}, świat {world}, właściciel {owner}."
+qol-console: "Potwierdź przez /estates {operation} {name} {name}"
+qol-create: "Utwórz działkę"
+qol-create-preview: "Utworzyć {name} w {world} z {bounds}? {mode}, cena {price}."
+qol-preview: "Podgląd"
+qol-alerts: "Alerty działek"
+qol-search: "Szukaj nazw działek"
+qol-ceiling: "Limit ceny: {price}"
+qol-clear: "Wyczyść limit ceny"
+qol-transfer-usage: "/estates transfer PLAYER [działka]"
+qol-filters: "Filtry rynku"
+
+storage-paused: "Zapis działek jest wstrzymany. Napraw {file} jako estates.yml i przeładuj."
+auction-repair: "Aukcja {name} zawieszona. Napraw auctions.yml i przeładuj."
+auction-awaiting: "Zamknięta, oczekuje na wynik"
+charge-failed: "Płatność {price} za {name} nie powiodła się. Sprawdź saldo przed ponowną próbą."
+seller-receipt: "{player} kupił {name} za {price}. Podatek {tax}, wypłata {share}."
+seller-receipt-inbox: "{player} kupił {name} za {price}. Podatek {tax}, wypłata {share}."
+auction-rented: "Twoja oferta {bid} wynajęła {name} do {until}. Dalszy czynsz to {price} za {period}."
+auction-rented-inbox: "Twoja oferta {bid} wynajęła {name} do {until}. Dalszy czynsz to {price} za {period}."
+scheduled-renewal: "{name} odnawia się {until}. Zaplanowane obciążenie {price}."
+scheduled-renewal-inbox: "{name} odnawia się {until}. Zaplanowane obciążenie {price}."
+renew-outage: "Usługa płatności niedostępna dla {name} ({price}). Spróbujemy ponownie. Działka jest zatrzymana co najmniej do {until}."
+renew-outage-inbox: "Usługa płatności niedostępna dla {name} ({price}). Spróbujemy ponownie. Działka jest zatrzymana co najmniej do {until}."
+renew-funds: "Dodaj {price}, aby odnowić {name} przed końcem rezerwacji {until}."
+renew-funds-inbox: "Dodaj {price}, aby odnowić {name} przed końcem rezerwacji {until}."
+renew-price: "Czynsz za {name} wzrósł do {price}. Użyj /estates extend przed {until}, aby zaakceptować."
+renew-price-inbox: "Czynsz za {name} wzrósł do {price}. Użyj /estates extend przed {until}, aby zaakceptować."
+inactive-policy: "{name} może zostać odzyskana po {period} nieaktywności."
+inactive-warning: "Zaloguj się przed {until}, aby zachować {name}."
+inactive-warning-inbox: "Zaloguj się przed {until}, aby zachować {name}."
+inactive-receipt: "{name} została odzyskana z powodu nieaktywności {until}."
+inactive-receipt-inbox: "{name} została odzyskana z powodu nieaktywności {until}."
+prepay-limit: "Opłacone do {until}. Kolejny okres możesz kupić {next}."
+purchase-info: "{name} ({size}) · Cena zakupu {price} · Właściciel {owner} · Członkowie {members}"
+sign-rent: "Zapłacić {price}, aby wynająć {name} do {until}?"
+restore-finished: "Przywracanie {name} zakończone. Pominięte stany {skipped}."
+snapshot-queued: "Zrzut dla {name} w kolejce."
+baseline-needed: "Wybierz wysokości zrzutu od {min} do {max} przez /estates snapshot {name} minY maxY."
+no-landing: "Nie znaleziono bezpiecznego miejsca lądowania w pobliżu {name}."
+guest-shorten: "Skrócić dostęp {player} na {name} z {old} do {next}?"
+guest-rights-preview: "Goście mogą budować, używać drzwi i otwierać prywatne pojemniki."
+guest-rights: "Możesz budować, używać drzwi i otwierać pojemniki na {name} do {until}."
+guest-rights-inbox: "Możesz budować, używać drzwi i otwierać pojemniki na {name} do {until}."
+member-rights: "Możesz teraz budować, używać drzwi i otwierać pojemniki na {name}."
+member-rights-inbox: "Możesz teraz budować, używać drzwi i otwierać pojemniki na {name}."
+access-removed: "Twój dostęp do {name} został cofnięty."
+access-removed-inbox: "Twój dostęp do {name} został cofnięty."
+access-role: "Dostęp na {name} zmieniony. {role} = {state}."
+access-role-inbox: "Dostęp na {name} zmieniony. {role} = {state}."
+container-revoked: "Twój dostęp do pojemników się skończył. Ekwipunek został zamknięty."
+access-needed: "{name} wymaga {right}."
+vacant-locked: "Wolna działka {name} jest chroniona."
+notices-usage: "Przełącz powiadomienia: /estates notices offers, greetings lub auctions."
+notices-muted: "Wyciszono powiadomienia: {kind}."
+notices-enabled: "Włączono powiadomienia: {kind}."
+
+expired-inbox: "<red>Twój wynajem {name} dobiegł końca; działka jest znów wolna."
+
+expires-soon-inbox: "<gold>Twój wynajem {name} kończy się {until}. Kliknij tabliczkę lub użyj /estates extend, aby go zachować."
+
+snapshot-omissions: "Zrzut {name} ma {count} nieobsługiwanych stanów bloków, dekoracji lub zapełnionych pojemników. Zawartość i dekoracje zostaną pominięte. Użyć tej bazy?"
+restore-wait: "Odbudowa {name} jest wstrzymana i zostanie ponowiona."
+remaining-days: "zostało {n} d"
+remaining-hours: "zostało {n} godz."
+remaining-minutes: "zostało {n} min"
+remaining-seconds: "zostało {n} s"
+
+bid-rent-terms: "Zwycięska oferta pokrywa jeden okres {period}. Dalszy czynsz to {price} za okres."
+bid-buy-terms: "Zwycięska oferta kupuje działkę na własność."
+
+duration-fallback: "Nieprawidłowe czasy trwania i aktywne wartości zastępcze: {keys}"
+
+setup:
+  menu-frees: "Zwolni się"
+  menu-freed: "Zwolniona"
+  menu-freed-value: "{date}, nieaktywny właściciel {player}"
+  btn-give-back: "Zwróć"
+  given-back: "<green>{name} znów należy do {player}, razem z dawnymi członkami."
+  tool-corner-one: "<green>Róg 1"
+  tool-corner-two: "<aqua>Róg 2"
+  tool-price: "<gold>Cena"
+  tool-info: "<yellow>Punkt tabliczki"
+  tool-mode: "<yellow>Wynajem lub kupno"
+  tool-settings: "<white>Ustawienia działki"
+  tool-undo: "<gray>Cofnij"
+  tool-confirm: "<green>Utwórz działkę"
+  tool-cancel: "<red>Opuść ustawianie"
+  hint-corner-one: "<gray>Kliknij blok: pierwszy róg"
+  hint-corner-two: "<gray>Kliknij blok: przeciwległy róg"
+  hint-price: "<gray>Kliknij: wpisz cenę"
+  hint-info: "<gray>PPM na tabliczkę lub miejsce na nową tabliczkę, LPM: usuń"
+  hint-mode: "<gray>PPM: wynajem lub kupno, kucnięcie lub LPM: okres wynajmu i odnawianie"
+  hint-settings: "<gray>Kliknij: wszystkie ustawienia, kliknij działkę: jej menu ustawień"
+  hint-undo: "<gray>Kliknij: cofnij ostatni krok"
+  hint-confirm: "<gray>Kliknij: sprawdź i utwórz działkę"
+  hint-cancel: "<gray>Kliknij: wyjdź, twój ekwipunek wróci"
+  entered: "<green>Pasek ustawień włączony. Twój ekwipunek został zapisany i wróci po wyjściu (/estates createbar ponownie)."
+  left: "<gray>Pasek ustawień wyłączony, ekwipunek wrócił."
+  busy: "<red>Odłóż przedmiot z kursora i spróbuj ponownie."
+  needs-core: "<red>Pasek ustawień wymaga nowszego Vystorm Core."
+  look-at-block: "<red>Spójrz na blok w odległości do 64 bloków."
+  corner-set: "<green>Róg {corner}: {x} {y} {z}"
+  price-set: "<green>Cena: {price}"
+  mode-set: "<green>Tryb: {mode}"
+  info-set: "<green>Punkt tabliczki: {x} {y} {z}"
+  info-cleared: "<gray>Punkt tabliczki usunięty."
+  terms-set: "<green>Okres najmu {period}, płatność z wyprzedzeniem do {renewal}."
+  undone: "<gray>Cofnięto."
+  nothing-to-undo: "<gray>Nie ma czego cofać."
+  need-corners: "<red>Najpierw ustaw oba rogi (w tym samym świecie)."
+  too-large: "<red>Działka jest większa niż {max} bloków gruntu."
+  bad-price: "<red>Wpisz liczbę 0 lub większą, na przykład 250 lub 99.5."
+  bad-terms: "<red>Używaj czasów jak 7d lub 12h; płatność z wyprzedzeniem musi wynosić co najmniej jeden okres."
+  overlaps: "<red>Obszar {name} nachodzi na inną działkę."
+  changed: "<red>Szkic zmienił się w międzyczasie; sprawdź go i utwórz ponownie."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· tabliczka:</gray> {sign}"
+  status-terms: " / {period} (z wyprzedzeniem do {renewal})"
+  status-auto-name: "nazwa automatyczna"
+  status-no-area: "brak obszaru"
+  sign-set: "tak"
+  sign-none: "nie"
+  created: "<green>Działka {name} utworzona. Zaznacz następną lub opuść pasek."
+  undo-plot: "<gray>Działka {name} usunięta z powrotem."
+  undo-plot-kept: "<red>{name} ma teraz właściciela, aukcję lub odbudowę i zostaje."
+  sign-blocked: "<yellow>Punkt tabliczki nie jest wolny. Postaw tam tabliczkę z [estate] i {name}."
+  price-title: "Cena działki"
+  price-label: "Cena (0 = za darmo)"
+  terms-title: "Warunki najmu"
+  period-label: "Okres najmu, na przykład 7d"
+  renewal-label: "Płać z wyprzedzeniem do, na przykład 30d"
+  settings-title: "Ustawienia działki"
+  name-label: "Nazwa (puste = automatyczna)"
+  rent-label: "Wynajem (wył. = jednorazowy zakup)"
+  full-height-label: "Od skały macierzystej do nieba"
+  save: "Zapisz"
+  cancel: "Anuluj"
+  saved: "<green>Zapisano."
+  confirm-title: "Utworzyć działkę?"
+  confirm-text: "Utworzyć działkę „{name}” ({size}) w świecie „{world}”, {mode} za {price}?"
+  menu-title: "Ustawienia: {name}"
+  menu-where: "Obszar"
+  menu-owner: "Właściciel"
+  menu-owner-none: "nikt"
+  menu-mode: "Tryb"
+  menu-terms: "Warunki"
+  menu-until: "Opłacone do"
+  menu-signs: "Tabliczki"
+  menu-section-terms: "Cena i warunki"
+  menu-section-owner: "Właściciel"
+  menu-section-flags: "Ustawienia i narzędzia"
+  btn-price: "Zmień cenę"
+  btn-mode: "Przełącz wynajem/kupno"
+  btn-terms: "Warunki najmu"
+  btn-owner: "Ustaw właściciela"
+  btn-free: "Zwolnij działkę"
+  btn-members: "Członkowie"
+  btn-renew: "Autoodnawianie"
+  btn-greeting: "Usuń powitanie"
+  btn-resale: "Wycofaj ofertę odsprzedaży"
+  btn-delete: "Usuń działkę"
+  toggle-on: "<green>wł."
+  toggle-off: "<red>wył."
+  owner-title: "Ustaw właściciela"
+  owner-label: "Nazwa gracza"
+  owner-set: "<green>{player} jest teraz właścicielem {name}."
+  owner-unknown: "<red>Żaden gracz o nazwie {player} tu nie grał."
+  owned-locked: "<red>Najpierw zwolnij działkę, aby zmienić jej tryb lub warunki najmu."
+  state-free: "wolna"
+  state-for-sale: "na sprzedaż"
+  state-rented: "wynajęta"
+  state-sold: "sprzedana"
+  state-owned: "twoja"
+  hub-title: "Estates"
+  hub-sub: "Działki w promieniu {radius} bloków"
+  hub-none: "Brak działek w promieniu {radius} bloków."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Moje działki"
+  hub-teleport: "Teleportuj"
+  hub-offer: "Pokaż ofertę"
+  hub-click-teleport: "<gray>LPM: teleportuj"
+  hub-click-offer: "<gray>PPM: pokaż ofertę"
+  hub-cooldown: "<red>Poczekaj {left} przed kolejnym teleportem."
+  admin-title: "Admin Estates"
+  admin-sub: "Działek: {count}"
+  admin-none: "Brak działek. Zacznij od paska ustawień."
+  admin-settings: "Ustawienia"
+  admin-createbar: "Pasek ustawień"
+  admin-auto: "Siatka"
+  admin-detect: "Wykryj działki"
+  admin-click: "<gray>LPM: ustawienia, PPM: teleport"
+  auto-help: "<gray>Zaznacz obszar rogami paska ustawień (lub /estates pos1 i pos2), potem /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]."
+  auto-need-area: "<red>Najpierw zaznacz obszar: rogi paska ustawień lub /estates pos1 i pos2."
+  auto-too-large: "<red>Obszar ma {area} kolumn; dozwolone jest najwyżej {max}."
+  auto-bad: "<red>Rozmiar działki 1 do 256 i szerokość drogi 0 do 32."
+  auto-bad-block: "<red>{block} nie jest blokiem, który można postawić."
+  auto-nothing: "<red>W obszarze nie mieści się żadna pełna wolna działka."
+  auto-preview: "<green>Podgląd: {count} działek {size}×{size}, {roads} kolumn dróg. /estates auto apply buduje, /estates auto cancel odrzuca."
+  auto-skipped: "<yellow>{count} komórek siatki nachodzi na istniejące działki i zostało pominiętych."
+  auto-running: "<gray>Budowanie siatki ({total} kolumn dróg) …"
+  auto-done: "<green>Siatka zbudowana: utworzono {count} działek, zmieniono {blocks} bloków. /estates auto undo cofa ją."
+  auto-undone: "<green>Siatka cofnięta: przywrócono {blocks} bloków, usunięto {count} działek, zachowano {kept} (właściciel, aukcja lub odbudowa)."
+  auto-none: "<red>Nie ma czego zastosować ani cofnąć."
+  auto-cancelled: "<gray>Podgląd odrzucony."
+  auto-busy: "<red>Trwa budowa siatki lub wykrywanie; poczekaj na zakończenie."
+  detect-title: "Propozycje działek"
+  detect-sub: "Propozycji: {count}"
+  detect-scanning: "<gray>Odczytywanie obszaru … ({width}×{length})"
+  detect-found: "<green>Propozycji działek: {count}, z czego {buildings} wokół budynków."
+  detect-none: "<yellow>Nie znaleziono tu sensownych działek."
+  detect-empty: "<gray>Zaznacz większy obszar przez /estates pos1 i pos2 albo przejdź na otwarty teren i uruchom /estates detect ponownie."
+  detect-unloaded: "<yellow>Kolumny w niezaładowanych chunkach ({count}) zostały pominięte."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} na {x} {z} · wynik {score}"
+  detect-kind-building: "Budynek"
+  detect-kind-empty: "Wolny teren"
+  detect-accept: "Akceptuj"
+  detect-skip: "Pomiń"
+  detect-all: "Akceptuj wszystkie"
+  detect-all-confirm: "Utworzyć wszystkie zaproponowane działki ({count})?"
+  detect-click: "<gray>LPM: akceptuj, PPM: pomiń"
+  detect-accepted: "<green>Działka {name} utworzona z propozycji #{number}."
+  detect-skipped: "<gray>Propozycja #{number} pominięta."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>na sprzedaż: {price}"
+  hologram-free: "<green>Dostępna"
+  hologram-rent: "Do wynajęcia: {price} / {period}"
+  hologram-buy: "Na sprzedaż: {price}"

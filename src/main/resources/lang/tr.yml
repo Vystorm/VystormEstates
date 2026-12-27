@@ -1,0 +1,1054 @@
+resigned: "<green>{name} üyeliğinden ayrıldın. İnşa erişimin kaldırıldı.</green>"
+resign-not-member: "<red>{name} üyesi değilsin.</red>"
+resign-owner: "<red>Bu arsa senin. Vazgeçmek için /estates leave veya /estates sell kullan.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [süre örn. 7d] [en fazla peşin örn. 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [arsa]"
+denied: "<red>Bunun için iznin yok."
+failed: "<red>İşlem başarısız oldu. Sunucu günlüğünü kontrol et."
+player-only: "<red>Bunu oyunda çalıştır."
+reloaded: "<green>Vystorm Estates yeniden yüklendi ({count} arsa)."
+protected: "<red>Bu arsa başkasına ait."
+no-economy: "<red>Ekonomi eklentisi kurulu değil, bu yüzden bu arsa için ödeme yapılamaz."
+too-poor: "<red>{price} gerekiyor."
+limit: "<red>Zaten en fazla {max} arsaya sahipsin."
+max-ahead: "<red>Bu arsayı daha ileri bir tarihe kadar kiralayamazsın."
+rented: "<green><yellow>{name}</yellow> arsasını {price} karşılığında {until} tarihine kadar kiraladın. Uzatmak için tabelaya tekrar tıkla."
+bought: "<green><yellow>{name}</yellow> arsasını {price} karşılığında satın aldın."
+extended: "<green>{name} {price} karşılığında uzatıldı, şimdi {until} tarihine kadar."
+expired: "<red>{name} kiran sona erdi; arsa yeniden boş."
+expires-soon: "<gold>{name} kiran {until} tarihinde bitiyor. Korumak için tabelasına tıkla veya /estates extend kullan."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – fiyat <white>{price}</white> / {period}, sahip <yellow>{owner}</yellow>, bitiş <white>{until}</white>, üyeler: <white>{members}"
+mode-rent: "kiralık"
+mode-buy: "satılık"
+free: "boş"
+list-header: "<gold>Arsalar ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>{name} adında bir arsa yok."
+not-in-plot: "<red>Bir arsanın üzerinde durmuyorsun; adını ekle."
+not-owner: "<red>Bu senin arsan değil."
+not-rent: "<red>Satın alınan arsaların uzatılması gerekmez."
+unknown-player: "<red>Bilinmeyen oyuncu: {player} <gray>Yazımı kontrol et – oyuncu bu sunucuya daha önce girmiş olmalı."
+member-added: "<green>{player} artık {name} üzerinde inşa edebilir."
+member-removed: "<gray>{player} artık {name} üzerinde inşa edemez."
+member-none: "<gray>{player} oyuncusunun {name} erişimi yok."
+member-owner: "<gray>{player} zaten {name} arsasının sahibi."
+left: "<gray>{name} arsasından vazgeçtin ve {refund} geri aldın."
+corner-set: "<green>{corner}. köşe {x} {y} {z} olarak ayarlandı."
+select-first: "<red>Önce iki köşeyi de ayarla: /estates pos1 ve /estates pos2 (aynı dünya)."
+bad-name: "<red>İsimlerde a-z, 0-9, _ ve - kullanılabilir (en fazla 32)."
+exists: "<red>{name} adında bir arsa zaten var."
+overlap: "<red>Bu alan {name} arsasıyla çakışıyor."
+created: "<green><yellow>{name}</yellow> ({size}) arsası oluşturuldu. Şimdi [estate] ve {name} yazılı bir tabela yerleştir."
+deleted: "<green>{name} arsası silindi."
+price-set: "<green>{name} fiyatı artık {price}."
+reset: "<green>{name} yeniden boş."
+sign-linked: "<green>Tabela artık {name} arsasını satıyor."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Kiralık"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Satılık"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>{until} tarihine kadar"
+sign-sold-1: "<dark_red>Satıldı"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} {price} karşılığında otomatik yenilendi, şimdi {until} tarihine kadar."
+auto-renew-on: "<green>{name} otomatik yenilenir (dönem başına {price}, ödeyebildiğin sürece)."
+auto-renew-off: "<gray>{name} artık otomatik yenilenmiyor."
+transferred: "<green>{name} artık {player} oyuncusuna ait."
+received: "<green>{player} sana <yellow>{name}</yellow> arsasını verdi."
+limit-other: "<red>{player} zaten en fazla sayıda arsaya sahip."
+other-world: "<red>Bu arsa başka bir dünyada."
+showing: "<green>{name} sınırı 10 saniye gösteriliyor."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>{name} arsasına girenler artık şunu görüyor: <white>{greeting}"
+greeting-cleared: "<gray>{name} arsasının artık karşılama mesajı yok."
+greeting-disabled: "<red>Arsa karşılama mesajları bu sunucuda kapalı."
+enter-rent: "<gold>{name}</gold> <green>kiralık: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>satılık: {price}"
+snapshot-saved: "<green>{name} anlık görüntüsü kaydedildi ({blocks} blok, {kinds} tür). Arsa boşaldığında geri yüklenir."
+snapshot-too-big: "<red>Arsa anlık görüntü için çok büyük (en fazla {max} blok, bkz. snapshots.max-blocks)."
+no-snapshot: "<red>{name} için henüz anlık görüntü yok: /estates snapshot {name}"
+restoring: "<green>{name} geri yükleniyor …"
+market-teleport: "<green>{name} arsasına hoş geldin. Kiralamak veya satın almak için tabelaya tıkla."
+market-where: "<gray>{name}, {world} dünyasında {where} konumunda."
+menu-member-add: "<green>{name} üyesi olarak ekle"
+menu-member-add-lore:
+  - "<gray>{player} bu durumda üzerinde durduğun"
+  - "<gray>arsada inşa edebilir."
+menu-member-remove: "<red>{name} üyeliğinden çıkar"
+menu-member-remove-lore:
+  - "<gray>{player} üyedir ve burada inşa edebilir."
+  - "<gray>Geri almak için tıkla."
+usage-resell: "<gray>/estates resell PRICE [arsa] arsanı diğer oyunculara sunar, /estates resell off [arsa] teklifi geri çeker."
+menu-disabled: "<red>Arsa menüsü bu sunucuda kapalı."
+confirm-yes: "<green>Evet"
+vmenu-plots: "Arsalarım"
+vmenu-plots-desc: "Arsaların: uzat, üyeler, sınır, yeniden satış"
+plots-title: "Arsalarım ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Kiralık bitiş: <white>{until}"
+  - "<gray>{price} / {period}, otomatik yenileme: <white>{renew}"
+  - "<gray>Üyeler: <white>{members}</white> · yeniden satış: <white>{resale}"
+  - "<gray>{size} blok · {world} {where}"
+plots-lore-buy:
+  - "<gray>Satın alındı, kalıcı olarak senin"
+  - "<gray>Üyeler: <white>{members}</white> · yeniden satış: <white>{resale}"
+  - "<gray>{size} blok · {world} {where}"
+plots-lore-member:
+  - "<gray>Üyesin, sahip: <white>{owner}"
+  - "<gray>{size} blok · {world} {where}"
+plots-click:
+  - "<yellow>Açmak için tıkla"
+plots-none: "<gray>Henüz arsan yok"
+plots-none-lore:
+  - "<gray>Bir arsa tabelasından kirala veya satın al"
+  - "<gray>ya da aşağıdaki pazarda bul."
+plots-market: "<green>Satıştaki arsalar"
+plots-market-lore:
+  - "<gray>Tüm boş arsalar ve yeniden satıştaki arsalar."
+plots-yes: "açık"
+plots-no: "hayır"
+plots-back: "<gray>Geri"
+plot-title: "Arsa {name}"
+plot-extend: "<green>Uzat"
+plot-extend-lore:
+  - "<gray>{period} daha için {price} öde."
+  - "<gray>Şimdi <white>{until}"
+plot-renew-on: "<green>Otomatik yenileme: açık"
+plot-renew-off: "<gray>Otomatik yenileme: kapalı"
+plot-renew-lore:
+  - "<gray>Kira bittiğinde bakiyenden {price}"
+  - "<gray>öder. Değiştirmek için tıkla."
+plot-members: "<aqua>Üyeler ({members})"
+plot-members-lore:
+  - "<gray>Burada inşa edebilecek oyuncuları"
+  - "<gray>ekle veya çıkar."
+plot-show: "<yellow>Sınırı göster"
+plot-show-lore:
+  - "<gray>Kenar boyunca parçacıklar, 10 saniye."
+plot-teleport: "<light_purple>Oraya git"
+plot-greeting: "<aqua>Karşılama"
+plot-greeting-lore:
+  - "<gray>Oyuncuların girerken gördüğü satır"
+greeting-prompt-title: "Arsa karşılaması"
+greeting-prompt: "Oyuncuların arsana girerken göreceği satır. Kaldırmak için boş bırak."
+tab-hub: "Merkez"
+plot-teleport-lore:
+  - "<gray>Arsa tabelasına ışınlan."
+plot-teleported: "<green>{name} arsasına tekrar hoş geldin."
+plot-resale: "<gold>Oyuncuya sat"
+plot-resale-lore:
+  - "<gray>Bir fiyat belirle; diğer oyuncular"
+  - "<gray>arsayı tabelasından veya pazardan alabilir."
+plot-resale-stop: "<gold>Satışı durdur ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Teklifi geri çekmek için tıkla."
+plot-leave: "<red>Vazgeç"
+plot-sell: "<red>Geri sat"
+plot-leave-lore:
+  - "<gray>Arsa yeniden boşa çıkar."
+  - "<gray>{refund} geri alırsın."
+members-title: "{name} üyeleri"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>{name} üzerinde inşa edebilir."
+  - "<red>Çıkarmak için tıkla"
+member-add: "<green>Üye ekle"
+member-add-lore:
+  - "<gray>Bir oyuncu adı yaz."
+  - "<gray>İpucu: eğil + arsandaki bir oyuncuya sağ tıkla."
+member-prompt-title: "Üye ekle"
+member-prompt: "Arsanda inşa edebilecek oyuncunun adı:"
+leave-confirm-title: "{name} arsasından vazgeçilsin mi?"
+leave-confirm: "{name} arsası yeniden boşa çıkar ve {refund} geri alırsın. Bu geri alınamaz."
+sign-resale-1: "<dark_green>Yeniden satış"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner}, {name} arsasını <white>{price}</white> karşılığında satıyor. Satın almak için tabelasına tıkla."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>{price} karşılığında satılık"
+resale-confirm-title: "{name} satın alınsın mı?"
+resale-confirm-buy: "{owner}, {name} arsasını sana {price} karşılığında satıyor. Sonra kalıcı olarak senin olur; üyeler ve otomatik yenileme sıfırlanır."
+resale-confirm-rent: "{owner}, kiralık {name} arsasını {price} karşılığında sana devrediyor. {until} tarihine kadar ödenmiş süreyi devralırsın; üyeler ve otomatik yenileme sıfırlanır."
+resale-gone: "<red>{name} artık bu fiyata sunulmuyor."
+resale-bought: "<green>{owner} oyuncusundan <yellow>{name}</yellow> arsasını {price} karşılığında satın aldın."
+resale-sold: "<green>{player}, {name} arsanı satın aldı; {price} aldın."
+resale-disabled: "<red>Oyuncular bu sunucuda birbirlerine arsa satamaz."
+resale-not-offered: "<red>{name} satışa sunulmuyor."
+resale-withdrawn: "<gray>{name} artık satılık değil."
+resale-no-rented: "<red>Burada yalnızca satın alınan arsalar diğer oyunculara satılabilir."
+resale-too-expensive: "<red>İzin verilen en yüksek fiyat {max}."
+resale-offered: "<green>{name} artık {price} karşılığında sunuluyor; {share} alırsın. Diğer oyuncular tabelasından veya /estates market ile alır."
+resale-prompt-title: "Arsa sat"
+resale-prompt: "Diğer oyuncuların arsan için ödeyeceği fiyat:"
+vmenu-market: "Arsa kirala/satın al"
+vmenu-market-desc: "Kiralık, satılık ve oyuncu arsalarının tümü, filtrelerle"
+market-title: "Satıştaki arsalar ({count}) – {page}/{pages}"
+market-detail-title: "Arsa {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "kiralık"
+market-type-buy: "satılık"
+market-type-resale: "oyuncu teklifi"
+market-line-rent:
+  - "<green>Kira: <white>{price}</white> / {period}"
+market-line-ahead:
+  - "<gray>{ahead} öncesine kadar öde, tabeladan uzat"
+market-line-buy:
+  - "<green>Fiyat: <white>{price}</white>, kalıcı olarak senin"
+market-line-resale-buy:
+  - "<gold>{owner} sunuyor: <white>{price}</white>, kalıcı olarak senin"
+market-line-resale-rent:
+  - "<gold>{owner} devrediyor: <white>{price}"
+market-line-resale-until:
+  - "<gray>Kira {until} tarihine kadar ödendi, sonra {rent} / {period}"
+  - "<gray>(en fazla {ahead} peşin)"
+market-line-tax:
+  - "<gray>Satıcı {share} alır, %{tax} sunucuya gider"
+market-line-size-full:
+  - "<gray>Boyut: <white>{width}×{length}</white> ({area} m²), katman kayasından gökyüzüne"
+market-line-size:
+  - "<gray>Boyut: <white>{width}×{length}</white> ({area} m²), {height} yüksek (Y {low} ile {high})"
+market-detail-rent:
+  - "<green>Kira her {period} ödenir"
+market-detail-buy:
+  - "<green>Kalıcı olarak senin"
+market-detail-resale-buy:
+  - "<gold>{owner} sunuyor, kalıcı olarak senin"
+market-detail-resale-rent:
+  - "<gold>{owner} devrediyor"
+market-detail-auction:
+  - "<gold>Müzayede, {time} kaldı"
+market-detail-size-full:
+  - "<gray>Boyut: <white>{width}×{length}</white>, katman kayasından gökyüzüne"
+market-detail-size:
+  - "<gray>Boyut: <white>{width}×{length}</white>, {height} yüksek (Y {low} ile {high})"
+market-line-where:
+  - "<gray>Konum: <white>{world}</white> {x} {z}"
+market-line-distance:
+  - "<gray>Senden {distance} blok {direction}"
+market-line-other-world:
+  - "<gray>Başka bir dünyada"
+market-line-members-free:
+  - "<gray>Üyeler: inşa edebilecek oyuncuları ekle"
+market-line-members-resale:
+  - "<gray>Şimdiki üyeler: {members}, satın alınca sıfırlanır"
+market-line-snapshot:
+  - "<aqua>Boşaldığında özgün haline geri yapılır"
+market-line-no-economy:
+  - "<red>Kullanılamaz: ekonomi eklentisi kurulu değil"
+market-line-own:
+  - "<gray>Bu senin kendi teklifin"
+market-line-click:
+  - "<yellow>Ayrıntılar için tıkla"
+market-filter-lore:
+  - "<gray>Sol tık: sonraki · sağ tık: geri"
+market-filter-kind: "<aqua>Tür: <white>{value}"
+market-filter-world: "<aqua>Dünya: <white>{value}"
+market-filter-price: "<aqua>Fiyat: <white>{value}"
+market-filter-size: "<aqua>Boyut: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Küçük {small} m²'ye kadar, büyük {large} m²'den itibaren"
+market-filter-sort: "<aqua>Sıralama: <white>{value}"
+market-kind-all: "tüm teklifler"
+market-kind-rent: "kiralık"
+market-kind-buy: "satılık"
+market-kind-resale: "oyunculardan"
+market-world-all: "tüm dünyalar"
+market-price-any: "herhangi"
+market-price-up: "{max} değerine kadar"
+market-price-between: "{min} ile {max} arası"
+market-price-above: "{min} üzeri"
+market-size-any: "herhangi"
+market-size-small: "küçük"
+market-size-medium: "orta"
+market-size-large: "büyük"
+market-sort-price: "önce en ucuz"
+market-sort-size: "önce en büyük"
+market-sort-distance: "önce en yakın"
+market-sort-newest: "önce en yeni"
+market-sort-period: "önce en kısa kira süresi"
+market-prev: "<gray>Önceki sayfa ({page}/{pages})"
+market-next: "<gray>Sonraki sayfa ({page}/{pages})"
+market-reset: "<red>Filtreleri sıfırla"
+market-my-plots: "<green>Arsalarım"
+market-empty: "<gray>Eşleşen arsa yok"
+market-empty-lore:
+  - "<gray>Aşağıdaki filtreleri değiştir."
+market-rent: "<green>{price} karşılığında kirala"
+market-rent-lore:
+  - "<gray>Önce şimdi {period}; tabeladan uzat"
+  - "<gray>veya /estates menu içinden, {ahead} öncesine kadar."
+  - "<yellow>Onaylamak için tıkla"
+market-buy: "<green>{price} karşılığında satın al"
+market-buy-lore:
+  - "<gray>Arsa kalıcı olarak senin olur."
+  - "<yellow>Onaylamak için tıkla"
+market-buy-resale: "<gold>{owner} oyuncusundan {price} karşılığında satın al"
+market-buy-resale-lore:
+  - "<gray>Para {owner} oyuncusuna gider."
+  - "<yellow>Onaylamak için tıkla"
+market-own: "<gray>Kendi teklifin"
+market-own-lore:
+  - "<gray>/estates menu içinden değiştir veya geri çek."
+market-unavailable: "<red>Kullanılamaz"
+market-unavailable-lore:
+  - "<gray>Ekonomi eklentisi kurulu değil,"
+  - "<gray>bu yüzden yalnızca boş arsalar alınabilir."
+market-no-permission: "<red>Arsa kiralamana veya satın almana izin yok"
+market-confirm-rent-title: "{name} kiralansın mı?"
+market-confirm-rent: "{name} arsasını ({size}, {world}) {period} başına {price} karşılığında kiralıyorsun. İlk dönem şimdi ödenir ve {until} tarihine kadar sürer; {ahead} öncesine kadar ödeyebilirsin."
+market-confirm-buy-title: "{name} satın alınsın mı?"
+market-confirm-buy: "{name} arsasını ({size}, {world}) {price} karşılığında satın alıyorsun. Sonra kalıcı olarak senin olur."
+market-gone: "<red>{name} artık bu şekilde sunulmuyor."
+market-enter-chat: "<gray>{name} {price} karşılığında sunuluyor."
+market-enter-button: "<green>[Teklifi göster]"
+market-enter-hover: "<gray>{name} arsasını arsa pazarında aç"
+direction-n: "kuzey"
+direction-ne: "kuzeydoğu"
+direction-e: "doğu"
+direction-se: "güneydoğu"
+direction-s: "güney"
+direction-sw: "güneybatı"
+direction-w: "batı"
+direction-nw: "kuzeybatı"
+
+# Vystorm Core üzerinden /estates: oyuncu başına açıklama, yardım ve sekme tamamlama. commands.estates altındaki "aliases"
+# ek kök komutlardır (sunucu genelinde, yönetici dilleri seçer: Core yapılandırması commands.localized-aliases); alt komutların "name" ve
+# "aliases" değerleri her dilde kabul edilir, İngilizce her zaman çalışır.
+commands:
+  estates:
+    description: "Arsalar: kirala, satın al, sat ve yönet"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Çevrendeki arsaların haritası ve listesi"
+      tp:
+        name: tp
+        aliases: []
+        description: "Bir arsaya ışınlan"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Arsa oluşturma çubuğu (çıkmak için tekrar çalıştır)"
+        args:
+          action: "çık"
+      admin:
+        name: admin
+        aliases: []
+        description: "Tüm arsalar ve ayarları"
+      auto:
+        name: auto
+        aliases: []
+        description: "Yollu ızgara arsalar: önizle, uygula, geri al"
+        args:
+          size: "SIZE|uygula|gerial|iptal"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "Çevrendeki dünyadan arsa öner"
+        args:
+          action: "liste|kabul|atla|tümü|iptal"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "Arsalarını içeren arsa menüsünü aç"
+      info:
+        name: info
+        aliases: []
+        description: "Durduğun veya adı verilen arsanın ayrıntıları"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "Tüm arsalar, yalnızca boş olanlar veya yalnızca seninkiler"
+        args:
+          filter: "tümü|boş|benim"
+      market:
+        name: market
+        aliases: []
+        description: "Arsa pazarı veya satıştaki bir arsanın sayfası"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "/estates notices offers, greetings veya auctions ile bildirimleri aç/kapat."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Arsa uyarıları: arsaları izle veya fiyat sınırı koy"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Bir arsayı izle veya izlemeyi bırak (adsız: durduğun arsa)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Bu fiyata kadar her arsayı bana bildir (off = hiçbiri)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Arsa müzayedeleri: liste, teklif, başlat ve iptal"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Müzayededeki bir arsaya teklif ver"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Yönetici: boş bir arsayı müzayedeye çıkar"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Yönetici: müzayedeyi iptal et ve teklifi iade et"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "Bir arsanın sınırını on saniye göster"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "Bir oyuncunun arsanda inşa etmesine izin ver"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "Bir üyenin inşa haklarını al"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Arsanı başka bir oyuncuya ver"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "Bir dönem daha kirayı öde"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Otomatik kira yenilemeyi aç veya kapat"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "Arsanı fiyatla diğer oyunculara sun; off teklifi geri çeker"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Durduğun arsaya girenler için karşılama satırı; off kaldırır"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Kiralık bir arsadan vazgeç (kullanılmayan süre için iade)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "Satın alınmış bir arsayı sunucuya geri sat"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "Üyesi olduğun bir arsadan ayrıl"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "Geçici inşa ve konteyner erişimi ver; off geri alır"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "Etkin konukları ve erişim bitiş sürelerini listele"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Yeni arsanın ilk köşesi: baktığın blok"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Yeni arsanın ikinci köşesi: baktığın blok"
+      create:
+        name: create
+        aliases: []
+        description: "İki köşeden arsa oluştur"
+        args:
+          name: NAME
+          mode: "kirala|satınal"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "Bir arsayı sil ve tabelalarını temizle"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Bir arsanın fiyatını değiştir"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "Bir arsayı boşalt: sahip ve üyeler kaldırılır"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Sonradan geri yüklemek için arsanın bloklarını kaydet"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "Arsanın kaydedilen bloklarını geri koy"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "Yapılandırmayı, arsaları ve dil dosyalarını yeniden yükle"
+      role:
+        name: "role"
+        aliases: []
+        description: "PLAYER visitor/container/build on/off gir. Haklar bağımsızdır. Mevcut üyeler tam erişimini korur."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Arsa erişim rolleri"
+    values:
+      exit: çık
+      apply: uygula
+      undo: gerial
+      cancel: iptal
+      list: liste
+      accept: kabul
+      skip: atla
+      all: tümü
+      free: boş
+      mine: benim
+      rent: kirala
+      buy: satınal
+      full: tam
+
+guest-added: "<green>{player}, {until} tarihine kadar {name} üzerinde inşa edebilir ve konteynerleri kullanabilir."
+guest-removed: "<green>{player} için {name} konuk erişimi kaldırıldı. Kalıcı üyelik değişmedi."
+guest-duration: "<red>1h veya 1d gibi pozitif bir süre kullan, en fazla {max}."
+guest-refused: "<red>Sahipler ve kalıcı üyeler konuk olamaz. En fazla {max} etkin konuğa izin verilir."
+guests-header: "<gold>{name}: {count} etkin konuk"
+guests-entry: "<gray>{player}: {until} tarihine kadar erişim"
+
+info-bounds: "<gray>Dünya: {world} · Sınırlar (XYZ): {min} ile {max}"
+
+roles-title: "Arsa erişim rolleri"
+roles-prompt: "PLAYER visitor/container/build on/off gir. Haklar bağımsızdır. Mevcut üyeler tam erişimini korur."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "Geçici inşa erişimi olmayan bir üye olmayanı kullan; en fazla 50 rol sahibi."
+roles-storage: "Roller kaydedilemedi; önceki haklar geçerli kalıyor."
+roles-saved: "{player} için {name} üzerindeki roller kaydedildi."
+roles-header: "{name} üzerindeki bağımsız roller:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Ziyaretçi: kapılar, düğmeler, basınç plakaları"
+roles-container: "Konteyner erişimi"
+roles-build: "İnşa erişimi"
+auction:
+  disabled: "<gray>Arsa müzayedeleri bu sunucuda kapalı."
+  none: "<gray>Şu anda müzayedede arsa yok."
+  row: "<gold>{name}</gold> <gray>· en yüksek teklif {bid} ({bidder}) · sonraki {next} üzeri · {bids} teklif · {time} içinde biter"
+  row-empty: "<gold>{name}</gold> <gray>· henüz teklif yok, {next} üzeri · {time} içinde biter"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name} arsasının sahibi var ve müzayedeye çıkarılamaz."
+  already: "<red>{name} zaten müzayedede."
+  started: "<green>{name} müzayedesi başladı: {hours} sa, en az {minimum}."
+  announce: "<gold>🏠 Müzayede: {world} dünyasında {name} arsası, {minimum} üzeri, {hours} sa. <yellow>/estates auction"
+  unknown: "<red>{name} müzayedede değil."
+  own: "<red>Zaten en yüksek teklif sende."
+  low: "<red>En az {next} teklif ver."
+  closed: "<red>Bu müzayede sona erdi."
+  bid: "<green>🏠 {name} için {bid} teklif verdin. {time} içinde biter."
+  outbid: "<gold>🏠 {name} için teklifin geçildi ({bid}); {refund} geri geldi."
+  outbid-inbox: "{name} arsası için teklifin geçildi ({bid}); {refund} iade edildi."
+  won: "<gold>🏠 Müzayedeyi kazandın: {name} arsası {bid} karşılığında senin!"
+  won-inbox: "{name} arsasının müzayedesini kazandın ({bid}). Artık senin."
+  cancelled: "<gray>🏠 {name} müzayedesi iptal edildi; {refund} geri geldi."
+  cancelled-inbox: "{name} arsasının müzayedesi iptal edildi; {refund} iade edildi."
+  cancel-done: "<green>{name} müzayedesi iptal edildi."
+  running: "<red>{name} müzayedede – /estates auction bid {name} AMOUNT ile teklif ver."
+  storage: "<red>Müzayedeler kaydedilemedi; hiçbir şey değişmedi."
+alert:
+  free: "<gold>🏠 {world} dünyasındaki {name} arsası boş – {price}. <yellow>[Pazarda göster]"
+  resale: "<gold>🏠 {world} dünyasındaki {name} arsası satılık – {price}. <yellow>[Pazarda göster]"
+  free-inbox: "{world} dünyasındaki {name} arsası boşaldı ({price}). /estates market bak."
+  resale-inbox: "{world} dünyasındaki {name} arsası satışa çıktı ({price}). /estates market bak."
+  none: "<gray>Arsa uyarın yok. /estates alerts watch [arsa] veya /estates alerts price AMOUNT"
+  watching: "<gray>İzlenen: <white>{plots}"
+  price-set: "<green>Fiyat uyarısı: {price} değerine kadar her arsa."
+  price-off: "<gray>Fiyat uyarısı kaldırıldı."
+  watch-on: "<green>{name} uygun olduğunda haber verilecek."
+  watch-off: "<gray>Artık {name} arsasını izlemiyorsun."
+  watch-full: "<red>En fazla {max} arsa izleyebilirsin."
+  usage: "<gray>/estates alerts [watch [arsa] | price AMOUNT|off]"
+  disabled: "<gray>Arsa uyarıları bu sunucuda kapalı."
+panel:
+  price: "Fiyat"
+  members: "Üyeler"
+  world: "Dünya"
+  size: "Boyut"
+  sort: "Sıralama"
+  area: "Bloklar"
+  no-members: "Henüz üye yok"
+  remove-member: "Üyeyi çıkar"
+  remove-confirm: "{player}, {name} arsasından çıkarılsın mı?"
+  extend-confirm: "{period} daha için {price} ödensin mi?"
+  buy-confirm: "{name} için {price} ile devam edilsin mi?"
+feature-off: "<red>Bu özellik bu sunucuda kapalı."
+switches:
+  hoppers: "Arsa dışındaki hunteler sandıklarını boşaltamaz"
+  mob-grief: "Enderman, wither ve ravager arsa bloklarına dokunmaz"
+  setup-bar: "Yöneticiler için çubuk: köşeler, fiyat, tabela, kira veya satış, geri al (/estates createbar)"
+  hub: "Yalın /estates, çevrendeki arsaların haritasını ve listesini ışınlanmayla açar"
+  admin-menu: "Tüm arsaları ve ayarlarını içeren yönetici menüsü (/estates admin)"
+  auto-grid: "Bir alanda yollu ızgara arsalar (/estates auto)"
+  detection: "Dünyadan okunan arsa önerileri (/estates detect)"
+  edges: "Oyuncuların yakınındaki arsa sınırlarında renkli parçacıklar"
+  holograms: "Arsa köşesinde yüzen yazı olarak Sahip veya Uygun"
+  plots: "Eklentinin tamamı: arsalar, tabelalar, koruma, menüler ve kira süreleri"
+  signs: "Kira ve satış tabelaları tıklamalara tepki verir"
+  protection: "Arsalar blokları, konteynerleri, kapıları ve varlıkları korur"
+  unowned: "Kimsenin olmadığı arsaları yalnızca yöneticiler değiştirebilir"
+  explosions: "Patlamalar arsalara dokunmaz"
+  fluids: "Su, lav ve pistonlar arsa sınırlarında durur"
+  members: "Tam erişimli kalıcı üyeler"
+  guests: "İnşa ve konteyner erişimli geçici konuklar"
+  roles: "Ziyaretçiler, konteynerler ve inşa için erişim rolleri"
+  leave: "/estates leave veya sell ile arsadan vazgeç ve iade al"
+  auto-renew: "Kira, sahibin bakiyesinden otomatik ödenir"
+  rent-warnings: "Sahipler kiraları bitmeden uyarılır"
+  limit: "Oyuncular en fazla yapılandırılan sayıda arsaya sahip olur"
+  transfer: "Sahipler bir arsayı başka bir oyuncuya verir"
+  border: "Arsa sınırını parçacıklarla göster"
+  info: "Arsa bilgisi ve listeler"
+  enter-messages: "Arsaya girerken sahip veya fiyatı gösteren eylem çubuğu"
+  greetings: "Sahipler arsaları için karşılama satırı belirler"
+  plot-menu: "Her şey için düğmeleri olan arsa menüsü"
+  resale: "Sahipler arsalarını diğer oyunculara satar"
+  resale-rented: "Kiralık arsalar da yeniden satılabilir"
+  market: "Filtreli ve sıralamalı arsa pazarı"
+  market-distance: "Pazarda mesafe ve yön"
+  enter-button: "Satıştaki arsaya girerken teklife giden sohbet düğmesi"
+  teleport: "Pazarda ve arsa menüsünde ışınlanma düğmeleri"
+  auctions: "Tutulan tekliflerle arsa müzayedeleri"
+  auction-announce: "Müzayede başlayınca çevrimiçi oyunculara haber ver"
+  alerts: "İzlenen arsalar ve fiyat sınırları için arsa uyarıları"
+  snapshots: "Arsa anlık görüntüleri ve /estates restore"
+  restore-when-freed: "Anlık görüntüsü olan arsa boşalınca yeniden inşa edilir"
+  inactive: "Etkin olmayan sahiplerin arsaları boşalır"
+  regions: "Core'un ortak bölge kaydındaki arsalar"
+  rankings: "Panolar ve yer tutucular için estates:plots ve estates:area sıralamaları (Vystorm Core 0.67.0 gerekir)"
+  tutorial: "Eğitim"
+placeholder:
+  plots_owned: "Oyuncunun sahip olduğu arsalar"
+  plots_limit: "Oyuncunun sahip olabileceği arsalar"
+  plot: "Oyuncunun durduğu arsa, dışarıda boş"
+  plot_owner: "O arsanın sahibi, boşsa -"
+  plot_mode: "kirala veya satın al"
+  plot_price: "O arsanın fiyatı"
+  plot_until: "O arsanın kira bitişi, yoksa -"
+  plot_remaining: "O arsanın kirasında kalan süre"
+  plot_members: "O arsanın üyeleri"
+  plot_is_owner: "true veya false: oyuncu o arsanın sahibi mi"
+  plots_total: "Tüm arsalar"
+  plots_free: "Kimsenin olmadığı arsalar"
+switch-names:
+  hoppers: "Huni koruması"
+  mob-grief: "Yaratık tahribatı koruması"
+  setup-bar: "Kurulum çubuğu"
+  hub: "Arsa merkezi"
+  admin-menu: "Yönetici menüsü"
+  auto-grid: "Otomatik ızgara"
+  detection: "Arsa algılama"
+  edges: "Sınır parçacıkları"
+  holograms: "Arsa hologramları"
+  plots: "Arsalar"
+  signs: "Kira ve satış tabelaları"
+  protection: "Arsa koruması"
+  unowned: "Kilitli sahipsiz arsalar"
+  explosions: "Patlama koruması"
+  fluids: "Sıvı ve piston sınırları"
+  members: "Üyeler"
+  guests: "Geçici konuklar"
+  roles: "Erişim rolleri"
+  leave: "İadeli vazgeçme"
+  auto-renew: "Otomatik yenileme"
+  rent-warnings: "Kira uyarıları"
+  limit: "Arsa sınırı"
+  transfer: "Devir"
+  border: "Sınır gösterimi"
+  info: "Bilgi ve listeler"
+  enter-messages: "Giriş mesajları"
+  greetings: "Karşılamalar"
+  plot-menu: "Arsa menüsü"
+  resale: "Yeniden satış"
+  resale-rented: "Kiralık arsaların yeniden satışı"
+  market: "Arsa pazarı"
+  market-distance: "Pazarda mesafe"
+  enter-button: "Arsaya girerken teklif düğmeli sohbet satırı"
+  teleport: "Arsaya ışınlanma"
+  auctions: "Müzayedeler"
+  auction-announce: "Müzayede duyurusu"
+  alerts: "Arsa uyarıları"
+  snapshots: "Arsa anlık görüntüleri"
+  restore-when-freed: "Boşalınca yeniden inşa"
+  inactive: "Etkin olmayan sahipler"
+  regions: "Core bölge kaydı"
+  rankings: "Sıralamalar"
+  tutorial: "Eğitim"
+feature-needs: "<red>Bunun için bu sunucuda kapalı olan “{name}” ({switch}) gerekiyor."
+config-broken: "<red>{file} yeniden yüklenmedi: {problem} konumunda YAML hatası. Dosya değiştirilmedi; son çalışan ayarlar kullanılmaya devam ediyor."
+rankings:
+  plots:
+    label: "Sahip olunan arsalar"
+    description: "Oyuncunun sahip olduğu arsalar, satın alınmış veya kiralık"
+  area:
+    label: "Arsa alanı"
+    description: "Oyuncunun sahip olduğu tüm arsaların zemin alanı, blok olarak"
+guests-title-menu: "Konuklar"
+guests-title-plot: "{name} konukları"
+plot-guests: "<aqua>Konuklar ({count})"
+plot-guests-lore: "<gray>Oyuncuların burada 1 saat veya 1 gün inşa etmesine izin ver"
+guests-add-section: "Yeni konuk"
+guest-duration-label: "Erişim süresi"
+guest-duration-1h: "1 saat"
+guest-duration-1d: "1 gün"
+guest-add: "<green>Konuk ekle"
+guest-add-hint: "{duration} boyunca inşa et, kapıları kullan ve özel depoyu aç."
+guest-add-lore: "<gray>{duration} boyunca inşa et, kapıları kullan ve özel depoyu aç."
+guests-list: "Etkin konuklar ({count})"
+guests-none: "Etkin konuk yok"
+guest-left: "{left} kaldı"
+guest-remove-title: "Konuğu çıkar"
+guest-remove-confirm: "{player} oyuncusunun {name} konuk erişimi kaldırılsın mı?"
+guest-chest-lore:
+  - "<gray>{left} kaldı"
+  - "<red>Çıkarmak için tıkla"
+guest-duration-chest: "<yellow>Erişim süresi: {duration}"
+guest-duration-chest-lore: "<gray>Erişim süresini değiştir"
+guest-prompt-title: "Konuk ekle"
+guest-prompt: "Burada bir süre inşa edebilecek oyuncunun adı:"
+guest-pick-title: "Konuk ekle"
+guest-pick-subtitle-1h: "Arsanda 1 saat inşa edebilir"
+guest-pick-subtitle-1d: "Arsanda 1 gün inşa edebilir"
+
+area-flag:
+  plot-create: "Arsa oluşturma"
+  plot-create-desc: "Bu bayrağı reddetmek, yöneticilerin burada dururken arsa oluşturmasını engeller."
+  plot-enter-messages: "Arsa giriş mesajları"
+  plot-enter-messages-desc: "Bu bayrağı reddetmek, burada arsa giriş bildirimlerini ve pazar teklif düğmesini gizler."
+
+qol-release: "{name} arsası {refund} iadeyle bırakılsın mı? Blokları geri yükle: {restore}."
+qol-resign: "Üyelikten ayrıl"
+qol-resign-confirm: "{name} arsasından ayrılıp üye inşa erişimini kaybetmek istiyor musun?"
+qol-transfer: "Sahipliği devret"
+qol-transfer-confirm: "{name} arsası {player} oyuncusuna verilsin mi? Bu, üyeleri, konukları, rolleri, otomatik yenilemeyi, yeniden satış teklifini ve karşılamayı temizler."
+qol-self: "Farklı bir sahip seç."
+qol-player: "Bir oyuncu seç"
+qol-hub: "/vmenu menüsüne dön"
+qol-rights: "{name} üzerinde {player}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Teklif ver"
+qol-bid-confirm: "{name} için teklifin adına {price} tutulsun mu?"
+qol-auction: "Müzayede fiyatı {bid} · {time} kaldı"
+qol-admin: "Arsa işlemini gözden geçir"
+qol-admin-preview: "{action} — {name}, dünya {world}, sahip {owner}."
+qol-console: "/estates {operation} {name} {name} ile onayla"
+qol-create: "Arsa oluştur"
+qol-create-preview: "{bounds} alanından {world} dünyasında {name} oluşturulsun mu? {mode}, fiyat {price}."
+qol-preview: "Önizleme"
+qol-alerts: "Arsa uyarıları"
+qol-search: "Arsa adlarını ara"
+qol-ceiling: "Fiyat sınırı: {price}"
+qol-clear: "Fiyat sınırını temizle"
+qol-transfer-usage: "/estates transfer PLAYER [arsa]"
+qol-filters: "Pazar filtreleri"
+
+storage-paused: "Arsa depolaması duraklatıldı. {file} dosyasını estates.yml olarak onar ve yeniden yükle."
+auction-repair: "{name} müzayedesi askıya alındı. auctions.yml dosyasını onar ve yeniden yükle."
+auction-awaiting: "Kapandı, sonuç bekleniyor"
+charge-failed: "{name} için {price} ödemesi başarısız oldu. Yeniden denemeden önce bakiyeni kontrol et."
+seller-receipt: "{player}, {name} arsasını {price} karşılığında satın aldı. Vergi {tax}, ödeme {share}."
+seller-receipt-inbox: "{player}, {name} arsasını {price} karşılığında satın aldı. Vergi {tax}, ödeme {share}."
+auction-rented: "{bid} teklifin {name} arsasını {until} tarihine kadar kiraladı. Sonraki kira {period} başına {price}."
+auction-rented-inbox: "{bid} teklifin {name} arsasını {until} tarihine kadar kiraladı. Sonraki kira {period} başına {price}."
+scheduled-renewal: "{name} {until} tarihinde yenilenir. Planlanan çekim {price}."
+scheduled-renewal-inbox: "{name} {until} tarihinde yenilenir. Planlanan çekim {price}."
+renew-outage: "{name} ({price}) için ödeme hizmeti kullanılamıyor. Yeniden denenecek. Arsa en az {until} tarihine kadar tutulur."
+renew-outage-inbox: "{name} ({price}) için ödeme hizmeti kullanılamıyor. Yeniden denenecek. Arsa en az {until} tarihine kadar tutulur."
+renew-funds: "Tutma {until} tarihinde bitmeden {name} arsasını yenilemek için {price} ekle."
+renew-funds-inbox: "Tutma {until} tarihinde bitmeden {name} arsasını yenilemek için {price} ekle."
+renew-price: "{name} kirası {price} oldu. Kabul etmek için {until} öncesinde /estates extend kullan."
+renew-price-inbox: "{name} kirası {price} oldu. Kabul etmek için {until} öncesinde /estates extend kullan."
+inactive-policy: "{name}, {period} hareketsizlikten sonra geri alınabilir."
+inactive-warning: "{name} arsasını korumak için {until} öncesinde giriş yap."
+inactive-warning-inbox: "{name} arsasını korumak için {until} öncesinde giriş yap."
+inactive-receipt: "{name}, hareketsizlik nedeniyle {until} tarihinde geri alındı."
+inactive-receipt-inbox: "{name}, hareketsizlik nedeniyle {until} tarihinde geri alındı."
+prepay-limit: "{until} tarihine kadar ödendi. {next} tarihinde yeni bir dönem satın alabilirsin."
+purchase-info: "{name} ({size}) · Satın alma fiyatı {price} · Sahip {owner} · Üyeler {members}"
+sign-rent: "{name} arsasını {until} tarihine kadar kiralamak için {price} ödensin mi?"
+restore-finished: "{name} geri yüklemesi bitti. Atlanan durumlar {skipped}."
+snapshot-queued: "{name} için anlık görüntü sıraya alındı."
+baseline-needed: "/estates snapshot {name} minY maxY ile {min} ile {max} arasında anlık görüntü yüksekliklerini seç."
+no-landing: "{name} yakınında güvenli iniş noktası bulunamadı."
+guest-shorten: "{name} üzerinde {player} erişimi {old} süresinden {next} süresine kısaltılsın mı?"
+guest-rights-preview: "Konuklar inşa edebilir, kapıları kullanabilir ve özel depoyu açabilir."
+guest-rights: "{until} tarihine kadar {name} üzerinde inşa edebilir, kapıları kullanabilir ve depoyu açabilirsin."
+guest-rights-inbox: "{until} tarihine kadar {name} üzerinde inşa edebilir, kapıları kullanabilir ve depoyu açabilirsin."
+member-rights: "Artık {name} üzerinde inşa edebilir, kapıları kullanabilir ve depoyu açabilirsin."
+member-rights-inbox: "Artık {name} üzerinde inşa edebilir, kapıları kullanabilir ve depoyu açabilirsin."
+access-removed: "{name} erişimin iptal edildi."
+access-removed-inbox: "{name} erişimin iptal edildi."
+access-role: "{name} erişimi değişti. {role} = {state}."
+access-role-inbox: "{name} erişimi değişti. {role} = {state}."
+container-revoked: "Depo erişimin sona erdi. Envanter kapatıldı."
+access-needed: "{name} için {right} gerekiyor."
+vacant-locked: "Boş arsa {name} korumalı."
+notices-usage: "/estates notices offers, greetings veya auctions ile bildirimleri aç/kapat."
+notices-muted: "{kind} bildirimleri susturuldu."
+notices-enabled: "{kind} bildirimleri açıldı."
+
+expired-inbox: "<red>{name} kiran sona erdi; arsa yeniden boş."
+
+expires-soon-inbox: "<gold>{name} kiran {until} tarihinde bitiyor. Korumak için tabelasına tıkla veya /estates extend kullan."
+
+snapshot-omissions: "{name} anlık görüntüsünde desteklenmeyen {count} blok durumu, dekorasyon veya dolu konteyner var. İçerik ve dekorasyonlar atlanır. Bu temel kullanılsın mı?"
+restore-wait: "{name} yeniden inşası duraklatıldı ve yeniden denenecek."
+remaining-days: "{n} gün kaldı"
+remaining-hours: "{n} sa kaldı"
+remaining-minutes: "{n} dk kaldı"
+remaining-seconds: "{n} sn kaldı"
+
+bid-rent-terms: "Kazanan teklif bir {period} dönemini karşılar. Sonraki kira dönem başına {price}."
+bid-buy-terms: "Kazanan teklif arsayı doğrudan satın alır."
+
+duration-fallback: "Geçersiz süreler ve etkin yedek değerler: {keys}"
+
+setup:
+  menu-frees: "Boşalır"
+  menu-freed: "Boşaldı"
+  menu-freed-value: "{date}, etkin olmayan sahip {player}"
+  btn-give-back: "Geri ver"
+  given-back: "<green>{name} eski üyeleriyle birlikte yeniden {player} oyuncusuna ait."
+  tool-corner-one: "<green>Köşe 1"
+  tool-corner-two: "<aqua>Köşe 2"
+  tool-price: "<gold>Fiyat"
+  tool-info: "<yellow>Tabela noktası"
+  tool-mode: "<yellow>Kirala veya satın al"
+  tool-settings: "<white>Arsa ayarları"
+  tool-undo: "<gray>Geri al"
+  tool-confirm: "<green>Arsa oluştur"
+  tool-cancel: "<red>Kurulumdan çık"
+  hint-corner-one: "<gray>Bir bloğa tıkla: ilk köşe"
+  hint-corner-two: "<gray>Bir bloğa tıkla: karşı köşe"
+  hint-price: "<gray>Tıkla: fiyatı yaz"
+  hint-info: "<gray>Tabelaya veya yeni tabela noktasına sağ tık, sol tık: kaldır"
+  hint-mode: "<gray>Sağ tık: kirala veya satın al, eğil veya sol tık: kira süresi ve yenileme"
+  hint-settings: "<gray>Tıkla: tüm ayarlar, bir arsaya tıkla: ayar menüsü"
+  hint-undo: "<gray>Tıkla: son adımı geri al"
+  hint-confirm: "<gray>Tıkla: kontrol et ve arsayı oluştur"
+  hint-cancel: "<gray>Tıkla: çık, envanterin geri gelir"
+  entered: "<green>Kurulum çubuğu açık. Envanterin saklanır ve çıkınca geri gelir (/estates createbar tekrar)."
+  left: "<gray>Kurulum çubuğu kapalı, envanterin geri geldi."
+  busy: "<red>İmlecindeki eşyayı bırak ve tekrar dene."
+  needs-core: "<red>Kurulum çubuğu daha yeni bir Vystorm Core gerektirir."
+  look-at-block: "<red>64 blok içindeki bir bloğa bak."
+  corner-set: "<green>Köşe {corner}: {x} {y} {z}"
+  price-set: "<green>Fiyat: {price}"
+  mode-set: "<green>Mod: {mode}"
+  info-set: "<green>Tabela noktası: {x} {y} {z}"
+  info-cleared: "<gray>Tabela noktası kaldırıldı."
+  terms-set: "<green>Kira süresi {period}, en fazla {renewal} öncesine kadar peşin ödeme."
+  undone: "<gray>Geri alındı."
+  nothing-to-undo: "<gray>Geri alınacak bir şey yok."
+  need-corners: "<red>Önce iki köşeyi de ayarla (aynı dünyada)."
+  too-large: "<red>Arsa {max} blok zeminden büyük."
+  bad-price: "<red>0 veya daha büyük bir sayı yaz, örneğin 250 veya 99.5."
+  bad-terms: "<red>7d veya 12h gibi süreler kullan; peşin ödeme en az bir dönem olmalı."
+  overlaps: "<red>{name} alanı başka bir arsayla çakışıyor."
+  changed: "<red>Taslak bu sırada değişti; kontrol et ve yeniden oluştur."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· tabela:</gray> {sign}"
+  status-terms: " / {period} ({renewal} öncesine kadar peşin)"
+  status-auto-name: "otomatik ad"
+  status-no-area: "alan yok"
+  sign-set: "evet"
+  sign-none: "hayır"
+  created: "<green>{name} arsası oluşturuldu. Sonrakini işaretle veya çubuktan çık."
+  undo-plot: "<gray>{name} arsası yeniden kaldırıldı."
+  undo-plot-kept: "<red>{name} artık bir sahibi, müzayedesi veya yeniden inşası olduğu için kalıyor."
+  sign-blocked: "<yellow>Tabela noktası boş değil. Oraya [estate] ve {name} yazılı bir tabela yerleştir."
+  price-title: "Arsa fiyatı"
+  price-label: "Fiyat (0 = ücretsiz)"
+  terms-title: "Kira koşulları"
+  period-label: "Kira süresi, örneğin 7d"
+  renewal-label: "En fazla peşin ödeme süresi, örneğin 30d"
+  settings-title: "Arsa ayarları"
+  name-label: "Ad (boş = otomatik)"
+  rent-label: "Kira (kapalı = tek seferlik satın alma)"
+  full-height-label: "Katman kayasından gökyüzüne"
+  save: "Kaydet"
+  cancel: "İptal"
+  saved: "<green>Kaydedildi."
+  confirm-title: "Arsa oluşturulsun mu?"
+  confirm-text: "“{world}” dünyasında “{name}” ({size}) arsası {mode}, {price} ile oluşturulsun mu?"
+  menu-title: "Ayarlar: {name}"
+  menu-where: "Alan"
+  menu-owner: "Sahip"
+  menu-owner-none: "kimse"
+  menu-mode: "Mod"
+  menu-terms: "Koşullar"
+  menu-until: "Ödendi"
+  menu-signs: "Tabelalar"
+  menu-section-terms: "Fiyat ve koşullar"
+  menu-section-owner: "Sahip"
+  menu-section-flags: "Ayarlar ve araçlar"
+  btn-price: "Fiyatı değiştir"
+  btn-mode: "Kira/satış değiştir"
+  btn-terms: "Kira koşulları"
+  btn-owner: "Sahibi belirle"
+  btn-free: "Arsayı boşalt"
+  btn-members: "Üyeler"
+  btn-renew: "Otomatik yenileme"
+  btn-greeting: "Karşılamayı kaldır"
+  btn-resale: "Yeniden satış teklifini geri çek"
+  btn-delete: "Arsayı sil"
+  toggle-on: "<green>açık"
+  toggle-off: "<red>kapalı"
+  owner-title: "Sahibi belirle"
+  owner-label: "Oyuncu adı"
+  owner-set: "<green>{player} artık {name} arsasının sahibi."
+  owner-unknown: "<red>{player} adında bir oyuncu burada oynamadı."
+  owned-locked: "<red>Modu veya kira koşullarını değiştirmek için önce arsayı boşalt."
+  state-free: "boş"
+  state-for-sale: "satılık"
+  state-rented: "kiralık"
+  state-sold: "satıldı"
+  state-owned: "senin"
+  hub-title: "Estates"
+  hub-sub: "{radius} blok içindeki arsalar"
+  hub-none: "{radius} blok içinde arsa yok."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Arsalarım"
+  hub-teleport: "Işınlan"
+  hub-offer: "Teklifi göster"
+  hub-click-teleport: "<gray>Sol tık: ışınlan"
+  hub-click-offer: "<gray>Sağ tık: teklifi göster"
+  hub-cooldown: "<red>Sonraki ışınlanma için {left} bekle."
+  admin-title: "Estates yönetimi"
+  admin-sub: "{count} arsa"
+  admin-none: "Henüz arsa yok. Kurulum çubuğuyla başla."
+  admin-settings: "Ayarlar"
+  admin-createbar: "Kurulum çubuğu"
+  admin-auto: "Izgara"
+  admin-detect: "Arsaları algıla"
+  admin-click: "<gray>Sol tık: ayarlar, sağ tık: ışınlan"
+  auto-help: "<gray>Kurulum çubuğu köşeleriyle (veya /estates pos1 ve pos2) bir alan seç, sonra /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]."
+  auto-need-area: "<red>Önce alanı seç: kurulum çubuğu köşeleri veya /estates pos1 ve pos2."
+  auto-too-large: "<red>Alanda {area} sütun var; en fazla {max} izinli."
+  auto-bad: "<red>Arsa boyutu 1 ile 256, yol genişliği 0 ile 32 arası olmalı."
+  auto-bad-block: "<red>{block} yerleştirilebilen bir blok değil."
+  auto-nothing: "<red>Alana tam bir boş arsa sığmıyor."
+  auto-preview: "<green>Önizleme: {size}×{size} boyutunda {count} arsa, {roads} yol sütunu. /estates auto apply inşa eder, /estates auto cancel vazgeçer."
+  auto-skipped: "<yellow>{count} ızgara hücresi mevcut arsalarla çakışıyor ve dışarıda bırakıldı."
+  auto-running: "<gray>Izgara inşa ediliyor ({total} yol sütunu) …"
+  auto-done: "<green>Izgara inşa edildi: {count} arsa oluşturuldu, {blocks} blok değişti. /estates auto undo geri alır."
+  auto-undone: "<green>Izgara geri alındı: {blocks} blok geri yüklendi, {count} arsa silindi, {kept} korundu (sahip, müzayede veya yeniden inşa)."
+  auto-none: "<red>Uygulanacak veya geri alınacak bir şey yok."
+  auto-cancelled: "<gray>Önizleme bırakıldı."
+  auto-busy: "<red>Bir ızgara veya algılama çalışıyor; bitmesini bekle."
+  detect-title: "Arsa önerileri"
+  detect-sub: "{count} öneri"
+  detect-scanning: "<gray>Alan okunuyor … ({width}×{length})"
+  detect-found: "<green>{count} arsa önerisi, bunlardan {buildings} tanesi binaların çevresinde."
+  detect-none: "<yellow>Burada mantıklı arsa bulunamadı."
+  detect-empty: "<gray>/estates pos1 ve pos2 ile daha büyük bir alan işaretle veya açık araziye git ve /estates detect komutunu yeniden çalıştır."
+  detect-unloaded: "<yellow>Yüklenmemiş chunk'lardaki {count} sütun dışarıda bırakıldı."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size}, {x} {z} · puan {score}"
+  detect-kind-building: "Bina"
+  detect-kind-empty: "Boş arazi"
+  detect-accept: "Kabul et"
+  detect-skip: "Atla"
+  detect-all: "Tümünü kabul et"
+  detect-all-confirm: "Önerilen {count} arsanın tümü oluşturulsun mu?"
+  detect-click: "<gray>Sol tık: kabul et, sağ tık: atla"
+  detect-accepted: "<green>{name} arsası #{number} önerisinden oluşturuldu."
+  detect-skipped: "<gray>#{number} önerisi atlandı."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>satılık: {price}"
+  hologram-free: "<green>Müsait"
+  hologram-rent: "Kiralık: {price} / {period}"
+  hologram-buy: "Satılık: {price}"

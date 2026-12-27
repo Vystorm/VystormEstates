@@ -1,0 +1,12 @@
+title: 'Estates'
+pages:
+  - title: 'Thuê hoặc mua lô đất'
+    text: |
+      Lô đất được rao trên các biển. Nhấp chuột phải vào biển để thuê hoặc mua lô đất; /estates market liệt kê mọi thứ đang rao.
+  - title: 'Lô đất của bạn'
+    text: |
+      /estates mở các lô đất của bạn: thêm thành viên được xây, tự động gia hạn tiền thuê và đặt tin nhắn chào.
+  - title: 'Bán và đường biên'
+    text: |
+      Chào bán lô đất cho người khác với một mức giá, và hiện đường biên lô đất trong mười giây khi cần.
+      Gõ /estates help để xem mọi lệnh.

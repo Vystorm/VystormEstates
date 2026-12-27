@@ -1,0 +1,1054 @@
+resigned: "<green>Je bent geen lid meer van {name}. Je bouwtoegang is verwijderd.</green>"
+resign-not-member: "<red>Je bent geen lid van {name}.</red>"
+resign-owner: "<red>Dit perceel is van jou. Gebruik /estates leave of /estates sell om het op te geven.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [periode zoals 7d] [max vooruit zoals 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [perceel]"
+denied: "<red>Je hebt hier geen toestemming voor."
+failed: "<red>De actie is mislukt. Controleer het serverlogboek."
+player-only: "<red>Voer dit in het spel uit."
+reloaded: "<green>Vystorm Estates herladen ({count} percelen)."
+protected: "<red>Dit perceel is van iemand anders."
+no-economy: "<red>Er is geen economieplugin geïnstalleerd, dus dit perceel kan niet worden betaald."
+too-poor: "<red>Je hebt {price} nodig."
+limit: "<red>Je bezit al het maximum van {max} percelen."
+max-ahead: "<red>Je kunt dit perceel niet verder vooruit huren."
+rented: "<green>Je hebt <yellow>{name}</yellow> gehuurd voor {price} tot {until}. Klik opnieuw op het bord om te verlengen."
+bought: "<green>Je hebt <yellow>{name}</yellow> gekocht voor {price}."
+extended: "<green>{name} verlengd voor {price}, nu tot {until}."
+expired: "<red>Je huur van {name} is afgelopen; het perceel is weer vrij."
+expires-soon: "<gold>Je huur van {name} loopt af op {until}. Klik op het bord of gebruik /estates extend om te verlengen."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – prijs <white>{price}</white> per {period}, eigenaar <yellow>{owner}</yellow>, tot <white>{until}</white>, leden: <white>{members}"
+mode-rent: "te huur"
+mode-buy: "te koop"
+free: "vrij"
+list-header: "<gold>Percelen ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>Er is geen perceel met de naam {name}."
+not-in-plot: "<red>Je staat niet op een perceel; voeg de naam toe."
+not-owner: "<red>Dit is niet jouw perceel."
+not-rent: "<red>Gekochte percelen hoeven niet verlengd te worden."
+unknown-player: "<red>Onbekende speler: {player} <gray>Controleer de spelling – de speler moet eerder op deze server zijn geweest."
+member-added: "<green>{player} mag nu bouwen op {name}."
+member-removed: "<gray>{player} mag niet meer bouwen op {name}."
+member-none: "<gray>{player} heeft geen toegang tot {name}."
+member-owner: "<gray>{player} bezit {name} al."
+left: "<gray>Je hebt {name} opgegeven en kreeg {refund} terug."
+corner-set: "<green>Hoek {corner} ingesteld op {x} {y} {z}."
+select-first: "<red>Stel eerst beide hoeken in: /estates pos1 en /estates pos2 (zelfde wereld)."
+bad-name: "<red>Namen mogen a-z, 0-9, _ en - bevatten (max. 32)."
+exists: "<red>Er bestaat al een perceel met de naam {name}."
+overlap: "<red>Dit gebied overlapt perceel {name}."
+created: "<green>Perceel <yellow>{name}</yellow> ({size}) aangemaakt. Plaats nu een bord met [estate] en {name}."
+deleted: "<green>Perceel {name} verwijderd."
+price-set: "<green>De prijs van {name} is nu {price}."
+reset: "<green>{name} is weer vrij."
+sign-linked: "<green>Het bord verkoopt nu {name}."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Te huur"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Te koop"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>tot {until}"
+sign-sold-1: "<dark_red>Verkocht"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name} is automatisch verlengd voor {price}, nu tot {until}."
+auto-renew-on: "<green>{name} wordt automatisch verlengd ({price} per periode, zolang je kunt betalen)."
+auto-renew-off: "<gray>{name} wordt niet meer automatisch verlengd."
+transferred: "<green>{name} is nu van {player}."
+received: "<green>{player} heeft je het perceel <yellow>{name}</yellow> gegeven."
+limit-other: "<red>{player} bezit al het maximale aantal percelen."
+other-world: "<red>Dat perceel ligt in een andere wereld."
+showing: "<green>De rand van {name} wordt 10 seconden getoond."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Spelers die {name} binnenlopen zien nu: <white>{greeting}"
+greeting-cleared: "<gray>{name} heeft geen begroeting meer."
+greeting-disabled: "<red>Perceelbegroetingen staan uit op deze server."
+enter-rent: "<gold>{name}</gold> <green>te huur: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>te koop: {price}"
+snapshot-saved: "<green>Momentopname van {name} opgeslagen ({blocks} blokken, {kinds} soorten). Ze wordt hersteld zodra het perceel vrijkomt."
+snapshot-too-big: "<red>Perceel te groot voor een momentopname (max. {max} blokken, zie snapshots.max-blocks)."
+no-snapshot: "<red>{name} heeft nog geen momentopname: /estates snapshot {name}"
+restoring: "<green>{name} wordt hersteld …"
+market-teleport: "<green>Welkom bij {name}. Klik op het bord om te huren of te kopen."
+market-where: "<gray>{name} ligt in {world} op {where}."
+menu-member-add: "<green>Toevoegen als lid van {name}"
+menu-member-add-lore:
+  - "<gray>{player} mag dan bouwen op het perceel"
+  - "<gray>waarop je staat."
+menu-member-remove: "<red>Verwijderen uit {name}"
+menu-member-remove-lore:
+  - "<gray>{player} is lid en mag hier bouwen."
+  - "<gray>Klik om dat in te trekken."
+usage-resell: "<gray>/estates resell PRICE [perceel] biedt je perceel aan andere spelers aan, /estates resell off [perceel] trekt het aanbod in."
+menu-disabled: "<red>Het perceelmenu staat uit op deze server."
+confirm-yes: "<green>Ja"
+vmenu-plots: "Mijn percelen"
+vmenu-plots-desc: "Je percelen: verlengen, leden, rand, wederverkoop"
+plots-title: "Mijn percelen ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Gehuurd tot <white>{until}"
+  - "<gray>{price} per {period}, automatisch verlengen: <white>{renew}"
+  - "<gray>Leden: <white>{members}</white> · wederverkoop: <white>{resale}"
+  - "<gray>{size} blokken · {world} {where}"
+plots-lore-buy:
+  - "<gray>Gekocht, voorgoed van jou"
+  - "<gray>Leden: <white>{members}</white> · wederverkoop: <white>{resale}"
+  - "<gray>{size} blokken · {world} {where}"
+plots-lore-member:
+  - "<gray>Je bent lid, eigenaar: <white>{owner}"
+  - "<gray>{size} blokken · {world} {where}"
+plots-click:
+  - "<yellow>Klik om te openen"
+plots-none: "<gray>Je hebt nog geen percelen"
+plots-none-lore:
+  - "<gray>Huur of koop er een bij een perceelbord"
+  - "<gray>of vind er een in de markt hieronder."
+plots-market: "<green>Percelen in aanbod"
+plots-market-lore:
+  - "<gray>Alle vrije percelen en percelen voor wederverkoop."
+plots-yes: "aan"
+plots-no: "nee"
+plots-back: "<gray>Terug"
+plot-title: "Perceel {name}"
+plot-extend: "<green>Verlengen"
+plot-extend-lore:
+  - "<gray>Betaal {price} voor {period} extra."
+  - "<gray>Nu tot <white>{until}"
+plot-renew-on: "<green>Automatisch verlengen: aan"
+plot-renew-off: "<gray>Automatisch verlengen: uit"
+plot-renew-lore:
+  - "<gray>Betaalt {price} van je saldo"
+  - "<gray>als de huur afloopt. Klik om te wisselen."
+plot-members: "<aqua>Leden ({members})"
+plot-members-lore:
+  - "<gray>Spelers toevoegen of verwijderen"
+  - "<gray>die hier mogen bouwen."
+plot-show: "<yellow>Rand tonen"
+plot-show-lore:
+  - "<gray>Deeltjes langs de rand, 10 seconden."
+plot-teleport: "<light_purple>Ga erheen"
+plot-greeting: "<aqua>Begroeting"
+plot-greeting-lore:
+  - "<gray>De regel die spelers zien als ze binnenlopen"
+greeting-prompt-title: "Perceelbegroeting"
+greeting-prompt: "Regel die spelers zien als ze je perceel binnenlopen. Laat leeg om te verwijderen."
+tab-hub: "Hub"
+plot-teleport-lore:
+  - "<gray>Teleporteer naar het perceelbord."
+plot-teleported: "<green>Welkom terug bij {name}."
+plot-resale: "<gold>Verkopen aan een speler"
+plot-resale-lore:
+  - "<gray>Noem een prijs; andere spelers kunnen"
+  - "<gray>het perceel bij het bord of in de markt kopen."
+plot-resale-stop: "<gold>Verkoop stoppen ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Klik om het aanbod in te trekken."
+plot-leave: "<red>Opgeven"
+plot-sell: "<red>Terugverkopen"
+plot-leave-lore:
+  - "<gray>Het perceel wordt weer vrij."
+  - "<gray>Je krijgt {refund} terug."
+members-title: "Leden van {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>Mag bouwen op {name}."
+  - "<red>Klik om te verwijderen"
+member-add: "<green>Lid toevoegen"
+member-add-lore:
+  - "<gray>Typ een spelersnaam."
+  - "<gray>Tip: sluipen + rechtsklik op een speler op je perceel."
+member-prompt-title: "Lid toevoegen"
+member-prompt: "Naam van de speler die op je perceel mag bouwen:"
+leave-confirm-title: "{name} opgeven?"
+leave-confirm: "Het perceel {name} wordt weer vrij en je krijgt {refund} terug. Dit kan niet ongedaan worden gemaakt."
+sign-resale-1: "<dark_green>Wederverkoop"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner} verkoopt {name} voor <white>{price}</white>. Klik op het bord om te kopen."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>verkoopt voor {price}"
+resale-confirm-title: "{name} kopen?"
+resale-confirm-buy: "{owner} verkoopt je het perceel {name} voor {price}. Het is dan voorgoed van jou; leden en automatisch verlengen worden gereset."
+resale-confirm-rent: "{owner} draagt het gehuurde perceel {name} voor {price} aan je over. Je neemt de betaalde tijd tot {until} over; leden en automatisch verlengen worden gereset."
+resale-gone: "<red>{name} wordt niet meer tegen deze prijs aangeboden."
+resale-bought: "<green>Je hebt <yellow>{name}</yellow> van {owner} gekocht voor {price}."
+resale-sold: "<green>{player} heeft je perceel {name} gekocht; je kreeg {price}."
+resale-disabled: "<red>Spelers kunnen op deze server geen percelen aan elkaar verkopen."
+resale-not-offered: "<red>{name} wordt niet te koop aangeboden."
+resale-withdrawn: "<gray>{name} is niet meer te koop."
+resale-no-rented: "<red>Alleen gekochte percelen kunnen hier aan andere spelers worden verkocht."
+resale-too-expensive: "<red>De hoogste toegestane prijs is {max}."
+resale-offered: "<green>{name} wordt nu aangeboden voor {price}; je krijgt {share}. Andere spelers kopen het bij het bord of via /estates market."
+resale-prompt-title: "Perceel verkopen"
+resale-prompt: "Prijs die andere spelers voor je perceel betalen:"
+vmenu-market: "Percelen huren/kopen"
+vmenu-market-desc: "Alle percelen te huur, te koop en van spelers, met filters"
+market-title: "Percelen in aanbod ({count}) – {page}/{pages}"
+market-detail-title: "Perceel {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "te huur"
+market-type-buy: "te koop"
+market-type-resale: "spelersaanbod"
+market-line-rent:
+  - "<green>Huur: <white>{price}</white> per {period}"
+market-line-ahead:
+  - "<gray>Betaal tot {ahead} vooruit, verleng bij het bord"
+market-line-buy:
+  - "<green>Prijs: <white>{price}</white>, voorgoed van jou"
+market-line-resale-buy:
+  - "<gold>Aangeboden door {owner}: <white>{price}</white>, voorgoed van jou"
+market-line-resale-rent:
+  - "<gold>Doorgegeven door {owner}: <white>{price}"
+market-line-resale-until:
+  - "<gray>Huur betaald tot {until}, daarna {rent} per {period}"
+  - "<gray>(tot {ahead} vooruit)"
+market-line-tax:
+  - "<gray>Verkoper krijgt {share}, {tax} % gaat naar de server"
+market-line-size-full:
+  - "<gray>Grootte: <white>{width}×{length}</white> ({area} m²), van bodemsteen tot hemel"
+market-line-size:
+  - "<gray>Grootte: <white>{width}×{length}</white> ({area} m²), {height} hoog (Y {low} tot {high})"
+market-detail-rent:
+  - "<green>Huur wordt betaald per {period}"
+market-detail-buy:
+  - "<green>Voorgoed van jou"
+market-detail-resale-buy:
+  - "<gold>Aangeboden door {owner}, voorgoed van jou"
+market-detail-resale-rent:
+  - "<gold>Doorgegeven door {owner}"
+market-detail-auction:
+  - "<gold>Veiling, nog {time}"
+market-detail-size-full:
+  - "<gray>Grootte: <white>{width}×{length}</white>, van bodemsteen tot hemel"
+market-detail-size:
+  - "<gray>Grootte: <white>{width}×{length}</white>, {height} hoog (Y {low} tot {high})"
+market-line-where:
+  - "<gray>Waar: <white>{world}</white> op {x} {z}"
+market-line-distance:
+  - "<gray>{distance} blokken {direction} van je"
+market-line-other-world:
+  - "<gray>In een andere wereld"
+market-line-members-free:
+  - "<gray>Leden: voeg spelers toe die mogen bouwen"
+market-line-members-resale:
+  - "<gray>Leden nu: {members}, gereset als je koopt"
+market-line-snapshot:
+  - "<aqua>Wordt hersteld in de oorspronkelijke staat zodra het vrijkomt"
+market-line-no-economy:
+  - "<red>Niet beschikbaar: geen economieplugin geïnstalleerd"
+market-line-own:
+  - "<gray>Dit is je eigen aanbod"
+market-line-click:
+  - "<yellow>Klik voor details"
+market-filter-lore:
+  - "<gray>Linksklik: volgende · rechtsklik: terug"
+market-filter-kind: "<aqua>Type: <white>{value}"
+market-filter-world: "<aqua>Wereld: <white>{value}"
+market-filter-price: "<aqua>Prijs: <white>{value}"
+market-filter-size: "<aqua>Grootte: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Klein tot {small} m², groot vanaf {large} m²"
+market-filter-sort: "<aqua>Sorteren: <white>{value}"
+market-kind-all: "alle aanbiedingen"
+market-kind-rent: "te huur"
+market-kind-buy: "te koop"
+market-kind-resale: "van spelers"
+market-world-all: "alle werelden"
+market-price-any: "elke"
+market-price-up: "tot {max}"
+market-price-between: "{min} tot {max}"
+market-price-above: "boven {min}"
+market-size-any: "elke"
+market-size-small: "klein"
+market-size-medium: "middel"
+market-size-large: "groot"
+market-sort-price: "goedkoopste eerst"
+market-sort-size: "grootste eerst"
+market-sort-distance: "dichtstbijzijnde eerst"
+market-sort-newest: "nieuwste eerst"
+market-sort-period: "kortste huurperiode eerst"
+market-prev: "<gray>Vorige pagina ({page}/{pages})"
+market-next: "<gray>Volgende pagina ({page}/{pages})"
+market-reset: "<red>Filters resetten"
+market-my-plots: "<green>Mijn percelen"
+market-empty: "<gray>Geen perceel gevonden"
+market-empty-lore:
+  - "<gray>Wijzig de filters hieronder."
+market-rent: "<green>Huren voor {price}"
+market-rent-lore:
+  - "<gray>Eerst {period} nu; verleng bij het bord"
+  - "<gray>of in /estates menu, tot {ahead} vooruit."
+  - "<yellow>Klik om te bevestigen"
+market-buy: "<green>Kopen voor {price}"
+market-buy-lore:
+  - "<gray>Het perceel is dan voorgoed van jou."
+  - "<yellow>Klik om te bevestigen"
+market-buy-resale: "<gold>Kopen van {owner} voor {price}"
+market-buy-resale-lore:
+  - "<gray>Het geld gaat naar {owner}."
+  - "<yellow>Klik om te bevestigen"
+market-own: "<gray>Je eigen aanbod"
+market-own-lore:
+  - "<gray>Wijzig of trek het in via /estates menu."
+market-unavailable: "<red>Niet beschikbaar"
+market-unavailable-lore:
+  - "<gray>Er is geen economieplugin geïnstalleerd,"
+  - "<gray>dus alleen vrije percelen zijn te nemen."
+market-no-permission: "<red>Je mag geen percelen huren of kopen"
+market-confirm-rent-title: "{name} huren?"
+market-confirm-rent: "Je huurt {name} ({size}, {world}) voor {price} per {period}. De eerste periode wordt nu betaald en loopt tot {until}; je kunt tot {ahead} vooruit betalen."
+market-confirm-buy-title: "{name} kopen?"
+market-confirm-buy: "Je koopt {name} ({size}, {world}) voor {price}. Het is dan voorgoed van jou."
+market-gone: "<red>{name} wordt zo niet meer aangeboden."
+market-enter-chat: "<gray>{name} wordt aangeboden voor {price}."
+market-enter-button: "<green>[Aanbod tonen]"
+market-enter-hover: "<gray>Open {name} in de perceelmarkt"
+direction-n: "noord"
+direction-ne: "noordoost"
+direction-e: "oost"
+direction-se: "zuidoost"
+direction-s: "zuid"
+direction-sw: "zuidwest"
+direction-w: "west"
+direction-nw: "noordwest"
+
+# /estates via Vystorm Core: beschrijving, hulp en tab-aanvulling per speler. "aliases" onder commands.estates zijn
+# extra hoofdcommando's (serverbreed, de beheerder kiest welke talen: Core-config commands.localized-aliases); "name" en
+# "aliases" van een subcommando worden in elke taal geaccepteerd, Engels werkt altijd.
+commands:
+  estates:
+    description: "Percelen: huren, kopen, verkopen en beheren"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Kaart en lijst van de percelen om je heen"
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleporteer naar een perceel"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Hotbar om percelen te maken (opnieuw uitvoeren om te verlaten)"
+        args:
+          action: "verlaten"
+      admin:
+        name: admin
+        aliases: []
+        description: "Alle percelen en hun instellingen"
+      auto:
+        name: auto
+        aliases: []
+        description: "Percelen in een raster met wegen: voorbeeld, toepassen, ongedaan maken"
+        args:
+          size: "SIZE|toepassen|ongedaan|annuleren"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "Stel percelen voor op basis van de wereld om je heen"
+        args:
+          action: "lijst|accepteren|overslaan|alle|annuleren"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "Open het perceelmenu met je percelen"
+      info:
+        name: info
+        aliases: []
+        description: "Details van het perceel waarin je staat of van een benoemd perceel"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "Alle percelen, alleen vrije of alleen die van jou"
+        args:
+          filter: "alle|vrij|mijn"
+      market:
+        name: market
+        aliases: []
+        description: "De perceelmarkt, of de pagina van één perceel in aanbod"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Schakel meldingen met /estates notices offers, greetings of auctions."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Perceelmeldingen: volg percelen of stel een prijslimiet in"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Volg een perceel of stop met volgen (zonder naam het perceel waarin je staat)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Meld me elk perceel tot deze prijs (off = geen)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Perceelveilingen: lijst, bieden, starten en annuleren"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Bied op een perceel in veiling"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Beheer: zet een vrij perceel in veiling"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Beheer: annuleer een veiling en geef het bod terug"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "Toon de rand van een perceel tien seconden"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "Laat een speler op je perceel bouwen"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "Neem de bouwrechten van een lid af"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Geef je perceel aan een andere speler"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "Betaal de huur voor nog één periode"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Zet automatisch verlengen van de huur aan of uit"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "Bied je perceel voor een prijs aan andere spelers aan; off trekt het aanbod in"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Begroeting voor spelers die het perceel binnenlopen waarin je staat; off verwijdert die"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Geef een gehuurd perceel op (terugbetaling voor de ongebruikte tijd)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "Verkoop een gekocht perceel terug aan de server"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "Verlaat een perceel waarvan je lid bent"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "Geef tijdelijke bouw- en containertoegang; off trekt die in"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "Toon actieve gasten en hun toegangsdeadlines"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Eerste hoek van een nieuw perceel: het blok waar je naar kijkt"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Tweede hoek van een nieuw perceel: het blok waar je naar kijkt"
+      create:
+        name: create
+        aliases: []
+        description: "Maak een perceel van de twee hoeken"
+        args:
+          name: NAME
+          mode: "huren|kopen"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "Verwijder een perceel en wis de borden"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Wijzig de prijs van een perceel"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "Maak een perceel vrij: eigenaar en leden worden verwijderd"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Sla de blokken van een perceel op voor later herstel"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "Zet de opgeslagen blokken van een perceel terug"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "Herlaad config, percelen en taalbestanden"
+      role:
+        name: "role"
+        aliases: []
+        description: "Voer PLAYER visitor/container/build on/off in. Rechten zijn onafhankelijk. Bestaande leden houden volledige toegang."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Perceeltoegangsrollen"
+    values:
+      exit: verlaten
+      apply: toepassen
+      undo: ongedaan
+      cancel: annuleren
+      list: lijst
+      accept: accepteren
+      skip: overslaan
+      all: alle
+      free: vrij
+      mine: mijn
+      rent: huren
+      buy: kopen
+      full: vol
+
+guest-added: "<green>{player} mag bouwen en containers gebruiken op {name} tot {until}."
+guest-removed: "<green>Gasttoegang voor {player} op {name} verwijderd. Permanent lidmaatschap blijft ongewijzigd."
+guest-duration: "<red>Gebruik een positieve duur zoals 1h of 1d, hoogstens {max}."
+guest-refused: "<red>Eigenaren en permanente leden kunnen geen gasten zijn. Maximaal {max} actieve gasten toegestaan."
+guests-header: "<gold>{name}: {count} actieve gasten"
+guests-entry: "<gray>{player}: toegang tot {until}"
+
+info-bounds: "<gray>Wereld: {world} · Grenzen (XYZ): {min} tot {max}"
+
+roles-title: "Perceeltoegangsrollen"
+roles-prompt: "Voer PLAYER visitor/container/build on/off in. Rechten zijn onafhankelijk. Bestaande leden houden volledige toegang."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "Gebruik een niet-lid zonder tijdelijke bouwtoegang; maximaal 50 rolhouders."
+roles-storage: "Rollen konden niet worden opgeslagen; eerdere rechten blijven."
+roles-saved: "Rollen opgeslagen voor {player} op {name}."
+roles-header: "Onafhankelijke rollen op {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Bezoeker: deuren, knoppen, drukplaten"
+roles-container: "Containertoegang"
+roles-build: "Bouwtoegang"
+auction:
+  disabled: "<gray>Perceelveilingen staan uit op deze server."
+  none: "<gray>Er is nu geen perceel in veiling."
+  row: "<gold>{name}</gold> <gray>· hoogste bod {bid} van {bidder} · volgende vanaf {next} · {bids} bod(en) · eindigt over {time}"
+  row-empty: "<gold>{name}</gold> <gray>· nog geen biedingen, vanaf {next} · eindigt over {time}"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name} heeft een eigenaar en kan niet worden geveild."
+  already: "<red>{name} is al in veiling."
+  started: "<green>Veiling van {name} gestart: {hours} u, minimum {minimum}."
+  announce: "<gold>🏠 Veiling: perceel {name} in {world}, vanaf {minimum}, {hours} u. <yellow>/estates auction"
+  unknown: "<red>{name} is niet in veiling."
+  own: "<red>Je hebt al het hoogste bod."
+  low: "<red>Bied minstens {next}."
+  closed: "<red>Deze veiling is afgelopen."
+  bid: "<green>🏠 Je bood {bid} op {name}. Eindigt over {time}."
+  outbid: "<gold>🏠 Je bent overboden op {name} ({bid}); je {refund} is terug."
+  outbid-inbox: "Je bent overboden op perceel {name} ({bid}); je {refund} is teruggegeven."
+  won: "<gold>🏠 Je hebt de veiling gewonnen: perceel {name} is van jou voor {bid}!"
+  won-inbox: "Je hebt de veiling voor perceel {name} gewonnen ({bid}). Het is nu van jou."
+  cancelled: "<gray>🏠 De veiling van {name} is geannuleerd; je {refund} is terug."
+  cancelled-inbox: "De veiling van perceel {name} is geannuleerd; je {refund} is teruggegeven."
+  cancel-done: "<green>Veiling van {name} geannuleerd."
+  running: "<red>{name} is in veiling – bied met /estates auction bid {name} AMOUNT."
+  storage: "<red>Veilingen konden niet worden opgeslagen; er is niets gewijzigd."
+alert:
+  free: "<gold>🏠 Perceel {name} in {world} is vrij – {price}. <yellow>[Toon in markt]"
+  resale: "<gold>🏠 Perceel {name} in {world} is te koop – {price}. <yellow>[Toon in markt]"
+  free-inbox: "Perceel {name} in {world} is vrijgekomen ({price}). Zie /estates market."
+  resale-inbox: "Perceel {name} in {world} is te koop gezet ({price}). Zie /estates market."
+  none: "<gray>Je hebt geen perceelmeldingen. /estates alerts watch [perceel] of /estates alerts price AMOUNT"
+  watching: "<gray>Volgt: <white>{plots}"
+  price-set: "<green>Prijsmelding: elk perceel tot {price}."
+  price-off: "<gray>Prijsmelding verwijderd."
+  watch-on: "<green>Je krijgt een melding als {name} beschikbaar komt."
+  watch-off: "<gray>Je volgt {name} niet meer."
+  watch-full: "<red>Je kunt maximaal {max} percelen volgen."
+  usage: "<gray>/estates alerts [watch [perceel] | price AMOUNT|off]"
+  disabled: "<gray>Perceelmeldingen staan uit op deze server."
+panel:
+  price: "Prijs"
+  members: "Leden"
+  world: "Wereld"
+  size: "Grootte"
+  sort: "Sorteren"
+  area: "Blokken"
+  no-members: "Nog geen leden"
+  remove-member: "Lid verwijderen"
+  remove-confirm: "{player} verwijderen uit {name}?"
+  extend-confirm: "{price} betalen voor nog {period}?"
+  buy-confirm: "Doorgaan met {name} voor {price}?"
+feature-off: "<red>Deze functie staat uit op deze server."
+switches:
+  hoppers: "Trechters buiten een perceel kunnen de kisten niet legen"
+  mob-grief: "Endermen, withers en ravagers laten perceelblokken met rust"
+  setup-bar: "Hotbar voor beheerders: hoeken, prijs, bord, huur of koop, ongedaan maken (/estates createbar)"
+  hub: "/estates opent een kaart en lijst van de percelen om je heen met teleport"
+  admin-menu: "Beheermenu met alle percelen en hun instellingen (/estates admin)"
+  auto-grid: "Percelen in een raster met wegen over een gebied (/estates auto)"
+  detection: "Perceelvoorstellen uit de wereld gelezen (/estates detect)"
+  edges: "Gekleurde deeltjes langs perceelranden bij spelers"
+  holograms: "Eigenaar of Beschikbaar als zwevende tekst op een perceelhoek"
+  plots: "De hele plugin: percelen, borden, bescherming, menu's en huurtijden"
+  signs: "Huur- en koopborden reageren op klikken"
+  protection: "Percelen beschermen blokken, containers, deuren en entiteiten"
+  unowned: "Percelen zonder eigenaar kunnen alleen door beheerders worden gewijzigd"
+  explosions: "Explosies sparen percelen"
+  fluids: "Water, lava en zuigers stoppen bij perceelranden"
+  members: "Permanente leden met volledige toegang"
+  guests: "Tijdelijke gasten met bouw- en containertoegang"
+  roles: "Toegangsrollen voor bezoekers, containers en bouwen"
+  leave: "Geef een perceel op met /estates leave of sell en krijg terugbetaling"
+  auto-renew: "Huur wordt automatisch betaald van het saldo van de eigenaar"
+  rent-warnings: "Eigenaren worden gewaarschuwd voordat hun huur afloopt"
+  limit: "Spelers bezitten maximaal het ingestelde aantal percelen"
+  transfer: "Eigenaren geven een perceel aan een andere speler"
+  border: "Toon de perceelrand met deeltjes"
+  info: "Perceelinfo en lijsten"
+  enter-messages: "Actiebalk met eigenaar of prijs bij het betreden van een perceel"
+  greetings: "Eigenaren stellen een welkomstregel voor hun perceel in"
+  plot-menu: "Het perceelmenu met knoppen voor alles"
+  resale: "Eigenaren verkopen hun percelen aan andere spelers"
+  resale-rented: "Gehuurde percelen kunnen ook worden doorverkocht"
+  market: "De perceelmarkt met filters en sortering"
+  market-distance: "Afstand en richting in de markt"
+  enter-button: "Chatknop naar het aanbod bij het betreden van een perceel in aanbod"
+  teleport: "Teleportknoppen in de markt en het perceelmenu"
+  auctions: "Perceelveilingen met vastgehouden biedingen"
+  auction-announce: "Meld online spelers wanneer een veiling begint"
+  alerts: "Perceelmeldingen voor gevolgde percelen en prijslimieten"
+  snapshots: "Perceelmomentopnames en /estates restore"
+  restore-when-freed: "Een perceel met momentopname wordt herbouwd zodra het vrijkomt"
+  inactive: "Percelen van inactieve eigenaren komen vrij"
+  regions: "Percelen in het gedeelde regioregister van Core"
+  rankings: "Ranglijsten estates:plots en estates:area voor borden en placeholders (vereist Vystorm Core 0.67.0)"
+  tutorial: "Tutorial"
+placeholder:
+  plots_owned: "Percelen die de speler bezit"
+  plots_limit: "Percelen die de speler mag bezitten"
+  plot: "Perceel waarop de speler staat, leeg daarbuiten"
+  plot_owner: "Eigenaar van dat perceel, - als het vrij is"
+  plot_mode: "huren of kopen"
+  plot_price: "Prijs van dat perceel"
+  plot_until: "Einde van de huur van dat perceel, - als er geen is"
+  plot_remaining: "Resterende tijd van de huur van dat perceel"
+  plot_members: "Leden van dat perceel"
+  plot_is_owner: "true of false: de speler bezit dat perceel"
+  plots_total: "Alle percelen"
+  plots_free: "Percelen zonder eigenaar"
+switch-names:
+  hoppers: "Trechterbescherming"
+  mob-grief: "Bescherming tegen mob-vernieling"
+  setup-bar: "Instelbalk"
+  hub: "Perceelhub"
+  admin-menu: "Beheermenu"
+  auto-grid: "Automatisch raster"
+  detection: "Perceeldetectie"
+  edges: "Randdeeltjes"
+  holograms: "Perceelhologrammen"
+  plots: "Percelen"
+  signs: "Huur- en koopborden"
+  protection: "Perceelbescherming"
+  unowned: "Vergrendelde percelen zonder eigenaar"
+  explosions: "Explosiebescherming"
+  fluids: "Vloeistof- en zuigerranden"
+  members: "Leden"
+  guests: "Tijdelijke gasten"
+  roles: "Toegangsrollen"
+  leave: "Opgeven met terugbetaling"
+  auto-renew: "Automatisch verlengen"
+  rent-warnings: "Huurwaarschuwingen"
+  limit: "Perceellimiet"
+  transfer: "Overdragen"
+  border: "Randweergave"
+  info: "Info en lijsten"
+  enter-messages: "Betredingsberichten"
+  greetings: "Begroetingen"
+  plot-menu: "Perceelmenu"
+  resale: "Wederverkoop"
+  resale-rented: "Wederverkoop van gehuurde percelen"
+  market: "Perceelmarkt"
+  market-distance: "Afstand in de markt"
+  enter-button: "Chatregel met aanbodknop bij het betreden van een perceel"
+  teleport: "Teleporteren naar een perceel"
+  auctions: "Veilingen"
+  auction-announce: "Veilingaankondiging"
+  alerts: "Perceelmeldingen"
+  snapshots: "Perceelmomentopnames"
+  restore-when-freed: "Herbouwen bij vrijkomen"
+  inactive: "Inactieve eigenaren"
+  regions: "Core-regioregister"
+  rankings: "Ranglijsten"
+  tutorial: "Tutorial"
+feature-needs: "<red>Dit heeft “{name}” ({switch}) nodig, dat op deze server is uitgeschakeld."
+config-broken: "<red>{file} is niet herladen: YAML-fout bij {problem}. Het bestand is ongewijzigd gelaten; de laatst werkende instellingen blijven gelden."
+rankings:
+  plots:
+    label: "Bezeten percelen"
+    description: "Percelen die een speler bezit, gekocht of gehuurd"
+  area:
+    label: "Perceeloppervlak"
+    description: "Grondoppervlak van alle percelen van een speler, in blokken"
+guests-title-menu: "Gasten"
+guests-title-plot: "Gasten van {name}"
+plot-guests: "<aqua>Gasten ({count})"
+plot-guests-lore: "<gray>Laat spelers hier 1 uur of 1 dag bouwen"
+guests-add-section: "Nieuwe gast"
+guest-duration-label: "Toegang voor"
+guest-duration-1h: "1 uur"
+guest-duration-1d: "1 dag"
+guest-add: "<green>Gast toevoegen"
+guest-add-hint: "Bouwen, deuren gebruiken en privéopslag openen gedurende {duration}."
+guest-add-lore: "<gray>Bouwen, deuren gebruiken en privéopslag openen gedurende {duration}."
+guests-list: "Actieve gasten ({count})"
+guests-none: "Geen actieve gasten"
+guest-left: "nog {left}"
+guest-remove-title: "Gast verwijderen"
+guest-remove-confirm: "De gasttoegang van {player} op {name} verwijderen?"
+guest-chest-lore:
+  - "<gray>nog {left}"
+  - "<red>Klik om te verwijderen"
+guest-duration-chest: "<yellow>Toegang voor: {duration}"
+guest-duration-chest-lore: "<gray>Wijzig de toegangsduur"
+guest-prompt-title: "Gast toevoegen"
+guest-prompt: "Naam van de speler die hier een tijdje mag bouwen:"
+guest-pick-title: "Een gast toevoegen"
+guest-pick-subtitle-1h: "Mag 1 uur op je perceel bouwen"
+guest-pick-subtitle-1d: "Mag 1 dag op je perceel bouwen"
+
+area-flag:
+  plot-create: "Perceel aanmaken"
+  plot-create-desc: "Als je deze vlag weigert, kunnen beheerders hier geen percelen aanmaken."
+  plot-enter-messages: "Perceelbetredingsberichten"
+  plot-enter-messages-desc: "Als je deze vlag weigert, worden betredingsmeldingen en de marktknop hier verborgen."
+
+qol-release: "{name} vrijgeven voor een terugbetaling van {refund}? Blokken herstellen: {restore}."
+qol-resign: "Lidmaatschap verlaten"
+qol-resign-confirm: "{name} verlaten en de bouwtoegang als lid verliezen?"
+qol-transfer: "Eigendom overdragen"
+qol-transfer-confirm: "{name} aan {player} geven? Dit wist leden, gasten, rollen, automatisch verlengen, het wederverkoopaanbod en de begroeting."
+qol-self: "Kies een andere eigenaar."
+qol-player: "Kies een speler"
+qol-hub: "Terug naar /vmenu"
+qol-rights: "{player} op {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Bieden"
+qol-bid-confirm: "{price} vasthouden voor je bod op {name}?"
+qol-auction: "Veilingprijs {bid} · nog {time}"
+qol-admin: "Perceelactie controleren"
+qol-admin-preview: "{action} — {name}, wereld {world}, eigenaar {owner}."
+qol-console: "Bevestig met /estates {operation} {name} {name}"
+qol-create: "Perceel aanmaken"
+qol-create-preview: "{name} aanmaken in {world} vanuit {bounds}? {mode}, prijs {price}."
+qol-preview: "Voorbeeld"
+qol-alerts: "Perceelmeldingen"
+qol-search: "Zoek perceelnamen"
+qol-ceiling: "Prijslimiet: {price}"
+qol-clear: "Prijslimiet wissen"
+qol-transfer-usage: "/estates transfer PLAYER [perceel]"
+qol-filters: "Marktfilters"
+
+storage-paused: "Perceelopslag is gepauzeerd. Herstel {file} als estates.yml en herlaad."
+auction-repair: "Veiling {name} opgeschort. Herstel auctions.yml en herlaad."
+auction-awaiting: "Gesloten, wacht op resultaat"
+charge-failed: "Betaling van {price} voor {name} mislukt. Controleer je saldo voordat je het opnieuw probeert."
+seller-receipt: "{player} kocht {name} voor {price}. Belasting {tax}, uitbetaling {share}."
+seller-receipt-inbox: "{player} kocht {name} voor {price}. Belasting {tax}, uitbetaling {share}."
+auction-rented: "Je bod van {bid} huurde {name} tot {until}. Verdere huur is {price} per {period}."
+auction-rented-inbox: "Je bod van {bid} huurde {name} tot {until}. Verdere huur is {price} per {period}."
+scheduled-renewal: "{name} wordt verlengd op {until}. Geplande afschrijving {price}."
+scheduled-renewal-inbox: "{name} wordt verlengd op {until}. Geplande afschrijving {price}."
+renew-outage: "Betaalservice niet beschikbaar voor {name} ({price}). We proberen het opnieuw. Het perceel wordt minstens tot {until} vastgehouden."
+renew-outage-inbox: "Betaalservice niet beschikbaar voor {name} ({price}). We proberen het opnieuw. Het perceel wordt minstens tot {until} vastgehouden."
+renew-funds: "Voeg {price} toe om {name} te verlengen voordat de reservering op {until} afloopt."
+renew-funds-inbox: "Voeg {price} toe om {name} te verlengen voordat de reservering op {until} afloopt."
+renew-price: "De huur van {name} is gestegen naar {price}. Gebruik /estates extend vóór {until} om te accepteren."
+renew-price-inbox: "De huur van {name} is gestegen naar {price}. Gebruik /estates extend vóór {until} om te accepteren."
+inactive-policy: "{name} kan worden teruggevorderd na {period} inactiviteit."
+inactive-warning: "Log in vóór {until} om {name} te behouden."
+inactive-warning-inbox: "Log in vóór {until} om {name} te behouden."
+inactive-receipt: "{name} is op {until} wegens inactiviteit teruggevorderd."
+inactive-receipt-inbox: "{name} is op {until} wegens inactiviteit teruggevorderd."
+prepay-limit: "Betaald tot {until}. Je kunt op {next} een nieuwe periode kopen."
+purchase-info: "{name} ({size}) · Aankoopprijs {price} · Eigenaar {owner} · Leden {members}"
+sign-rent: "{price} betalen om {name} tot {until} te huren?"
+restore-finished: "Herstel van {name} voltooid. Overgeslagen toestanden {skipped}."
+snapshot-queued: "Momentopname voor {name} in de wachtrij gezet."
+baseline-needed: "Kies momentopnamehoogtes van {min} tot {max} met /estates snapshot {name} minY maxY."
+no-landing: "Geen veilige landingsplek gevonden bij {name}."
+guest-shorten: "Toegang van {player} op {name} inkorten van {old} naar {next}?"
+guest-rights-preview: "Gasten kunnen bouwen, deuren gebruiken en privéopslag openen."
+guest-rights: "Je mag bouwen, deuren gebruiken en opslag openen op {name} tot {until}."
+guest-rights-inbox: "Je mag bouwen, deuren gebruiken en opslag openen op {name} tot {until}."
+member-rights: "Je mag nu bouwen, deuren gebruiken en opslag openen op {name}."
+member-rights-inbox: "Je mag nu bouwen, deuren gebruiken en opslag openen op {name}."
+access-removed: "Je toegang tot {name} is ingetrokken."
+access-removed-inbox: "Je toegang tot {name} is ingetrokken."
+access-role: "Toegang op {name} gewijzigd. {role} = {state}."
+access-role-inbox: "Toegang op {name} gewijzigd. {role} = {state}."
+container-revoked: "Je opslagtoegang is beëindigd. De inventaris is gesloten."
+access-needed: "{name} vereist {right}."
+vacant-locked: "Leeg perceel {name} is beschermd."
+notices-usage: "Schakel meldingen met /estates notices offers, greetings of auctions."
+notices-muted: "{kind}-meldingen gedempt."
+notices-enabled: "{kind}-meldingen ingeschakeld."
+
+expired-inbox: "<red>Je huur van {name} is afgelopen; het perceel is weer vrij."
+
+expires-soon-inbox: "<gold>Je huur van {name} loopt af op {until}. Klik op het bord of gebruik /estates extend om te verlengen."
+
+snapshot-omissions: "De momentopname van {name} heeft {count} niet-ondersteunde blokstatussen, decoraties of gevulde containers. Inhoud en decoraties worden weggelaten. Deze basis gebruiken?"
+restore-wait: "Herbouw van {name} is gepauzeerd en wordt opnieuw geprobeerd."
+remaining-days: "nog {n} d"
+remaining-hours: "nog {n} u"
+remaining-minutes: "nog {n} min"
+remaining-seconds: "nog {n} s"
+
+bid-rent-terms: "Het winnende bod dekt één periode van {period}. Verdere huur is {price} per periode."
+bid-buy-terms: "Het winnende bod koopt het perceel direct."
+
+duration-fallback: "Ongeldige duren en actieve terugvalwaarden: {keys}"
+
+setup:
+  menu-frees: "Vrij op"
+  menu-freed: "Vrijgekomen"
+  menu-freed-value: "{date}, inactieve eigenaar {player}"
+  btn-give-back: "Teruggeven"
+  given-back: "<green>{name} is weer van {player}, met de voormalige leden."
+  tool-corner-one: "<green>Hoek 1"
+  tool-corner-two: "<aqua>Hoek 2"
+  tool-price: "<gold>Prijs"
+  tool-info: "<yellow>Bordpunt"
+  tool-mode: "<yellow>Huren of kopen"
+  tool-settings: "<white>Perceelinstellingen"
+  tool-undo: "<gray>Ongedaan maken"
+  tool-confirm: "<green>Perceel aanmaken"
+  tool-cancel: "<red>Instellen verlaten"
+  hint-corner-one: "<gray>Klik op een blok: eerste hoek"
+  hint-corner-two: "<gray>Klik op een blok: tegenoverliggende hoek"
+  hint-price: "<gray>Klik: typ de prijs"
+  hint-info: "<gray>Rechtsklik op een bord of plek voor een nieuw bord, linksklik: verwijderen"
+  hint-mode: "<gray>Rechtsklik: huren of kopen, sluipen of linksklik: huurperiode en verlenging"
+  hint-settings: "<gray>Klik: alle instellingen, klik op een perceel: het instellingenmenu"
+  hint-undo: "<gray>Klik: laatste stap ongedaan maken"
+  hint-confirm: "<gray>Klik: perceel controleren en aanmaken"
+  hint-cancel: "<gray>Klik: verlaten, je inventaris komt terug"
+  entered: "<green>Instelbalk aan. Je inventaris wordt opgeslagen en komt terug als je vertrekt (/estates createbar opnieuw)."
+  left: "<gray>Instelbalk uit, je inventaris is terug."
+  busy: "<red>Leg het item op je cursor weg en probeer opnieuw."
+  needs-core: "<red>De instelbalk heeft een nieuwere Vystorm Core nodig."
+  look-at-block: "<red>Kijk naar een blok binnen 64 blokken."
+  corner-set: "<green>Hoek {corner}: {x} {y} {z}"
+  price-set: "<green>Prijs: {price}"
+  mode-set: "<green>Modus: {mode}"
+  info-set: "<green>Bordpunt: {x} {y} {z}"
+  info-cleared: "<gray>Bordpunt verwijderd."
+  terms-set: "<green>Huurperiode {period}, vooruitbetalen tot {renewal}."
+  undone: "<gray>Ongedaan gemaakt."
+  nothing-to-undo: "<gray>Niets om ongedaan te maken."
+  need-corners: "<red>Stel eerst beide hoeken in (in dezelfde wereld)."
+  too-large: "<red>Het perceel is groter dan {max} blokken grond."
+  bad-price: "<red>Typ een getal van 0 of meer, bijvoorbeeld 250 of 99.5."
+  bad-terms: "<red>Gebruik duren zoals 7d of 12h; vooruitbetalen moet minstens één periode zijn."
+  overlaps: "<red>Het gebied van {name} overlapt een ander perceel."
+  changed: "<red>Het concept is intussen gewijzigd; controleer het en maak het opnieuw aan."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· bord:</gray> {sign}"
+  status-terms: " / {period} (vooruit tot {renewal})"
+  status-auto-name: "automatische naam"
+  status-no-area: "geen gebied"
+  sign-set: "ja"
+  sign-none: "nee"
+  created: "<green>Perceel {name} aangemaakt. Markeer het volgende of verlaat de balk."
+  undo-plot: "<gray>Perceel {name} weer verwijderd."
+  undo-plot-kept: "<red>{name} heeft nu een eigenaar, een veiling of een herbouw en blijft bestaan."
+  sign-blocked: "<yellow>Het bordpunt is niet vrij. Plaats daar een bord met [estate] en {name}."
+  price-title: "Perceelprijs"
+  price-label: "Prijs (0 = gratis)"
+  terms-title: "Huurvoorwaarden"
+  period-label: "Huurperiode, bijvoorbeeld 7d"
+  renewal-label: "Vooruitbetalen tot, bijvoorbeeld 30d"
+  settings-title: "Perceelinstellingen"
+  name-label: "Naam (leeg = automatisch)"
+  rent-label: "Huur (uit = eenmalig kopen)"
+  full-height-label: "Van bodemsteen tot hemel"
+  save: "Opslaan"
+  cancel: "Annuleren"
+  saved: "<green>Opgeslagen."
+  confirm-title: "Perceel aanmaken?"
+  confirm-text: "Perceel “{name}” ({size}) aanmaken in wereld “{world}”, {mode} voor {price}?"
+  menu-title: "Instellingen: {name}"
+  menu-where: "Gebied"
+  menu-owner: "Eigenaar"
+  menu-owner-none: "niemand"
+  menu-mode: "Modus"
+  menu-terms: "Voorwaarden"
+  menu-until: "Betaald tot"
+  menu-signs: "Borden"
+  menu-section-terms: "Prijs en voorwaarden"
+  menu-section-owner: "Eigenaar"
+  menu-section-flags: "Instellingen en gereedschap"
+  btn-price: "Prijs wijzigen"
+  btn-mode: "Wisselen huur/koop"
+  btn-terms: "Huurvoorwaarden"
+  btn-owner: "Eigenaar instellen"
+  btn-free: "Perceel vrijgeven"
+  btn-members: "Leden"
+  btn-renew: "Automatisch verlengen"
+  btn-greeting: "Begroeting verwijderen"
+  btn-resale: "Wederverkoopaanbod intrekken"
+  btn-delete: "Perceel verwijderen"
+  toggle-on: "<green>aan"
+  toggle-off: "<red>uit"
+  owner-title: "Eigenaar instellen"
+  owner-label: "Spelersnaam"
+  owner-set: "<green>{player} bezit nu {name}."
+  owner-unknown: "<red>Er heeft hier geen speler met de naam {player} gespeeld."
+  owned-locked: "<red>Geef het perceel eerst vrij om de modus of huurvoorwaarden te wijzigen."
+  state-free: "vrij"
+  state-for-sale: "te koop"
+  state-rented: "gehuurd"
+  state-sold: "verkocht"
+  state-owned: "van jou"
+  hub-title: "Estates"
+  hub-sub: "Percelen binnen {radius} blokken"
+  hub-none: "Geen percelen binnen {radius} blokken."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Mijn percelen"
+  hub-teleport: "Teleporteren"
+  hub-offer: "Aanbod tonen"
+  hub-click-teleport: "<gray>Linksklik: teleporteren"
+  hub-click-offer: "<gray>Rechtsklik: aanbod tonen"
+  hub-cooldown: "<red>Wacht {left} voor de volgende teleport."
+  admin-title: "Estates-beheer"
+  admin-sub: "{count} percelen"
+  admin-none: "Nog geen percelen. Begin met de instelbalk."
+  admin-settings: "Instellingen"
+  admin-createbar: "Instelbalk"
+  admin-auto: "Raster"
+  admin-detect: "Percelen detecteren"
+  admin-click: "<gray>Linksklik: instellingen, rechtsklik: teleporteren"
+  auto-help: "<gray>Selecteer een gebied met de hoeken van de instelbalk (of /estates pos1 en pos2), dan /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]."
+  auto-need-area: "<red>Selecteer eerst het gebied: hoeken van de instelbalk of /estates pos1 en pos2."
+  auto-too-large: "<red>Het gebied heeft {area} kolommen; maximaal {max} toegestaan."
+  auto-bad: "<red>Perceelgrootte 1 tot 256 en wegbreedte 0 tot 32."
+  auto-bad-block: "<red>{block} is geen blok dat geplaatst kan worden."
+  auto-nothing: "<red>Er past geen volledig vrij perceel in het gebied."
+  auto-preview: "<green>Voorbeeld: {count} percelen van {size}×{size}, {roads} wegkolommen. /estates auto apply bouwt het, /estates auto cancel gooit het weg."
+  auto-skipped: "<yellow>{count} rastercellen overlappen bestaande percelen en blijven weg."
+  auto-running: "<gray>Raster wordt gebouwd ({total} wegkolommen) …"
+  auto-done: "<green>Raster gebouwd: {count} percelen aangemaakt, {blocks} blokken gewijzigd. /estates auto undo maakt het ongedaan."
+  auto-undone: "<green>Raster teruggedraaid: {blocks} blokken hersteld, {count} percelen verwijderd, {kept} behouden (eigenaar, veiling of herbouw)."
+  auto-none: "<red>Niets om toe te passen of ongedaan te maken."
+  auto-cancelled: "<gray>Voorbeeld verworpen."
+  auto-busy: "<red>Er loopt een raster of detectie; wacht tot die klaar is."
+  detect-title: "Perceelvoorstellen"
+  detect-sub: "{count} voorstellen"
+  detect-scanning: "<gray>Gebied wordt gelezen … ({width}×{length})"
+  detect-found: "<green>{count} perceelvoorstellen, waarvan {buildings} rond gebouwen."
+  detect-none: "<yellow>Hier zijn geen zinvolle percelen gevonden."
+  detect-empty: "<gray>Markeer een groter gebied met /estates pos1 en pos2, of ga naar open terrein, en voer /estates detect opnieuw uit."
+  detect-unloaded: "<yellow>{count} kolommen liggen in niet-geladen chunks en zijn weggelaten."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} bij {x} {z} · score {score}"
+  detect-kind-building: "Gebouw"
+  detect-kind-empty: "Vrij terrein"
+  detect-accept: "Accepteren"
+  detect-skip: "Overslaan"
+  detect-all: "Alles accepteren"
+  detect-all-confirm: "Alle {count} voorgestelde percelen aanmaken?"
+  detect-click: "<gray>Linksklik: accepteren, rechtsklik: overslaan"
+  detect-accepted: "<green>Perceel {name} aangemaakt uit voorstel #{number}."
+  detect-skipped: "<gray>Voorstel #{number} overgeslagen."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>te koop: {price}"
+  hologram-free: "<green>Beschikbaar"
+  hologram-rent: "Te huur: {price} / {period}"
+  hologram-buy: "Te koop: {price}"

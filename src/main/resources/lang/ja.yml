@@ -1,0 +1,1054 @@
+resigned: "<green>{name}のメンバーから抜けました。建築権限は削除されました。</green>"
+resign-not-member: "<red>{name}のメンバーではありません。</red>"
+resign-owner: "<red>この区画はあなたのものです。手放すには /estates leave か /estates sell を使ってください。</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [期間 例 7d] [最大先払い 例 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [区画]"
+denied: "<red>この操作の権限がありません。"
+failed: "<red>操作に失敗しました。サーバーログを確認してください。"
+player-only: "<red>ゲーム内で実行してください。"
+reloaded: "<green>Vystorm Estatesを再読み込みしました（区画 {count}）。"
+protected: "<red>この区画は他の人のものです。"
+no-economy: "<red>経済プラグインがないため、この区画は支払えません。"
+too-poor: "<red>{price}が必要です。"
+limit: "<red>区画の上限 {max} に達しています。"
+max-ahead: "<red>これ以上先までは借りられません。"
+rented: "<green><yellow>{name}</yellow>を{price}で{until}まで借りました。もう一度看板をクリックで延長できます。"
+bought: "<green><yellow>{name}</yellow>を{price}で購入しました。"
+extended: "<green>{name}を{price}で延長しました。期限: {until}"
+expired: "<red>{name}の賃貸が終了しました。区画は空きに戻りました。"
+expires-soon: "<gold>{name}の賃貸は{until}に終了します。看板か /estates extend で延長できます。"
+info: "<gold>{name}</gold> <gray>（{mode}、{size}）– 価格 <white>{price}</white>/{period}、所有者 <yellow>{owner}</yellow>、期限 <white>{until}</white>、メンバー: <white>{members}"
+mode-rent: "賃貸"
+mode-buy: "販売"
+free: "空き"
+list-header: "<gold>区画 ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>{name}という区画はありません。"
+not-in-plot: "<red>区画の中にいません。名前を指定してください。"
+not-owner: "<red>あなたの区画ではありません。"
+not-rent: "<red>購入した区画は延長不要です。"
+unknown-player: "<red>不明なプレイヤー: {player} <gray>綴りを確認してください。このサーバーに参加したことが必要です。"
+member-added: "<green>{player}は{name}で建築できます。"
+member-removed: "<gray>{player}は{name}で建築できなくなりました。"
+member-none: "<gray>{player}は{name}にアクセスできません。"
+member-owner: "<gray>{player}はすでに{name}の所有者です。"
+left: "<gray>{name}を手放し、{refund}が戻りました。"
+corner-set: "<green>角{corner}を{x} {y} {z}に設定しました。"
+select-first: "<red>先に両方の角を設定: /estates pos1 と /estates pos2（同じワールド）。"
+bad-name: "<red>名前は a-z、0-9、_、- のみ（最大32文字）。"
+exists: "<red>{name}という区画は既にあります。"
+overlap: "<red>この範囲は区画{name}と重なっています。"
+created: "<green>区画<yellow>{name}</yellow>（{size}）を作成しました。[estate] と {name} の看板を設置してください。"
+deleted: "<green>区画{name}を削除しました。"
+price-set: "<green>{name}の価格を{price}にしました。"
+reset: "<green>{name}は空きに戻りました。"
+sign-linked: "<green>看板が{name}を販売します。"
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>賃貸"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>販売"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>{until}まで"
+sign-sold-1: "<dark_red>売却済み"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>{name}を{price}で自動更新しました。期限: {until}"
+auto-renew-on: "<green>{name}は自動更新されます（1期間 {price}、支払える間）。"
+auto-renew-off: "<gray>{name}は自動更新されなくなりました。"
+transferred: "<green>{name}は{player}のものになりました。"
+received: "<green>{player}から区画<yellow>{name}</yellow>を譲られました。"
+limit-other: "<red>{player}は区画の上限に達しています。"
+other-world: "<red>その区画は別のワールドにあります。"
+showing: "<green>{name}の境界を10秒間表示します。"
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>{name}に入ったプレイヤーに表示: <white>{greeting}"
+greeting-cleared: "<gray>{name}の挨拶はなくなりました。"
+greeting-disabled: "<red>このサーバーでは区画の挨拶は無効です。"
+enter-rent: "<gold>{name}</gold> <green>賃貸: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>販売: {price}"
+snapshot-saved: "<green>{name}のスナップショットを保存（{blocks}ブロック、{kinds}種）。区画が空くたびに復元されます。"
+snapshot-too-big: "<red>区画が大きすぎます（最大{max}ブロック、snapshots.max-blocks）。"
+no-snapshot: "<red>{name}にはスナップショットがありません: /estates snapshot {name}"
+restoring: "<green>{name}を復元中…"
+market-teleport: "<green>{name}へようこそ。看板をクリックで借りる・買う。"
+market-where: "<gray>{name}: {world} の {where}"
+menu-member-add: "<green>{name}のメンバーに追加"
+menu-member-add-lore:
+  - "<gray>{player}は今いる区画で"
+  - "<gray>建築できるようになります。"
+menu-member-remove: "<red>{name}から削除"
+menu-member-remove-lore:
+  - "<gray>{player}はメンバーで、ここで建築できます。"
+  - "<gray>クリックで取り消します。"
+usage-resell: "<gray>/estates resell PRICE [区画] で区画を他のプレイヤーに出品、/estates resell off [区画] で取り下げ。"
+menu-disabled: "<red>このサーバーでは区画メニューは無効です。"
+confirm-yes: "<green>はい"
+vmenu-plots: "自分の区画"
+vmenu-plots-desc: "区画: 延長、メンバー、境界、再販"
+plots-title: "自分の区画 ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>期限: <white>{until}"
+  - "<gray>{price}/{period}、自動更新: <white>{renew}"
+  - "<gray>メンバー: <white>{members}</white> · 再販: <white>{resale}"
+  - "<gray>{size}ブロック · {world} {where}"
+plots-lore-buy:
+  - "<gray>購入済み、ずっとあなたのもの"
+  - "<gray>メンバー: <white>{members}</white> · 再販: <white>{resale}"
+  - "<gray>{size}ブロック · {world} {where}"
+plots-lore-member:
+  - "<gray>メンバーです。所有者: <white>{owner}"
+  - "<gray>{size}ブロック · {world} {where}"
+plots-click:
+  - "<yellow>クリックで開く"
+plots-none: "<gray>まだ区画がありません"
+plots-none-lore:
+  - "<gray>区画の看板で借りるか買うか、"
+  - "<gray>下のマーケットで探しましょう。"
+plots-market: "<green>出品中の区画"
+plots-market-lore:
+  - "<gray>空き区画と再販区画の一覧。"
+plots-yes: "オン"
+plots-no: "いいえ"
+plots-back: "<gray>戻る"
+plot-title: "区画 {name}"
+plot-extend: "<green>延長"
+plot-extend-lore:
+  - "<gray>{price}で{period}延長します。"
+  - "<gray>現在の期限: <white>{until}"
+plot-renew-on: "<green>自動更新: オン"
+plot-renew-off: "<gray>自動更新: オフ"
+plot-renew-lore:
+  - "<gray>{price}を残高から支払います"
+  - "<gray>賃貸が切れたとき。クリックで切替。"
+plot-members: "<aqua>メンバー ({members})"
+plot-members-lore:
+  - "<gray>ここで建築できるプレイヤーを"
+  - "<gray>追加・削除します。"
+plot-show: "<yellow>境界を表示"
+plot-show-lore:
+  - "<gray>端にパーティクルを10秒間表示。"
+plot-teleport: "<light_purple>移動する"
+plot-greeting: "<aqua>挨拶"
+plot-greeting-lore:
+  - "<gray>入ったプレイヤーに表示される一行"
+greeting-prompt-title: "区画の挨拶"
+greeting-prompt: "区画に入ったプレイヤーに表示する一行。空にすると削除。"
+tab-hub: "ハブ"
+plot-teleport-lore:
+  - "<gray>区画の看板へテレポート。"
+plot-teleported: "<green>{name}へおかえりなさい。"
+plot-resale: "<gold>プレイヤーに売る"
+plot-resale-lore:
+  - "<gray>価格を決めると、看板かマーケットで"
+  - "<gray>他のプレイヤーが購入できます。"
+plot-resale-stop: "<gold>販売を停止 ({resale})"
+plot-resale-stop-lore:
+  - "<gray>クリックで出品を取り下げ。"
+plot-leave: "<red>手放す"
+plot-sell: "<red>売り戻す"
+plot-leave-lore:
+  - "<gray>区画は空きに戻ります。"
+  - "<gray>{refund}が戻ります。"
+members-title: "{name}のメンバー"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>{name}で建築できます。"
+  - "<red>クリックで削除"
+member-add: "<green>メンバーを追加"
+member-add-lore:
+  - "<gray>プレイヤー名を入力。"
+  - "<gray>ヒント: スニーク+右クリックで区画内のプレイヤーを追加。"
+member-prompt-title: "メンバー追加"
+member-prompt: "区画で建築できるプレイヤー名:"
+leave-confirm-title: "{name}を手放しますか？"
+leave-confirm: "区画{name}は空きに戻り、{refund}が戻ります。元に戻せません。"
+sign-resale-1: "<dark_green>再販"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>{owner}が{name}を<white>{price}</white>で販売中。看板をクリックで購入。"
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>{price}で販売中"
+resale-confirm-title: "{name}を購入しますか？"
+resale-confirm-buy: "{owner}が区画{name}を{price}で売ります。ずっとあなたのものになり、メンバーと自動更新はリセットされます。"
+resale-confirm-rent: "{owner}が賃貸中の区画{name}を{price}で譲ります。{until}までの支払い済み期間を引き継ぎ、メンバーと自動更新はリセットされます。"
+resale-gone: "<red>{name}はこの価格では出品されていません。"
+resale-bought: "<green>{owner}から<yellow>{name}</yellow>を{price}で購入しました。"
+resale-sold: "<green>{player}があなたの区画{name}を購入し、{price}を受け取りました。"
+resale-disabled: "<red>このサーバーではプレイヤー同士の区画売買はできません。"
+resale-not-offered: "<red>{name}は出品されていません。"
+resale-withdrawn: "<gray>{name}は販売終了しました。"
+resale-no-rented: "<red>ここでは購入した区画のみ売れます。"
+resale-too-expensive: "<red>上限価格は{max}です。"
+resale-offered: "<green>{name}を{price}で出品しました。受取額は{share}。看板か /estates market で購入されます。"
+resale-prompt-title: "区画を売る"
+resale-prompt: "他のプレイヤーが支払う価格:"
+vmenu-market: "区画を借りる・買う"
+vmenu-market-desc: "賃貸・販売・プレイヤー出品の全区画（フィルタ付き）"
+market-title: "出品中の区画 ({count}) – {page}/{pages}"
+market-detail-title: "区画 {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "賃貸"
+market-type-buy: "販売"
+market-type-resale: "プレイヤー出品"
+market-line-rent:
+  - "<green>賃料: <white>{price}</white>/{period}"
+market-line-ahead:
+  - "<gray>最大{ahead}先まで前払い、看板で延長"
+market-line-buy:
+  - "<green>価格: <white>{price}</white>、ずっとあなたのもの"
+market-line-resale-buy:
+  - "<gold>{owner}の出品: <white>{price}</white>、ずっとあなたのもの"
+market-line-resale-rent:
+  - "<gold>{owner}から譲渡: <white>{price}"
+market-line-resale-until:
+  - "<gray>{until}まで支払い済み、以降 {rent}/{period}"
+  - "<gray>（最大{ahead}先）"
+market-line-tax:
+  - "<gray>売り手 {share}、{tax}%はサーバーへ"
+market-line-size-full:
+  - "<gray>広さ: <white>{width}×{length}</white> ({area} m²)、岩盤から空まで"
+market-line-size:
+  - "<gray>広さ: <white>{width}×{length}</white> ({area} m²)、高さ{height} (Y {low}〜{high})"
+market-detail-rent:
+  - "<green>賃料は{period}ごとに支払い"
+market-detail-buy:
+  - "<green>ずっとあなたのもの"
+market-detail-resale-buy:
+  - "<gold>{owner}の出品、ずっとあなたのもの"
+market-detail-resale-rent:
+  - "<gold>{owner}から譲渡"
+market-detail-auction:
+  - "<gold>オークション、残り{time}"
+market-detail-size-full:
+  - "<gray>広さ: <white>{width}×{length}</white>、岩盤から空まで"
+market-detail-size:
+  - "<gray>広さ: <white>{width}×{length}</white>、高さ{height} (Y {low}〜{high})"
+market-line-where:
+  - "<gray>場所: <white>{world}</white> {x} {z}"
+market-line-distance:
+  - "<gray>あなたの{direction} {distance}ブロック"
+market-line-other-world:
+  - "<gray>別のワールド"
+market-line-members-free:
+  - "<gray>メンバー: 建築できるプレイヤーを追加"
+market-line-members-resale:
+  - "<gray>現在のメンバー: {members}（購入時にリセット）"
+market-line-snapshot:
+  - "<aqua>空くたびに元の見た目に再構築"
+market-line-no-economy:
+  - "<red>利用不可: 経済プラグインなし"
+market-line-own:
+  - "<gray>あなた自身の出品です"
+market-line-click:
+  - "<yellow>クリックで詳細"
+market-filter-lore:
+  - "<gray>左クリック: 次へ · 右クリック: 戻る"
+market-filter-kind: "<aqua>種類: <white>{value}"
+market-filter-world: "<aqua>ワールド: <white>{value}"
+market-filter-price: "<aqua>価格: <white>{value}"
+market-filter-size: "<aqua>広さ: <white>{value}"
+market-filter-size-lore:
+  - "<gray>小: {small} m²まで、大: {large} m²から"
+market-filter-sort: "<aqua>並び順: <white>{value}"
+market-kind-all: "すべての出品"
+market-kind-rent: "賃貸"
+market-kind-buy: "販売"
+market-kind-resale: "プレイヤー出品"
+market-world-all: "すべてのワールド"
+market-price-any: "指定なし"
+market-price-up: "{max}まで"
+market-price-between: "{min}〜{max}"
+market-price-above: "{min}以上"
+market-size-any: "指定なし"
+market-size-small: "小"
+market-size-medium: "中"
+market-size-large: "大"
+market-sort-price: "安い順"
+market-sort-size: "広い順"
+market-sort-distance: "近い順"
+market-sort-newest: "新しい順"
+market-sort-period: "賃貸期間が短い順"
+market-prev: "<gray>前のページ ({page}/{pages})"
+market-next: "<gray>次のページ ({page}/{pages})"
+market-reset: "<red>フィルタをリセット"
+market-my-plots: "<green>自分の区画"
+market-empty: "<gray>該当する区画なし"
+market-empty-lore:
+  - "<gray>下のフィルタを変更してください。"
+market-rent: "<green>{price}で借りる"
+market-rent-lore:
+  - "<gray>まず{period}分を支払い、看板で延長"
+  - "<gray>または /estates menu で最大{ahead}先まで。"
+  - "<yellow>クリックで確定"
+market-buy: "<green>{price}で買う"
+market-buy-lore:
+  - "<gray>区画はずっとあなたのものになります。"
+  - "<yellow>クリックで確定"
+market-buy-resale: "<gold>{owner}から{price}で買う"
+market-buy-resale-lore:
+  - "<gray>代金は{owner}に渡ります。"
+  - "<yellow>クリックで確定"
+market-own: "<gray>あなた自身の出品"
+market-own-lore:
+  - "<gray>/estates menu で変更・取り下げ。"
+market-unavailable: "<red>利用不可"
+market-unavailable-lore:
+  - "<gray>経済プラグインがないため、"
+  - "<gray>空き区画のみ取得できます。"
+market-no-permission: "<red>区画を借りる・買う権限がありません"
+market-confirm-rent-title: "{name}を借りますか？"
+market-confirm-rent: "{name}（{size}、{world}）を{period}あたり{price}で借ります。最初の期間は今支払い、{until}まで有効。最大{ahead}先まで支払えます。"
+market-confirm-buy-title: "{name}を買いますか？"
+market-confirm-buy: "{name}（{size}、{world}）を{price}で買います。ずっとあなたのものになります。"
+market-gone: "<red>{name}は現在その条件では出品されていません。"
+market-enter-chat: "<gray>{name}は{price}で出品中。"
+market-enter-button: "<green>[出品を表示]"
+market-enter-hover: "<gray>区画マーケットで{name}を開く"
+direction-n: "北"
+direction-ne: "北東"
+direction-e: "東"
+direction-se: "南東"
+direction-s: "南"
+direction-sw: "南西"
+direction-w: "西"
+direction-nw: "北西"
+
+# Vystorm Core経由の /estates: プレイヤーごとの説明、ヘルプ、タブ補完。commands.estates の "aliases" は
+# 追加のルートコマンド（サーバー全体、使う言語は管理者がCore設定 commands.localized-aliases で選択）。サブコマンドの "name" と
+# "aliases" はどの言語でも使え、英語は常に使えます。
+commands:
+  estates:
+    description: "区画: 借りる、買う、売る、管理する"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "周囲の区画のマップと一覧"
+      tp:
+        name: tp
+        aliases: []
+        description: "区画へテレポート"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "区画作成用ホットバー（もう一度実行で終了）"
+        args:
+          action: "終了"
+      admin:
+        name: admin
+        aliases: []
+        description: "すべての区画と設定"
+      auto:
+        name: auto
+        aliases: []
+        description: "道付きグリッド区画: プレビュー、適用、取消"
+        args:
+          size: "SIZE|適用|取消|中止"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "周囲のワールドから区画を提案"
+        args:
+          action: "一覧|承認|省略|全部|中止"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "自分の区画のメニューを開く"
+      info:
+        name: info
+        aliases: []
+        description: "今いる区画または指定区画の詳細"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "全区画、空きのみ、または自分のみ"
+        args:
+          filter: "全部|空き|自分"
+      market:
+        name: market
+        aliases: []
+        description: "区画マーケット、または出品中の区画ページ"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "/estates notices offers、greetings、auctions で通知を切り替え。"
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "区画アラート: 区画を監視、または価格上限を設定"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "区画の監視を開始/解除（名前なしは今いる区画）"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "この価格までの区画を通知（off = なし）"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "区画オークション: 一覧、入札、開始、中止"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "オークション中の区画に入札"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "管理者: 空き区画をオークションに出す"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "管理者: オークションを中止し入札を返金"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "区画の境界を10秒間表示"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "プレイヤーに区画での建築を許可"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "メンバーの建築権限を取り消す"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "区画を他のプレイヤーに譲る"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "もう1期間分の賃料を支払う"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "賃貸の自動更新をオン/オフ"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "区画を価格付きで他のプレイヤーに出品、off で取り下げ"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "今いる区画に入るプレイヤーへの挨拶文、off で削除"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "借りている区画を手放す（未使用分は返金）"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "購入した区画をサーバーに売り戻す"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "メンバーになっている区画から抜ける"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "一時的な建築・コンテナ権限を付与、off で取り消し"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "有効なゲストと期限の一覧"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "新しい区画の1つ目の角: 見ているブロック"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "新しい区画の2つ目の角: 見ているブロック"
+      create:
+        name: create
+        aliases: []
+        description: "2つの角から区画を作成"
+        args:
+          name: NAME
+          mode: "賃貸|購入"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "区画を削除し看板を消去"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "区画の価格を変更"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "区画を空きにする: 所有者とメンバーを削除"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "後で復元するため区画のブロックを保存"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "保存した区画のブロックを戻す"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "設定、区画、言語ファイルを再読み込み"
+      role:
+        name: "role"
+        aliases: []
+        description: "PLAYER visitor/container/build on/off を入力。権限は個別です。既存メンバーは全権限を維持。"
+      roles:
+        name: "roles"
+        aliases: []
+        description: "区画アクセスロール"
+    values:
+      exit: 終了
+      apply: 適用
+      undo: 取消
+      cancel: 中止
+      list: 一覧
+      accept: 承認
+      skip: 省略
+      all: 全部
+      free: 空き
+      mine: 自分
+      rent: 賃貸
+      buy: 購入
+      full: 全高
+
+guest-added: "<green>{player}は{until}まで{name}で建築とコンテナ使用ができます。"
+guest-removed: "<green>{name}での{player}のゲスト権限を削除しました。恒久メンバーは変更なし。"
+guest-duration: "<red>1h や 1d のような正の期間を指定（最大{max}）。"
+guest-refused: "<red>所有者と恒久メンバーはゲストにできません。有効なゲストは最大{max}人。"
+guests-header: "<gold>{name}: 有効なゲスト {count}人"
+guests-entry: "<gray>{player}: {until}までアクセス可"
+
+info-bounds: "<gray>ワールド: {world} · 範囲 (XYZ): {min}〜{max}"
+
+roles-title: "区画アクセスロール"
+roles-prompt: "PLAYER visitor/container/build on/off を入力。権限は個別です。既存メンバーは全権限を維持。"
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "一時建築権限のない非メンバーを指定。ロール保持者は最大50人。"
+roles-storage: "ロールを保存できませんでした。以前の権限は維持されます。"
+roles-saved: "{name}の{player}のロールを保存しました。"
+roles-header: "{name}の個別ロール:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "訪問者: ドア、ボタン、感圧板"
+roles-container: "コンテナ権限"
+roles-build: "建築権限"
+auction:
+  disabled: "<gray>このサーバーでは区画オークションは無効です。"
+  none: "<gray>現在オークション中の区画はありません。"
+  row: "<gold>{name}</gold> <gray>· 最高入札 {bid}（{bidder}）· 次は{next}から · 入札{bids}件 · 残り{time}"
+  row-empty: "<gold>{name}</gold> <gray>· 入札なし、{next}から · 残り{time}"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>{name}には所有者がいるためオークションにできません。"
+  already: "<red>{name}は既にオークション中です。"
+  started: "<green>{name}のオークション開始: {hours}時間、最低{minimum}。"
+  announce: "<gold>🏠 オークション: {world}の区画{name}、{minimum}から、{hours}時間。<yellow>/estates auction"
+  unknown: "<red>{name}はオークション中ではありません。"
+  own: "<red>あなたが既に最高入札者です。"
+  low: "<red>{next}以上で入札してください。"
+  closed: "<red>このオークションは終了しました。"
+  bid: "<green>🏠 {name}に{bid}で入札しました。残り{time}。"
+  outbid: "<gold>🏠 {name}で上回られました（{bid}）。{refund}が戻りました。"
+  outbid-inbox: "区画{name}で上回られました（{bid}）。{refund}を返金しました。"
+  won: "<gold>🏠 オークション落札: 区画{name}を{bid}で獲得！"
+  won-inbox: "区画{name}のオークションに落札しました（{bid}）。あなたのものです。"
+  cancelled: "<gray>🏠 {name}のオークションは中止されました。{refund}が戻りました。"
+  cancelled-inbox: "区画{name}のオークションは中止されました。{refund}を返金しました。"
+  cancel-done: "<green>{name}のオークションを中止しました。"
+  running: "<red>{name}はオークション中です – /estates auction bid {name} AMOUNT で入札。"
+  storage: "<red>オークションを保存できませんでした。変更はありません。"
+alert:
+  free: "<gold>🏠 {world}の区画{name}が空きました – {price}。<yellow>[マーケットで表示]"
+  resale: "<gold>🏠 {world}の区画{name}が販売中 – {price}。<yellow>[マーケットで表示]"
+  free-inbox: "{world}の区画{name}が空きました（{price}）。/estates market を参照。"
+  resale-inbox: "{world}の区画{name}が販売されました（{price}）。/estates market を参照。"
+  none: "<gray>区画アラートがありません。/estates alerts watch [区画] か /estates alerts price AMOUNT"
+  watching: "<gray>監視中: <white>{plots}"
+  price-set: "<green>価格アラート: {price}までの区画。"
+  price-off: "<gray>価格アラートを削除しました。"
+  watch-on: "<green>{name}が利用可能になったら通知します。"
+  watch-off: "<gray>{name}の監視をやめました。"
+  watch-full: "<red>監視できるのは最大{max}区画です。"
+  usage: "<gray>/estates alerts [watch [区画] | price AMOUNT|off]"
+  disabled: "<gray>このサーバーでは区画アラートは無効です。"
+panel:
+  price: "価格"
+  members: "メンバー"
+  world: "ワールド"
+  size: "広さ"
+  sort: "並び順"
+  area: "ブロック"
+  no-members: "メンバーなし"
+  remove-member: "メンバーを削除"
+  remove-confirm: "{name}から{player}を削除しますか？"
+  extend-confirm: "{period}延長に{price}を支払いますか？"
+  buy-confirm: "{name}を{price}で続行しますか？"
+feature-off: "<red>この機能はこのサーバーでは無効です。"
+switches:
+  hoppers: "区画外のホッパーは区画のチェストを空にできません"
+  mob-grief: "エンダーマン、ウィザー、ラヴェジャーは区画のブロックに干渉しません"
+  setup-bar: "管理者用ホットバー: 角、価格、看板、賃貸/購入、取消 (/estates createbar)"
+  hub: "/estates だけで周囲の区画のマップと一覧（テレポート付き）を開く"
+  admin-menu: "全区画と設定の管理メニュー (/estates admin)"
+  auto-grid: "範囲に道付きグリッドで区画を作成 (/estates auto)"
+  detection: "ワールドから読み取った区画の提案 (/estates detect)"
+  edges: "プレイヤー付近の区画境界に色付きパーティクル"
+  holograms: "区画の角に浮かぶ文字で所有者または空きを表示"
+  plots: "プラグイン全体: 区画、看板、保護、メニュー、賃貸期間"
+  signs: "賃貸・販売看板がクリックに反応"
+  protection: "区画がブロック、コンテナ、ドア、エンティティを保護"
+  unowned: "所有者のいない区画は管理者のみ変更可"
+  explosions: "爆発が区画を壊さない"
+  fluids: "水、溶岩、ピストンは区画の境界で止まる"
+  members: "全権限を持つ恒久メンバー"
+  guests: "建築・コンテナ権限を持つ一時ゲスト"
+  roles: "訪問者、コンテナ、建築のアクセスロール"
+  leave: "/estates leave か sell で区画を手放して返金"
+  auto-renew: "賃料は所有者の残高から自動で支払い"
+  rent-warnings: "賃貸終了前に所有者へ警告"
+  limit: "プレイヤーの所有数は設定上限まで"
+  transfer: "所有者が区画を他のプレイヤーへ譲渡"
+  border: "パーティクルで区画の境界を表示"
+  info: "区画情報と一覧"
+  enter-messages: "区画に入るとアクションバーに所有者や価格を表示"
+  greetings: "所有者が区画の挨拶文を設定"
+  plot-menu: "すべての操作ができる区画メニュー"
+  resale: "所有者が区画を他のプレイヤーに販売"
+  resale-rented: "賃貸中の区画も再販可能"
+  market: "フィルタと並べ替え付きの区画マーケット"
+  market-distance: "マーケットで距離と方角を表示"
+  enter-button: "出品中の区画に入ると出品へのチャットボタンを表示"
+  teleport: "マーケットと区画メニューのテレポートボタン"
+  auctions: "入札金を保留する区画オークション"
+  auction-announce: "オークション開始をオンラインのプレイヤーに通知"
+  alerts: "監視区画と価格上限の区画アラート"
+  snapshots: "区画スナップショットと /estates restore"
+  restore-when-freed: "スナップショット付き区画は空くと再構築"
+  inactive: "非アクティブな所有者の区画は空きに"
+  regions: "Core共有リージョン登録に区画を登録"
+  rankings: "ボードとプレースホルダー用ランキング estates:plots と estates:area（Vystorm Core 0.67.0が必要）"
+  tutorial: "チュートリアル"
+placeholder:
+  plots_owned: "プレイヤーが所有する区画"
+  plots_limit: "プレイヤーが所有できる区画数"
+  plot: "プレイヤーが立っている区画、外では空"
+  plot_owner: "その区画の所有者、空きなら -"
+  plot_mode: "賃貸または購入"
+  plot_price: "その区画の価格"
+  plot_until: "その区画の賃貸終了日、なしなら -"
+  plot_remaining: "その区画の賃貸の残り時間"
+  plot_members: "その区画のメンバー"
+  plot_is_owner: "true か false: その区画の所有者か"
+  plots_total: "全区画"
+  plots_free: "所有者のいない区画"
+switch-names:
+  hoppers: "ホッパー保護"
+  mob-grief: "モブによる破壊の保護"
+  setup-bar: "設定バー"
+  hub: "区画ハブ"
+  admin-menu: "管理メニュー"
+  auto-grid: "自動グリッド"
+  detection: "区画検出"
+  edges: "境界パーティクル"
+  holograms: "区画ホログラム"
+  plots: "区画"
+  signs: "賃貸・販売看板"
+  protection: "区画保護"
+  unowned: "所有者のいない区画のロック"
+  explosions: "爆発保護"
+  fluids: "液体とピストンの境界"
+  members: "メンバー"
+  guests: "一時ゲスト"
+  roles: "アクセスロール"
+  leave: "返金付きで手放す"
+  auto-renew: "自動更新"
+  rent-warnings: "賃料の警告"
+  limit: "区画の上限"
+  transfer: "譲渡"
+  border: "境界表示"
+  info: "情報と一覧"
+  enter-messages: "入場メッセージ"
+  greetings: "挨拶"
+  plot-menu: "区画メニュー"
+  resale: "再販"
+  resale-rented: "賃貸区画の再販"
+  market: "区画マーケット"
+  market-distance: "マーケットの距離"
+  enter-button: "区画に入ると出品ボタン付きチャットを表示"
+  teleport: "区画へテレポート"
+  auctions: "オークション"
+  auction-announce: "オークション告知"
+  alerts: "区画アラート"
+  snapshots: "区画スナップショット"
+  restore-when-freed: "空いたら再構築"
+  inactive: "非アクティブな所有者"
+  regions: "Coreリージョン登録"
+  rankings: "ランキング"
+  tutorial: "チュートリアル"
+feature-needs: "<red>これには「{name}」（{switch}）が必要ですが、このサーバーでは無効です。"
+config-broken: "<red>{file}を再読み込みできませんでした: {problem}にYAMLエラー。ファイルは変更されず、最後に動作した設定を使います。"
+rankings:
+  plots:
+    label: "所有区画数"
+    description: "プレイヤーが所有する区画数（購入・賃貸）"
+  area:
+    label: "区画面積"
+    description: "プレイヤーが所有する全区画の地表面積（ブロック）"
+guests-title-menu: "ゲスト"
+guests-title-plot: "{name}のゲスト"
+plot-guests: "<aqua>ゲスト ({count})"
+plot-guests-lore: "<gray>1時間または1日、ここで建築を許可"
+guests-add-section: "新しいゲスト"
+guest-duration-label: "アクセス期間"
+guest-duration-1h: "1時間"
+guest-duration-1d: "1日"
+guest-add: "<green>ゲストを追加"
+guest-add-hint: "{duration}の間、建築、ドア使用、プライベート収納の使用ができます。"
+guest-add-lore: "<gray>{duration}の間、建築、ドア使用、プライベート収納の使用ができます。"
+guests-list: "有効なゲスト ({count})"
+guests-none: "有効なゲストなし"
+guest-left: "残り{left}"
+guest-remove-title: "ゲストを削除"
+guest-remove-confirm: "{name}での{player}のゲスト権限を削除しますか？"
+guest-chest-lore:
+  - "<gray>残り{left}"
+  - "<red>クリックで削除"
+guest-duration-chest: "<yellow>アクセス期間: {duration}"
+guest-duration-chest-lore: "<gray>アクセス期間を変更"
+guest-prompt-title: "ゲストを追加"
+guest-prompt: "しばらくここで建築できるプレイヤー名:"
+guest-pick-title: "ゲストを追加"
+guest-pick-subtitle-1h: "1時間、区画で建築できます"
+guest-pick-subtitle-1d: "1日、区画で建築できます"
+
+area-flag:
+  plot-create: "区画の作成"
+  plot-create-desc: "このフラグを拒否すると、ここに立つ管理者は区画を作成できません。"
+  plot-enter-messages: "区画入場メッセージ"
+  plot-enter-messages-desc: "このフラグを拒否すると、ここでは区画入場通知とマーケットボタンが非表示になります。"
+
+qol-release: "{name}を解放して{refund}を返金しますか？ブロックの復元: {restore}。"
+qol-resign: "メンバーをやめる"
+qol-resign-confirm: "{name}を抜けてメンバーの建築権限を失いますか？"
+qol-transfer: "所有権の譲渡"
+qol-transfer-confirm: "{name}を{player}に渡しますか？メンバー、ゲスト、ロール、自動更新、再販出品、挨拶が消えます。"
+qol-self: "別の所有者を選んでください。"
+qol-player: "プレイヤーを選択"
+qol-hub: "/vmenu に戻る"
+qol-rights: "{name}の{player}"
+qol-toggle: "{label}: {state}"
+qol-bid: "入札"
+qol-bid-confirm: "{name}への入札に{price}を保留しますか？"
+qol-auction: "オークション価格 {bid} · 残り{time}"
+qol-admin: "区画操作の確認"
+qol-admin-preview: "{action} — {name}、ワールド {world}、所有者 {owner}。"
+qol-console: "/estates {operation} {name} {name} で確定"
+qol-create: "区画を作成"
+qol-create-preview: "{bounds}から{world}に{name}を作成しますか？{mode}、価格 {price}。"
+qol-preview: "プレビュー"
+qol-alerts: "区画アラート"
+qol-search: "区画名を検索"
+qol-ceiling: "価格上限: {price}"
+qol-clear: "価格上限を解除"
+qol-transfer-usage: "/estates transfer PLAYER [区画]"
+qol-filters: "マーケットのフィルタ"
+
+storage-paused: "区画の保存は停止中です。{file}をestates.ymlとして修復して再読み込みしてください。"
+auction-repair: "オークション{name}を停止しました。auctions.ymlを修復して再読み込みしてください。"
+auction-awaiting: "終了、結果待ち"
+charge-failed: "{name}への{price}の支払いに失敗しました。再試行前に残高を確認してください。"
+seller-receipt: "{player}が{name}を{price}で購入。税 {tax}、受取 {share}。"
+seller-receipt-inbox: "{player}が{name}を{price}で購入。税 {tax}、受取 {share}。"
+auction-rented: "{bid}の入札で{name}を{until}まで借りました。以降の賃料は{period}あたり{price}。"
+auction-rented-inbox: "{bid}の入札で{name}を{until}まで借りました。以降の賃料は{period}あたり{price}。"
+scheduled-renewal: "{name}は{until}に更新されます。引き落とし予定 {price}。"
+scheduled-renewal-inbox: "{name}は{until}に更新されます。引き落とし予定 {price}。"
+renew-outage: "{name}（{price}）の決済サービスが利用できません。再試行します。区画は少なくとも{until}まで保持されます。"
+renew-outage-inbox: "{name}（{price}）の決済サービスが利用できません。再試行します。区画は少なくとも{until}まで保持されます。"
+renew-funds: "{until}の保留終了前に{price}を追加して{name}を更新してください。"
+renew-funds-inbox: "{until}の保留終了前に{price}を追加して{name}を更新してください。"
+renew-price: "{name}の賃料が{price}に上がりました。{until}までに /estates extend で承諾してください。"
+renew-price-inbox: "{name}の賃料が{price}に上がりました。{until}までに /estates extend で承諾してください。"
+inactive-policy: "{name}は{period}の非アクティブ後に回収されることがあります。"
+inactive-warning: "{name}を維持するには{until}までにログインしてください。"
+inactive-warning-inbox: "{name}を維持するには{until}までにログインしてください。"
+inactive-receipt: "{name}は非アクティブのため{until}に回収されました。"
+inactive-receipt-inbox: "{name}は非アクティブのため{until}に回収されました。"
+prepay-limit: "{until}まで支払い済み。{next}に次の期間を購入できます。"
+purchase-info: "{name} ({size}) · 購入価格 {price} · 所有者 {owner} · メンバー {members}"
+sign-rent: "{price}を支払って{name}を{until}まで借りますか？"
+restore-finished: "{name}の復元が完了。スキップした状態 {skipped}。"
+snapshot-queued: "{name}のスナップショットを待機列に追加しました。"
+baseline-needed: "/estates snapshot {name} minY maxY で、{min}〜{max}の範囲から高さを選択してください。"
+no-landing: "{name}の近くに安全な着地点が見つかりません。"
+guest-shorten: "{name}での{player}のアクセスを{old}から{next}に短縮しますか？"
+guest-rights-preview: "ゲストは建築、ドア使用、プライベート収納の使用ができます。"
+guest-rights: "{until}まで、{name}で建築、ドア使用、収納の使用ができます。"
+guest-rights-inbox: "{until}まで、{name}で建築、ドア使用、収納の使用ができます。"
+member-rights: "{name}で建築、ドア使用、収納の使用ができるようになりました。"
+member-rights-inbox: "{name}で建築、ドア使用、収納の使用ができるようになりました。"
+access-removed: "{name}へのアクセスが取り消されました。"
+access-removed-inbox: "{name}へのアクセスが取り消されました。"
+access-role: "{name}のアクセスが変更されました。{role} = {state}。"
+access-role-inbox: "{name}のアクセスが変更されました。{role} = {state}。"
+container-revoked: "収納へのアクセスが終了しました。インベントリを閉じました。"
+access-needed: "{name}には{right}が必要です。"
+vacant-locked: "空き区画{name}は保護されています。"
+notices-usage: "/estates notices offers、greetings、auctions で通知を切り替え。"
+notices-muted: "{kind}の通知をミュートしました。"
+notices-enabled: "{kind}の通知を有効にしました。"
+
+expired-inbox: "<red>{name}の賃貸が終了しました。区画は空きに戻りました。"
+
+expires-soon-inbox: "<gold>{name}の賃貸は{until}に終了します。看板か /estates extend で延長できます。"
+
+snapshot-omissions: "{name}のスナップショットには、未対応のブロック状態・装飾・中身入りコンテナが{count}件あります。中身と装飾は省かれます。この基準を使いますか？"
+restore-wait: "{name}の再構築は一時停止中で、再試行されます。"
+remaining-days: "残り{n}日"
+remaining-hours: "残り{n}時間"
+remaining-minutes: "残り{n}分"
+remaining-seconds: "残り{n}秒"
+
+bid-rent-terms: "落札額は{period}1期間分です。以降の賃料は1期間{price}。"
+bid-buy-terms: "落札額で区画をそのまま購入します。"
+
+duration-fallback: "無効な期間とフォールバック値: {keys}"
+
+setup:
+  menu-frees: "空きになる日"
+  menu-freed: "解放済み"
+  menu-freed-value: "{date}、非アクティブな所有者 {player}"
+  btn-give-back: "返却"
+  given-back: "<green>{name}は元のメンバーと共に{player}のものに戻りました。"
+  tool-corner-one: "<green>角1"
+  tool-corner-two: "<aqua>角2"
+  tool-price: "<gold>価格"
+  tool-info: "<yellow>看板の位置"
+  tool-mode: "<yellow>賃貸か購入"
+  tool-settings: "<white>区画の設定"
+  tool-undo: "<gray>取消"
+  tool-confirm: "<green>区画を作成"
+  tool-cancel: "<red>設定を終了"
+  hint-corner-one: "<gray>ブロックをクリック: 1つ目の角"
+  hint-corner-two: "<gray>ブロックをクリック: 対角の角"
+  hint-price: "<gray>クリック: 価格を入力"
+  hint-info: "<gray>看板か場所を右クリックで新しい看板、左クリックで削除"
+  hint-mode: "<gray>右クリック: 賃貸/購入、スニークか左クリック: 賃貸期間と更新"
+  hint-settings: "<gray>クリック: 全設定、区画をクリック: その設定メニュー"
+  hint-undo: "<gray>クリック: 直前の操作を取消"
+  hint-confirm: "<gray>クリック: 確認して区画を作成"
+  hint-cancel: "<gray>クリック: 終了、インベントリが戻ります"
+  entered: "<green>設定バーをオンにしました。インベントリは保管され、終了すると戻ります（もう一度 /estates createbar）。"
+  left: "<gray>設定バーをオフにしました。インベントリが戻りました。"
+  busy: "<red>カーソルのアイテムをしまってからやり直してください。"
+  needs-core: "<red>設定バーにはより新しいVystorm Coreが必要です。"
+  look-at-block: "<red>64ブロック以内のブロックを見てください。"
+  corner-set: "<green>角{corner}: {x} {y} {z}"
+  price-set: "<green>価格: {price}"
+  mode-set: "<green>モード: {mode}"
+  info-set: "<green>看板の位置: {x} {y} {z}"
+  info-cleared: "<gray>看板の位置を削除しました。"
+  terms-set: "<green>賃貸期間 {period}、最大{renewal}先まで前払い。"
+  undone: "<gray>取り消しました。"
+  nothing-to-undo: "<gray>取り消す操作がありません。"
+  need-corners: "<red>先に両方の角を設定してください（同じワールド）。"
+  too-large: "<red>区画が地面{max}ブロックを超えています。"
+  bad-price: "<red>0以上の数を入力してください。例: 250 や 99.5"
+  bad-terms: "<red>7d や 12h のような期間を使ってください。前払いは最低1期間分です。"
+  overlaps: "<red>{name}の範囲が別の区画と重なっています。"
+  changed: "<red>下書きが変更されました。確認してもう一度作成してください。"
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· 看板:</gray> {sign}"
+  status-terms: " / {period}（最大{renewal}先まで）"
+  status-auto-name: "自動名"
+  status-no-area: "範囲なし"
+  sign-set: "はい"
+  sign-none: "いいえ"
+  created: "<green>区画{name}を作成しました。次を指定するか、バーを終了してください。"
+  undo-plot: "<gray>区画{name}を削除しました。"
+  undo-plot-kept: "<red>{name}には所有者、オークション、再構築があるため残ります。"
+  sign-blocked: "<yellow>看板の位置が空いていません。そこに [estate] と {name} の看板を設置してください。"
+  price-title: "区画の価格"
+  price-label: "価格（0 = 無料）"
+  terms-title: "賃貸条件"
+  period-label: "賃貸期間 例: 7d"
+  renewal-label: "前払い上限 例: 30d"
+  settings-title: "区画の設定"
+  name-label: "名前（空 = 自動）"
+  rent-label: "賃貸（オフ = 一括購入）"
+  full-height-label: "岩盤から空まで"
+  save: "保存"
+  cancel: "キャンセル"
+  saved: "<green>保存しました。"
+  confirm-title: "区画を作成しますか？"
+  confirm-text: "ワールド「{world}」に区画「{name}」（{size}）を{mode}、{price}で作成しますか？"
+  menu-title: "設定: {name}"
+  menu-where: "範囲"
+  menu-owner: "所有者"
+  menu-owner-none: "なし"
+  menu-mode: "モード"
+  menu-terms: "賃貸条件"
+  menu-until: "支払い済み期限"
+  menu-signs: "看板"
+  menu-section-terms: "価格と条件"
+  menu-section-owner: "所有者"
+  menu-section-flags: "設定とツール"
+  btn-price: "価格を変更"
+  btn-mode: "賃貸/購入を切替"
+  btn-terms: "賃貸条件"
+  btn-owner: "所有者を設定"
+  btn-free: "区画を空きにする"
+  btn-members: "メンバー"
+  btn-renew: "自動更新"
+  btn-greeting: "挨拶を削除"
+  btn-resale: "再販出品を取り下げ"
+  btn-delete: "区画を削除"
+  toggle-on: "<green>オン"
+  toggle-off: "<red>オフ"
+  owner-title: "所有者を設定"
+  owner-label: "プレイヤー名"
+  owner-set: "<green>{player}が{name}の所有者になりました。"
+  owner-unknown: "<red>{player}というプレイヤーはここでプレイしたことがありません。"
+  owned-locked: "<red>モードや賃貸条件を変えるには、先に区画を空きにしてください。"
+  state-free: "空き"
+  state-for-sale: "販売"
+  state-rented: "賃貸中"
+  state-sold: "売却済み"
+  state-owned: "あなたの"
+  hub-title: "Estates"
+  hub-sub: "{radius}ブロック以内の区画"
+  hub-none: "{radius}ブロック以内に区画はありません。"
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "自分の区画"
+  hub-teleport: "テレポート"
+  hub-offer: "出品を表示"
+  hub-click-teleport: "<gray>左クリック: テレポート"
+  hub-click-offer: "<gray>右クリック: 出品を表示"
+  hub-cooldown: "<red>次のテレポートまで{left}待ってください。"
+  admin-title: "Estates管理"
+  admin-sub: "{count}区画"
+  admin-none: "区画がありません。設定バーから始めましょう。"
+  admin-settings: "設定"
+  admin-createbar: "設定バー"
+  admin-auto: "グリッド"
+  admin-detect: "区画を検出"
+  admin-click: "<gray>左クリック: 設定、右クリック: テレポート"
+  auto-help: "<gray>設定バーの角（または /estates pos1 と pos2）で範囲を選択し、/estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK] を実行。"
+  auto-need-area: "<red>先に範囲を選択: 設定バーの角か /estates pos1 と pos2。"
+  auto-too-large: "<red>範囲は{area}列です。最大{max}列まで。"
+  auto-bad: "<red>区画サイズは1〜256、道の幅は0〜32。"
+  auto-bad-block: "<red>{block}は設置できるブロックではありません。"
+  auto-nothing: "<red>範囲内に空き区画が丸ごと収まりません。"
+  auto-preview: "<green>プレビュー: {size}×{size}の区画{count}個、道{roads}列。/estates auto apply で建設、/estates auto cancel で破棄。"
+  auto-skipped: "<yellow>{count}個のグリッドセルが既存の区画と重なるため除外しました。"
+  auto-running: "<gray>グリッドを建設中（道{total}列）…"
+  auto-done: "<green>グリッド完成: 区画{count}個を作成、{blocks}ブロックを変更。/estates auto undo で戻せます。"
+  auto-undone: "<green>グリッドを戻しました: {blocks}ブロック復元、区画{count}個削除、{kept}個は保持（所有者・オークション・再構築）。"
+  auto-none: "<red>適用または取り消す対象がありません。"
+  auto-cancelled: "<gray>プレビューを破棄しました。"
+  auto-busy: "<red>グリッドまたは検出が実行中です。終わるまでお待ちください。"
+  detect-title: "区画の提案"
+  detect-sub: "提案{count}件"
+  detect-scanning: "<gray>範囲を読み取り中…（{width}×{length}）"
+  detect-found: "<green>区画の提案{count}件、うち{buildings}件は建物の周囲です。"
+  detect-none: "<yellow>ここには適切な区画が見つかりませんでした。"
+  detect-empty: "<gray>/estates pos1 と pos2 でもっと広い範囲を指定するか、開けた場所へ行って /estates detect をやり直してください。"
+  detect-unloaded: "<yellow>未ロードのチャンクにある{count}列は除外しました。"
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} {x} {z} · スコア {score}"
+  detect-kind-building: "建物"
+  detect-kind-empty: "空き地"
+  detect-accept: "承認"
+  detect-skip: "スキップ"
+  detect-all: "すべて承認"
+  detect-all-confirm: "提案された{count}区画をすべて作成しますか？"
+  detect-click: "<gray>左クリック: 承認、右クリック: スキップ"
+  detect-accepted: "<green>提案#{number}から区画{name}を作成しました。"
+  detect-skipped: "<gray>提案#{number}をスキップしました。"
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>販売: {price}"
+  hologram-free: "<green>利用可能"
+  hologram-rent: "賃貸: {price} / {period}"
+  hologram-buy: "販売: {price}"

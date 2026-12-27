@@ -1,0 +1,1054 @@
+resigned: "<green>Αποχώρησες από τα μέλη του {name}. Η πρόσβασή σου για χτίσιμο αφαιρέθηκε.</green>"
+resign-not-member: "<red>Δεν είσαι μέλος του {name}.</red>"
+resign-owner: "<red>Αυτό το οικόπεδο είναι δικό σου. Χρησιμοποίησε /estates leave ή /estates sell για να το αφήσεις.</red>"
+usage-create: "<gray>/estates create NAME rent|buy PRICE [περίοδος π.χ. 7d] [μέγιστο προκαταβολής π.χ. 30d] [full-height true|false]"
+usage-setprice: "<gray>/estates setprice PLOT PRICE"
+usage-members: "<gray>/estates add|remove PLAYER [οικόπεδο]"
+denied: "<red>Δεν έχεις άδεια για αυτό."
+failed: "<red>Η ενέργεια απέτυχε. Έλεγξε το αρχείο καταγραφής του διακομιστή."
+player-only: "<red>Εκτέλεσέ το μέσα στο παιχνίδι."
+reloaded: "<green>Το Vystorm Estates επαναφορτώθηκε ({count} οικόπεδα)."
+protected: "<red>Αυτό το οικόπεδο ανήκει σε άλλον."
+no-economy: "<red>Δεν υπάρχει πρόσθετο οικονομίας, οπότε δεν μπορεί να πληρωθεί αυτό το οικόπεδο."
+too-poor: "<red>Χρειάζεσαι {price}."
+limit: "<red>Έχεις ήδη το μέγιστο των {max} οικοπέδων."
+max-ahead: "<red>Δεν μπορείς να νοικιάσεις αυτό το οικόπεδο πιο μπροστά."
+rented: "<green>Νοίκιασες το <yellow>{name}</yellow> για {price} έως {until}. Πάτησε ξανά την πινακίδα για παράταση."
+bought: "<green>Αγόρασες το <yellow>{name}</yellow> για {price}."
+extended: "<green>Το {name} παρατάθηκε για {price}, τώρα έως {until}."
+expired: "<red>Η μίσθωσή σου για το {name} έληξε· το οικόπεδο είναι πάλι ελεύθερο."
+expires-soon: "<gold>Η μίσθωσή σου για το {name} λήγει στις {until}. Πάτησε την πινακίδα ή χρησιμοποίησε /estates extend για να το κρατήσεις."
+info: "<gold>{name}</gold> <gray>({mode}, {size}) – τιμή <white>{price}</white> ανά {period}, ιδιοκτήτης <yellow>{owner}</yellow>, έως <white>{until}</white>, μέλη: <white>{members}"
+mode-rent: "προς ενοικίαση"
+mode-buy: "προς πώληση"
+free: "ελεύθερο"
+list-header: "<gold>Οικόπεδα ({count}):"
+list-entry: "<gray>- <yellow>{name}</yellow> {mode} <white>{price}</white> – {owner}"
+unknown-plot: "<red>Δεν υπάρχει οικόπεδο με όνομα {name}."
+not-in-plot: "<red>Δεν στέκεσαι σε οικόπεδο· πρόσθεσε το όνομά του."
+not-owner: "<red>Αυτό δεν είναι δικό σου οικόπεδο."
+not-rent: "<red>Τα αγορασμένα οικόπεδα δεν χρειάζονται παράταση."
+unknown-player: "<red>Άγνωστος παίκτης: {player} <gray>Έλεγξε την ορθογραφία – ο παίκτης πρέπει να έχει μπει ξανά σε αυτόν τον διακομιστή."
+member-added: "<green>Ο {player} μπορεί τώρα να χτίζει στο {name}."
+member-removed: "<gray>Ο {player} δεν μπορεί πια να χτίζει στο {name}."
+member-none: "<gray>Ο {player} δεν έχει πρόσβαση στο {name}."
+member-owner: "<gray>Ο {player} κατέχει ήδη το {name}."
+left: "<gray>Άφησες το {name} και πήρες πίσω {refund}."
+corner-set: "<green>Η γωνία {corner} ορίστηκε στο {x} {y} {z}."
+select-first: "<red>Όρισε πρώτα και τις δύο γωνίες: /estates pos1 και /estates pos2 (ίδιος κόσμος)."
+bad-name: "<red>Τα ονόματα μπορούν να έχουν a-z, 0-9, _ και - (μέγ. 32)."
+exists: "<red>Υπάρχει ήδη οικόπεδο με όνομα {name}."
+overlap: "<red>Αυτή η περιοχή επικαλύπτει το οικόπεδο {name}."
+created: "<green>Το οικόπεδο <yellow>{name}</yellow> ({size}) δημιουργήθηκε. Τώρα τοποθέτησε μια πινακίδα με [estate] και {name}."
+deleted: "<green>Το οικόπεδο {name} διαγράφηκε."
+price-set: "<green>Η τιμή του {name} είναι τώρα {price}."
+reset: "<green>Το {name} είναι πάλι ελεύθερο."
+sign-linked: "<green>Η πινακίδα πουλά τώρα το {name}."
+sign-title: "<dark_blue><b>[Estate]"
+sign-name: "<black>{name}"
+sign-for-rent-1: "<dark_green>Προς ενοικίαση"
+sign-for-rent-2: "<black>{price}/{period}"
+sign-for-sale-1: "<dark_green>Προς πώληση"
+sign-for-sale-2: "<black>{price}"
+sign-rented-1: "<dark_red>{owner}"
+sign-rented-2: "<black>έως {until}"
+sign-sold-1: "<dark_red>Πουλήθηκε"
+sign-sold-2: "<black>{owner}"
+auto-renewed: "<green>Το {name} ανανεώθηκε αυτόματα για {price}, τώρα έως {until}."
+auto-renew-on: "<green>Το {name} ανανεώνεται αυτόματα ({price} ανά περίοδο, όσο μπορείς να πληρώνεις)."
+auto-renew-off: "<gray>Το {name} δεν ανανεώνεται πια αυτόματα."
+transferred: "<green>Το {name} ανήκει τώρα στον {player}."
+received: "<green>Ο {player} σου έδωσε το οικόπεδο <yellow>{name}</yellow>."
+limit-other: "<red>Ο {player} έχει ήδη τον μέγιστο αριθμό οικοπέδων."
+other-world: "<red>Αυτό το οικόπεδο είναι σε άλλο κόσμο."
+showing: "<green>Εμφάνιση των ορίων του {name} για 10 δευτερόλεπτα."
+enter-owned: "<gold>{name}</gold> <gray>– {owner}"
+enter-greeting: "<gold>{name}</gold> <gray>– {owner}: <white>{greeting}"
+greeting-set: "<green>Οι παίκτες που μπαίνουν στο {name} βλέπουν τώρα: <white>{greeting}"
+greeting-cleared: "<gray>Το {name} δεν έχει πια χαιρετισμό."
+greeting-disabled: "<red>Οι χαιρετισμοί οικοπέδων είναι απενεργοποιημένοι σε αυτόν τον διακομιστή."
+enter-rent: "<gold>{name}</gold> <green>προς ενοικίαση: {price}/{period}"
+enter-buy: "<gold>{name}</gold> <green>προς πώληση: {price}"
+snapshot-saved: "<green>Αποθηκεύτηκε στιγμιότυπο του {name} ({blocks} μπλοκ, {kinds} είδη). Επαναφέρεται όποτε το οικόπεδο ελευθερώνεται."
+snapshot-too-big: "<red>Το οικόπεδο είναι πολύ μεγάλο για στιγμιότυπο (μέγ. {max} μπλοκ, δες snapshots.max-blocks)."
+no-snapshot: "<red>Το {name} δεν έχει ακόμη στιγμιότυπο: /estates snapshot {name}"
+restoring: "<green>Επαναφορά του {name} …"
+market-teleport: "<green>Καλώς ήρθες στο {name}. Πάτησε την πινακίδα για ενοικίαση ή αγορά."
+market-where: "<gray>Το {name} βρίσκεται στον κόσμο {world} στο {where}."
+menu-member-add: "<green>Προσθήκη ως μέλος του {name}"
+menu-member-add-lore:
+  - "<gray>Ο {player} θα μπορεί τότε να χτίζει στο οικόπεδο"
+  - "<gray>όπου στέκεσαι."
+menu-member-remove: "<red>Αφαίρεση από το {name}"
+menu-member-remove-lore:
+  - "<gray>Ο {player} είναι μέλος και μπορεί να χτίζει εδώ."
+  - "<gray>Πάτησε για να το ανακαλέσεις."
+usage-resell: "<gray>/estates resell PRICE [οικόπεδο] προσφέρει το οικόπεδό σου σε άλλους παίκτες, /estates resell off [οικόπεδο] αποσύρει την προσφορά."
+menu-disabled: "<red>Το μενού οικοπέδων είναι απενεργοποιημένο σε αυτόν τον διακομιστή."
+confirm-yes: "<green>Ναι"
+vmenu-plots: "Τα οικόπεδά μου"
+vmenu-plots-desc: "Τα οικόπεδά σου: παράταση, μέλη, όρια, μεταπώληση"
+plots-title: "Τα οικόπεδά μου ({count})"
+plots-name: "<gold>{name}"
+plots-lore-rent:
+  - "<gray>Νοικιασμένο έως <white>{until}"
+  - "<gray>{price} ανά {period}, αυτόματη ανανέωση: <white>{renew}"
+  - "<gray>Μέλη: <white>{members}</white> · μεταπώληση: <white>{resale}"
+  - "<gray>{size} μπλοκ · {world} {where}"
+plots-lore-buy:
+  - "<gray>Αγορασμένο, δικό σου για πάντα"
+  - "<gray>Μέλη: <white>{members}</white> · μεταπώληση: <white>{resale}"
+  - "<gray>{size} μπλοκ · {world} {where}"
+plots-lore-member:
+  - "<gray>Είσαι μέλος, ιδιοκτήτης: <white>{owner}"
+  - "<gray>{size} μπλοκ · {world} {where}"
+plots-click:
+  - "<yellow>Κάνε κλικ για άνοιγμα"
+plots-none: "<gray>Δεν έχεις ακόμη οικόπεδα"
+plots-none-lore:
+  - "<gray>Νοίκιασε ή αγόρασε ένα σε πινακίδα οικοπέδου"
+  - "<gray>ή βρες ένα στην αγορά παρακάτω."
+plots-market: "<green>Οικόπεδα σε προσφορά"
+plots-market-lore:
+  - "<gray>Όλα τα ελεύθερα οικόπεδα και τα οικόπεδα προς μεταπώληση."
+plots-yes: "ναι"
+plots-no: "όχι"
+plots-back: "<gray>Πίσω"
+plot-title: "Οικόπεδο {name}"
+plot-extend: "<green>Παράταση"
+plot-extend-lore:
+  - "<gray>Πλήρωσε {price} για {period} ακόμη."
+  - "<gray>Τώρα έως <white>{until}"
+plot-renew-on: "<green>Αυτόματη ανανέωση: ενεργή"
+plot-renew-off: "<gray>Αυτόματη ανανέωση: ανενεργή"
+plot-renew-lore:
+  - "<gray>Πληρώνει {price} από το υπόλοιπό σου"
+  - "<gray>όταν λήξει η μίσθωση. Κάνε κλικ για εναλλαγή."
+plot-members: "<aqua>Μέλη ({members})"
+plot-members-lore:
+  - "<gray>Πρόσθεσε ή αφαίρεσε παίκτες"
+  - "<gray>που μπορούν να χτίζουν εδώ."
+plot-show: "<yellow>Εμφάνιση ορίων"
+plot-show-lore:
+  - "<gray>Σωματίδια κατά μήκος της άκρης, 10 δευτερόλεπτα."
+plot-teleport: "<light_purple>Μετάβαση εκεί"
+plot-greeting: "<aqua>Χαιρετισμός"
+plot-greeting-lore:
+  - "<gray>Η γραμμή που βλέπουν οι παίκτες όταν μπαίνουν"
+greeting-prompt-title: "Χαιρετισμός οικοπέδου"
+greeting-prompt: "Γραμμή που βλέπουν οι παίκτες όταν μπαίνουν στο οικόπεδό σου. Άφησέ τη κενή για να αφαιρεθεί."
+tab-hub: "Κέντρο"
+plot-teleport-lore:
+  - "<gray>Τηλεμεταφορά στην πινακίδα του οικοπέδου."
+plot-teleported: "<green>Καλώς ήρθες ξανά στο {name}."
+plot-resale: "<gold>Πώληση σε παίκτη"
+plot-resale-lore:
+  - "<gray>Όρισε τιμή· άλλοι παίκτες μπορούν να αγοράσουν"
+  - "<gray>το οικόπεδο στην πινακίδα ή στην αγορά."
+plot-resale-stop: "<gold>Διακοπή πώλησης ({resale})"
+plot-resale-stop-lore:
+  - "<gray>Κάνε κλικ για απόσυρση της προσφοράς."
+plot-leave: "<red>Παραίτηση"
+plot-sell: "<red>Πώληση πίσω"
+plot-leave-lore:
+  - "<gray>Το οικόπεδο ελευθερώνεται ξανά."
+  - "<gray>Παίρνεις πίσω {refund}."
+members-title: "Μέλη του {name}"
+member-name: "<aqua>{player}"
+member-lore:
+  - "<gray>Μπορεί να χτίζει στο {name}."
+  - "<red>Κάνε κλικ για αφαίρεση"
+member-add: "<green>Προσθήκη μέλους"
+member-add-lore:
+  - "<gray>Πληκτρολόγησε όνομα παίκτη."
+  - "<gray>Συμβουλή: σκύψε + δεξί κλικ σε παίκτη στο οικόπεδό σου."
+member-prompt-title: "Προσθήκη μέλους"
+member-prompt: "Όνομα του παίκτη που μπορεί να χτίζει στο οικόπεδό σου:"
+leave-confirm-title: "Παραίτηση από το {name};"
+leave-confirm: "Το οικόπεδο {name} ελευθερώνεται ξανά και παίρνεις πίσω {refund}. Δεν αναιρείται."
+sign-resale-1: "<dark_green>Μεταπώληση"
+sign-resale-2: "<black>{price}"
+info-resale: "<gold>Ο {owner} πουλά το {name} για <white>{price}</white>. Πάτησε την πινακίδα για να το αγοράσεις."
+enter-resale: "<gold>{name}</gold> <gray>– {owner}</gray> <green>πωλείται για {price}"
+resale-confirm-title: "Αγορά του {name};"
+resale-confirm-buy: "Ο {owner} σου πουλά το οικόπεδο {name} για {price}. Τότε είναι δικό σου για πάντα· τα μέλη και η αυτόματη ανανέωση μηδενίζονται."
+resale-confirm-rent: "Ο {owner} σου μεταβιβάζει το νοικιασμένο οικόπεδο {name} για {price}. Παίρνεις τον πληρωμένο χρόνο έως {until}· τα μέλη και η αυτόματη ανανέωση μηδενίζονται."
+resale-gone: "<red>Το {name} δεν προσφέρεται πια σε αυτή την τιμή."
+resale-bought: "<green>Αγόρασες το <yellow>{name}</yellow> από τον {owner} για {price}."
+resale-sold: "<green>Ο {player} αγόρασε το οικόπεδό σου {name}· πήρες {price}."
+resale-disabled: "<red>Οι παίκτες δεν μπορούν να πουλούν οικόπεδα μεταξύ τους σε αυτόν τον διακομιστή."
+resale-not-offered: "<red>Το {name} δεν προσφέρεται προς πώληση."
+resale-withdrawn: "<gray>Το {name} δεν πωλείται πια."
+resale-no-rented: "<red>Εδώ μπορούν να πωληθούν σε άλλους παίκτες μόνο αγορασμένα οικόπεδα."
+resale-too-expensive: "<red>Η υψηλότερη επιτρεπτή τιμή είναι {max}."
+resale-offered: "<green>Το {name} προσφέρεται τώρα για {price}· παίρνεις {share}. Οι άλλοι παίκτες το αγοράζουν στην πινακίδα ή στο /estates market."
+resale-prompt-title: "Πώληση οικοπέδου"
+resale-prompt: "Τιμή που πληρώνουν οι άλλοι παίκτες για το οικόπεδό σου:"
+vmenu-market: "Ενοικίαση/αγορά οικοπέδων"
+vmenu-market-desc: "Όλα τα οικόπεδα προς ενοικίαση, πώληση και από παίκτες, με φίλτρα"
+market-title: "Οικόπεδα σε προσφορά ({count}) – {page}/{pages}"
+market-detail-title: "Οικόπεδο {name}"
+market-name: "<gold>{name} <gray>({type})"
+market-type-rent: "προς ενοικίαση"
+market-type-buy: "προς πώληση"
+market-type-resale: "προσφορά παίκτη"
+market-line-rent:
+  - "<green>Ενοίκιο: <white>{price}</white> ανά {period}"
+market-line-ahead:
+  - "<gray>Πλήρωσε έως {ahead} μπροστά, παράταση στην πινακίδα"
+market-line-buy:
+  - "<green>Τιμή: <white>{price}</white>, δικό σου για πάντα"
+market-line-resale-buy:
+  - "<gold>Προσφορά από {owner}: <white>{price}</white>, δικό σου για πάντα"
+market-line-resale-rent:
+  - "<gold>Μεταβίβαση από {owner}: <white>{price}"
+market-line-resale-until:
+  - "<gray>Ενοίκιο πληρωμένο έως {until}, μετά {rent} ανά {period}"
+  - "<gray>(έως {ahead} μπροστά)"
+market-line-tax:
+  - "<gray>Ο πωλητής παίρνει {share}, {tax} % πάει στον διακομιστή"
+market-line-size-full:
+  - "<gray>Μέγεθος: <white>{width}×{length}</white> ({area} m²), από το βραχώδες υπόστρωμα ως τον ουρανό"
+market-line-size:
+  - "<gray>Μέγεθος: <white>{width}×{length}</white> ({area} m²), ύψος {height} (Y {low} έως {high})"
+market-detail-rent:
+  - "<green>Το ενοίκιο πληρώνεται ανά {period}"
+market-detail-buy:
+  - "<green>Δικό σου για πάντα"
+market-detail-resale-buy:
+  - "<gold>Προσφορά από {owner}, δικό σου για πάντα"
+market-detail-resale-rent:
+  - "<gold>Μεταβίβαση από {owner}"
+market-detail-auction:
+  - "<gold>Δημοπρασία, απομένουν {time}"
+market-detail-size-full:
+  - "<gray>Μέγεθος: <white>{width}×{length}</white>, από το βραχώδες υπόστρωμα ως τον ουρανό"
+market-detail-size:
+  - "<gray>Μέγεθος: <white>{width}×{length}</white>, ύψος {height} (Y {low} έως {high})"
+market-line-where:
+  - "<gray>Θέση: <white>{world}</white> στο {x} {z}"
+market-line-distance:
+  - "<gray>{distance} μπλοκ {direction} από εσένα"
+market-line-other-world:
+  - "<gray>Σε άλλο κόσμο"
+market-line-members-free:
+  - "<gray>Μέλη: πρόσθεσε παίκτες που μπορούν να χτίζουν"
+market-line-members-resale:
+  - "<gray>Μέλη τώρα: {members}, μηδενίζονται όταν αγοράσεις"
+market-line-snapshot:
+  - "<aqua>Ξαναχτίζεται όπως ήταν όποτε ελευθερώνεται"
+market-line-no-economy:
+  - "<red>Μη διαθέσιμο: δεν υπάρχει πρόσθετο οικονομίας"
+market-line-own:
+  - "<gray>Αυτή είναι η δική σου προσφορά"
+market-line-click:
+  - "<yellow>Κάνε κλικ για λεπτομέρειες"
+market-filter-lore:
+  - "<gray>Αριστερό κλικ: επόμενο · δεξί κλικ: πίσω"
+market-filter-kind: "<aqua>Τύπος: <white>{value}"
+market-filter-world: "<aqua>Κόσμος: <white>{value}"
+market-filter-price: "<aqua>Τιμή: <white>{value}"
+market-filter-size: "<aqua>Μέγεθος: <white>{value}"
+market-filter-size-lore:
+  - "<gray>Μικρό έως {small} m², μεγάλο από {large} m²"
+market-filter-sort: "<aqua>Ταξινόμηση: <white>{value}"
+market-kind-all: "όλες οι προσφορές"
+market-kind-rent: "προς ενοικίαση"
+market-kind-buy: "προς πώληση"
+market-kind-resale: "από παίκτες"
+market-world-all: "όλοι οι κόσμοι"
+market-price-any: "οποιαδήποτε"
+market-price-up: "έως {max}"
+market-price-between: "{min} έως {max}"
+market-price-above: "πάνω από {min}"
+market-size-any: "οποιοδήποτε"
+market-size-small: "μικρό"
+market-size-medium: "μεσαίο"
+market-size-large: "μεγάλο"
+market-sort-price: "πρώτα τα φθηνότερα"
+market-sort-size: "πρώτα τα μεγαλύτερα"
+market-sort-distance: "πρώτα τα πλησιέστερα"
+market-sort-newest: "πρώτα τα νεότερα"
+market-sort-period: "πρώτα η συντομότερη περίοδος ενοικίου"
+market-prev: "<gray>Προηγούμενη σελίδα ({page}/{pages})"
+market-next: "<gray>Επόμενη σελίδα ({page}/{pages})"
+market-reset: "<red>Επαναφορά φίλτρων"
+market-my-plots: "<green>Τα οικόπεδά μου"
+market-empty: "<gray>Κανένα οικόπεδο δεν ταιριάζει"
+market-empty-lore:
+  - "<gray>Άλλαξε τα φίλτρα παρακάτω."
+market-rent: "<green>Ενοικίαση για {price}"
+market-rent-lore:
+  - "<gray>Πρώτα {period} τώρα· παράταση στην πινακίδα"
+  - "<gray>ή στο /estates menu, έως {ahead} μπροστά."
+  - "<yellow>Κάνε κλικ για επιβεβαίωση"
+market-buy: "<green>Αγορά για {price}"
+market-buy-lore:
+  - "<gray>Το οικόπεδο γίνεται τότε δικό σου για πάντα."
+  - "<yellow>Κάνε κλικ για επιβεβαίωση"
+market-buy-resale: "<gold>Αγορά από τον {owner} για {price}"
+market-buy-resale-lore:
+  - "<gray>Τα χρήματα πάνε στον {owner}."
+  - "<yellow>Κάνε κλικ για επιβεβαίωση"
+market-own: "<gray>Η δική σου προσφορά"
+market-own-lore:
+  - "<gray>Άλλαξέ τη ή απόσυρέ τη στο /estates menu."
+market-unavailable: "<red>Μη διαθέσιμο"
+market-unavailable-lore:
+  - "<gray>Δεν υπάρχει πρόσθετο οικονομίας,"
+  - "<gray>οπότε μπορούν να παρθούν μόνο ελεύθερα οικόπεδα."
+market-no-permission: "<red>Δεν επιτρέπεται να νοικιάσεις ή να αγοράσεις οικόπεδα"
+market-confirm-rent-title: "Ενοικίαση του {name};"
+market-confirm-rent: "Νοικιάζεις το {name} ({size}, {world}) για {price} ανά {period}. Η πρώτη περίοδος πληρώνεται τώρα και διαρκεί έως {until}· μπορείς να πληρώσεις έως {ahead} μπροστά."
+market-confirm-buy-title: "Αγορά του {name};"
+market-confirm-buy: "Αγοράζεις το {name} ({size}, {world}) για {price}. Τότε είναι δικό σου για πάντα."
+market-gone: "<red>Το {name} δεν προσφέρεται πια έτσι."
+market-enter-chat: "<gray>Το {name} προσφέρεται για {price}."
+market-enter-button: "<green>[Εμφάνιση προσφοράς]"
+market-enter-hover: "<gray>Άνοιγμα του {name} στην αγορά οικοπέδων"
+direction-n: "βορράς"
+direction-ne: "βορειοανατολικά"
+direction-e: "ανατολή"
+direction-se: "νοτιοανατολικά"
+direction-s: "νότος"
+direction-sw: "νοτιοδυτικά"
+direction-w: "δύση"
+direction-nw: "βορειοδυτικά"
+
+# /estates μέσω του Vystorm Core: περιγραφή, βοήθεια και συμπλήρωση με tab ανά παίκτη. Τα "aliases" στο commands.estates είναι
+# πρόσθετες κύριες εντολές (σε όλο τον διακομιστή, ο διαχειριστής επιλέγει γλώσσες: ρύθμιση Core commands.localized-aliases)· τα "name" και
+# "aliases" μιας υποεντολής γίνονται δεκτά σε κάθε γλώσσα, τα αγγλικά δουλεύουν πάντα.
+commands:
+  estates:
+    description: "Οικόπεδα: ενοικίαση, αγορά, πώληση και διαχείριση"
+    aliases: []
+    sub:
+      hub:
+        name: hub
+        aliases: []
+        description: "Χάρτης και λίστα των οικοπέδων γύρω σου"
+      tp:
+        name: tp
+        aliases: []
+        description: "Τηλεμεταφορά σε οικόπεδο"
+        args:
+          plot: PLOT
+      createbar:
+        name: createbar
+        aliases: []
+        description: "Μπάρα δημιουργίας οικοπέδων (εκτέλεσέ το ξανά για έξοδο)"
+        args:
+          action: "έξοδος"
+      admin:
+        name: admin
+        aliases: []
+        description: "Όλα τα οικόπεδα και οι ρυθμίσεις τους"
+      auto:
+        name: auto
+        aliases: []
+        description: "Οικόπεδα σε πλέγμα με δρόμους: προεπισκόπηση, εφαρμογή, αναίρεση"
+        args:
+          size: "SIZE|εφαρμογή|αναίρεση|ακύρωση"
+          road: ROAD
+          road-block: BLOCK
+          border-block: BLOCK
+      detect:
+        name: detect
+        aliases: []
+        description: "Πρότεινε οικόπεδα από τον κόσμο γύρω σου"
+        args:
+          action: "λίστα|αποδοχή|παράλειψη|όλα|ακύρωση"
+          number: NUMBER
+      menu:
+        name: menu
+        aliases: []
+        description: "Άνοιξε το μενού οικοπέδων με τα οικόπεδά σου"
+      info:
+        name: info
+        aliases: []
+        description: "Λεπτομέρειες του οικοπέδου όπου στέκεσαι ή ενός οικοπέδου με όνομα"
+        args:
+          plot: PLOT
+      list:
+        name: list
+        aliases: []
+        description: "Όλα τα οικόπεδα, μόνο τα ελεύθερα ή μόνο τα δικά σου"
+        args:
+          filter: "όλα|ελεύθερα|δικά"
+      market:
+        name: market
+        aliases: []
+        description: "Η αγορά οικοπέδων ή η σελίδα ενός οικοπέδου σε προσφορά"
+        args:
+          plot: PLOT
+      notices:
+        name: notices
+        aliases: []
+        description: "Εναλλαγή ειδοποιήσεων με /estates notices offers, greetings ή auctions."
+        args:
+          kind: "offers/greetings/auctions"
+      alerts:
+        name: alerts
+        aliases: []
+        description: "Ειδοποιήσεις οικοπέδων: παρακολούθησε οικόπεδα ή όρισε όριο τιμής"
+        sub:
+          watch:
+            name: watch
+            aliases: []
+            description: "Παρακολούθηση ή διακοπή παρακολούθησης οικοπέδου (χωρίς όνομα: αυτό που στέκεσαι)"
+            args:
+              plot: PLOT
+          price:
+            name: price
+            aliases: []
+            description: "Ενημέρωσέ με για κάθε οικόπεδο έως αυτή την τιμή (off = κανένα)"
+            args:
+              amount: AMOUNT
+      auction:
+        name: auction
+        aliases: []
+        description: "Δημοπρασίες οικοπέδων: λίστα, προσφορά, έναρξη και ακύρωση"
+        sub:
+          bid:
+            name: bid
+            aliases: []
+            description: "Κάνε προσφορά σε οικόπεδο σε δημοπρασία"
+            args:
+              plot: PLOT
+              amount: AMOUNT
+          start:
+            name: start
+            aliases: []
+            description: "Διαχειριστής: βάλε ένα ελεύθερο οικόπεδο σε δημοπρασία"
+            args:
+              plot: PLOT
+              hours: HOURS
+              minimum: MINIMUM
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Διαχειριστής: ακύρωσε δημοπρασία και επέστρεψε την προσφορά"
+            args:
+              plot: PLOT
+      show:
+        name: show
+        aliases: []
+        description: "Εμφάνιση των ορίων οικοπέδου για δέκα δευτερόλεπτα"
+        args:
+          plot: PLOT
+      add:
+        name: add
+        aliases: []
+        description: "Επίτρεψε σε παίκτη να χτίζει στο οικόπεδό σου"
+        args:
+          player: PLAYER
+          plot: PLOT
+      remove:
+        name: remove
+        aliases: []
+        description: "Αφαίρεσε τα δικαιώματα χτισίματος ενός μέλους"
+        args:
+          player: PLAYER
+          plot: PLOT
+      transfer:
+        name: transfer
+        aliases: []
+        description: "Δώσε το οικόπεδό σου σε άλλον παίκτη"
+        args:
+          player: PLAYER
+          plot: PLOT
+      extend:
+        name: extend
+        aliases: []
+        description: "Πλήρωσε το ενοίκιο για μία περίοδο ακόμη"
+        args:
+          plot: PLOT
+      autorenew:
+        name: autorenew
+        aliases: []
+        description: "Ενεργοποίηση ή απενεργοποίηση αυτόματης ανανέωσης ενοικίου"
+        args:
+          plot: PLOT
+      resell:
+        name: resell
+        aliases: []
+        description: "Πρόσφερε το οικόπεδό σου σε άλλους παίκτες με τιμή· off αποσύρει την προσφορά"
+        args:
+          price: "PRICE|off"
+          plot: PLOT
+      greeting:
+        name: greeting
+        aliases: []
+        description: "Μήνυμα καλωσορίσματος για παίκτες που μπαίνουν στο οικόπεδο όπου στέκεσαι· off το αφαιρεί"
+        args:
+          text: "TEXT|off"
+      leave:
+        name: leave
+        aliases: []
+        description: "Παραιτήσου από νοικιασμένο οικόπεδο (επιστροφή για τον αχρησιμοποίητο χρόνο)"
+        args:
+          plot: PLOT
+      sell:
+        name: sell
+        aliases: []
+        description: "Πούλησε ένα αγορασμένο οικόπεδο πίσω στον διακομιστή"
+        args:
+          plot: PLOT
+      resign:
+        name: resign
+        aliases: []
+        description: "Αποχώρησε από οικόπεδο όπου είσαι μέλος"
+        args:
+          plot: PLOT
+      guest:
+        name: guest
+        aliases: []
+        description: "Δώσε προσωρινή πρόσβαση χτισίματος και κιβωτίων· off την ανακαλεί"
+        args:
+          player: PLAYER
+          duration: "DURATION|off"
+          plot: PLOT
+      guests:
+        name: guests
+        aliases: []
+        description: "Λίστα ενεργών επισκεπτών και προθεσμιών πρόσβασής τους"
+        args:
+          plot: PLOT
+      pos1:
+        name: pos1
+        aliases: []
+        description: "Πρώτη γωνία νέου οικοπέδου: το μπλοκ που κοιτάς"
+      pos2:
+        name: pos2
+        aliases: []
+        description: "Δεύτερη γωνία νέου οικοπέδου: το μπλοκ που κοιτάς"
+      create:
+        name: create
+        aliases: []
+        description: "Δημιούργησε οικόπεδο από τις δύο γωνίες"
+        args:
+          name: NAME
+          mode: "ενοικίαση|αγορά"
+          price: PRICE
+          period: PERIOD
+          max-ahead: MAX-AHEAD
+          full-height: FULL-HEIGHT
+      delete:
+        name: delete
+        aliases: []
+        description: "Διέγραψε οικόπεδο και καθάρισε τις πινακίδες του"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      setprice:
+        name: setprice
+        aliases: []
+        description: "Άλλαξε την τιμή οικοπέδου"
+        args:
+          plot: PLOT
+          price: PRICE
+      reset:
+        name: reset
+        aliases: []
+        description: "Ελευθέρωσε οικόπεδο: αφαιρούνται ο ιδιοκτήτης και τα μέλη"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      snapshot:
+        name: snapshot
+        aliases: []
+        description: "Αποθήκευσε τα μπλοκ οικοπέδου για μελλοντική επαναφορά"
+        args:
+          plot: PLOT
+          min-y: "Y min"
+          max-y: "Y max"
+      restore:
+        name: restore
+        aliases: []
+        description: "Επανάφερε τα αποθηκευμένα μπλοκ οικοπέδου"
+        args:
+          plot: PLOT
+          confirm: REPEAT-PLOT
+      reload:
+        name: reload
+        aliases: []
+        description: "Επαναφόρτωση ρυθμίσεων, οικοπέδων και αρχείων γλώσσας"
+      role:
+        name: "role"
+        aliases: []
+        description: "Γράψε PLAYER visitor/container/build on/off. Τα δικαιώματα είναι ανεξάρτητα. Τα υπάρχοντα μέλη κρατούν πλήρη πρόσβαση."
+      roles:
+        name: "roles"
+        aliases: []
+        description: "Ρόλοι πρόσβασης οικοπέδου"
+    values:
+      exit: έξοδος
+      apply: εφαρμογή
+      undo: αναίρεση
+      cancel: ακύρωση
+      list: λίστα
+      accept: αποδοχή
+      skip: παράλειψη
+      all: όλα
+      free: ελεύθερα
+      mine: δικά
+      rent: ενοικίαση
+      buy: αγορά
+      full: πλήρες
+
+guest-added: "<green>Ο {player} μπορεί να χτίζει και να χρησιμοποιεί κιβώτια στο {name} έως {until}."
+guest-removed: "<green>Η πρόσβαση επισκέπτη του {player} στο {name} αφαιρέθηκε. Η μόνιμη ιδιότητα μέλους δεν άλλαξε."
+guest-duration: "<red>Χρησιμοποίησε θετική διάρκεια όπως 1h ή 1d, το πολύ {max}."
+guest-refused: "<red>Οι ιδιοκτήτες και τα μόνιμα μέλη δεν μπορούν να είναι επισκέπτες. Επιτρέπονται το πολύ {max} ενεργοί επισκέπτες."
+guests-header: "<gold>{name}: {count} ενεργοί επισκέπτες"
+guests-entry: "<gray>{player}: πρόσβαση έως {until}"
+
+info-bounds: "<gray>Κόσμος: {world} · Όρια (XYZ): {min} έως {max}"
+
+roles-title: "Ρόλοι πρόσβασης οικοπέδου"
+roles-prompt: "Γράψε PLAYER visitor/container/build on/off. Τα δικαιώματα είναι ανεξάρτητα. Τα υπάρχοντα μέλη κρατούν πλήρη πρόσβαση."
+roles-usage: "/estates role PLAYER visitor/container/build on/off [PLOT]; /estates roles [PLOT]"
+roles-refused: "Χρησιμοποίησε μη μέλος χωρίς προσωρινή πρόσβαση χτισίματος· το πολύ 50 κάτοχοι ρόλων."
+roles-storage: "Οι ρόλοι δεν αποθηκεύτηκαν· τα προηγούμενα δικαιώματα παραμένουν."
+roles-saved: "Οι ρόλοι αποθηκεύτηκαν για τον {player} στο {name}."
+roles-header: "Ανεξάρτητοι ρόλοι στο {name}:"
+roles-entry: "{player}: {rights}"
+roles-visitor: "Επισκέπτης: πόρτες, κουμπιά, πλάκες πίεσης"
+roles-container: "Πρόσβαση σε κιβώτια"
+roles-build: "Πρόσβαση χτισίματος"
+auction:
+  disabled: "<gray>Οι δημοπρασίες οικοπέδων είναι απενεργοποιημένες σε αυτόν τον διακομιστή."
+  none: "<gray>Κανένα οικόπεδο δεν είναι τώρα σε δημοπρασία."
+  row: "<gold>{name}</gold> <gray>· υψηλότερη προσφορά {bid} από {bidder} · επόμενη από {next} · {bids} προσφορές · λήγει σε {time}"
+  row-empty: "<gold>{name}</gold> <gray>· καμία προσφορά ακόμη, από {next} · λήγει σε {time}"
+  usage: "<gray>/estates auction [bid PLOT AMOUNT | start PLOT HOURS [MINIMUM] | cancel PLOT]"
+  owned: "<red>Το {name} έχει ιδιοκτήτη και δεν μπορεί να δημοπρατηθεί."
+  already: "<red>Το {name} είναι ήδη σε δημοπρασία."
+  started: "<green>Η δημοπρασία του {name} ξεκίνησε: {hours} ώρ., ελάχιστο {minimum}."
+  announce: "<gold>🏠 Δημοπρασία: οικόπεδο {name} στον κόσμο {world}, από {minimum}, {hours} ώρ. <yellow>/estates auction"
+  unknown: "<red>Το {name} δεν είναι σε δημοπρασία."
+  own: "<red>Κρατάς ήδη την υψηλότερη προσφορά."
+  low: "<red>Πρόσφερε τουλάχιστον {next}."
+  closed: "<red>Αυτή η δημοπρασία έχει λήξει."
+  bid: "<green>🏠 Πρόσφερες {bid} για το {name}. Λήγει σε {time}."
+  outbid: "<gold>🏠 Η προσφορά σου για το {name} ξεπεράστηκε ({bid})· τα {refund} σου επέστρεψαν."
+  outbid-inbox: "Η προσφορά σου για το οικόπεδο {name} ξεπεράστηκε ({bid})· τα {refund} σου επιστράφηκαν."
+  won: "<gold>🏠 Κέρδισες τη δημοπρασία: το οικόπεδο {name} είναι δικό σου για {bid}!"
+  won-inbox: "Κέρδισες τη δημοπρασία για το οικόπεδο {name} ({bid}). Είναι πια δικό σου."
+  cancelled: "<gray>🏠 Η δημοπρασία του {name} ακυρώθηκε· τα {refund} σου επέστρεψαν."
+  cancelled-inbox: "Η δημοπρασία του οικοπέδου {name} ακυρώθηκε· τα {refund} σου επιστράφηκαν."
+  cancel-done: "<green>Η δημοπρασία του {name} ακυρώθηκε."
+  running: "<red>Το {name} είναι σε δημοπρασία – κάνε προσφορά με /estates auction bid {name} AMOUNT."
+  storage: "<red>Οι δημοπρασίες δεν αποθηκεύτηκαν· δεν άλλαξε τίποτα."
+alert:
+  free: "<gold>🏠 Το οικόπεδο {name} στον κόσμο {world} είναι ελεύθερο – {price}. <yellow>[Εμφάνιση στην αγορά]"
+  resale: "<gold>🏠 Το οικόπεδο {name} στον κόσμο {world} πωλείται – {price}. <yellow>[Εμφάνιση στην αγορά]"
+  free-inbox: "Το οικόπεδο {name} στον κόσμο {world} ελευθερώθηκε ({price}). Δες /estates market."
+  resale-inbox: "Το οικόπεδο {name} στον κόσμο {world} βγήκε προς πώληση ({price}). Δες /estates market."
+  none: "<gray>Δεν έχεις ειδοποιήσεις οικοπέδων. /estates alerts watch [οικόπεδο] ή /estates alerts price AMOUNT"
+  watching: "<gray>Παρακολουθείς: <white>{plots}"
+  price-set: "<green>Ειδοποίηση τιμής: κάθε οικόπεδο έως {price}."
+  price-off: "<gray>Η ειδοποίηση τιμής αφαιρέθηκε."
+  watch-on: "<green>Θα ειδοποιηθείς όταν το {name} γίνει διαθέσιμο."
+  watch-off: "<gray>Δεν παρακολουθείς πια το {name}."
+  watch-full: "<red>Μπορείς να παρακολουθείς το πολύ {max} οικόπεδα."
+  usage: "<gray>/estates alerts [watch [οικόπεδο] | price AMOUNT|off]"
+  disabled: "<gray>Οι ειδοποιήσεις οικοπέδων είναι απενεργοποιημένες σε αυτόν τον διακομιστή."
+panel:
+  price: "Τιμή"
+  members: "Μέλη"
+  world: "Κόσμος"
+  size: "Μέγεθος"
+  sort: "Ταξινόμηση"
+  area: "Μπλοκ"
+  no-members: "Δεν υπάρχουν μέλη ακόμη"
+  remove-member: "Αφαίρεση μέλους"
+  remove-confirm: "Αφαίρεση του {player} από το {name};"
+  extend-confirm: "Πληρωμή {price} για {period} ακόμη;"
+  buy-confirm: "Συνέχεια με το {name} για {price};"
+feature-off: "<red>Αυτή η λειτουργία είναι απενεργοποιημένη σε αυτόν τον διακομιστή."
+switches:
+  hoppers: "Οι χοάνες εκτός οικοπέδου δεν αδειάζουν τα σεντούκια του"
+  mob-grief: "Οι Enderman, wither και ravager αφήνουν τα μπλοκ οικοπέδων ήσυχα"
+  setup-bar: "Μπάρα για διαχειριστές: γωνίες, τιμή, πινακίδα, ενοικίαση ή αγορά, αναίρεση (/estates createbar)"
+  hub: "Το απλό /estates ανοίγει χάρτη και λίστα των οικοπέδων γύρω σου με τηλεμεταφορά"
+  admin-menu: "Μενού διαχειριστή με όλα τα οικόπεδα και τις ρυθμίσεις τους (/estates admin)"
+  auto-grid: "Οικόπεδα σε πλέγμα με δρόμους σε μια περιοχή (/estates auto)"
+  detection: "Προτάσεις οικοπέδων από τον κόσμο (/estates detect)"
+  edges: "Χρωματιστά σωματίδια κατά μήκος των ορίων οικοπέδων κοντά σε παίκτες"
+  holograms: "Ιδιοκτήτης ή Διαθέσιμο ως αιωρούμενο κείμενο σε γωνία οικοπέδου"
+  plots: "Ολόκληρο το πρόσθετο: οικόπεδα, πινακίδες, προστασία, μενού και χρόνοι ενοικίου"
+  signs: "Οι πινακίδες ενοικίασης και πώλησης αντιδρούν σε κλικ"
+  protection: "Τα οικόπεδα προστατεύουν μπλοκ, κιβώτια, πόρτες και οντότητες"
+  unowned: "Οικόπεδα χωρίς ιδιοκτήτη αλλάζουν μόνο από διαχειριστές"
+  explosions: "Οι εκρήξεις δεν πειράζουν τα οικόπεδα"
+  fluids: "Νερό, λάβα και πιστόνια σταματούν στα όρια οικοπέδων"
+  members: "Μόνιμα μέλη με πλήρη πρόσβαση"
+  guests: "Προσωρινοί επισκέπτες με πρόσβαση χτισίματος και κιβωτίων"
+  roles: "Ρόλοι πρόσβασης για επισκέπτες, κιβώτια και χτίσιμο"
+  leave: "Παραιτήσου από οικόπεδο με /estates leave ή sell και πάρε επιστροφή"
+  auto-renew: "Το ενοίκιο πληρώνεται αυτόματα από το υπόλοιπο του ιδιοκτήτη"
+  rent-warnings: "Οι ιδιοκτήτες ειδοποιούνται πριν λήξει το ενοίκιό τους"
+  limit: "Οι παίκτες έχουν το πολύ τον ρυθμισμένο αριθμό οικοπέδων"
+  transfer: "Οι ιδιοκτήτες δίνουν οικόπεδο σε άλλον παίκτη"
+  border: "Εμφάνιση ορίων οικοπέδου με σωματίδια"
+  info: "Πληροφορίες και λίστες οικοπέδων"
+  enter-messages: "Action bar με ιδιοκτήτη ή τιμή όταν μπαίνεις σε οικόπεδο"
+  greetings: "Οι ιδιοκτήτες ορίζουν μήνυμα καλωσορίσματος για το οικόπεδό τους"
+  plot-menu: "Το μενού οικοπέδων με κουμπιά για τα πάντα"
+  resale: "Οι ιδιοκτήτες πουλούν τα οικόπεδά τους σε άλλους παίκτες"
+  resale-rented: "Και τα νοικιασμένα οικόπεδα μπορούν να μεταπωληθούν"
+  market: "Η αγορά οικοπέδων με φίλτρα και ταξινόμηση"
+  market-distance: "Απόσταση και κατεύθυνση στην αγορά"
+  enter-button: "Κουμπί συνομιλίας προς την προσφορά όταν μπαίνεις σε οικόπεδο σε προσφορά"
+  teleport: "Κουμπιά τηλεμεταφοράς στην αγορά και στο μενού οικοπέδου"
+  auctions: "Δημοπρασίες οικοπέδων με δεσμευμένες προσφορές"
+  auction-announce: "Ενημέρωση παικτών online όταν ξεκινά δημοπρασία"
+  alerts: "Ειδοποιήσεις οικοπέδων για παρακολουθούμενα οικόπεδα και όρια τιμής"
+  snapshots: "Στιγμιότυπα οικοπέδων και /estates restore"
+  restore-when-freed: "Οικόπεδο με στιγμιότυπο ξαναχτίζεται όταν ελευθερώνεται"
+  inactive: "Τα οικόπεδα ανενεργών ιδιοκτητών ελευθερώνονται"
+  regions: "Οικόπεδα στο κοινό μητρώο περιοχών του Core"
+  rankings: "Κατατάξεις estates:plots και estates:area για πίνακες και placeholders (απαιτεί Vystorm Core 0.67.0)"
+  tutorial: "Οδηγός"
+placeholder:
+  plots_owned: "Οικόπεδα που κατέχει ο παίκτης"
+  plots_limit: "Οικόπεδα που μπορεί να κατέχει ο παίκτης"
+  plot: "Οικόπεδο όπου στέκεται ο παίκτης, κενό έξω"
+  plot_owner: "Ιδιοκτήτης αυτού του οικοπέδου, - όταν είναι ελεύθερο"
+  plot_mode: "ενοικίαση ή αγορά"
+  plot_price: "Τιμή αυτού του οικοπέδου"
+  plot_until: "Λήξη ενοικίου αυτού του οικοπέδου, - όταν δεν υπάρχει"
+  plot_remaining: "Χρόνος που απομένει στο ενοίκιο αυτού του οικοπέδου"
+  plot_members: "Μέλη αυτού του οικοπέδου"
+  plot_is_owner: "true ή false: ο παίκτης κατέχει αυτό το οικόπεδο"
+  plots_total: "Όλα τα οικόπεδα"
+  plots_free: "Οικόπεδα που δεν ανήκουν σε κανέναν"
+switch-names:
+  hoppers: "Προστασία χοανών"
+  mob-grief: "Προστασία από καταστροφές mob"
+  setup-bar: "Μπάρα ρύθμισης"
+  hub: "Κέντρο οικοπέδων"
+  admin-menu: "Μενού διαχειριστή"
+  auto-grid: "Αυτόματο πλέγμα"
+  detection: "Εντοπισμός οικοπέδων"
+  edges: "Σωματίδια ορίων"
+  holograms: "Ολογράμματα οικοπέδων"
+  plots: "Οικόπεδα"
+  signs: "Πινακίδες ενοικίασης και αγοράς"
+  protection: "Προστασία οικοπέδων"
+  unowned: "Κλειδωμένα οικόπεδα χωρίς ιδιοκτήτη"
+  explosions: "Προστασία από εκρήξεις"
+  fluids: "Όρια υγρών και πιστονιών"
+  members: "Μέλη"
+  guests: "Προσωρινοί επισκέπτες"
+  roles: "Ρόλοι πρόσβασης"
+  leave: "Παραίτηση με επιστροφή χρημάτων"
+  auto-renew: "Αυτόματη ανανέωση"
+  rent-warnings: "Προειδοποιήσεις ενοικίου"
+  limit: "Όριο οικοπέδων"
+  transfer: "Μεταβίβαση"
+  border: "Εμφάνιση ορίων"
+  info: "Πληροφορίες και λίστες"
+  enter-messages: "Μηνύματα εισόδου"
+  greetings: "Χαιρετισμοί"
+  plot-menu: "Μενού οικοπέδων"
+  resale: "Μεταπώληση"
+  resale-rented: "Μεταπώληση νοικιασμένων οικοπέδων"
+  market: "Αγορά οικοπέδων"
+  market-distance: "Απόσταση στην αγορά"
+  enter-button: "Γραμμή συνομιλίας με κουμπί προσφοράς όταν μπαίνεις σε οικόπεδο"
+  teleport: "Τηλεμεταφορά σε οικόπεδο"
+  auctions: "Δημοπρασίες"
+  auction-announce: "Ανακοίνωση δημοπρασίας"
+  alerts: "Ειδοποιήσεις οικοπέδων"
+  snapshots: "Στιγμιότυπα οικοπέδων"
+  restore-when-freed: "Ανοικοδόμηση όταν ελευθερωθεί"
+  inactive: "Ανενεργοί ιδιοκτήτες"
+  regions: "Μητρώο περιοχών Core"
+  rankings: "Κατατάξεις"
+  tutorial: "Οδηγός"
+feature-needs: "<red>Αυτό χρειάζεται το «{name}» ({switch}), που είναι απενεργοποιημένο σε αυτόν τον διακομιστή."
+config-broken: "<red>Το {file} δεν επαναφορτώθηκε: σφάλμα YAML στο {problem}. Το αρχείο έμεινε αμετάβλητο· χρησιμοποιούνται οι τελευταίες λειτουργικές ρυθμίσεις."
+rankings:
+  plots:
+    label: "Οικόπεδα που κατέχονται"
+    description: "Οικόπεδα που κατέχει ένας παίκτης, αγορασμένα ή νοικιασμένα"
+  area:
+    label: "Έκταση οικοπέδων"
+    description: "Έκταση εδάφους όλων των οικοπέδων ενός παίκτη, σε μπλοκ"
+guests-title-menu: "Επισκέπτες"
+guests-title-plot: "Επισκέπτες του {name}"
+plot-guests: "<aqua>Επισκέπτες ({count})"
+plot-guests-lore: "<gray>Άφησε παίκτες να χτίζουν εδώ για 1 ώρα ή 1 ημέρα"
+guests-add-section: "Νέος επισκέπτης"
+guest-duration-label: "Πρόσβαση για"
+guest-duration-1h: "1 ώρα"
+guest-duration-1d: "1 ημέρα"
+guest-add: "<green>Προσθήκη επισκέπτη"
+guest-add-hint: "Χτίσιμο, χρήση πορτών και άνοιγμα ιδιωτικής αποθήκευσης για {duration}."
+guest-add-lore: "<gray>Χτίσιμο, χρήση πορτών και άνοιγμα ιδιωτικής αποθήκευσης για {duration}."
+guests-list: "Ενεργοί επισκέπτες ({count})"
+guests-none: "Κανένας ενεργός επισκέπτης"
+guest-left: "απομένουν {left}"
+guest-remove-title: "Αφαίρεση επισκέπτη"
+guest-remove-confirm: "Αφαίρεση της πρόσβασης επισκέπτη του {player} στο {name};"
+guest-chest-lore:
+  - "<gray>απομένουν {left}"
+  - "<red>Κάνε κλικ για αφαίρεση"
+guest-duration-chest: "<yellow>Πρόσβαση για: {duration}"
+guest-duration-chest-lore: "<gray>Αλλαγή διάρκειας πρόσβασης"
+guest-prompt-title: "Προσθήκη επισκέπτη"
+guest-prompt: "Όνομα του παίκτη που μπορεί να χτίζει εδώ για λίγο:"
+guest-pick-title: "Προσθήκη επισκέπτη"
+guest-pick-subtitle-1h: "Μπορεί να χτίζει στο οικόπεδό σου για 1 ώρα"
+guest-pick-subtitle-1d: "Μπορεί να χτίζει στο οικόπεδό σου για 1 ημέρα"
+
+area-flag:
+  plot-create: "Δημιουργία οικοπέδων"
+  plot-create-desc: "Η άρνηση αυτής της σημαίας εμποδίζει τους διαχειριστές να δημιουργούν οικόπεδα όσο στέκονται εδώ."
+  plot-enter-messages: "Μηνύματα εισόδου σε οικόπεδο"
+  plot-enter-messages-desc: "Η άρνηση αυτής της σημαίας κρύβει εδώ τις ειδοποιήσεις εισόδου σε οικόπεδο και το κουμπί προσφοράς της αγοράς."
+
+qol-release: "Απελευθέρωση του {name} με επιστροφή {refund}; Επαναφορά μπλοκ: {restore}."
+qol-resign: "Αποχώρηση από μέλος"
+qol-resign-confirm: "Αποχώρηση από το {name} και απώλεια πρόσβασης χτισίματος ως μέλος;"
+qol-transfer: "Μεταβίβαση ιδιοκτησίας"
+qol-transfer-confirm: "Να δοθεί το {name} στον {player}; Αυτό καθαρίζει μέλη, επισκέπτες, ρόλους, αυτόματη ανανέωση, την προσφορά μεταπώλησης και τον χαιρετισμό."
+qol-self: "Διάλεξε διαφορετικό ιδιοκτήτη."
+qol-player: "Διάλεξε παίκτη"
+qol-hub: "Πίσω στο /vmenu"
+qol-rights: "{player} στο {name}"
+qol-toggle: "{label}: {state}"
+qol-bid: "Προσφορά"
+qol-bid-confirm: "Δέσμευση {price} για την προσφορά σου στο {name};"
+qol-auction: "Τιμή δημοπρασίας {bid} · απομένουν {time}"
+qol-admin: "Έλεγχος λειτουργίας οικοπέδου"
+qol-admin-preview: "{action} — {name}, κόσμος {world}, ιδιοκτήτης {owner}."
+qol-console: "Επιβεβαίωσε με /estates {operation} {name} {name}"
+qol-create: "Δημιουργία οικοπέδου"
+qol-create-preview: "Δημιουργία του {name} στον κόσμο {world} από {bounds}; {mode}, τιμή {price}."
+qol-preview: "Προεπισκόπηση"
+qol-alerts: "Ειδοποιήσεις οικοπέδων"
+qol-search: "Αναζήτηση ονομάτων οικοπέδων"
+qol-ceiling: "Ανώτατη τιμή: {price}"
+qol-clear: "Εκκαθάριση ανώτατης τιμής"
+qol-transfer-usage: "/estates transfer PLAYER [οικόπεδο]"
+qol-filters: "Φίλτρα αγοράς"
+
+storage-paused: "Η αποθήκευση οικοπέδων έχει παγώσει. Επισκεύασε το {file} ως estates.yml και επαναφόρτωσε."
+auction-repair: "Η δημοπρασία {name} ανεστάλη. Επισκεύασε το auctions.yml και επαναφόρτωσε."
+auction-awaiting: "Έκλεισε, αναμένεται αποτέλεσμα"
+charge-failed: "Η πληρωμή {price} για το {name} απέτυχε. Έλεγξε το υπόλοιπό σου πριν ξαναδοκιμάσεις."
+seller-receipt: "Ο {player} αγόρασε το {name} για {price}. Φόρος {tax}, πληρωμή {share}."
+seller-receipt-inbox: "Ο {player} αγόρασε το {name} για {price}. Φόρος {tax}, πληρωμή {share}."
+auction-rented: "Η προσφορά σου {bid} νοίκιασε το {name} έως {until}. Το περαιτέρω ενοίκιο είναι {price} ανά {period}."
+auction-rented-inbox: "Η προσφορά σου {bid} νοίκιασε το {name} έως {until}. Το περαιτέρω ενοίκιο είναι {price} ανά {period}."
+scheduled-renewal: "Το {name} ανανεώνεται στις {until}. Προγραμματισμένη χρέωση {price}."
+scheduled-renewal-inbox: "Το {name} ανανεώνεται στις {until}. Προγραμματισμένη χρέωση {price}."
+renew-outage: "Η υπηρεσία πληρωμών δεν είναι διαθέσιμη για το {name} ({price}). Θα ξαναδοκιμάσουμε. Το οικόπεδο κρατείται τουλάχιστον έως {until}."
+renew-outage-inbox: "Η υπηρεσία πληρωμών δεν είναι διαθέσιμη για το {name} ({price}). Θα ξαναδοκιμάσουμε. Το οικόπεδο κρατείται τουλάχιστον έως {until}."
+renew-funds: "Πρόσθεσε {price} για να ανανεώσεις το {name} πριν λήξει η κράτηση στις {until}."
+renew-funds-inbox: "Πρόσθεσε {price} για να ανανεώσεις το {name} πριν λήξει η κράτηση στις {until}."
+renew-price: "Το ενοίκιο του {name} αυξήθηκε σε {price}. Χρησιμοποίησε /estates extend πριν τις {until} για αποδοχή."
+renew-price-inbox: "Το ενοίκιο του {name} αυξήθηκε σε {price}. Χρησιμοποίησε /estates extend πριν τις {until} για αποδοχή."
+inactive-policy: "Το {name} μπορεί να ανακτηθεί μετά από {period} αδράνειας."
+inactive-warning: "Συνδέσου πριν τις {until} για να κρατήσεις το {name}."
+inactive-warning-inbox: "Συνδέσου πριν τις {until} για να κρατήσεις το {name}."
+inactive-receipt: "Το {name} ανακτήθηκε λόγω αδράνειας στις {until}."
+inactive-receipt-inbox: "Το {name} ανακτήθηκε λόγω αδράνειας στις {until}."
+prepay-limit: "Πληρωμένο έως {until}. Μπορείς να αγοράσεις άλλη περίοδο στις {next}."
+purchase-info: "{name} ({size}) · Τιμή αγοράς {price} · Ιδιοκτήτης {owner} · Μέλη {members}"
+sign-rent: "Πληρωμή {price} για ενοικίαση του {name} έως {until};"
+restore-finished: "Η επαναφορά του {name} ολοκληρώθηκε. Παραλείφθηκαν καταστάσεις {skipped}."
+snapshot-queued: "Το στιγμιότυπο για το {name} μπήκε στην ουρά."
+baseline-needed: "Διάλεξε ύψη στιγμιοτύπου από {min} έως {max} με /estates snapshot {name} minY maxY."
+no-landing: "Δεν βρέθηκε ασφαλές σημείο προσγείωσης κοντά στο {name}."
+guest-shorten: "Συντόμευση της πρόσβασης του {player} στο {name} από {old} σε {next};"
+guest-rights-preview: "Οι επισκέπτες μπορούν να χτίζουν, να χρησιμοποιούν πόρτες και να ανοίγουν ιδιωτική αποθήκευση."
+guest-rights: "Μπορείς να χτίζεις, να χρησιμοποιείς πόρτες και να ανοίγεις αποθήκευση στο {name} έως {until}."
+guest-rights-inbox: "Μπορείς να χτίζεις, να χρησιμοποιείς πόρτες και να ανοίγεις αποθήκευση στο {name} έως {until}."
+member-rights: "Μπορείς τώρα να χτίζεις, να χρησιμοποιείς πόρτες και να ανοίγεις αποθήκευση στο {name}."
+member-rights-inbox: "Μπορείς τώρα να χτίζεις, να χρησιμοποιείς πόρτες και να ανοίγεις αποθήκευση στο {name}."
+access-removed: "Η πρόσβασή σου στο {name} ανακλήθηκε."
+access-removed-inbox: "Η πρόσβασή σου στο {name} ανακλήθηκε."
+access-role: "Η πρόσβαση στο {name} άλλαξε. {role} = {state}."
+access-role-inbox: "Η πρόσβαση στο {name} άλλαξε. {role} = {state}."
+container-revoked: "Η πρόσβασή σου στην αποθήκευση έληξε. Το απόθεμα έκλεισε."
+access-needed: "Το {name} απαιτεί {right}."
+vacant-locked: "Το κενό οικόπεδο {name} είναι προστατευμένο."
+notices-usage: "Εναλλαγή ειδοποιήσεων με /estates notices offers, greetings ή auctions."
+notices-muted: "Οι ειδοποιήσεις {kind} σίγησαν."
+notices-enabled: "Οι ειδοποιήσεις {kind} ενεργοποιήθηκαν."
+
+expired-inbox: "<red>Η μίσθωσή σου για το {name} έληξε· το οικόπεδο είναι πάλι ελεύθερο."
+
+expires-soon-inbox: "<gold>Η μίσθωσή σου για το {name} λήγει στις {until}. Πάτησε την πινακίδα ή χρησιμοποίησε /estates extend για να το κρατήσεις."
+
+snapshot-omissions: "Το στιγμιότυπο του {name} έχει {count} μη υποστηριζόμενες καταστάσεις μπλοκ, διακοσμήσεις ή γεμάτα κιβώτια. Το περιεχόμενο και οι διακοσμήσεις παραλείπονται. Χρήση αυτής της βάσης;"
+restore-wait: "Η ανοικοδόμηση του {name} είναι σε παύση και θα ξαναδοκιμαστεί."
+remaining-days: "απομένουν {n} ημ."
+remaining-hours: "απομένουν {n} ώρ."
+remaining-minutes: "απομένουν {n} λ."
+remaining-seconds: "απομένουν {n} δ."
+
+bid-rent-terms: "Η νικήτρια προσφορά καλύπτει μία περίοδο {period}. Το περαιτέρω ενοίκιο είναι {price} ανά περίοδο."
+bid-buy-terms: "Η νικήτρια προσφορά αγοράζει το οικόπεδο οριστικά."
+
+duration-fallback: "Μη έγκυρες διάρκειες και ενεργές εφεδρικές τιμές: {keys}"
+
+setup:
+  menu-frees: "Λήξη"
+  menu-freed: "Ελεύθερο"
+  menu-freed-value: "{date}, ανενεργός ιδιοκτήτης {player}"
+  btn-give-back: "Επιστροφή"
+  given-back: "<green>Το {name} ανήκει πάλι στον {player}, μαζί με τα πρώην μέλη."
+  tool-corner-one: "<green>Γωνία 1"
+  tool-corner-two: "<aqua>Γωνία 2"
+  tool-price: "<gold>Τιμή"
+  tool-info: "<yellow>Σημείο πινακίδας"
+  tool-mode: "<yellow>Ενοικίαση ή αγορά"
+  tool-settings: "<white>Ρυθμίσεις οικοπέδου"
+  tool-undo: "<gray>Αναίρεση"
+  tool-confirm: "<green>Δημιουργία οικοπέδου"
+  tool-cancel: "<red>Έξοδος από τη ρύθμιση"
+  hint-corner-one: "<gray>Κάνε κλικ σε μπλοκ: πρώτη γωνία"
+  hint-corner-two: "<gray>Κάνε κλικ σε μπλοκ: απέναντι γωνία"
+  hint-price: "<gray>Κλικ: πληκτρολόγησε την τιμή"
+  hint-info: "<gray>Δεξί κλικ σε πινακίδα ή σημείο για νέα πινακίδα, αριστερό κλικ: αφαίρεση"
+  hint-mode: "<gray>Δεξί κλικ: ενοικίαση ή αγορά, σκύψιμο ή αριστερό κλικ: περίοδος ενοικίου και ανανέωση"
+  hint-settings: "<gray>Κλικ: όλες οι ρυθμίσεις, κλικ σε οικόπεδο: το μενού ρυθμίσεών του"
+  hint-undo: "<gray>Κλικ: αναίρεση του τελευταίου βήματος"
+  hint-confirm: "<gray>Κλικ: έλεγχος και δημιουργία οικοπέδου"
+  hint-cancel: "<gray>Κλικ: έξοδος, το απόθεμά σου επιστρέφει"
+  entered: "<green>Η μπάρα ρύθμισης ενεργοποιήθηκε. Το απόθεμά σου αποθηκεύεται και επιστρέφει όταν φύγεις (/estates createbar ξανά)."
+  left: "<gray>Η μπάρα ρύθμισης απενεργοποιήθηκε, το απόθεμά σου επέστρεψε."
+  busy: "<red>Άφησε το αντικείμενο του δείκτη και δοκίμασε ξανά."
+  needs-core: "<red>Η μπάρα ρύθμισης χρειάζεται νεότερο Vystorm Core."
+  look-at-block: "<red>Κοίτα ένα μπλοκ σε απόσταση έως 64 μπλοκ."
+  corner-set: "<green>Γωνία {corner}: {x} {y} {z}"
+  price-set: "<green>Τιμή: {price}"
+  mode-set: "<green>Λειτουργία: {mode}"
+  info-set: "<green>Σημείο πινακίδας: {x} {y} {z}"
+  info-cleared: "<gray>Το σημείο πινακίδας αφαιρέθηκε."
+  terms-set: "<green>Περίοδος ενοικίου {period}, προπληρωμή έως {renewal}."
+  undone: "<gray>Αναιρέθηκε."
+  nothing-to-undo: "<gray>Δεν υπάρχει τίποτα για αναίρεση."
+  need-corners: "<red>Όρισε πρώτα και τις δύο γωνίες (στον ίδιο κόσμο)."
+  too-large: "<red>Το οικόπεδο είναι μεγαλύτερο από {max} μπλοκ εδάφους."
+  bad-price: "<red>Γράψε έναν αριθμό 0 ή μεγαλύτερο, για παράδειγμα 250 ή 99.5."
+  bad-terms: "<red>Χρησιμοποίησε διάρκειες όπως 7d ή 12h· η προπληρωμή πρέπει να είναι τουλάχιστον μία περίοδος."
+  overlaps: "<red>Η περιοχή του {name} επικαλύπτει άλλο οικόπεδο."
+  changed: "<red>Το προσχέδιο άλλαξε στο μεταξύ· έλεγξέ το και δημιούργησέ το ξανά."
+  status: "<gold>{name}</gold> <gray>·</gray> {size} <gray>·</gray> {mode} {price}{terms} <gray>· πινακίδα:</gray> {sign}"
+  status-terms: " / {period} (προπληρωμή έως {renewal})"
+  status-auto-name: "αυτόματο όνομα"
+  status-no-area: "καμία περιοχή"
+  sign-set: "ναι"
+  sign-none: "όχι"
+  created: "<green>Το οικόπεδο {name} δημιουργήθηκε. Σημείωσε το επόμενο ή βγες από τη μπάρα."
+  undo-plot: "<gray>Το οικόπεδο {name} αφαιρέθηκε ξανά."
+  undo-plot-kept: "<red>Το {name} έχει τώρα ιδιοκτήτη, δημοπρασία ή ανοικοδόμηση και μένει."
+  sign-blocked: "<yellow>Το σημείο πινακίδας δεν είναι ελεύθερο. Τοποθέτησε εκεί πινακίδα με [estate] και {name}."
+  price-title: "Τιμή οικοπέδου"
+  price-label: "Τιμή (0 = δωρεάν)"
+  terms-title: "Όροι ενοικίου"
+  period-label: "Περίοδος ενοικίου, για παράδειγμα 7d"
+  renewal-label: "Προπληρωμή έως, για παράδειγμα 30d"
+  settings-title: "Ρυθμίσεις οικοπέδου"
+  name-label: "Όνομα (κενό = αυτόματο)"
+  rent-label: "Ενοίκιο (off = αγορά μία φορά)"
+  full-height-label: "Από το βραχώδες υπόστρωμα ως τον ουρανό"
+  save: "Αποθήκευση"
+  cancel: "Ακύρωση"
+  saved: "<green>Αποθηκεύτηκε."
+  confirm-title: "Δημιουργία οικοπέδου;"
+  confirm-text: "Δημιουργία οικοπέδου «{name}» ({size}) στον κόσμο «{world}», {mode} για {price};"
+  menu-title: "Ρυθμίσεις: {name}"
+  menu-where: "Περιοχή"
+  menu-owner: "Ιδιοκτήτης"
+  menu-owner-none: "κανένας"
+  menu-mode: "Λειτουργία"
+  menu-terms: "Όροι"
+  menu-until: "Πληρωμένο"
+  menu-signs: "Πινακίδες"
+  menu-section-terms: "Τιμή και όροι"
+  menu-section-owner: "Ιδιοκτήτης"
+  menu-section-flags: "Ρυθμίσεις και εργαλεία"
+  btn-price: "Αλλαγή τιμής"
+  btn-mode: "Εναλλαγή ενοικίασης/αγοράς"
+  btn-terms: "Όροι ενοικίου"
+  btn-owner: "Ορισμός ιδιοκτήτη"
+  btn-free: "Απελευθέρωση οικοπέδου"
+  btn-members: "Μέλη"
+  btn-renew: "Αυτόματη ανανέωση"
+  btn-greeting: "Αφαίρεση χαιρετισμού"
+  btn-resale: "Απόσυρση προσφοράς μεταπώλησης"
+  btn-delete: "Διαγραφή οικοπέδου"
+  toggle-on: "<green>ενεργό"
+  toggle-off: "<red>ανενεργό"
+  owner-title: "Ορισμός ιδιοκτήτη"
+  owner-label: "Όνομα παίκτη"
+  owner-set: "<green>Ο {player} κατέχει τώρα το {name}."
+  owner-unknown: "<red>Κανένας παίκτης με όνομα {player} δεν έχει παίξει εδώ."
+  owned-locked: "<red>Απελευθέρωσε πρώτα το οικόπεδο για να αλλάξεις τη λειτουργία ή τους όρους ενοικίου."
+  state-free: "ελεύθερο"
+  state-for-sale: "προς πώληση"
+  state-rented: "νοικιασμένο"
+  state-sold: "πουλήθηκε"
+  state-owned: "δικό σου"
+  hub-title: "Estates"
+  hub-sub: "Οικόπεδα σε ακτίνα {radius} μπλοκ"
+  hub-none: "Δεν υπάρχουν οικόπεδα σε ακτίνα {radius} μπλοκ."
+  hub-row: "{state} · {distance} m · {info}"
+  hub-my: "Τα οικόπεδά μου"
+  hub-teleport: "Τηλεμεταφορά"
+  hub-offer: "Εμφάνιση προσφοράς"
+  hub-click-teleport: "<gray>Αριστερό κλικ: τηλεμεταφορά"
+  hub-click-offer: "<gray>Δεξί κλικ: εμφάνιση προσφοράς"
+  hub-cooldown: "<red>Περίμενε {left} πριν την επόμενη τηλεμεταφορά."
+  admin-title: "Διαχείριση Estates"
+  admin-sub: "{count} οικόπεδα"
+  admin-none: "Δεν υπάρχουν οικόπεδα ακόμη. Ξεκίνα με τη μπάρα ρύθμισης."
+  admin-settings: "Ρυθμίσεις"
+  admin-createbar: "Μπάρα ρύθμισης"
+  admin-auto: "Πλέγμα"
+  admin-detect: "Εντοπισμός οικοπέδων"
+  admin-click: "<gray>Αριστερό κλικ: ρυθμίσεις, δεξί κλικ: τηλεμεταφορά"
+  auto-help: "<gray>Επίλεξε περιοχή με τις γωνίες της μπάρας ρύθμισης (ή /estates pos1 και pos2), μετά /estates auto SIZE [ROAD] [ROAD-BLOCK] [BORDER-BLOCK]."
+  auto-need-area: "<red>Επίλεξε πρώτα την περιοχή: γωνίες μπάρας ρύθμισης ή /estates pos1 και pos2."
+  auto-too-large: "<red>Η περιοχή έχει {area} στήλες· επιτρέπονται το πολύ {max}."
+  auto-bad: "<red>Μέγεθος οικοπέδου 1 έως 256 και πλάτος δρόμου 0 έως 32."
+  auto-bad-block: "<red>Το {block} δεν είναι μπλοκ που μπορεί να τοποθετηθεί."
+  auto-nothing: "<red>Κανένα πλήρες ελεύθερο οικόπεδο δεν χωράει στην περιοχή."
+  auto-preview: "<green>Προεπισκόπηση: {count} οικόπεδα {size}×{size}, {roads} στήλες δρόμων. Το /estates auto apply το χτίζει, το /estates auto cancel το απορρίπτει."
+  auto-skipped: "<yellow>{count} κελιά πλέγματος επικαλύπτουν υπάρχοντα οικόπεδα και παραλείφθηκαν."
+  auto-running: "<gray>Χτίσιμο πλέγματος ({total} στήλες δρόμων) …"
+  auto-done: "<green>Το πλέγμα χτίστηκε: δημιουργήθηκαν {count} οικόπεδα, άλλαξαν {blocks} μπλοκ. Το /estates auto undo το αναιρεί."
+  auto-undone: "<green>Το πλέγμα αναιρέθηκε: επαναφέρθηκαν {blocks} μπλοκ, διαγράφηκαν {count} οικόπεδα, κρατήθηκαν {kept} (ιδιοκτήτης, δημοπρασία ή ανοικοδόμηση)."
+  auto-none: "<red>Δεν υπάρχει τίποτα για εφαρμογή ή αναίρεση."
+  auto-cancelled: "<gray>Η προεπισκόπηση απορρίφθηκε."
+  auto-busy: "<red>Τρέχει πλέγμα ή εντοπισμός· περίμενε να ολοκληρωθεί."
+  detect-title: "Προτάσεις οικοπέδων"
+  detect-sub: "{count} προτάσεις"
+  detect-scanning: "<gray>Ανάγνωση περιοχής … ({width}×{length})"
+  detect-found: "<green>{count} προτάσεις οικοπέδων, εκ των οποίων {buildings} γύρω από κτίρια."
+  detect-none: "<yellow>Δεν βρέθηκαν λογικά οικόπεδα εδώ."
+  detect-empty: "<gray>Σημείωσε μεγαλύτερη περιοχή με /estates pos1 και pos2, ή πήγαινε σε ανοιχτό έδαφος, και τρέξε ξανά /estates detect."
+  detect-unloaded: "<yellow>{count} στήλες βρίσκονται σε μη φορτωμένα chunks και παραλείφθηκαν."
+  detect-row-title: "#{number} {kind}"
+  detect-row: "{size} στο {x} {z} · βαθμός {score}"
+  detect-kind-building: "Κτίριο"
+  detect-kind-empty: "Ελεύθερο έδαφος"
+  detect-accept: "Αποδοχή"
+  detect-skip: "Παράλειψη"
+  detect-all: "Αποδοχή όλων"
+  detect-all-confirm: "Δημιουργία και των {count} προτεινόμενων οικοπέδων;"
+  detect-click: "<gray>Αριστερό κλικ: αποδοχή, δεξί κλικ: παράλειψη"
+  detect-accepted: "<green>Το οικόπεδο {name} δημιουργήθηκε από την πρόταση #{number}."
+  detect-skipped: "<gray>Η πρόταση #{number} παραλείφθηκε."
+  hologram-owner: "<white>{owner}"
+  hologram-resale: "<gold>προς πώληση: {price}"
+  hologram-free: "<green>Διαθέσιμο"
+  hologram-rent: "Προς ενοικίαση: {price} / {period}"
+  hologram-buy: "Προς πώληση: {price}"
